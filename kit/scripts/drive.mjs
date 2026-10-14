@@ -112,7 +112,11 @@ async function main() {
   const chrome = spawn(binary, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--hide-scrollbars", "--allow-file-access-from-files", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "about:blank"]);
   const port = await new Promise((done, fail) => {
     let text = "";
-    const timer = setTimeout(() => fail(new Error("Chrome did not start")), 20000);
+    // f1cars patch: a longer start window (ISO_CHROME_TIMEOUT ms) and no orphaned Chrome when it is missed.
+    const timer = setTimeout(() => {
+      chrome.kill("SIGKILL");
+      fail(new Error("Chrome did not start"));
+    }, Number(process.env.ISO_CHROME_TIMEOUT ?? 60000));
     chrome.stderr.on("data", (chunk) => {
       text += chunk;
       const match = text.match(/DevTools listening on ws:\/\/[^:]+:(\d+)\//);

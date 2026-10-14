@@ -4,13 +4,13 @@
   "type": "module",
   "scripts": {
     "figures": "node scripts/build-figures.mjs",
-    "figures:fast": "node scripts/build-figures.mjs --no-lines",
+    "figures:ci": "node scripts/build-figures.mjs --no-lines",
     "dev": "astro dev",
-    "build": "node scripts/build-figures.mjs --no-lines --no-audit && astro build",
-    "check": "node scripts/build-figures.mjs && astro build && playwright test",
+    "build": "node scripts/build-figures.mjs && astro build",
+    "build:ci": "node scripts/build-figures.mjs --no-lines && astro build",
     "preview": "astro preview",
     "test": "playwright test",
-    "deploy:preview": "wrangler pages deploy dist --project-name f1cars --branch preview"
+    "deploy:preview": "wrangler pages deploy dist --project-name grid-anatomy --branch preview"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",

@@ -44,7 +44,12 @@ if (lines) {
   // One headless Chrome at a time keeps the check steady on a busy machine.
   for (const slug of slugs) {
     for (const page of [`${slug}.html`, `${slug}-light.html`]) {
-      const result = await run([join("kit", "scripts", "lines.mjs"), join("dist-figures", page), "--out", join("shots", `lines-${page.replace(".html", "")}.png`)], `${page} lines`);
+      // Headless Chrome sometimes misses its 20 s start window on a busy machine; that is retried, a real failure is not.
+      let result;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        result = await run([join("kit", "scripts", "lines.mjs"), join("dist-figures", page), "--out", join("shots", `lines-${page.replace(".html", "")}.png`)], `${page} lines`);
+        if (!/Chrome did not start/.test(result.out)) break;
+      }
       const verdict = result.out.match(/line ends: (\d+) of/);
       const ok = result.code === 0 && verdict && verdict[1] === "0" && /console: clean/.test(result.out);
       console.log(`• ${result.label}: ${ok ? "0 floating" : "FAILED"}${ok ? "" : `\n${result.out.trim()}`}`);
