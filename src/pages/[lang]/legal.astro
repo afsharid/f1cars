@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, UI, type Lang } from "../../lib/i18n";
+import { site } from "../../../site.config.mjs";
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+---
+<Base lang={lang} title={t.legal} description={t.unofficial} path="legal">
+  <article class="prose">
+    <h1>{t.legal}</h1>
+    {lang === "tr" ? (
+      <>
+        <h2>Resmî olmayan site</h2>
+        <p><strong>{site.name} resmî olmayan bir hayran ve eğitim sitesidir. Formula 1, Formula One Group, FIA veya Ferrari S.p.A. ile hiçbir bağı yoktur; bu kuruluşlar tarafından onaylanmamış, desteklenmemiş veya lisanslanmamıştır.</strong></p>
+        <h2>Markalar</h2>
+        <p>"Formula 1", "F1", "Ferrari" ve ilgili adlar, logolar ve işaretler sahiplerinin markalarıdır. Bu sitede yalnızca anlatılan aracı veya motoru tanımlamak için, tanımlayıcı amaçla anılırlar. Bu kullanım herhangi bir bağlantı veya onay anlamına gelmez.</p>
+        <h2>Çizimler ve renk düzenleri</h2>
+        <p>Bütün çizimler özgün izometrik illüstrasyonlardır; fabrika çizimi, fotoğraf veya resmî teknik doküman değildir. Renk düzenleri özgün araçlardan esinlenmiştir ve kopyası değildir. Çizimlerde hiçbir takım logosu, arması veya sponsor işareti yer almaz.</p>
+        <h2>Doğruluk</h2>
+        <p>Sayılar her sayfada listelenen kamuya açık kaynaklara dayanır. Üreticinin açıklamadığı ölçüler tahmindir ve öyle belirtilir. İçerik bilgi ve eğitim amaçlıdır; mühendislik veya başka bir alanda tavsiye değildir.</p>
+        <h2>Gizlilik</h2>
+        <p>Site çerez kullanmaz ve ziyaretçi izleme aracı içermez. Seçtiğiniz tema yalnızca tarayıcınızda saklanır. Site Cloudflare Pages üzerinde barındırılır; Cloudflare, hizmeti sunmak için standart erişim kayıtları tutabilir.</p>
+        {site.contact && <><h2>İletişim</h2><p>Sorular ve kaldırma talepleri için: <a href={site.contact}>{site.contact.replace(/^mailto:/, "")}</a></p></>}
+      </>
+    ) : (
+      <>
+        <h2>Unofficial site</h2>
+        <p><strong>{site.name} is an unofficial fan and education site. It is not affiliated with, connected to, endorsed by or licensed by Formula 1, the Formula One Group, the FIA or Ferrari S.p.A.</strong></p>
+        <h2>Trademarks</h2>
+        <p>"Formula 1", "F1", "Ferrari" and related names, logos and marks are trademarks of their owners. They are mentioned on this site only to identify the car or engine being described. Their use does not imply any connection or endorsement.</p>
+        <h2>Drawings and colour schemes</h2>
+        <p>All drawings are original isometric illustrations, not factory drawings, photographs or official technical documents. Colour schemes are inspired by the original cars and are not copies of them. The drawings carry no team logos, crests or sponsor marks.</p>
+        <h2>Accuracy</h2>
+        <p>Numbers are based on the public sources listed on each page. Dimensions the maker never published are estimates and are marked as such. The content is for information and education; it is not engineering or other professional advice.</p>
+        <h2>Privacy</h2>
+        <p>The site sets no cookies and runs no visitor tracking. The theme you choose is kept only in your browser. The site is hosted on Cloudflare Pages; Cloudflare may keep standard access logs to provide the service.</p>
+        {site.contact && <><h2>Contact</h2><p>Questions and takedown requests: <a href={site.contact}>{site.contact.replace(/^mailto:/, "")}</a></p></>}
+      </>
+    )}
+  </article>
+</Base>

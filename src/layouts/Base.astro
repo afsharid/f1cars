@@ -1,0 +1,82 @@
+---
+import "../../kit/kit/iso.css";
+import "../styles/site.css";
+import { site } from "../../site.config.mjs";
+import { UI, href, otherLang, type Lang } from "../lib/i18n";
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string; // the page's path after /<lang>/, "" for the home page
+}
+const { lang, title, description, path } = Astro.props;
+const t = UI[lang];
+const other = otherLang(lang);
+const pageTitle = path ? `${title} · ${site.name}` : `${site.name} · ${title}`;
+const canonical = new URL(href(lang, path), site.url).toString();
+const nav = [
+  { path: "", label: t.machines },
+  { path: "about", label: t.about },
+  { path: "sources", label: t.sources },
+  { path: "legal", label: t.legal },
+];
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang} href={canonical} />
+    <link rel="alternate" hreflang={other} href={new URL(href(other, path), site.url).toString()} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:site_name" content={site.name} />
+    <script is:inline>
+      (() => {
+        let theme = null;
+        try { theme = localStorage.getItem("theme"); } catch {}
+        if (theme !== "light" && theme !== "dark") theme = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+  </head>
+  <body class="iso">
+    <script is:inline>document.body.dataset.theme = document.documentElement.dataset.theme;</script>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="site-head">
+      <a class="brand" href={href(lang)} aria-label={`${site.name} · ${t.home}`}>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 21 16 15l10 6-10 6z" class="b-red" /><path d="M6 21v-6l10-6v6zM26 21v-6l-10-6v6z" class="b-lo" /><path d="M6 15l10-6 10 6-10 6z" class="b-mid" /></svg>
+        <span>{site.name}</span>
+      </a>
+      <nav aria-label={t.machines}>
+        {nav.map((item) => <a href={href(lang, item.path)} aria-current={item.path === path ? "page" : undefined}>{item.label}</a>)}
+      </nav>
+      <div class="tools">
+        <a class="lang" href={href(other, path)} hreflang={other} lang={other}>{other.toUpperCase()}</a>
+        <button type="button" class="theme" data-theme-toggle aria-label={t.theme}>
+          <span class="t-dark">{t.dark}</span><span class="t-light">{t.light}</span>
+        </button>
+      </div>
+    </header>
+    <main id="main" class="site-main">
+      <slot />
+    </main>
+    <footer class="site-foot">
+      <p>{t.unofficial} <a href={href(lang, "legal")}>{t.legal}</a></p>
+      <p class="muted">© {new Date().getFullYear()} {site.name}</p>
+    </footer>
+    <script is:inline>
+      document.querySelector("[data-theme-toggle]")?.addEventListener("click", () => {
+        const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+        document.documentElement.dataset.theme = next;
+        document.body.dataset.theme = next;
+        try { localStorage.setItem("theme", next); } catch {}
+      });
+    </script>
+  </body>
+</html>

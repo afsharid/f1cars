@@ -1,0 +1,15 @@
+.v10 .iso-plate{padding:52px 18px 48px}
+.v10-stage{position:relative;outline:none;touch-action:pan-y;cursor:ew-resize}
+.v10-stage:focus-visible{outline:1px solid var(--anatomy-muted);outline-offset:6px}
+.v10-legend{margin-top:14px;color:var(--anatomy-muted);font-size:13px;line-height:1.6;max-width:760px}
+.v10-legend p{margin:0 0 8px}
+.v10-legend b{color:var(--anatomy-text);font-weight:600}
+.v10 .iso-keys{margin-top:12px}
+.v10 .iso-swatch[data-mark="red"] path{stroke:#c8101e}
+.v10 .iso-swatch[data-mark="flat"] path{stroke:#9b6a45}
+.v10 .iso-swatch[data-mark="lit"] path{stroke:#d6d9dc}
+.v10 .iso-plate-corner[data-corner="readout"]{color:var(--anatomy-strong)}
+.v10-throttle{position:absolute;left:0;bottom:-30px;right:0;height:2px;background:var(--anatomy-faint)}
+.v10-throttle i{position:absolute;left:0;top:0;bottom:0;background:#c8101e;width:30%}
+.it .iso-halo{display:none}
+.v10-weave{fill:url(#v10-twill);stroke:none}

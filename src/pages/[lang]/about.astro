@@ -1,0 +1,44 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, UI, type Lang } from "../../lib/i18n";
+import { site } from "../../../site.config.mjs";
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+---
+<Base lang={lang} title={t.about} description={t.tagline} path="about">
+  <article class="prose">
+    <h1>{t.about}</h1>
+    {lang === "tr" ? (
+      <>
+        <p>{site.name}, yarış makinelerini çalışırken gösteren izometrik anatomi çizimlerinden oluşur. Her çizim, gerçek makine gibi küçük ve kesin parçalardan kurulur: cıvatalar, dikiş çizgileri, borular, yataklar. Hareket eden her parça, sayfadaki göstergeyle aynı modelden sürülür.</p>
+        <h2>Nasıl kullanılır</h2>
+        <ul>
+          <li>Bir araç sayfasında bir sisteme tıklayın: o sistem araçtan ayrılır. İkinci tıklama ya da Esc onu yerine koyar.</li>
+          <li>Motor seçiliyken ikinci tıklama, motorun hareketli kesitini açar.</li>
+          <li>Boşluk tuşu bütün sistemleri sırayla ayırır; ok tuşları sistemler arasında gezinir.</li>
+          <li>Hareketi azaltma ayarı açıksa çizimler durağan kalır.</li>
+        </ul>
+        <h2>Nasıl yapılır</h2>
+        <p>Çizimler derleme sırasında Node betikleriyle SVG olarak üretilir. Her çizim yayına çıkmadan önce bir geometri denetiminden geçer: hiçbir boru bir parçanın içinden geçmez, her parça başka bir parçaya oturur, her çizgi bir kenarda biter.</p>
+        <h2>Doğruluk</h2>
+        <p>Gösterilen her sayı kaynaklıdır ve kaynaklar her sayfanın altında listelenir. Üreticinin açıklamadığı ölçüler tahmindir ve öyle belirtilir. Renk düzenleri esinlenmedir; logo veya sponsor işareti yoktur.</p>
+      </>
+    ) : (
+      <>
+        <p>{site.name} is a set of isometric anatomy drawings that show racing machines working. Each drawing is built like the real machine, from many small, precise parts: bolts, seams, pipes, bearings. Every moving part is driven by the same model as the readout on the page.</p>
+        <h2>How to use it</h2>
+        <ul>
+          <li>On a car page, click a system: it comes away from the car. A second click or Esc puts it back.</li>
+          <li>With the engine selected, a second click opens the engine's moving cutaway.</li>
+          <li>Space takes every system apart in turn; the arrow keys step between systems.</li>
+          <li>With reduced motion on, the drawings stay still.</li>
+        </ul>
+        <h2>How it is made</h2>
+        <p>The drawings are generated as SVG by Node scripts at build time. Before a drawing ships it passes a geometry audit: no pipe passes through a part, every part sits on another, every line ends on an edge.</p>
+        <h2>Accuracy</h2>
+        <p>Every number shown has a source, listed at the foot of each page. Dimensions the maker never published are estimates and are marked as such. Colour schemes are inspired by the originals; there are no logos or sponsor marks.</p>
+      </>
+    )}
+  </article>
+</Base>

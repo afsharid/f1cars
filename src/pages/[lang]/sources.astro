@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
+import { machines } from "../../lib/machines";
+export function getStaticPaths() { return LANGS.map((lang) => ({ params: { lang } })); }
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const docs = import.meta.glob("../../../machines/*/sources.md", { eager: true }) as Record<string, { Content: any }>;
+const list = machines().map((m) => ({ m, Content: Object.entries(docs).find(([file]) => file.includes(`/machines/${m.slug}/`))?.[1]?.Content }));
+const intro = {
+  tr: "Sitedeki her sayının dayandığı kaynaklar, makine makine. Kaynaklar özgün dillerinde verilmiştir.",
+  en: "The sources behind every number on the site, machine by machine.",
+}[lang];
+---
+<Base lang={lang} title={t.sources} description={intro} path="sources">
+  <article class="prose sources-md">
+    <h1>{t.sources}</h1>
+    <p>{intro}</p>
+    {list.map(({ m, Content }) => (
+      <section>
+        <h2><a href={href(lang, m.slug)}>{pick(m.title, lang)}</a></h2>
+        {Content ? <Content /> : <p class="muted">—</p>}
+      </section>
+    ))}
+  </article>
+</Base>

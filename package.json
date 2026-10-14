@@ -1,0 +1,20 @@
+{
+  "name": "f1cars",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "figures": "node scripts/build-figures.mjs",
+    "figures:fast": "node scripts/build-figures.mjs --no-lines",
+    "dev": "astro dev",
+    "build": "node scripts/build-figures.mjs --no-lines --no-audit && astro build",
+    "check": "node scripts/build-figures.mjs && astro build && playwright test",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "deploy:preview": "wrangler pages deploy dist --project-name f1cars --branch preview"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.64.1",
+    "astro": "^5.18.2",
+    "wrangler": "^4.151.0"
+  }
+}

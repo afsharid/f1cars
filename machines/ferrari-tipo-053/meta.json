@@ -1,0 +1,145 @@
+{
+  "slug": "ferrari-tipo-053",
+  "kind": "engine",
+  "year": 2004,
+  "order": 2,
+  "parent": "ferrari-f2004",
+  "title": {
+    "en": "Ferrari Tipo 053 V10",
+    "tr": "Ferrari Tipo 053 V10"
+  },
+  "summary": {
+    "en": "The 3.0-litre 90° V10 of the 2004 F2004, cut open across its first cylinder pair. The crank, rods, pistons, cams and valves turn in section.",
+    "tr": "2004 F2004'ün 3,0 litrelik 90° V10 motoru, ilk silindir çiftinden kesilmiş. Krank, biyeller, pistonlar, kamlar ve supaplar kesitte döner."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V10, DOHC, 4 valves per cylinder",
+        "tr": "90° V10, DOHC, silindir başına 4 supap"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,997 cc",
+        "tr": "2.997 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "about 865 hp at 18,300 rpm (race trim)",
+        "tr": "18.300 d/d'da yaklaşık 865 hp (yarış ayarı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Valve springs",
+        "tr": "Supap yayları"
+      },
+      "value": {
+        "en": "pneumatic",
+        "tr": "pnömatik"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "Ferrari Tipo 053 · 3.0 V10 · 90°",
+      "tr": "Ferrari Tipo 053 · 3,0 V10 · 90°"
+    },
+    "hint": {
+      "en": "Drag or ← → for throttle · space to hold",
+      "tr": "Gaz için sürükle ya da ← → · durdurmak için boşluk"
+    },
+    "label": {
+      "en": "Isometric cutaway of the Ferrari Tipo 053 3.0-litre 90-degree V10 from the 2004 F2004, standing on a cradle. The front of the engine is cut away across the first cylinder pair, so the crank throw, both connecting rods, both pistons, the four camshafts and their valves move in section. The red cam covers carry the coils, carbon throttle bodies and polished trumpets fill the vee, and heat-tinted exhaust primaries run back to a collector on each side.",
+      "tr": "2004 F2004'ün Ferrari Tipo 053 3,0 litrelik 90 derece V10 motorunun bir sehpa üzerinde izometrik kesiti. Motorun önü ilk silindir çiftinden kesilmiştir; krank kolu, iki biyel, iki piston, dört eksantrik mili ve supaplar kesitte hareket eder. Kırmızı eksantrik kapakları bobinleri taşır, V'nin içini karbon gaz kelebekleri ve parlak emme boruları doldurur, ısıyla renk almış egzoz boruları her iki yanda bir toplayıcıya uzanır."
+    },
+    "aria": {
+      "en": "Ferrari V10 cutaway. Drag across the figure or use the arrow keys to open and close the throttle; space holds the crank still.",
+      "tr": "Ferrari V10 kesiti. Gazı açıp kapatmak için şeklin üzerinde sürükleyin ya da ok tuşlarını kullanın; boşluk krankı durdurur."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Cam covers, magnesium, rosso",
+          "tr": "Eksantrik kapakları, magnezyum, kırmızı"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Block and heads, cast aluminium",
+          "tr": "Blok ve kafalar, döküm alüminyum"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Section face at the first cylinder pair",
+          "tr": "İlk silindir çiftindeki kesit yüzü"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust primaries, Inconel, heat-tinted",
+          "tr": "Egzoz boruları, Inconel, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The Tipo 053 drove Ferrari's F2004 to 15 wins in 18 races. It displaces 2,997 cc in ten cylinders on a 90° vee, with twin overhead camshafts and four valves per cylinder, and made 865 hp at 18,300 rpm in race trim (about 920 hp near 19,000 rpm in qualifying). Bore and stroke were never published; the drawing uses 98 × 39.75 mm, which gives the published 2,997 cc. At 18,300 rpm each piston stops and reverses 610 times a second, its mean speed is 24.2 m/s, and the engine fires 1,525 times a second. The animation is slowed so the crank turns about once a second; the readout gives the real figures.",
+      "tr": "Tipo 053, Ferrari F2004'e 18 yarışta 15 galibiyet kazandırdı. 90° V düzenindeki on silindirde 2.997 cc hacme sahiptir; çift üstten eksantrik mili ve silindir başına dört supabı vardır. Yarış ayarında 18.300 d/d'da 865 hp üretti (sıralama turlarında 19.000 d/d civarında yaklaşık 920 hp). Çap ve strok hiç açıklanmadı; çizim, açıklanan 2.997 cc'yi veren 98 × 39,75 mm değerlerini kullanır. 18.300 d/d'da her piston saniyede 610 kez durup yön değiştirir, ortalama hızı 24,2 m/s'dir ve motor saniyede 1.525 kez ateşler. Animasyon, krank saniyede yaklaşık bir tur atacak kadar yavaşlatılmıştır; gösterge gerçek değerleri verir."
+    },
+    "key": {
+      "en": "<b>Section:</b> pistons and pins in pale aluminium, connecting rods in titanium, valves in titanium with pneumatic-spring buckets, bronze valve guides, water passages in deep blue, oil in amber. The two banks share one crank pin, so the near bank fires 270° before the far one.",
+      "tr": "<b>Kesit:</b> pistonlar ve pimler açık alüminyum, biyeller titanyum, supaplar pnömatik yay kovalı titanyum, supap kılavuzları bronz, su kanalları koyu mavi, yağ kehribar rengi. İki sıra tek bir krank pimini paylaşır; bu yüzden yakın sıra uzaktakinden 270° önce ateşler."
+    },
+    "live": {
+      "en": {
+        "rpm": "rpm",
+        "fires": "firings/s",
+        "locale": "en-US",
+        "decimal": ".",
+        "readout": "18,300 rpm",
+        "strokes": {
+          "intake": "intake",
+          "compression": "compression",
+          "power": "power",
+          "exhaust": "exhaust"
+        }
+      },
+      "tr": {
+        "rpm": "d/d",
+        "fires": "ateşleme/s",
+        "locale": "tr-TR",
+        "decimal": ",",
+        "readout": "18.300 d/d",
+        "strokes": {
+          "intake": "emme",
+          "compression": "sıkıştırma",
+          "power": "iş",
+          "exhaust": "egzoz"
+        }
+      }
+    }
+  }
+}

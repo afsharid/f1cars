@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
+import { fragment, machines, scriptSafe } from "../../lib/machines";
+
+export function getStaticPaths() {
+  return LANGS.flatMap((lang) => machines().map((m) => ({ params: { lang, slug: m.slug } })));
+}
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.slug as string;
+const t = UI[lang];
+const all = machines();
+const m = all.find((item) => item.slug === slug)!;
+const fig = fragment(slug, lang);
+const parent = m.parent ? all.find((item) => item.slug === m.parent) : undefined;
+const children = all.filter((item) => item.parent === m.slug);
+const sources = Object.entries(import.meta.glob("../../../machines/*/sources.md", { eager: true })).find(([file]) => file.includes(`/machines/${slug}/`))?.[1] as { Content: any } | undefined;
+const Sources = sources?.Content;
+---
+<Base lang={lang} title={pick(m.title, lang)} description={pick(m.summary, lang)} path={slug}>
+  <div class="machine-head">
+    <h1>{pick(m.title, lang)}</h1>
+    <span class="muted">{m.kind === "car" ? t.car : t.engine} · {m.year}</span>
+  </div>
+  <p class="lede">{pick(m.summary, lang)}</p>
+  <style is:inline set:html={fig.css}></style>
+  <div class="figure-wrap" data-figure={slug} set:html={fig.body}></div>
+  <script type="module" is:inline set:html={scriptSafe(fig.script)}></script>
+
+  <h2>{t.specs}</h2>
+  <dl class="specs">
+    {m.specs.map((s) => (<><dt>{pick(s.label, lang)}</dt><dd>{pick(s.value, lang)}</dd></>))}
+  </dl>
+
+  {(parent || children.length > 0) && (
+    <div class="related">
+      {parent && <p>{t.partOf}: <a href={href(lang, parent.slug)}>{pick(parent.title, lang)}</a></p>}
+      {children.map((c) => <p>{t.contains}: <a href={href(lang, c.slug)}>{pick(c.title, lang)}</a></p>)}
+    </div>
+  )}
+
+  {Sources && (
+    <section class="sources-md prose">
+      <h2>{t.sourcesFor}</h2>
+      <Sources />
+    </section>
+  )}
+</Base>

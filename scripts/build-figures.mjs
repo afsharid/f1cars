@@ -1,0 +1,60 @@
+// Build every machine's figure, prove its geometry, and check its line ends.
+//   node scripts/build-figures.mjs [--no-audit] [--no-lines] [--only slug,slug]
+// Fails (exit 1) on any audit problem or any floating line end.
+import { spawn } from "node:child_process";
+import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const argv = process.argv.slice(2);
+const audit = !argv.includes("--no-audit");
+const lines = !argv.includes("--no-lines");
+const onlyAt = argv.indexOf("--only");
+const only = onlyAt >= 0 ? argv[onlyAt + 1].split(",") : null;
+
+const slugs = readdirSync(join(ROOT, "machines"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, "machines", entry.name, "build.mjs")))
+  .map((entry) => entry.name)
+  .filter((slug) => !only || only.includes(slug));
+
+function run(args, label) {
+  return new Promise((resolve) => {
+    const child = spawn(process.execPath, args, { cwd: ROOT });
+    let out = "";
+    child.stdout.on("data", (chunk) => (out += chunk));
+    child.stderr.on("data", (chunk) => (out += chunk));
+    child.on("exit", (code) => resolve({ code, out, label }));
+  });
+}
+
+mkdirSync(join(ROOT, "shots"), { recursive: true });
+const failures = [];
+const builds = await Promise.all(slugs.map((slug) => run([join("machines", slug, "build.mjs"), ...(audit ? ["--audit"] : [])], `${slug} build${audit ? " + audit" : ""}`)));
+for (const result of builds) {
+  const tail = result.out.trim().split("\n").slice(-3).join("\n  ");
+  console.log(`• ${result.label}: ${result.code === 0 ? "ok" : "FAILED"}\n  ${tail}`);
+  if (result.code !== 0) {
+    failures.push(result.label);
+    if (audit) console.log(result.out.split("\n").filter((line) => /: [1-9]\d* /.test(line)).join("\n"));
+  }
+}
+
+if (lines) {
+  // One headless Chrome at a time keeps the check steady on a busy machine.
+  for (const slug of slugs) {
+    for (const page of [`${slug}.html`, `${slug}-light.html`]) {
+      const result = await run([join("kit", "scripts", "lines.mjs"), join("dist-figures", page), "--out", join("shots", `lines-${page.replace(".html", "")}.png`)], `${page} lines`);
+      const verdict = result.out.match(/line ends: (\d+) of/);
+      const ok = result.code === 0 && verdict && verdict[1] === "0" && /console: clean/.test(result.out);
+      console.log(`• ${result.label}: ${ok ? "0 floating" : "FAILED"}${ok ? "" : `\n${result.out.trim()}`}`);
+      if (!ok) failures.push(result.label);
+    }
+  }
+}
+
+if (failures.length) {
+  console.error(`\nfigures failed: ${failures.join(", ")}`);
+  process.exit(1);
+}
+console.log(`\nfigures ok: ${slugs.join(", ")}`);

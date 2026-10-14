@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
+import { machines } from "../../lib/machines";
+import { site } from "../../../site.config.mjs";
+
+export function getStaticPaths() {
+  return LANGS.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const t = UI[lang];
+const list = machines();
+const intro = {
+  tr: "Her sayfa tek bir makinedir: bir araç ya da onun bir sistemi. Bir parçaya tıklayın, yerinden ayrılsın; içindeki hareketli parçalar çalışırken görünsün. Her sayı kaynaklıdır.",
+  en: "Each page is one machine: a car, or one of its systems. Click a part and it comes away from the rest, with its moving parts shown working. Every number has a source.",
+}[lang];
+---
+<Base lang={lang} title={t.tagline} description={intro} path="">
+  <h1>{t.tagline}</h1>
+  <p class="lede">{intro}</p>
+  <ul class="cards">
+    {list.map((m) => (
+      <li>
+        <a class="card" href={href(lang, m.slug)}>
+          <span class="kind">{m.kind === "car" ? t.car : t.engine} · {m.year}</span>
+          <h2>{pick(m.title, lang)}</h2>
+          <p>{pick(m.summary, lang)}</p>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>

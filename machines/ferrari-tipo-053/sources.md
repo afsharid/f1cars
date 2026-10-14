@@ -1,0 +1,4 @@
+- [Ferrari F2004 — Wikipedia](https://en.wikipedia.org/wiki/Ferrari_F2004): engine type 053, 2,997 cc 90° V10, 865 hp at 18,300 rpm in race trim, 15 wins in 18 races.
+- [Ferrari F2004 — ferrari.com](https://www.ferrari.com/en-EN/formula1/f2004): official car history page, technical sheet.
+- Bore and stroke were never published. The drawing uses 98 × 39.75 mm, chosen to give the published 2,997 cc; piston speed and firing rate in the readout are computed from them.
+- Materials and colours (magnesium cam covers, titanium rods and valves, Inconel exhaust) follow period V10 practice and photographs; they are an illustration, not a factory drawing.
