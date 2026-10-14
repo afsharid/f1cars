@@ -1,0 +1,82 @@
+{
+  "slug": "ferrari-f2004",
+  "kind": "car",
+  "year": 2004,
+  "order": 1,
+  "title": { "en": "Ferrari F2004", "tr": "Ferrari F2004" },
+  "summary": {
+    "en": "The 2004 championship car, drawn with its engine cover off. Click a system and it comes away from the car; click the engine twice and its V10 opens in section.",
+    "tr": "2004 şampiyon aracı, motor kapağı çıkarılmış hâlde. Bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca V10 kesiti açılır."
+  },
+  "specs": [
+    { "label": { "en": "Chassis", "tr": "Şasi" }, "value": { "en": "moulded carbon fibre and honeycomb composite", "tr": "kalıplanmış karbon fiber ve petek kompozit" } },
+    { "label": { "en": "Engine", "tr": "Motor" }, "value": { "en": "Tipo 053, 3.0-litre 90° V10, mid-mounted", "tr": "Tipo 053, 3,0 litre 90° V10, ortadan motorlu" } },
+    { "label": { "en": "Gearbox", "tr": "Şanzıman" }, "value": { "en": "Ferrari, longitudinal, 7 speeds + reverse", "tr": "Ferrari, boyuna, 7 ileri + geri" } },
+    { "label": { "en": "Suspension", "tr": "Süspansiyon" }, "value": { "en": "independent, pushrod-activated torsion springs, front and rear", "tr": "bağımsız, itme çubuğuyla çalışan burulma yayları, önde ve arkada" } },
+    { "label": { "en": "Brakes", "tr": "Frenler" }, "value": { "en": "carbon discs, pads and calipers", "tr": "karbon disk, balata ve kaliper" } },
+    { "label": { "en": "Wheels", "tr": "Jantlar" }, "value": { "en": "13 in", "tr": "13 inç" } },
+    { "label": { "en": "Length × width × height", "tr": "Uzunluk × genişlik × yükseklik" }, "value": { "en": "4,545 × 1,796 × 959 mm", "tr": "4.545 × 1.796 × 959 mm" } },
+    { "label": { "en": "Weight", "tr": "Ağırlık" }, "value": { "en": "605 kg with driver", "tr": "sürücüyle 605 kg" } },
+    { "label": { "en": "Record", "tr": "Sonuç" }, "value": { "en": "15 wins in 18 races, 2004 drivers' and constructors' titles", "tr": "18 yarışta 15 galibiyet, 2004 pilotlar ve takımlar şampiyonluğu" } }
+  ],
+  "figure": {
+    "fig": { "en": "Fig 1", "tr": "Şekil 1" },
+    "title": { "en": "F2004 · 2004 · engine cover off", "tr": "F2004 · 2004 · motor kapağı açık" },
+    "hint": { "en": "Click a system to take it off · Esc to rebuild", "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla" },
+    "hintTouch": { "en": "Tap a system to take it off", "tr": "Ayırmak için bir sisteme dokun" },
+    "label": {
+      "en": "Isometric drawing of a 2004 Ferrari F2004 Formula One car in a plain red livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs from the raised nose to the roll hoop and airbox; the V10 sits behind it with its exhaust primaries running back to periscope tailpipes, then the gearbox, the diffuser and the rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Logosuz düz kırmızı renkli, motor kapağı çıkarılmış 2004 Ferrari F2004 Formula 1 aracının bir sergi kaidesi üzerindeki izometrik çizimi. Karbon gövde yükseltilmiş burundan devrilme çemberine ve hava kutusuna uzanır; arkasında V10, egzoz boruları periskop çıkışlara uzanır; ardından şanzıman, difüzör ve arka kanat gelir. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Ferrari F2004 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the V10 cutaway.",
+      "tr": "Ferrari F2004 anatomisi. Bir sistemi araçtan ayırmak için tıklayın ya da ok tuşlarını kullanın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk bütün sistemleri ayırır. Motor ayrıkken Enter V10 kesitini açar."
+    },
+    "keys": [
+      { "mark": "red", "label": { "en": "Bodywork, inspired red, no marks", "tr": "Kaporta, esinlenme kırmızı, işaretsiz" } },
+      { "mark": "raised", "label": { "en": "Carbon monocoque and floor", "tr": "Karbon gövde ve taban" } },
+      { "mark": "lit", "label": { "en": "Selected system", "tr": "Seçili sistem" } },
+      { "mark": "flat", "label": { "en": "Exhaust, heat-tinted", "tr": "Egzoz, ısıyla renk almış" } }
+    ],
+    "caption": {
+      "en": "The F2004 is drawn to its published size: 4,545 mm long, 1,796 mm wide and 959 mm tall. Wheelbase and tracks were not published by the team; the drawing uses period estimates (about 3,050 mm, with tracks of about 1,470 mm front and 1,405 mm rear). The engine cover is left off so the V10 shows. The livery is a plain red inspired by the car, with no team or sponsor marks.",
+      "tr": "F2004, açıklanan ölçülerine göre çizilmiştir: 4.545 mm uzunluk, 1.796 mm genişlik, 959 mm yükseklik. Dingil mesafesi ve iz genişlikleri takım tarafından açıklanmadı; çizim dönemin tahminlerini kullanır (yaklaşık 3.050 mm; önde yaklaşık 1.470 mm, arkada 1.405 mm iz). V10 görünsün diye motor kapağı çizilmemiştir. Renk düzeni araçtan esinlenmiş düz bir kırmızıdır; takım veya sponsor işareti yoktur."
+    },
+    "live": {
+      "en": {
+        "rest": "605 kg · 3.0 V10 · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its cutaway",
+        "groups": {
+          "frontWing": { "name": "Front wing", "say": "front wing · main plane and flap · endplates" },
+          "rearWing": { "name": "Rear wing", "say": "rear wing · two elements on a central pylon" },
+          "bodywork": { "name": "Sidepods", "say": "sidepods · radiator inlets · coke-bottle taper" },
+          "front": { "name": "Front suspension", "say": "front suspension · wishbones, pushrod, torsion spring" },
+          "rear": { "name": "Rear suspension", "say": "rear suspension · wishbones, pushrod to the gearbox" },
+          "engine": { "name": "Engine", "say": "Tipo 053 V10 · 865 hp at 18,300 rpm" },
+          "gearbox": { "name": "Gearbox", "say": "gearbox · 7 speeds + reverse · wing off first" },
+          "chassis": { "name": "Chassis", "say": "monocoque · everything else comes off it" }
+        }
+      },
+      "tr": {
+        "rest": "605 kg · 3,0 V10 · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "kesit için motora yeniden tıkla",
+        "groups": {
+          "frontWing": { "name": "Ön kanat", "say": "ön kanat · ana yüzey ve flap · uç plakaları" },
+          "rearWing": { "name": "Arka kanat", "say": "arka kanat · orta direkte iki eleman" },
+          "bodywork": { "name": "Yan bölmeler", "say": "yan bölmeler · radyatör girişleri · kola şişesi daralması" },
+          "front": { "name": "Ön süspansiyon", "say": "ön süspansiyon · salıncaklar, itme çubuğu, burulma yayı" },
+          "rear": { "name": "Arka süspansiyon", "say": "arka süspansiyon · salıncaklar, şanzımana itme çubuğu" },
+          "engine": { "name": "Motor", "say": "Tipo 053 V10 · 18.300 d/d'da 865 hp" },
+          "gearbox": { "name": "Şanzıman", "say": "şanzıman · 7 ileri + geri · önce kanat çıkar" },
+          "chassis": { "name": "Şasi", "say": "monokok · her şey ondan ayrılır" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+import { expect, test } from "@playwright/test";
+
+// Collect console errors and page errors for every test; a clean console is part of passing.
+test.beforeEach(async ({ page }, info) => {
+  info.errors = [];
+  page.on("console", (message) => message.type() === "error" && info.errors.push(message.text()));
+  page.on("pageerror", (error) => info.errors.push(String(error)));
+});
+test.afterEach(async ({}, info) => {
+  expect(info.errors, "console errors").toEqual([]);
+});
+
+for (const lang of ["tr", "en"]) {
+  test(`${lang}: home lists the machines`, async ({ page }) => {
+    await page.goto(`/${lang}/`);
+    await expect(page.locator(".card")).toHaveCount(2);
+    await expect(page.locator("html")).toHaveAttribute("lang", lang);
+  });
+
+  for (const path of ["about", "sources", "legal"]) {
+    test(`${lang}: ${path} renders`, async ({ page }) => {
+      await page.goto(`/${lang}/${path}/`);
+      await expect(page.locator("h1")).toBeVisible();
+    });
+  }
+
+  test(`${lang}: legal page says unofficial and not affiliated`, async ({ page }) => {
+    await page.goto(`/${lang}/legal/`);
+    const text = await page.locator("main").innerText();
+    if (lang === "en") expect(text).toMatch(/unofficial[\s\S]*not affiliated with[\s\S]*Formula 1[\s\S]*Ferrari/i);
+    else expect(text).toMatch(/resmî olmayan[\s\S]*Formula 1[\s\S]*Ferrari[\s\S]*hiçbir bağı yoktur/i);
+  });
+
+  test(`${lang}: V10 cutaway renders and runs`, async ({ page }) => {
+    await page.goto(`/${lang}/ferrari-tipo-053/`);
+    const svg = page.locator(".v10-stage svg.iso-svg");
+    await expect(svg).toBeVisible();
+    const box = await svg.boundingBox();
+    expect(box.width).toBeGreaterThan(300);
+    const readout = page.locator("[data-readout]");
+    const first = await readout.innerText();
+    await page.waitForTimeout(700);
+    expect(await readout.innerText()).not.toBe(first);
+  });
+}
+
+test("F2004: renders, a click explodes, Esc reassembles", async ({ page }) => {
+  await page.goto("/en/ferrari-f2004/");
+  const stage = page.locator(".f-stage");
+  await expect(stage.locator("svg.f-back")).toBeVisible();
+  expect(await stage.locator(".it").count()).toBeGreaterThan(150);
+  await expect(stage).toHaveAttribute("data-open", "0");
+
+  // Click a sidepod in the drawing itself: both pods come off.
+  const pod = stage.locator('.it[data-piece="podN"]').first();
+  const box = await pod.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(stage).toHaveAttribute("data-selected", "bodywork");
+  await expect(stage).toHaveAttribute("data-open", "2", { timeout: 4000 });
+  const moved = await stage.locator('.it[data-piece="podN"]').first().getAttribute("transform");
+  expect(moved).toMatch(/translate/);
+
+  await page.keyboard.press("Escape");
+  await expect(stage).toHaveAttribute("data-selected", "");
+  await expect(stage).toHaveAttribute("data-open", "0", { timeout: 4000 });
+  await expect(stage.locator('.it[data-piece="podN"]').first()).not.toHaveAttribute("transform", /translate/, { timeout: 4000 });
+});
+
+test("F2004: a second click puts a system back", async ({ page }) => {
+  await page.goto("/en/ferrari-f2004/");
+  const stage = page.locator(".f-stage");
+  const wing = page.locator('.f-part[data-group="frontWing"]');
+  await wing.click();
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 4000 });
+  await wing.click();
+  await expect(stage).toHaveAttribute("data-open", "0", { timeout: 4000 });
+});
+
+test("F2004: the chassis takes everything off; the engine's second click opens the V10", async ({ page }) => {
+  await page.goto("/tr/ferrari-f2004/");
+  const stage = page.locator(".f-stage");
+  await page.locator('.f-part[data-group="chassis"]').click();
+  await expect(stage).toHaveAttribute("data-open", "10", { timeout: 6000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 6000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(page).toHaveURL(/\/tr\/ferrari-tipo-053\/$/);
+});
+
+test("theme toggle switches the figure's theme", async ({ page }) => {
+  await page.goto("/en/ferrari-f2004/");
+  const before = await page.locator("body").getAttribute("data-theme");
+  await page.locator("[data-theme-toggle]").click();
+  const after = await page.locator("body").getAttribute("data-theme");
+  expect(after).not.toBe(before);
+});
