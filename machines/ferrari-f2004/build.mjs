@@ -244,7 +244,8 @@ back.push(
 const sym = (half) => [...half, ...half.map(([y, z]) => [-y, z]).reverse()];
 const FLOOR_Z = CAR.floorZ;
 // Floor: a stepped plate under the tub and pods, narrowing ahead of the rear wheels, then the diffuser.
-boxAt("chassis", "carbon2", [-100, -72, FLOOR_Z - 2], [96, 72, FLOOR_Z], { name: "chassis.floor", r: 3, bevel: 0.6, steps: 4 });
+const floorBolts = [...[52, 62, 72, 82, 92], ...[-96, -86, -76, -66, -56]].map((x) => at([x, 69, FLOOR_Z]));
+boxAt("chassis", "carbon2", [-100, -72, FLOOR_Z - 2], [96, 72, FLOOR_Z], { name: "chassis.floor", r: 3, bevel: 0.6, steps: 4, extra: Dots(floorBolts, { size: 0.5, tone: "hi" }) });
 boxAt("chassis", "carbon2", [-136, -46, FLOOR_Z - 2], [-100, 46, FLOOR_Z], { name: "chassis.floor-rear", r: 1, steps: 3 });
 boxAt("chassis", "gold", [-60, -10, FLOOR_Z - 3], [80, 10, FLOOR_Z - 2], { name: "chassis.plank", r: 1, bevel: 0.2, steps: 2 });
 // Diffuser: a ramp rising from the floor's trailing edge to the crash structure, seen as a plate along y.
@@ -285,7 +286,8 @@ const CAP = sym([
 const cockpitInner = Ln(k.onTop([[-26, -24], [36, -24], [44, -16], [44, 16], [36, 24], [-26, 24]], 64, P, false), { tone: "lo" });
 // A seam along the near side, running edge to edge (the side faces the viewer; the far one never shows).
 const sideAt = (x0, x1, y, z) => Ln(k.pathOf([at([x0, y, z]), at([x1, y, z])]), { tone: "lo" });
-loft("chassis", "red", XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40) });
+const tubBolts = Dots(Array.from({ length: 8 }, (_, i) => at([-34 + i * 12, 41.53, 33])), { size: 0.55, tone: "hi" });
+loft("chassis", "red", XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40), extra: tubBolts });
 // The cockpit opening: a recess painted on the tub's top face, with its padded rim and the headrest.
 const OPEN = [
   [-14, -22],
@@ -368,7 +370,14 @@ function pod(side) {
   ].map(([y, z]) => at([CAR.podFront + 0.05, side * y, z]));
   const grille = [48, 52, 56, 60].map((y) => k.pathOf([at([CAR.podFront + 0.05, side * y, 12]), at([CAR.podFront + 0.05, side * y, 38])])).join("");
   loft(piece, "red", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, extra: `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
-  loft(piece, "red", XF, MID, MID, -14, 20, { name: `${piece}.body` });
+  let podDetail = "";
+  let podInner = "";
+  if (side > 0) {
+    podInner = Ln(k.pathOf([at([-14, 72, 26]), at([20, 72, 26])]), { tone: "lo" });
+    const louvres = [0, 1, 2, 3].map((i) => k.planOutline({ x: -10 + i * 7, y: 48, w: 3.5, d: 14, r: 1.7 }, 46, P, 4)).join("");
+    podDetail = `<path class="f-void" d="${louvres}"/>${Ln(louvres, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 72, 30])), { size: 0.5, tone: "hi" })}`;
+  }
+  loft(piece, "red", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
   loft(piece, "red", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper` });
 }
 pod(1);
@@ -547,7 +556,8 @@ const PLENUM = sym([
 for (const side of [1, -1]) {
   prism("engine", "alu", XF, bank(side), CAR.engineRear + 2, CAR.tubRear - 2, { owner: ENG.name, name: "engine.bank" });
   const coils = [-52, -64, -76, -88, -100].map((x) => at([x, side * 32, 56]));
-  prism("engine", "red", XF, cover(side), CAR.engineRear + 3, CAR.tubRear - 3, { owner: ENG.name, name: "engine.camcover", extra: Dots(coils, { size: 1.6, tone: "hi" }) + Dots(coils, { size: 0.6, tone: "lo" }) });
+  const rib = Ln(k.pathOf([at([CAR.engineRear + 3, side * 32, 56]), at([CAR.tubRear - 3, side * 32, 56])]), { tone: "lo" });
+  prism("engine", "red", XF, cover(side), CAR.engineRear + 3, CAR.tubRear - 3, { owner: ENG.name, name: "engine.camcover", inner: rib, extra: Dots(coils, { size: 1.6, tone: "hi" }) + Dots(coils, { size: 0.6, tone: "lo" }) });
 }
 prism("engine", "carbon", XF, PLENUM, CAR.engineRear + 4, CAR.tubRear - 6, { owner: ENG.name, name: "engine.plenum" });
 // Exhaust: five primaries a side, from a flange on each port down and back into a collector, then a periscope tailpipe.
@@ -615,7 +625,11 @@ const SPAN_R = 50;
 prism("rearWing", "red", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main" });
 prism("rearWing", "red", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap" });
 for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-198, 42], [-208, 41], [-208, 43], [-200, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
-for (const side of [1, -1]) prism("rearWing", "red", YF, [[-186, 40], [-214, 40], [-214, 96], [-188, 96]], side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate" });
+for (const side of [1, -1]) {
+  const slot = side > 0 ? Ln(k.pathOf([at([-214, SPAN_R + 1.4, 60]), at([-186 - 2 * (20 / 56), SPAN_R + 1.4, 60])]), { tone: "lo" }) : "";
+  const pins = side > 0 ? Dots([-192, -200, -208].map((x) => at([x, SPAN_R + 1.4, 82])), { size: 0.5, tone: "hi" }) : "";
+  prism("rearWing", "red", YF, [[-186, 40], [-214, 40], [-214, 96], [-188, 96]], side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate", inner: slot, extra: pins });
+}
 prism("rearWing", "carbon", YF, [[-192, 32.4], [-202, 31.4], [-204, 78.5], [-192, 79.5]], -1.2, 1.2, { name: "rearWing.pylon" });
 
 // ---------- assemble ----------
