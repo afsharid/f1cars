@@ -7,7 +7,7 @@ export const CAR = {
   length: 454.5,
   width: 179.6,
   height: 95.9,
-  // Estimated (not published by the team): wheelbase about 3,050 mm, tracks about 1,470 / 1,405 mm.
+  // From period spec tables (Ferrari's own sheet leaves them out): wheelbase 3,050 mm, tracks 1,470 / 1,405 mm.
   frontAxle: 150,
   rearAxle: -155,
   frontY: 73.5,
