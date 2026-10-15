@@ -34,22 +34,32 @@
     },
     {
       "label": {
-        "en": "Gearbox",
+        "en": "Transmission",
         "tr": "Şanzıman"
       },
       "value": {
-        "en": "Ferrari, longitudinal, 7 speeds + reverse",
-        "tr": "Ferrari, boyuna, 7 ileri + geri"
+        "en": "electro-hydraulic, 7 speeds + reverse, longitudinal",
+        "tr": "elektro-hidrolik, 7 ileri + geri, boyuna"
       }
     },
     {
       "label": {
-        "en": "Suspension",
-        "tr": "Süspansiyon"
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
       },
       "value": {
-        "en": "independent, pushrod-activated torsion springs, front and rear",
-        "tr": "bağımsız, itme çubuğuyla çalışan burulma yayları, önde ve arkada"
+        "en": "independent push-rod, twin wishbones, torsion bar springs, telescopic shock absorbers",
+        "tr": "bağımsız itme çubuğu, çift salıncak, burulma yayları, teleskopik amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "independent push-rod, twin wishbones, torsion bar springs, rotary dampers",
+        "tr": "bağımsız itme çubuğu, çift salıncak, burulma yayları, döner amortisörler"
       }
     },
     {
@@ -58,18 +68,28 @@
         "tr": "Frenler"
       },
       "value": {
-        "en": "carbon discs, pads and calipers",
-        "tr": "karbon disk, balata ve kaliper"
+        "en": "carbon-carbon composite discs",
+        "tr": "karbon-karbon kompozit diskler"
       }
     },
     {
       "label": {
-        "en": "Wheels",
-        "tr": "Jantlar"
+        "en": "Tyres",
+        "tr": "Lastikler"
       },
       "value": {
-        "en": "13 in",
-        "tr": "13 inç"
+        "en": "13 in, Bridgestone, front and rear",
+        "tr": "13 inç, Bridgestone, önde ve arkada"
+      }
+    },
+    {
+      "label": {
+        "en": "Steering",
+        "tr": "Direksiyon sistemi"
+      },
+      "value": {
+        "en": "mechanical power-assisted rack-and-pinion",
+        "tr": "hidrolik destekli mekanik kremayer"
       }
     },
     {

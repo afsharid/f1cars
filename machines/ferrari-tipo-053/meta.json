@@ -19,8 +19,8 @@
         "tr": "Düzen"
       },
       "value": {
-        "en": "90° V10, DOHC, 4 valves per cylinder",
-        "tr": "90° V10, DOHC, silindir başına 4 supap"
+        "en": "rear, longitudinal 90° V10; twin overhead camshafts per bank, 4 valves per cylinder",
+        "tr": "arkada, boyuna 90° V10; her bankta çift üstten eksantrik, silindir başına 4 supap"
       }
     },
     {
@@ -39,8 +39,38 @@
         "tr": "Güç"
       },
       "value": {
-        "en": "about 865 hp at 18,300 rpm (race trim)",
-        "tr": "18.300 d/d'da yaklaşık 865 hp (yarış ayarı)"
+        "en": "636 kW (865 hp) at 18,300 rpm; 289 hp per litre",
+        "tr": "18.300 d/d'da 636 kW (865 hp); litre başına 289 hp"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel feed",
+        "tr": "Yakıt besleme"
+      },
+      "value": {
+        "en": "Magneti Marelli electronic indirect injection",
+        "tr": "Magneti Marelli elektronik dolaylı enjeksiyon"
+      }
+    },
+    {
+      "label": {
+        "en": "Lubrication",
+        "tr": "Yağlama"
+      },
+      "value": {
+        "en": "dry sump",
+        "tr": "kuru karter"
+      }
+    },
+    {
+      "label": {
+        "en": "Clutch",
+        "tr": "Debriyaj"
+      },
+      "value": {
+        "en": "multi-plate",
+        "tr": "çok plakalı"
       }
     },
     {

@@ -756,7 +756,8 @@ const FW_FLAP = [
   [CAR.noseTip - 44, 20.4],
   [CAR.noseTip - 24, 15.2],
 ];
-const SPAN_F = 86;
+// 2004 rules: front wing at most 1,400 mm wide.
+const SPAN_F = 68.8;
 prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 15.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
@@ -777,44 +778,44 @@ for (const side of [1, -1]) {
   const AF = G.frameOf([CAR.noseTip - 30, outer, 17], [0, side, 0], [1, 0, 0], [0, 0, 1]);
   discAt("frontWing", "polish", AF, 0, 1.4, 2.2, { name: "frontWing.adjuster", extra: side > 0 ? Dots(G.dotsOf(AF, 1.4, 1.2, 6, P, { all: true }), { size: 0.35, tone: "hi" }) : "" });
 }
-// Rear wing: two elements between tall endplates, a beam wing low down, on one central pylon.
+// Rear wing (placed so the car is the published 4,545 mm long, its top at the 800 mm height limit): two elements between tall endplates, a beam wing low down, on one central pylon.
 const RW_MAIN = [
-  [-186, 80],
-  [-210, 78],
-  [-210, 81],
-  [-190, 83],
+  [-179.5, 64.8],
+  [-203.5, 62.8],
+  [-203.5, 65.8],
+  [-183.5, 67.8],
 ];
 const RW_FLAP = [
-  [-194, 84.5],
-  [-210, 89],
-  [-210, 91.5],
-  [-196, 86.5],
+  [-187.5, 69.3],
+  [-203.5, 73.8],
+  [-203.5, 76.3],
+  [-189.5, 71.3],
 ];
 const SPAN_R = 50;
 // The main plane's top (z falls 2 over 20) carries the pylon's mounting plate; the flap's (z climbs 5 over 14)
 // its two hinge brackets near the endplates.
-const mainTop = (x, y) => [x, y, 83 + 0.1 * (x + 190) + 0.05];
-const flapTop = (x, y) => [x, y, 86.5 - ((x + 196) * 5) / 14 + 0.05];
-const pylonPlate = panelOn(mainTop, -207, -4, 14, 8, 1.4);
-const pylonPins = Dots([[-205.4, -2.4], [-194.6, -2.4], [-205.4, 2.4], [-194.6, 2.4]].map(([x, y]) => at(mainTop(x, y))), { size: 0.45, tone: "hi" });
-const hinges = [1, -1].map((s) => panelOn(flapTop, -207, s > 0 ? 36 : -44, 9, 8, 1.4)).join("");
-const hingePins = Dots([1, -1].flatMap((s) => [-205, -200].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
+const mainTop = (x, y) => [x, y, 67.8 + 0.1 * (x + 183.5) + 0.05];
+const flapTop = (x, y) => [x, y, 71.3 - ((x + 189.5) * 5) / 14 + 0.05];
+const pylonPlate = panelOn(mainTop, -200.5, -4, 14, 8, 1.4);
+const pylonPins = Dots([[-198.9, -2.4], [-188.1, -2.4], [-198.9, 2.4], [-188.1, 2.4]].map(([x, y]) => at(mainTop(x, y))), { size: 0.45, tone: "hi" });
+const hinges = [1, -1].map((s) => panelOn(flapTop, -200.5, s > 0 ? 36 : -44, 9, 8, 1.4)).join("");
+const hingePins = Dots([1, -1].flatMap((s) => [-198.5, -193.5].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
 prism("rearWing", "red", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
 prism("rearWing", "red", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
-for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-198, 42], [-208, 41], [-208, 43], [-200, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
+for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-191.5, 42], [-201.5, 41], [-201.5, 43], [-193.5, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
 for (const side of [1, -1]) {
-  const slot = side > 0 ? Ln(k.pathOf([at([-214, SPAN_R + 1.4, 60]), at([-186 - 2 * (20 / 56), SPAN_R + 1.4, 60])]), { tone: "lo" }) : "";
+  const slot = side > 0 ? Ln(k.pathOf([at([-207.5, SPAN_R + 1.4, 60]), at([-183 - 2 * (20 / 56), SPAN_R + 1.4, 60])]), { tone: "lo" }) : "";
   // Louvres low on the leading edge, each a closed slot open to the dark behind it.
   const rwPlate = (x, z) => [x, SPAN_R + 1.45, z];
-  const louvres = [0, 1, 2, 3].map((i) => panelOn(rwPlate, -201, 44 + i * 3.6, 12, 1.8, 0.9, 3)).join("");
-  const pins = side > 0 ? Dots([-192, -200, -208].map((x) => at([x, SPAN_R + 1.4, 82])), { size: 0.5, tone: "hi" }) + `<path class="f-void" d="${louvres}"/>` + Ln(louvres, { tone: "lo" }) : "";
+  const louvres = [0, 1, 2, 3].map((i) => panelOn(rwPlate, -194.5, 44 + i * 3.6, 12, 1.8, 0.9, 3)).join("");
+  const pins = side > 0 ? Dots([-185.5, -193.5, -201.5].map((x) => at([x, SPAN_R + 1.4, 66.8])), { size: 0.5, tone: "hi" }) + `<path class="f-void" d="${louvres}"/>` + Ln(louvres, { tone: "lo" }) : "";
   // The far endplate shows its inner face: the bolts that hold both elements and the beam wing.
-  const innerBolts = side < 0 ? Dots([[-189, 85.5], [-196, 85.5], [-203, 84.2], [-198, 89.4], [-205, 91.6], [-201, 46], [-206, 45.5]].map(([x, z]) => at([x, -SPAN_R + 0.05, z])), { size: 0.5, tone: "hi" }) : "";
-  prism("rearWing", "red", YF, [[-186, 40], [-214, 40], [-214, 96], [-188, 96]], side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate", inner: slot, extra: pins + innerBolts });
+  const innerBolts = side < 0 ? Dots([[-182.5, 70.3], [-189.5, 70.3], [-196.5, 69], [-191.5, 74.2], [-198.5, 76.4], [-194.5, 46], [-199.5, 45.5]].map(([x, z]) => at([x, -SPAN_R + 0.05, z])), { size: 0.5, tone: "hi" }) : "";
+  prism("rearWing", "red", YF, [[-183, 40], [-207.5, 40], [-207.5, 80.8], [-185, 80.8]], side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate", inner: slot, extra: pins + innerBolts });
 }
 const pylonSide = (x, z) => [x, 1.25, z];
-const pylonSlot = panelOn(pylonSide, -199.5, 46, 4, 20, 2, 4);
-prism("rearWing", "carbon", YF, [[-192, 32.4], [-202, 31.4], [-204, 78.5], [-192, 79.5]], -1.2, 1.2, { name: "rearWing.pylon", extra: `<path class="f-void" d="${pylonSlot}"/>${Ln(pylonSlot, { tone: "lo" })}${Dots([36, 41, 71, 76].map((z) => at(pylonSide(-197.5, z))), { size: 0.45, tone: "hi" })}` });
+const pylonSlot = panelOn(pylonSide, -193, 45, 4, 8, 2, 4);
+prism("rearWing", "carbon", YF, [[-188, 32.8], [-198, 31.8], [-200, 63.09], [-188, 64.09]], -1.2, 1.2, { name: "rearWing.pylon", extra: `<path class="f-void" d="${pylonSlot}"/>${Ln(pylonSlot, { tone: "lo" })}${Dots([36, 41, 57, 61].map((z) => at(pylonSide(-191, z))), { size: 0.45, tone: "hi" })}` });
 
 // ---------- assemble ----------
 const STATES = groupStates();

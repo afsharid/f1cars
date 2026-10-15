@@ -1159,5 +1159,5 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.scrollIntoView({ block: "center" });
     window.setTimeout(() => select(asked), 350);
   }
-  (window as any).__car3d = { camera, controls, select, light, state: () => ({ selected, open: root.dataset.open }) };
+  (window as any).__car3d = { camera, scene, controls, select, light, state: () => ({ selected, open: root.dataset.open }) };
 }

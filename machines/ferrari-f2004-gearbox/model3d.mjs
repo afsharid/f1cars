@@ -95,7 +95,13 @@ M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "cra
 // ---------- rear suspension mounts on top: rockers and torsion bars ----------
 for (const side of [1, -1]) {
   M.box("case", "ti", [-156.5, side > 0 ? 4 : -8, 39.2], [-150.5, side > 0 ? 8 : -4, 43.6], { r: 0.8, name: "case.rocker", label: "rocker" });
-  M.lathe("case", "steel", ALONG(side * 3.5, 41.6), [[-145, 1.6], [-127, 1.6]], { name: "case.torsion", label: "torsion" });
+  // Torsion bar along the top, and the rotary damper Ferrari's spec sheet names for the rear: a drum on the
+  // rocker's axis with a lever.
+  M.lathe("case", "steel", ALONG(side * 3.5, 41.6), [[-145, 0.9], [-127, 0.9]], { name: "case.torsion", label: "torsion" });
+  const D = frameAlong([-153.5, side * 10.5, 41.4], [0, side, 0]);
+  M.lathe("case", "alu", D, [[0, 0], [0, 2.6], [2.4, 2.6], [2.6, 1.6], [2.6, 0]], { name: "case.rotary", label: "rotary" });
+  M.cyl("case", "anod_blue", D, 2.6, 3.2, 1.1, { name: "case.rotarycap", label: "rotary" });
+  M.box("case", "ti", [-155, side > 0 ? 10 : -11, 43], [-146, side > 0 ? 11 : -10, 44.2], { r: 0.4, name: "case.rotarylever", label: "rotary" });
 }
 
 writeModel("ferrari-f2004-gearbox", {

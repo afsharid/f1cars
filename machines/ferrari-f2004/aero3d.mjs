@@ -21,7 +21,8 @@ function gurney(M, piece, name, y0, y1, x, z, h = 0.9, label = "gurney") {
 
 // ---------- front wing ----------
 export function frontWing(CAR, M = model()) {
-  const span = 86;
+  // 2004 rules: the front wing may be at most 1,400 mm wide, so its endplates stand ahead of the front tyres.
+  const span = 68.8;
   const T = CAR.noseTip;
   const spoon = (y, lift) => {
     const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
@@ -62,26 +63,30 @@ export function frontWing(CAR, M = model()) {
 
 // ---------- rear wing ----------
 export function rearWing(CAR, M = model()) {
+  // Placed so the car's overall length comes to the published 4,545 mm (the rear endplates end at x = -209.5).
+  // Its top stops at 800 mm above the reference plane (the floor's underside, z = 4), the period's height limit
+  // for anything more than 150 mm behind the rear axle.
   const span = 50;
   const el = (name, le, chord, z, incidence, mat, label, y0 = -span, y1 = span) =>
     wing(M, "rearWing", mat, name, y0, y1, 2.5, () => ({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 }), label);
-  el("rearWing.main", -185, 22, 79, 8, "red", "rwmain");
-  el("rearWing.flap", -199, 15, 87.5, 34, "red", "rwflap");
-  gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -211.3, 95.6, 1.2);
+  el("rearWing.main", -178.5, 22, 63.8, 8, "red", "rwmain");
+  el("rearWing.flap", -192.5, 15, 72.3, 34, "red", "rwflap");
+  gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -204.8, 80.4, 1.2);
   // Beam wing low down, split by the central pylon.
-  for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -196.5, 11, 41.5, 4, "carbon", "beam", a, b);
+  for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -190, 11, 41.5, 4, "carbon", "beam", a, b);
   // Endplates with five louvre slots near the top rear, a footplate, and bolts along the main plane joint.
-  const top = curve([[-216, 97], [-206, 99], [-196, 96.5], [-188, 91]]);
-  const outline = plate({ front: -184, rear: -216, zb: 38, top, rearTop: 97, frontTop: 84 });
-  const slots = [0, 1, 2, 3, 4].map((i) => rounded([[-213.5, 62 + i * 3.4], [-198, 62 + i * 3.4], [-198, 63.6 + i * 3.4], [-213.5, 63.6 + i * 3.4]], 0.7, 3).reverse());
+  const top = curve([[-209.5, 81.8], [-199.5, 83.8], [-190, 81.3], [-184, 76.8]]);
+  // Its front edge stops just behind the rear tyre.
+  const outline = plate({ front: -183, rear: -209.5, zb: 38, top, rearTop: 81.8, frontTop: 70.8 });
+  const slots = [0, 1, 2, 3, 4].map((i) => rounded([[-207, 46.8 + i * 3.4], [-191.5, 46.8 + i * 3.4], [-191.5, 48.4 + i * 3.4], [-207, 48.4 + i * 3.4]], 0.7, 3).reverse());
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span : -span - 1.4;
     M.shape("rearWing", "red", YF, outline, s0, s0 + 1.4, { holes: slots, bevel: 0.25, name: "rearWing.endplate", label: "rwendplate" });
-    M.box("rearWing", "carbon2", [-216, side > 0 ? span - 0.5 : -span - 4.5, 37.4], [-184, side > 0 ? span + 4.5 : -span + 0.5, 38.2], { r: 0.4, name: "rearWing.footplate", label: "rwendplate" });
-    for (const x of [-188, -194, -200, -206]) M.bolt("rearWing", [x, side * (span + 1.4), 80.5], [0, side, 0], 0.6, 0.3);
+    M.box("rearWing", "carbon2", [-209.5, side > 0 ? span - 0.5 : -span - 4.5, 37.4], [-183, side > 0 ? span + 4.5 : -span + 0.5, 38.2], { r: 0.4, name: "rearWing.footplate", label: "rwendplate" });
+    for (const x of [-187.5, -193.5, -199.5, -205]) M.bolt("rearWing", [x, side * (span + 1.4), 65.3], [0, side, 0], 0.6, 0.3);
   }
   // Central pylon from the crash structure to the main plane.
-  M.shape("rearWing", "carbon", YF, rounded([[-192, 32.4], [-202, 31.4], [-204, 78.5], [-192, 79.5]], 0.8, 3), -1.2, 1.2, { bevel: 0.3, name: "rearWing.pylon", label: "rwpylon" });
+  M.shape("rearWing", "carbon", YF, rounded([[-188, 32.8], [-198, 31.8], [-200, 63.09], [-188, 64.09]], 0.8, 3), -1.2, 1.2, { bevel: 0.3, name: "rearWing.pylon", label: "rwpylon" });
   return M;
 }
 

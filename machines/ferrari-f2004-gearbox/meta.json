@@ -39,8 +39,8 @@
         "tr": "Vites değişimi"
       },
       "value": {
-        "en": "paddles on the steering wheel, hydraulic actuator",
-        "tr": "direksiyondaki kulakçıklar, hidrolik aktüatör"
+        "en": "electro-hydraulic, paddles on the steering wheel",
+        "tr": "elektro-hidrolik, direksiyondaki kulakçıklarla"
       }
     },
     {
@@ -61,6 +61,16 @@
       "value": {
         "en": "representative: ratios, case material and layout were not published",
         "tr": "temsilî: oranlar, gövde malzemesi ve iç düzen açıklanmadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "push-rod, twin wishbones, torsion bars, rotary dampers (Ferrari)",
+        "tr": "itme çubuğu, çift salıncak, burulma yayları, döner amortisörler (Ferrari)"
       }
     }
   ],
@@ -183,8 +193,12 @@
           "does": "itme çubuğunun kuvvetini burulma yayına çevirir"
         },
         "torsion": {
-          "name": "Burulma yayı ve amortisör",
-          "does": "arka süspansiyonun yayı ve sönümleyicisi kutunun üstünde"
+          "name": "Burulma yayı",
+          "does": "arka süspansiyonun yayı; rocker döndükçe burulur"
+        },
+        "rotary": {
+          "name": "Döner amortisör",
+          "does": "Ferrari'nin teknik tablosundaki arka döner amortisör: rocker ekseninde dönen sönümleyici"
         }
       },
       "controls": "Parçalar",
@@ -308,8 +322,12 @@
           "does": "turns the pushrod's force into a twist of the torsion bar"
         },
         "torsion": {
-          "name": "Torsion bar and damper",
-          "does": "the rear suspension's spring and damper, on top of the box"
+          "name": "Torsion bar",
+          "does": "the rear suspension's spring; it twists as the rocker turns"
+        },
+        "rotary": {
+          "name": "Rotary damper",
+          "does": "the rear rotary damper on Ferrari's spec sheet: a damper that turns on the rocker's axis"
         }
       },
       "controls": "Parts",

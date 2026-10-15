@@ -1,3 +1,4 @@
 - [Ferrari F2004 — Wikipedia](https://en.wikipedia.org/wiki/Ferrari_F2004): in-house Ferrari gearbox, 7 speeds + 1 reverse, longitudinal; semi-automatic, shifted from the steering wheel.
 - Ratios, case material and the internal layout were not published. The 3D model shows a representative arrangement of the period: input shaft over a layshaft, seven pairs, a reverse idler, a selector barrel turned by a hydraulic actuator, and a crown-wheel differential.
 - The case outline, the rocker and torsion-bar positions and the crash structure follow the car's own 3D model and drawing.
+- [Ferrari F2004 — ferrari.com, tech specs](https://www.ferrari.com/en-EN/formula1/f2004): transmission electro-hydraulic 7-speed + reverse; rear suspension push-rod, twin wishbones, torsion bar springs, rotary dampers.
