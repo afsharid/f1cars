@@ -13,7 +13,7 @@ test.afterEach(async ({}, info) => {
 for (const lang of ["tr", "en"]) {
   test(`${lang}: home lists the machines`, async ({ page }) => {
     await page.goto(`/${lang}/`);
-    await expect(page.locator(".card")).toHaveCount(2);
+    await expect(page.locator(".row")).toHaveCount(2);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 
@@ -37,6 +37,7 @@ for (const lang of ["tr", "en"]) {
     await expect(svg).toBeVisible();
     const box = await svg.boundingBox();
     expect(box.width).toBeGreaterThan(300);
+    await svg.scrollIntoViewIfNeeded();
     const readout = page.locator("[data-readout]");
     const first = await readout.innerText();
     await page.waitForTimeout(700);
@@ -52,6 +53,7 @@ test("F2004: renders, a click explodes, Esc reassembles", async ({ page }) => {
   await expect(stage).toHaveAttribute("data-open", "0");
 
   // Click a sidepod in the drawing itself: both pods come off.
+  await stage.scrollIntoViewIfNeeded();
   const pod = stage.locator('.it[data-piece="podN"]').first();
   const box = await pod.boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
@@ -93,4 +95,41 @@ test("theme toggle switches the figure's theme", async ({ page }) => {
   await page.locator("[data-theme-toggle]").click();
   const after = await page.locator("body").getAttribute("data-theme");
   expect(after).not.toBe(before);
+});
+
+test("F2004 3D: renders, a drag turns it, a part comes off and Esc puts it back", async ({ page }) => {
+  await page.goto("/en/ferrari-f2004/");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 20000 });
+  const canvas = view.locator("canvas");
+  await expect(canvas).toBeVisible();
+  // The canvas has drawn something other than the backdrop.
+  const lit = await canvas.evaluate((c) => {
+    const probe = document.createElement("canvas");
+    probe.width = 64;
+    probe.height = 36;
+    const g = probe.getContext("2d");
+    g.drawImage(c, 0, 0, 64, 36);
+    const d = g.getImageData(0, 0, 64, 36).data;
+    let red = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i] > 120 && d[i + 1] < 70 && d[i + 2] < 70) red++;
+    return red;
+  });
+  expect(lit).toBeGreaterThan(5);
+  // A drag turns the camera.
+  const before = await page.evaluate(() => window.__car3d.camera.position.toArray());
+  const box = await canvas.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.5, box.y + box.height * 0.5);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width * 0.8, box.y + box.height * 0.55, { steps: 12 });
+  await page.mouse.up();
+  await page.waitForTimeout(400);
+  const after = await page.evaluate(() => window.__car3d.camera.position.toArray());
+  expect(Math.hypot(after[0] - before[0], after[2] - before[2])).toBeGreaterThan(20);
+  // A part button takes its system off; Esc puts it back.
+  await view.locator('[data-group3d="frontWing"]').click();
+  await expect(view).toHaveAttribute("data-open", "1", { timeout: 5000 });
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveAttribute("data-open", "0", { timeout: 5000 });
 });

@@ -183,7 +183,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   const buttons = [...root.querySelectorAll<HTMLButtonElement>("[data-group3d]")];
   const still = matchMedia("(prefers-reduced-motion: reduce)");
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -322,6 +322,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     groupOf[id] = owners.length ? owners[0][0] : "chassis";
   }
   groupOf.chassis = "chassis";
+  // Clicking the engine cover takes the bodywork off; the engine group lifts it too.
+  if (ids.includes("cover")) groupOf.cover = "bodywork";
   let clock = 0;
   let selected: string | null = null;
   let hovered: string | null = null;

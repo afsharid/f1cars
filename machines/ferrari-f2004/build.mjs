@@ -832,9 +832,25 @@ const CSS = readFileSync(join(HERE, "f2004.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
 
+// The engine cover exists only in the 3D view (the drawing is cover-off): a hump from the airbox to the
+// gearbox that lifts away first whenever the sidepods or the engine come off.
+const COVER = [
+  [-38, [[42, 8], [42, 44], [24, 72], [8, 94]]],
+  [-60, [[42, 8], [42, 44], [34, 62], [12, 72]]],
+  [-90, [[42, 8], [42, 44], [34, 62], [12, 68]]],
+  [-110, [[44, 8], [44, 44], [30, 58], [9, 63]]],
+  [-130, [[44, 10], [44, 40], [22, 50], [6, 54]]],
+  [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
+  [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
+];
+for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "red", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
+const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
+const STAGGER3D = ["cover", ...STAGGER];
+const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
+
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, `${META.slug}.mesh.json`), JSON.stringify({ unit: "10 mm", parts: MESH, mats: MATS, pieces: PIECES, groups: GROUPS, stagger: STAGGER, spring: SPRING, car: CAR }));
+writeFileSync(join(OUT, `${META.slug}.mesh.json`), JSON.stringify({ unit: "10 mm", parts: MESH, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR }));
 console.log(`mesh · ${MESH.length} parts`);
 
 emitFigure({
