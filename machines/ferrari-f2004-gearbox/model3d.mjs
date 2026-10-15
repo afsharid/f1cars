@@ -1,5 +1,7 @@
 // Ferrari F2004 gearbox, 3D. Published: longitudinal, 7 forward gears and reverse, semi-automatic with paddle
-// shift. The case material, ratios and internal layout were not published: the internals follow the usual
+// shift. The case is cast titanium, most of it wrapped in a bonded carbon-fibre skin for stiffness (Atlas F1's 2004
+// launch analysis); the titanium shows where the bearings and the bellhousing flange sit. Ratios and the internal
+// layout were not published: the internals follow the usual
 // layout of the period (input shaft over a layshaft, seven pairs, a reverse idler, a selector barrel, a
 // crown-wheel differential) and are drawn as a representative arrangement. Same coordinates as the car:
 // 10 mm units, x forward, the engine's rear face at x = -108, the rear axle at x = -155.
@@ -21,11 +23,11 @@ const inset = (poly, d) => {
     return [x - (dx / l) * d, z - (dz / l) * d];
   });
 };
-M.shape("case", "mag", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
-M.shape("case", "mag", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
-M.shape("cover", "mag", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
+M.shape("case", "carbon", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
+M.shape("case", "carbon", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
+M.shape("cover", "carbon", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
 // Stiffening ribs cast into the cover, and its ring of bolts.
-for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "mag", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
+for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "carbon2", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
 const coverBolts = inset(CASE, 0.9).filter((_, i) => i % 3 === 0);
 for (const [x, z] of coverBolts) M.bolt("cover", [x, 12, z], Y, 0.8, 0.45);
 for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.45);
@@ -33,7 +35,7 @@ for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.
 // ---------- bellhousing flange that bolts to the engine ----------
 const BELL = frame([-108, 0, 0], [-1, 0, 0], Y, Z);
 const bell = rounded(rect(-20, 8, 20, 33), 4, 6);
-M.shape("case", "mag", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
+M.shape("case", "ti", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
 for (const [y, z] of [[-17, 11], [-17, 20], [-17, 30], [17, 11], [17, 20], [17, 30], [-8, 31], [8, 31], [-8, 10], [8, 10]]) M.bolt("case", [-114, y, z], [-1, 0, 0], 1, 0.6);
 // Input shaft spline showing in the bellhousing, where the clutch hub goes.
 M.cyl("internals", "gear", frameAlong([-103, 0, 22], X), -3, 0, 2.2, { name: "internals.input", label: "input" });
@@ -68,7 +70,7 @@ for (const x of [-123, -133, -143]) {
 
 // ---------- differential and drive shafts ----------
 const DIFF = frame([-155, 0, 26], Y, X, Z);
-M.lathe("diff", "mag", DIFF, [[-7, 0], [-7, 4.5], [-5, 6.2], [3, 6.2], [5, 4.5], [5, 0]], { name: "diff.housing", label: "diff" });
+M.lathe("diff", "ti", DIFF, [[-7, 0], [-7, 4.5], [-5, 6.2], [3, 6.2], [5, 4.5], [5, 0]], { name: "diff.housing", label: "diff" });
 M.gear("diff", "gear", DIFF, 5, 6.6, 7.8, 46, { name: "diff.crown", label: "diff", depth: 0.4, bore: 3 });
 for (const side of [1, -1]) {
   const F = frameAlong([-155, 0, 26], [0, side, 0]);

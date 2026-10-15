@@ -59,8 +59,8 @@
         "tr": "İç düzen"
       },
       "value": {
-        "en": "representative: ratios, case material and layout were not published",
-        "tr": "temsilî: oranlar, gövde malzemesi ve iç düzen açıklanmadı"
+        "en": "cast titanium case wrapped in carbon fibre; ratios and internal layout not published (shown representative)",
+        "tr": "karbon fiberle sarılı dökme titanyum gövde; oranlar ve iç düzen açıklanmadı (temsilî gösterilir)"
       }
     },
     {
@@ -106,7 +106,7 @@
       "labels": {
         "case": {
           "name": "Döküm gövde",
-          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanat buna bağlanır"
+          "does": "karbon fiberle sarılı dökme titanyum; yağı ve dişlileri taşır; arka süspansiyon ve arka kanat buna bağlanır"
         },
         "cover": {
           "name": "Yan kapak",
@@ -235,7 +235,7 @@
       "labels": {
         "case": {
           "name": "Cast case",
-          "does": "carries the oil and gears; the rear suspension and rear wing mount on it"
+          "does": "cast titanium wrapped in carbon fibre; carries the oil and gears; the rear suspension and rear wing mount on it"
         },
         "cover": {
           "name": "Side cover",

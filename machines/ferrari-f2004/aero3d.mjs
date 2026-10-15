@@ -72,8 +72,16 @@ export function rearWing(CAR, M = model()) {
   el("rearWing.main", -178.5, 22, 63.8, 8, "red", "rwmain");
   el("rearWing.flap", -192.5, 15, 72.3, 34, "red", "rwflap");
   gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -204.8, 80.4, 1.2);
-  // Beam wing low down, split by the central pylon.
-  for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -190, 11, 41.5, 4, "carbon", "beam", a, b);
+  // Beam wing low down, split by the central pylon. Its outer ends run deeper (the leading edge reaches forward over
+  // the last 20 cm) and a Gurney strip runs its full width, as Atlas F1's launch analysis describes.
+  const deep = (y) => {
+    const t = Math.min(1, Math.max(0, (Math.abs(y) - 30) / 18));
+    return 7 * t * t * (3 - 2 * t);
+  };
+  for (const [a, b] of [[-span, -1.4], [1.4, span]]) {
+    wing(M, "rearWing", "carbon", "rearWing.beam", a, b, 2.5, (y) => ({ le: -190 + deep(y), chord: 11 + deep(y), z: 41.5, thickness: 0.1, incidence: 4, camber: 0.05 }), "beam");
+    gurney(M, "rearWing", "rearWing.beamgurney", a, b, -201, 42.2, 1.2, "beam");
+  }
   // Endplates with five louvre slots near the top rear, a footplate, and bolts along the main plane joint.
   const top = curve([[-209.5, 81.8], [-199.5, 83.8], [-190, 81.3], [-184, 76.8]]);
   // Its front edge stops just behind the rear tyre.
