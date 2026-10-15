@@ -18,7 +18,7 @@ export type Part =
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
-  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; stations: { s: number; poly: [number, number][] }[] };
+  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; stations: { s: number; poly: [number, number][]; shade?: number[] }[] };
 export interface MeshData {
   parts: Part[];
   mats: Record<string, string>;
@@ -233,12 +233,17 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
   const at = (s: number, [x, y]: [number, number]) => v3(F.o).addScaledVector(v3(F.a), s).addScaledVector(v3(F.u), x).addScaledVector(v3(F.v), y);
   const positions: number[] = [];
   const uvs: number[] = [];
+  const colors: number[] = [];
+  const shaded = stations.some((st) => st.shade);
   const index: number[] = [];
   stations.forEach((st, k) => {
     let along = 0;
     st.poly.forEach((p, i) => {
       const q = at(st.s, p);
       positions.push(q.x, q.y, q.z);
+      // Points inside a well (the cockpit) are darkened toward its carbon interior.
+      const dark = 1 - 0.86 * (st.shade?.[i] ?? 0);
+      colors.push(dark, dark, dark);
       if (i) along += Math.hypot(p[0] - st.poly[i - 1][0], p[1] - st.poly[i - 1][1]);
       uvs.push(st.s / 12, along / 12);
     });
@@ -271,10 +276,12 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
     const c = at(st.s, [cx, cy]);
     positions.push(c.x, c.y, c.z);
     uvs.push(0, 0);
+    colors.push(1, 1, 1);
     st.poly.forEach((p) => {
       const q = at(st.s, p);
       positions.push(q.x, q.y, q.z);
       uvs.push(p[0] / 12, p[1] / 12);
+      colors.push(1, 1, 1);
     });
     for (let i = 0; i < n; i++) {
       const a = base + 1 + i;
@@ -290,6 +297,7 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  if (shaded) geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
   geometry.setIndex(index);
   geometry.addGroup(0, sideCount, 0);
   geometry.addGroup(sideCount, firstCap, 1);
@@ -410,7 +418,13 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
   let mesh: THREE.Mesh;
   if (part.kind === "sweep") {
     const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
-    mesh = new THREE.Mesh(sweepGeometry(part), [matFor(part.piece, part.mat), caps[0], caps[1]]);
+    const geometry = sweepGeometry(part);
+    let side = matFor(part.piece, part.mat);
+    if (geometry.getAttribute("color")) {
+      side = side.clone();
+      (side as THREE.MeshPhysicalMaterial).vertexColors = true;
+    }
+    mesh = new THREE.Mesh(geometry, [side, caps[0], caps[1]]);
   } else {
     let geometry: THREE.BufferGeometry;
     let position: THREE.Vector3 | null = null;

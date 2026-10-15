@@ -50,6 +50,23 @@ function superSection({ a, zb, zt, nTop, nBot, N = 48 }) {
   return out;
 }
 
+// The cockpit: a well sunk into the tub's top between the headrest and the dash, with steep inner walls.
+// Returns the section and, per point, how far it lies inside the well (0 outside, 1 on the floor), which the
+// viewer uses to darken the carbon interior.
+const smooth01 = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
+function cockpitSection(params, well) {
+  const poly = superSection({ ...params, N: 96 });
+  if (!well || well.d <= 0) return { poly, shade: poly.map(() => 0) };
+  const shade = [];
+  const out = poly.map(([y, z]) => {
+    const top = z > (params.zb + params.zt) / 2;
+    const f = top ? smooth01((well.w - Math.abs(y)) / 2.5) : 0;
+    shade.push(r3(f));
+    return [y, z - f * well.d];
+  });
+  return { poly: out, shade };
+}
+
 // Engine cover section, after photographs of the car: a wide lower body over the V10's banks up to a
 // shoulder, then a narrow blade-like crest rising to the spine. CCW from the bottom right.
 function coverSection({ wb, zb, wm, zm, ft, zt, N = 56 }) {
@@ -160,8 +177,26 @@ export function sculpt(CAR) {
   const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [195, 49], [228, 37], [240, 33], [CAR.noseTip, 27]]);
   const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 5], [CAR.noseRoot, 5], [230, 3], [CAR.noseTip, 2.4]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [235, 4], [CAR.noseTip, 2.4]]);
-  const xs = [...range(CAR.tubRear, 60, 10), ...range(62.5, 230, 2.5).slice(1), ...range(231, CAR.noseTip, 1)];
-  parts.push({ kind: "sweep", piece: "chassis", mat: "red", name: "sculpt.tubnose", F: XF, caps: ["red", "red"], stations: xs.map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x) })) })) });
+  // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
+  // to 28 at the front; its floor (the seat) 26 below the rim, so the helmet sits down between high sides.
+  const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
+  const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
+  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 230, 2.5).slice(1), ...range(231, CAR.noseTip, 1)];
+  parts.push({
+    kind: "sweep",
+    piece: "chassis",
+    mat: "red",
+    name: "sculpt.tubnose",
+    F: XF,
+    caps: ["red", "red"],
+    interior: "carbon2",
+    stations: xs.map((x) => {
+      const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x) }, { w: wellW(x), d: wellD(x) });
+      return { s: r3(x), poly: roundPoly(poly), shade };
+    }),
+  });
+  // Steering wheel at the front of the cockpit, facing the driver.
+  parts.push({ kind: "box", piece: "chassis", mat: "carbon", name: "sculpt.steering", min: [29.5, -8, 51.5], max: [31.2, 8, 59.5], r: 1.4 });
 
   // Airbox over the roll hoop, its intake a dark cap facing forward.
   const ab = curve([[-40, 16], [-30, 12], [-24, 9]]);
