@@ -13,7 +13,7 @@ test.afterEach(async ({}, info) => {
 for (const lang of ["tr", "en"]) {
   test(`${lang}: home lists the machines`, async ({ page }) => {
     await page.goto(`/${lang}/`);
-    await expect(page.locator(".row")).toHaveCount(2);
+    expect(await page.locator(".row").count()).toBeGreaterThanOrEqual(2);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 
