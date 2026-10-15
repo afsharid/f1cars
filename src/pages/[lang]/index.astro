@@ -11,19 +11,20 @@ export function getStaticPaths() {
 }
 const lang = Astro.params.lang as Lang;
 const t = UI[lang];
-const list = machines();
+// Only whole cars are listed here; each car's page links to its engine and systems.
+const list = machines().filter((m) => m.kind === "car");
 const copy = {
   tr: {
     head: "Yarış makineleri,",
     dim: "parça parça.",
-    lede: "Her sayfa tek bir makine: bir araç ya da onun bir sistemi. Modeli fareyle çevirin, bir sisteme tıklayın, yerinden ayrılsın. Her sayı kaynaklıdır.",
-    count: "makine",
+    lede: "Her sayfa bir araç; motoru ve sistemleri aracın kendi sayfasında. Modeli fareyle çevirin, bir sisteme tıklayın, yerinden ayrılsın. Her sayı kaynaklıdır.",
+    count: "araç",
   },
   en: {
     head: "Racing machines,",
     dim: "taken apart.",
-    lede: "Each page is one machine: a car, or one of its systems. Turn the model with your mouse, click a system and it comes away. Every number has a source.",
-    count: "machines",
+    lede: "Each page is one car; its engine and systems are on the car's own page. Turn the model with your mouse, click a system and it comes away. Every number has a source.",
+    count: "cars",
   },
 }[lang];
 ---
@@ -38,7 +39,7 @@ const copy = {
         <a href={href(lang, m.slug)}>
           <span class="idx">{String(i + 1).padStart(2, "0")}</span>
           <span class="name">{pick(m.title, lang)}</span>
-          <span class="meta"><span>{m.kind === "car" ? t.car : t.engine}</span><Roll value={String(m.year)} /></span>
+          <span class="meta"><span>{t.car}</span><Roll value={String(m.year)} /></span>
           <span class="sum">{pick(m.summary, lang)}</span>
         </a>
       </li>

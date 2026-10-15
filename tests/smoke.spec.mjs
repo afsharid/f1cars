@@ -11,9 +11,11 @@ test.afterEach(async ({}, info) => {
 });
 
 for (const lang of ["tr", "en"]) {
-  test(`${lang}: home lists the machines`, async ({ page }) => {
+  test(`${lang}: home lists the cars only`, async ({ page }) => {
     await page.goto(`/${lang}/`);
-    expect(await page.locator(".row").count()).toBeGreaterThanOrEqual(2);
+    const rows = page.locator(".row a");
+    await expect(rows).toHaveCount(2);
+    expect(await rows.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual([`/${lang}/ferrari-f2004/`, `/${lang}/williams-fw26/`]);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 
@@ -141,10 +143,9 @@ test("home showcase: models render, arrows move, the centre opens its page", asy
   await expect(show).toHaveAttribute("data-ready", "1", { timeout: 20000 });
   await expect(show).toHaveAttribute("data-current", "ferrari-f2004");
   await show.locator("[data-next]").click();
-  await expect(show).toHaveAttribute("data-current", "ferrari-tipo-053");
-  await expect(show.locator("[data-title]")).toHaveText("Ferrari Tipo 053 V10");
+  await expect(show).toHaveAttribute("data-current", "williams-fw26");
   await show.locator("[data-title]").click();
-  await expect(page).toHaveURL(/\/en\/ferrari-tipo-053\/$/);
+  await expect(page).toHaveURL(/\/en\/williams-fw26\/$/);
 });
 
 test("a ?part= link opens the 3D car with that system off", async ({ page }) => {
@@ -255,15 +256,18 @@ test("FW26 gallery: credited photographs", async ({ page }) => {
   await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText("CC BY 2.0");
 });
 
-test("home showcase: the FW26 follows the F2004 and its systems", async ({ page }) => {
+test("home showcase: whole cars only, the FW26 after the F2004", async ({ page }) => {
   await page.goto("/en/");
   const items = JSON.parse(await page.locator("[data-showcase] [data-items]").textContent());
-  const ids = items.map((item) => item.id);
-  const fw26 = ids.indexOf("williams-fw26");
-  expect(fw26).toBeGreaterThan(ids.indexOf("ferrari-f2004-floor"));
-  expect(ids.slice(fw26, fw26 + 2)).toEqual(["williams-fw26", "bmw-p84"]);
-  expect(ids.filter((id) => id.startsWith("williams-fw26-")).length).toBe(6);
+  expect(items.map((item) => item.id)).toEqual(["ferrari-f2004", "williams-fw26"]);
 });
+
+for (const [car, parts] of [["ferrari-f2004", ["ferrari-tipo-053", "ferrari-f2004-gearbox", "ferrari-f2004-steering", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]], ["williams-fw26", ["bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]]]) {
+  test(`${car}: its page links to its engine and every system`, async ({ page }) => {
+    await page.goto(`/tr/${car}/?pt=0`);
+    for (const slug of parts) await expect(page.locator(`a[href="/tr/${slug}/"]`).first()).toBeAttached();
+  });
+}
 
 test("FW26 steering wheel: pointing at a control in the list explains it", async ({ page }) => {
   await page.goto("/tr/williams-fw26-steering/?pt=0");
