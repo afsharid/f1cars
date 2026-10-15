@@ -1002,7 +1002,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   let pt: WebGLPathTracer | null = null;
   let ptOn = !coarse && !still.matches && !/\bpt=0\b/.test(location.search);
   let ptStale = true;
-  const PT_SAMPLES = 300;
+  const PT_SAMPLES = 600;
   const ptButton = root.querySelector<HTMLButtonElement>("[data-pt]");
   const syncButton = () => {
     if (!ptButton) return;
@@ -1035,14 +1035,20 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     if (!pt) {
       try {
         pt = new WebGLPathTracer(renderer);
-        pt.tiles.set(2, 2);
-        pt.bounces = 6;
-        pt.transmissiveBounces = 4;
+        // One whole-frame sample per animation frame (no tiling) and four bounces: a studio scene of mostly
+        // opaque paint and metal looks clean by about 150 samples (about 15 s on an M4 under load).
+        pt.tiles.set(1, 1);
+        pt.bounces = 4;
+        pt.transmissiveBounces = 2;
         pt.filterGlossyFactor = 0.35;
         pt.minSamples = 2;
         pt.renderDelay = 60;
         pt.fadeDuration = 450;
         pt.rasterizeScene = false;
+        // The default stratified sampler hands some pixels the same sample every frame on Apple's Metal GPUs: they
+        // never converge and stay as black or white specks. A PCG hash per pixel and sample converges cleanly.
+        const tracingMaterial = (pt as unknown as { _pathTracer?: { material?: THREE.ShaderMaterial & { setDefine?: (k: string, v: number) => void } } })._pathTracer?.material;
+        tracingMaterial?.setDefine?.("RANDOM_TYPE", 0);
         pt.renderScale = Math.min(1, 1.25 / renderer.getPixelRatio());
         // An edge-aware denoise over the accumulated image: clean surfaces early, detail kept at edges.
         const denoise = new FullScreenQuad(new DenoiseMaterial({ map: pt.target.texture, blending: THREE.CustomBlending, premultipliedAlpha: renderer.getContextAttributes()?.premultipliedAlpha ?? true }));
@@ -1124,8 +1130,10 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.dataset.open = String(ids.filter((id) => state[id].x > 0.5).length);
     controls.autoRotate = touring;
     const damping = controls.update();
-    composer.render();
     const settled = !moving && !touring && !damping;
+    // A finished trace stays on the canvas; drawing the rasterised frame again would replace it.
+    const done = settled && ptOn && pt !== null && !ptStale && pt.samples >= PT_SAMPLES;
+    if (!done) composer.render();
     let tracing = false;
     if (moving) ptStale = true;
     if (settled && ptOn) {
@@ -1161,5 +1169,5 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.scrollIntoView({ block: "center" });
     window.setTimeout(() => select(asked), 350);
   }
-  (window as any).__car3d = { camera, scene, controls, select, light, state: () => ({ selected, open: root.dataset.open }) };
+  (window as any).__car3d = { camera, scene, controls, select, light, renderer, tracer: () => pt, state: () => ({ selected, open: root.dataset.open }) };
 }

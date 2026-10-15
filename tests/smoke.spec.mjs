@@ -277,3 +277,38 @@ test("FW26 steering wheel: pointing at a control in the list explains it", async
   await view.locator('[data-label="pit"]').hover();
   await expect(view.locator("[data-readout3d]")).toContainText("Pit limiti");
 });
+
+// The photoreal mode: left still, the path tracer accumulates and its image has no stuck pixels (single pixels far
+// from both neighbours that never average out). The desktop project runs Chrome on the GPU (playwright.config).
+test.describe("photoreal mode", () => {
+  for (const slug of ["ferrari-f2004", "williams-fw26"]) {
+    test(`${slug}: the trace accumulates and converges without specks`, async ({ page, isMobile }) => {
+      test.skip(isMobile, "the tracer is off on touch devices");
+      test.setTimeout(120000);
+      await page.goto(`/en/${slug}/`);
+      const view = page.locator("[data-car3d]");
+      await view.scrollIntoViewIfNeeded();
+      await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+      await page.waitForFunction(() => Number(document.querySelector("[data-car3d]").dataset.pt) >= 40, null, { timeout: 90000 });
+      const specks = await page.evaluate(() => {
+        const { renderer, tracer } = window.__car3d;
+        const t = tracer().target;
+        const w = t.width, h = t.height;
+        const buf = new Float32Array(w * h * 4);
+        renderer.readRenderTargetPixels(t, 0, 0, w, h, buf);
+        const lum = (i) => 0.2126 * buf[i * 4] + 0.7152 * buf[i * 4 + 1] + 0.0722 * buf[i * 4 + 2];
+        let lit = 0, odd = 0;
+        for (let y = 0; y < h; y++) for (let x = 1; x < w - 1; x++) {
+          const i = y * w + x;
+          if (buf[i * 4 + 3] < 0.5) continue;
+          lit++;
+          const l = lum(i), a = lum(i - 1), b = lum(i + 1);
+          if (Math.abs(a - b) < 0.05 && Math.abs(l - (a + b) / 2) > 0.35) odd++;
+        }
+        return odd / lit;
+      });
+      // Measured on an M4: about 0.1 % once fixed, about 0.7 % with the stratified sampler's stuck pixels.
+      expect(specks).toBeLessThan(0.003);
+    });
+  }
+});

@@ -6,5 +6,6 @@ export default defineConfig({
   output: "static",
   trailingSlash: "ignore",
   build: { format: "directory", inlineStylesheets: "auto" },
-  vite: { server: { fs: { allow: ["."] } } },
+  // Agent worktrees and tool folders live inside the repo; watching them restarts the dev server mid-request.
+  vite: { server: { fs: { allow: ["."] }, watch: { ignored: ["**/.worktrees/**", "**/.claude/**"] } } },
 });
