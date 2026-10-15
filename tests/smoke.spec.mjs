@@ -312,3 +312,27 @@ test.describe("photoreal mode", () => {
     });
   }
 });
+
+test("BMW P84 ?gltf=1: the Blender model loads, a group comes off, a part explains itself", async ({ page }) => {
+  await page.goto("/en/bmw-p84/?gltf=1&pt=0");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-source", "gltf");
+  // Every mesh from the GLB sits in one of the model's explode pieces; the labelled ones carry their label.
+  const found = await page.evaluate(() => {
+    const pieces = new Set(), labels = new Set();
+    window.__car3d.scene.traverse((o) => {
+      if (!o.isMesh || !o.userData.piece) return;
+      pieces.add(o.userData.piece);
+      if (o.userData.label) labels.add(o.userData.label);
+    });
+    return { pieces: [...pieces].sort(), labels: labels.size };
+  });
+  expect(found.pieces).toEqual(["airbox", "ancillary", "block", "camcovers", "clutch", "exhaustF", "exhaustN", "front", "heads", "intake"]);
+  expect(found.labels).toBe(17);
+  await view.locator('[data-group3d="camcovers"]').click();
+  await expect(view).toHaveAttribute("data-open", /[1-9]/, { timeout: 6000 });
+  await view.locator('[data-label="trumpet"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("Intake trumpet");
+});

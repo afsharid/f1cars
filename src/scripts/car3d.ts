@@ -36,6 +36,8 @@ export interface MeshData {
   scale3d?: Record<string, [number, number, number]>;
   // Staging for models that are not the whole car: no plinth, or an auto-fitted one, and the first view.
   stage?: { auto?: boolean; az?: number; el?: number; zoom?: number };
+  // Optional: the parts as a loaded glTF scene (?gltf=1). Each mesh carries extras {piece, label?, mat}.
+  gltf?: THREE.Object3D;
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -163,6 +165,8 @@ export function makeMaterials(colors: Record<string, string>) {
     physical(name, { color: new THREE.Color(c), roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.1 });
   physical("anod_red", { color: new THREE.Color("#b3121c"), roughness: 0.3, metalness: 0.85 });
   physical("anod_blue", { color: new THREE.Color("#1d3fb8"), roughness: 0.3, metalness: 0.85 });
+  // Heat-reflective foil wrap (the crinkle is in the geometry).
+  physical("foil", { color: new THREE.Color("#cfd3d8"), roughness: 0.3, roughnessMap: grain, metalness: 1 });
   physical("chrome", { color: new THREE.Color("#f2f4f7"), roughness: 0.05, metalness: 1 });
   physical("gear", { color: new THREE.Color("#8d949c"), roughness: 0.25, metalness: 1 });
   physical("green", { color: new THREE.Color("#1f8a5a"), roughness: 0.5, metalness: 0.2 });
@@ -680,6 +684,47 @@ function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: strin
 }
 
 // ---------- the view ----------
+// A model made in Blender (machines/<slug>/blender): load its GLB. Only on ?gltf=1; the part data stays the default.
+export async function loadGltf(url: string) {
+  const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import("three/examples/jsm/loaders/GLTFLoader.js"), import("three/examples/jsm/libs/meshopt_decoder.module.js")]);
+  return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene;
+}
+
+// Sort a glTF scene's meshes into the explode pieces, with the site's own materials, as buildPart does for parts.
+function addGltf(scene: THREE.Object3D, pieces: Record<string, THREE.Group>, matFor: (piece: string, name: string) => THREE.Material) {
+  scene.updateMatrixWorld(true);
+  const meshes: THREE.Mesh[] = [];
+  scene.traverse((o) => (o as THREE.Mesh).isMesh && meshes.push(o as THREE.Mesh));
+  for (const mesh of meshes) {
+    // The extras sit on the node; gltfpack hangs the mesh one level below it, under its dequantize transform.
+    let node: THREE.Object3D | null = mesh;
+    while (node && !node.userData.piece) node = node.parent;
+    const { piece, label, mat } = (node?.userData ?? {}) as { piece?: string; label?: string; mat?: string };
+    if (!piece) continue;
+    // The file is quantized (gltfpack): back to plain floats in world units, like the part geometry.
+    const geometry = new THREE.BufferGeometry();
+    for (const [name, attr] of Object.entries(mesh.geometry.attributes)) {
+      const n = attr.itemSize;
+      const out = new Float32Array(attr.count * n);
+      const get = [attr.getX, attr.getY, attr.getZ, attr.getW];
+      for (let i = 0; i < attr.count; i++) for (let k = 0; k < n; k++) out[i * n + k] = get[k].call(attr, i);
+      geometry.setAttribute(name, new THREE.BufferAttribute(out, n));
+    }
+    geometry.setIndex(mesh.geometry.index);
+    geometry.applyMatrix4(mesh.matrixWorld);
+    mesh.geometry = geometry;
+    mesh.position.set(0, 0, 0);
+    mesh.rotation.set(0, 0, 0);
+    mesh.scale.set(1, 1, 1);
+    const material = matFor(piece, mat ?? (mesh.material as THREE.Material).name);
+    // A labelled control gets its own material, so it can light up alone when pointed at.
+    mesh.material = label ? material.clone() : material;
+    mesh.castShadow = mesh.receiveShadow = true;
+    mesh.userData = { piece, ...(label ? { label } : {}) };
+    (pieces[piece] ??= Object.assign(new THREE.Group(), { name: piece })).add(mesh);
+  }
+}
+
 export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: string) {
   const canvasHost = root.querySelector<HTMLElement>("[data-canvas]")!;
   const readout = root.querySelector<HTMLElement>("[data-readout3d]")!;
@@ -754,10 +799,12 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     }
     return cache.get(key)!;
   };
-  for (const part of data.parts) {
-    const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
-    group.add(buildPart(part, matFor));
-  }
+  if (data.gltf) addGltf(data.gltf, pieces, matFor);
+  else
+    for (const part of data.parts) {
+      const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
+      group.add(buildPart(part, matFor));
+    }
   // Controls with a label (steering-wheel switches and the like): light up and explain on hover.
   const labelled = new Map<string, THREE.Mesh[]>();
   for (const group of Object.values(pieces))
