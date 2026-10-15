@@ -36,14 +36,16 @@ const models = readdirSync(join(ROOT, "machines"), { withFileTypes: true })
   .map((entry) => entry.name)
   .filter((slug) => !only || only.includes(slug));
 for (const result of await Promise.all(models.map((slug) => run([join("machines", slug, "model3d.mjs")], `${slug} 3D model`)))) {
-  // A Blender-made GLB of the same model (machines/<slug>/blender), committed, shown on ?gltf=1.
-  const slug = result.label.split(" ")[0];
-  const glb = join(ROOT, "machines", slug, `${slug}.glb`);
-  if (existsSync(glb)) copyFileSync(glb, join(ROOT, "public", "models", `${slug}.glb`));
   console.log(`• ${result.label}: ${result.code === 0 ? "ok" : "FAILED"}\n  ${result.out.trim().split("\n").slice(-1)[0]}`);
   if (result.code !== 0) failures.push(result.label);
 }
 const builds = await Promise.all(slugs.map((slug) => run([join("machines", slug, "build.mjs"), ...(audit ? ["--audit"] : [])], `${slug} build${audit ? " + audit" : ""}`)));
+// Blender-made GLBs (scripts/blender, machines/<slug>/blender), committed next to their machine: served with the
+// part data, and shown in the 3D view by default.
+for (const entry of readdirSync(join(ROOT, "machines"), { withFileTypes: true })) {
+  const glb = join(ROOT, "machines", entry.name, `${entry.name}.glb`);
+  if (entry.isDirectory() && existsSync(glb)) copyFileSync(glb, join(ROOT, "public", "models", `${entry.name}.glb`));
+}
 for (const result of builds) {
   const tail = result.out.trim().split("\n").slice(-3).join("\n  ");
   console.log(`• ${result.label}: ${result.code === 0 ? "ok" : "FAILED"}\n  ${tail}`);

@@ -52,3 +52,13 @@ for parts the parametric tools cannot express.
   `meta.json` in both languages, and the parametric model would then list labels it does not draw.
 - In the Claude app's built-in browser pane the 3D view never starts (the IntersectionObserver does not
   fire), for the parametric page too. Playwright and a normal browser are fine.
+
+## Tried on car bodywork (2026-10-15)
+
+The F2004's five bodywork sweeps (tub and nose, airbox, engine cover, sidepods) were rebuilt in Blender from
+the same sections, united per panel by a voxel remesh (3.2 mm), smoothed and decimated, materials transferred
+from the nearest original face. Side by side with the part data at the same camera: no visible gain, slightly
+faceted reflections, the cockpit's carbon interior partly lost, 679k triangles and 2.6 MB packed. The smooth
+panels were already smooth; what the cars lack against the photographs is shape (nose, sidepods, wings), which
+belongs in the sculpt and aero curves. The script was not kept.
+

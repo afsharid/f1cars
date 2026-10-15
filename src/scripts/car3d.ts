@@ -38,9 +38,6 @@ export interface MeshData {
   stage?: { auto?: boolean; az?: number; el?: number; zoom?: number };
   // Optional: a Blender-made glTF scene of the model. Each mesh carries extras {piece, label?, mat}.
   gltf?: THREE.Object3D;
-  // When the glTF covers only some parts (a car's bodywork), a pattern of the part names it replaces; the rest
-  // are still built from the part data. Without it the glTF is the whole model.
-  gltfReplaces?: string;
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -804,12 +801,11 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     return cache.get(key)!;
   };
   if (data.gltf) addGltf(data.gltf, pieces, matFor);
-  const replaced = data.gltf ? (data.gltfReplaces ? new RegExp(data.gltfReplaces) : /^/) : null;
-  for (const part of data.parts) {
-    if (replaced?.test(part.name)) continue;
-    const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
-    group.add(buildPart(part, matFor));
-  }
+  else
+    for (const part of data.parts) {
+      const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
+      group.add(buildPart(part, matFor));
+    }
   // Controls with a label (steering-wheel switches and the like): light up and explain on hover.
   const labelled = new Map<string, THREE.Mesh[]>();
   for (const group of Object.values(pieces))
