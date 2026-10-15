@@ -1,7 +1,7 @@
 // Ferrari F2004 (2004), whole car on a display plinth, engine cover off.
 // Units: 1 world unit = 10 mm. x runs forward, y to the viewer's side, z up; the plinth top is z = 0.
 // Assemblies come off on click (live.js); every pose they can reach is proved by `--audit`.
-import { readFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import * as k from "../../kit/kit/iso-kit.mjs";
@@ -9,7 +9,7 @@ import * as G from "../../kit/kit/lathe.mjs";
 import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
-import { emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
+import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -78,6 +78,11 @@ function put(piece, ref, svg, { bias = 0, shapes = [], name, route, chunk } = {}
   R.put({ piece, ride: piece, at: ref, bias, svg, move: moveOf(piece), shapes, name: name ?? nameFor(`${piece}.item`), route, chunk });
 }
 const wrap = (mat, inner) => `<g class="m-${mat}">${inner}</g>`;
+// Every part, as plain data for the 3D view (same world units, frames and assembly moves as the drawing).
+const MESH = [];
+const r2 = (v) => (Array.isArray(v) ? v.map(r2) : typeof v === "number" ? Math.round(v * 1000) / 1000 : v);
+const frameData = (F) => r2({ o: F.o, a: F.a, u: F.u, v: F.v });
+const mesh = (part) => MESH.push(r2(part));
 const S = (paths, style = {}) => k.solidSvg(paths, { tone: "hi", ...style });
 
 // A convex body lofted between two convex sections along a frame's axis. Each quad side is shaded by its
@@ -136,6 +141,7 @@ function loftPaths(F, A0, B0, s0, s1) {
 function loft(piece, mat, F, A0, B0, s0, s1, { name, inner = "", extra = "", bias = 0, owner, slice = 4 } = {}) {
   const id = nameFor(name ?? `${piece}.loft`);
   const paths = loftPaths(F, A0, B0, s0, s1);
+  mesh({ kind: "loft", piece, mat, name: name ?? piece, F: frameData(F), A: ccw(A0), B: ccw(B0), s0, s1 });
   const count = A0 === B0 ? 1 : Math.max(1, Math.ceil(Math.abs(s1 - s0) / slice));
   const shapes = [];
   for (let i = 0; i < count; i++) {
@@ -152,12 +158,15 @@ const prism = (piece, mat, F, poly, s0, s1, options) => loft(piece, mat, F, poly
 function boxAt(piece, mat, min, max, { name, extra = "", inner = "", bias = 0, owner, bevel = 0.4, steps = 2, r = 0.6 } = {}) {
   const id = nameFor(name ?? `${piece}.box`);
   const plan = { x: min[0], y: min[1], w: max[0] - min[0], d: max[1] - min[1], r };
+  mesh({ kind: "box", piece, mat, name: name ?? piece, min, max, r });
   put(piece, G.mul3(G.add3(min, max), 0.5), wrap(mat, S(k.slabOf(plan, min[2], max[2] - min[2], P, steps, bevel), { inner }) + extra), { bias, name: id, shapes: [record(A.box(min, max, { name: id, owner }))] });
   return id;
 }
 function turned(piece, mat, F, profile, { name, inner = "", extra = "", bias = 0, owner, smooth, steps } = {}) {
   const id = nameFor(name ?? `${piece}.turned`);
   const paths = G.solidOf(profile, F, P, { ...(smooth !== undefined ? { smooth } : {}), ...(steps ? { steps } : {}) });
+  const traced = smooth?.radius ? Array.from({ length: 41 }, (_, i) => { const t = profile[0][0] + ((profile[profile.length - 1][0] - profile[0][0]) * i) / 40; return [t, smooth.radius(t)]; }) : profile.map(([t, r]) => [t, r]);
+  mesh({ kind: "lathe", piece, mat, name: name ?? piece, F: frameData(F), profile: traced });
   const curved = profile.some((p) => p[2]);
   const shape = record(A.solid(F, profile, { name: id, owner, radius: smooth?.radius ?? null, curve: curved && !smooth?.slope ? profile : undefined }));
   const mid = (profile[0][0] + profile[profile.length - 1][0]) / 2;
@@ -166,11 +175,13 @@ function turned(piece, mat, F, profile, { name, inner = "", extra = "", bias = 0
 }
 function discAt(piece, mat, F, s0, s1, r, { name, extra = "", bias = 0, owner, bevel = 0 } = {}) {
   const id = nameFor(name ?? `${piece}.disc`);
+  mesh({ kind: "lathe", piece, mat, name: name ?? piece, F: frameData(F), profile: [[s0, r], [s1, r]] });
   put(piece, G.add3(F.o, G.mul3(F.a, (s0 + s1) / 2)), wrap(mat, S(G.disc(s0, s1, r, F, P, { bevel })) + extra), { bias, name: id, shapes: [record(A.disc(F, s0, s1, r, { name: id, owner }))] });
   return id;
 }
 function ballAt(piece, mat, centre, r, { name, owner } = {}) {
   const id = nameFor(name ?? `${piece}.ball`);
+  mesh({ kind: "ball", piece, mat, name: name ?? piece, c: centre, r });
   put(piece, centre, wrap(mat, S(G.sphereOf(centre, r, P, { steps: 28 }))), { name: id, shapes: [record(A.ball(centre, r, { name: id, owner }))] });
   return id;
 }
@@ -178,6 +189,7 @@ function tubeItems(piece, route, r, { mat = "steel", mats, name, owner, gaps = [
   const id = nameFor(name ?? `${piece}.tube`);
   R.route(id, route, r, { owner: owner ?? id, gaps, rims, free, ends, bundle, touch, piece, move: moveOf(piece), ride: piece });
   const pieces = tubePieces(route, r, P, { maxLength, spacing: Math.max(0.8, Math.min(2.2, r * 0.3)), gaps, caps });
+  mesh({ kind: "tube", piece, mat: mats ? mats(0.5) : mat, mats: mats ? [0, 0.2, 0.4, 0.6, 0.8, 1].map(mats) : null, name: name ?? piece, points: route, r, gaps });
   const total = G.pathLength(route);
   pieces.forEach((part, index) => {
     const m = mats ? mats((part.from + part.to) / 2 / total) : mat;
@@ -819,6 +831,11 @@ const FIG = META.figure;
 const CSS = readFileSync(join(HERE, "f2004.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
+
+// 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
+mkdirSync(OUT, { recursive: true });
+writeFileSync(join(OUT, `${META.slug}.mesh.json`), JSON.stringify({ unit: "10 mm", parts: MESH, mats: MATS, pieces: PIECES, groups: GROUPS, stagger: STAGGER, spring: SPRING, car: CAR }));
+console.log(`mesh · ${MESH.length} parts`);
 
 emitFigure({
   slug: META.slug,

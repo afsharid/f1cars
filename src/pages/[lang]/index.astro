@@ -1,8 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
+import Display from "../../components/Display.astro";
+import Roll from "../../components/Roll.astro";
 import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
 import { machines } from "../../lib/machines";
-import { site } from "../../../site.config.mjs";
 
 export function getStaticPaths() {
   return LANGS.map((lang) => ({ params: { lang } }));
@@ -10,23 +11,35 @@ export function getStaticPaths() {
 const lang = Astro.params.lang as Lang;
 const t = UI[lang];
 const list = machines();
-const intro = {
-  tr: "Her sayfa tek bir makinedir: bir araç ya da onun bir sistemi. Bir parçaya tıklayın, yerinden ayrılsın; içindeki hareketli parçalar çalışırken görünsün. Her sayı kaynaklıdır.",
-  en: "Each page is one machine: a car, or one of its systems. Click a part and it comes away from the rest, with its moving parts shown working. Every number has a source.",
+const copy = {
+  tr: {
+    head: "Yarış makineleri,",
+    dim: "parça parça.",
+    lede: "Her sayfa tek bir makine: bir araç ya da onun bir sistemi. Modeli fareyle çevirin, bir sisteme tıklayın, yerinden ayrılsın. Her sayı kaynaklıdır.",
+    count: "makine",
+  },
+  en: {
+    head: "Racing machines,",
+    dim: "taken apart.",
+    lede: "Each page is one machine: a car, or one of its systems. Turn the model with your mouse, click a system and it comes away. Every number has a source.",
+    count: "machines",
+  },
 }[lang];
 ---
-<Base lang={lang} title={t.tagline} description={intro} path="">
-  <h1>{t.tagline}</h1>
-  <p class="lede">{intro}</p>
-  <ul class="cards">
-    {list.map((m) => (
-      <li>
-        <a class="card" href={href(lang, m.slug)}>
-          <span class="kind">{m.kind === "car" ? t.car : t.engine} · {m.year}</span>
-          <h2>{pick(m.title, lang)}</h2>
-          <p>{pick(m.summary, lang)}</p>
+<Base lang={lang} title={t.tagline} description={copy.lede} path="">
+  <Display text={copy.head} dim={copy.dim} />
+  <p class="lede">{copy.lede}</p>
+  <div class="count"><span><Roll value={String(list.length).padStart(2, "0")} /> {copy.count}</span><span>2004 —</span></div>
+  <ol class="rows">
+    {list.map((m, i) => (
+      <li class="row">
+        <a href={href(lang, m.slug)}>
+          <span class="idx">{String(i + 1).padStart(2, "0")}</span>
+          <span class="name">{pick(m.title, lang)}</span>
+          <span class="meta"><span>{m.kind === "car" ? t.car : t.engine}</span><Roll value={String(m.year)} /></span>
+          <span class="sum">{pick(m.summary, lang)}</span>
         </a>
       </li>
     ))}
-  </ul>
+  </ol>
 </Base>

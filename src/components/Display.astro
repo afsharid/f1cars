@@ -1,0 +1,11 @@
+---
+// Big headline whose words rise in one after another. `dim` words are drawn in the soft tone.
+interface Props { text: string; dim?: string; tag?: "h1" | "h2"; class?: string }
+const { text, dim = "", tag: Tag = "h1", class: cls = "display" } = Astro.props;
+const words = [...text.split(" ").map((w) => ({ w, dim: false })), ...(dim ? dim.split(" ").map((w) => ({ w, dim: true })) : [])];
+---
+<Tag class={cls} aria-label={dim ? `${text} ${dim}` : text}>
+  {words.map(({ w, dim: soft }, i) => (
+    <><span class={soft ? "w dim" : "w"} aria-hidden="true"><span style={`--i:${i}`}>{w}</span></span>{" "}</>
+  ))}
+</Tag>

@@ -1,0 +1,92 @@
+---
+// The 3D orbit view of a machine. three.js loads only when the view comes near the screen.
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import type { Lang } from "../lib/i18n";
+
+interface Props {
+  slug: string;
+  lang: Lang;
+  groups: Record<string, { name: string; say: string }>;
+  order: string[];
+  rest: string;
+  openEngine: string;
+}
+const { slug, lang, groups, order, rest, openEngine } = Astro.props;
+const file = join(process.cwd(), "dist-figures", `${slug}.mesh.json`);
+const mesh = existsSync(file) ? readFileSync(file, "utf8") : null;
+const T = {
+  tr: { drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
+  en: { drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
+}[lang];
+const text = { rest, openEngine, drag: T.drag, groups };
+---
+{mesh && (
+  <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={`/${lang}/ferrari-tipo-053/`}>
+    <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span></div>
+    <div class="car3d-hud">
+      <span class="car3d-hint">{T.drag}</span>
+      <span class="car3d-readout" data-readout3d aria-live="polite">{rest}</span>
+    </div>
+    <div class="car3d-parts">
+      {order.map((id, i) => (
+        <button type="button" data-group3d={id}><span>{String(i + 1).padStart(2, "0")}</span>{groups[id].name}</button>
+      ))}
+    </div>
+    <p class="car3d-fallback" hidden>{T.fallback}</p>
+    <script type="application/json" data-mesh set:html={mesh}></script>
+    <script type="application/json" data-text set:html={JSON.stringify(text)}></script>
+  </section>
+)}
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-car3d]");
+  if (root) {
+    const canWebGL = (() => {
+      try {
+        const c = document.createElement("canvas");
+        return Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+      } catch {
+        return false;
+      }
+    })();
+    if (!canWebGL) {
+      root.querySelector<HTMLElement>(".car3d-fallback")!.hidden = false;
+      root.dataset.fallback = "1";
+    } else {
+      const start = async () => {
+        const { mount } = await import("../scripts/car3d");
+        const data = JSON.parse(root.querySelector("[data-mesh]")!.textContent!);
+        const text = JSON.parse(root.querySelector("[data-text]")!.textContent!);
+        root.querySelector(".car3d-loading")?.remove();
+        mount(root, data, text, root.dataset.cutaway!);
+      };
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          io.disconnect();
+          start();
+        }
+      }, { rootMargin: "300px 0px" });
+      io.observe(root);
+    }
+  }
+</script>
+
+<style>
+  .car3d{position:relative;margin:8px 0 28px;outline:none}
+  .car3d-canvas{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,var(--stage-hi),var(--stage-lo) 70%)}
+  .car3d-canvas :global(canvas){display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
+  .car3d-canvas :global(canvas:active){cursor:grabbing}
+  .car3d-loading{position:absolute;inset:auto 0 50%;text-align:center;font:12px/1 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+  .car3d-hud{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;gap:16px;pointer-events:none;font:11px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted)}
+  .car3d-readout{color:var(--fg);text-align:right}
+  .car3d-parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .car3d-parts button{display:inline-flex;gap:8px;align-items:baseline;font:13px/1 var(--sans);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s}
+  .car3d-parts button span{font:10px/1 var(--mono);color:var(--muted)}
+  .car3d-parts button:hover,.car3d-parts button:focus-visible{border-color:var(--fg)}
+  .car3d-parts button[data-on]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+  .car3d-parts button[data-on] span{color:var(--bg)}
+  .car3d:focus-visible .car3d-canvas{outline:1px solid var(--muted);outline-offset:4px}
+  .car3d-fallback{margin:8px 0 0;color:var(--muted)}
+  @media (max-width:640px){.car3d-hud{flex-direction:column;top:10px;left:12px;right:12px}.car3d-readout{text-align:left}.car3d-canvas{aspect-ratio:4/5}}
+</style>
