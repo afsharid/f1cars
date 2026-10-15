@@ -12,14 +12,14 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
 type V3 = [number, number, number];
 type Frame = { o: V3; a: V3; u: V3; v: V3 };
-type Part =
+export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
   | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][] }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; stations: { s: number; poly: [number, number][] }[] };
-interface MeshData {
+export interface MeshData {
   parts: Part[];
   mats: Record<string, string>;
   pieces: Record<string, { move: V3 }>;
@@ -38,7 +38,7 @@ interface Text {
 const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 
 // ---------- materials ----------
-function makeMaterials(colors: Record<string, string>) {
+export function makeMaterials(colors: Record<string, string>) {
   const out: Record<string, THREE.MeshPhysicalMaterial> = {};
   const physical = (name: string, options: THREE.MeshPhysicalMaterialParameters) => {
     out[name] = new THREE.MeshPhysicalMaterial({ side: THREE.DoubleSide, ...options });
@@ -250,6 +250,36 @@ function tubeGeometry(part: Extract<Part, { kind: "tube" }>) {
   return new THREE.TubeGeometry(curve, Math.max(8, part.points.length * 3), part.r, 14, false);
 }
 
+// One part as a mesh, in world units (z up). `matFor(piece, name)` supplies its material.
+export function buildPart(part: Part, matFor: (piece: string, name: string) => THREE.Material) {
+  let mesh: THREE.Mesh;
+  if (part.kind === "sweep") {
+    const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
+    mesh = new THREE.Mesh(sweepGeometry(part), [matFor(part.piece, part.mat), caps[0], caps[1]]);
+  } else {
+    let geometry: THREE.BufferGeometry;
+    let position: THREE.Vector3 | null = null;
+    if (part.kind === "loft") geometry = loftGeometry(part);
+    else if (part.kind === "lathe") geometry = latheGeometry(part);
+    else if (part.kind === "tube") geometry = tubeGeometry(part);
+    else if (part.kind === "ball") {
+      geometry = new THREE.SphereGeometry(part.r, 20, 14);
+      position = v3(part.c);
+    } else {
+      const size = [0, 1, 2].map((i) => part.max[i] - part.min[i]);
+      const r = Math.max(0.05, Math.min(part.r || 0.4, ...size.map((d) => d / 2 - 0.01)));
+      geometry = new RoundedBoxGeometry(size[0], size[1], size[2], 2, r);
+      position = new THREE.Vector3((part.min[0] + part.max[0]) / 2, (part.min[1] + part.max[1]) / 2, (part.min[2] + part.max[2]) / 2);
+    }
+    mesh = new THREE.Mesh(geometry, matFor(part.piece, part.kind === "tube" && part.mats ? part.mats[3] : part.mat));
+    if (position) mesh.position.copy(position);
+  }
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  mesh.userData.piece = part.piece;
+  return mesh;
+}
+
 // ---------- the view ----------
 export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: string) {
   const canvasHost = root.querySelector<HTMLElement>("[data-canvas]")!;
@@ -335,35 +365,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   };
   for (const part of data.parts) {
     const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
-    let geometry: THREE.BufferGeometry;
-    let position: THREE.Vector3 | null = null;
-    if (part.kind === "sweep") {
-      const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
-      const mesh = new THREE.Mesh(sweepGeometry(part), [matFor(part.piece, part.mat), caps[0], caps[1]]);
-      mesh.castShadow = true;
-      mesh.receiveShadow = true;
-      mesh.userData.piece = part.piece;
-      group.add(mesh);
-      continue;
-    }
-    if (part.kind === "loft") geometry = loftGeometry(part);
-    else if (part.kind === "lathe") geometry = latheGeometry(part);
-    else if (part.kind === "tube") geometry = tubeGeometry(part);
-    else if (part.kind === "ball") {
-      geometry = new THREE.SphereGeometry(part.r, 20, 14);
-      position = v3(part.c);
-    } else {
-      const size = [0, 1, 2].map((i) => part.max[i] - part.min[i]);
-      const r = Math.max(0.05, Math.min(part.r || 0.4, ...size.map((d) => d / 2 - 0.01)));
-      geometry = new RoundedBoxGeometry(size[0], size[1], size[2], 2, r);
-      position = new THREE.Vector3((part.min[0] + part.max[0]) / 2, (part.min[1] + part.max[1]) / 2, (part.min[2] + part.max[2]) / 2);
-    }
-    const mesh = new THREE.Mesh(geometry, matFor(part.piece, part.kind === "tube" && part.mats ? part.mats[3] : part.mat));
-    if (position) mesh.position.copy(position);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData.piece = part.piece;
-    group.add(mesh);
+    group.add(buildPart(part, matFor));
   }
   for (const group of Object.values(pieces)) root3.add(group);
 
@@ -564,5 +566,11 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   root.dataset.ready = "1";
   root.dataset.open = "0";
   root.dataset.selected = "";
+  // A link like ?part=gearbox (from the home showcase) opens with that system already off.
+  const asked = new URLSearchParams(window.location.search).get("part");
+  if (asked && data.groups[asked]) {
+    root.scrollIntoView({ block: "center" });
+    window.setTimeout(() => select(asked), 350);
+  }
   (window as any).__car3d = { camera, controls, select, state: () => ({ selected, open: root.dataset.open }) };
 }

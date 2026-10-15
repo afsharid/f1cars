@@ -1,6 +1,6 @@
 ---
 // The 3D orbit view of a machine. three.js loads only when the view comes near the screen.
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync } from "node:fs";
 import { join } from "node:path";
 import type { Lang } from "../lib/i18n";
 
@@ -13,8 +13,7 @@ interface Props {
   openEngine: string;
 }
 const { slug, lang, groups, order, rest, openEngine } = Astro.props;
-const file = join(process.cwd(), "dist-figures", `${slug}.mesh.json`);
-const mesh = existsSync(file) ? readFileSync(file, "utf8") : null;
+const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
 const T = {
   tr: { drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
   en: { drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
@@ -34,7 +33,6 @@ const text = { rest, openEngine, drag: T.drag, groups };
       ))}
     </div>
     <p class="car3d-fallback" hidden>{T.fallback}</p>
-    <script type="application/json" data-mesh set:html={mesh}></script>
     <script type="application/json" data-text set:html={JSON.stringify(text)}></script>
   </section>
 )}
@@ -55,8 +53,7 @@ const text = { rest, openEngine, drag: T.drag, groups };
       root.dataset.fallback = "1";
     } else {
       const start = async () => {
-        const { mount } = await import("../scripts/car3d");
-        const data = JSON.parse(root.querySelector("[data-mesh]")!.textContent!);
+        const [{ mount }, data] = await Promise.all([import("../scripts/car3d"), fetch(`/models/${root.dataset.slug}.mesh.json`).then((r) => r.json())]);
         const text = JSON.parse(root.querySelector("[data-text]")!.textContent!);
         root.querySelector(".car3d-loading")?.remove();
         mount(root, data, text, root.dataset.cutaway!);

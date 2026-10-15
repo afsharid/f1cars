@@ -1,0 +1,99 @@
+---
+// Home-page coverflow of live scale models in display cases (after the CD carousel on serhatdurmus.com).
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { UI, href, pick, type Lang } from "../lib/i18n";
+import { machines } from "../lib/machines";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = UI[lang];
+const all = machines();
+const has = (slug: string) => existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
+const sub = (car: string) => (lang === "tr" ? `${car} sistemi` : `${car} system`);
+// Cars first (by year), then their engines, then the systems of each car. More cars of the era slot in at
+// the front of the row as soon as their models exist.
+const cars = all.filter((m) => m.kind === "car" && has(m.slug)).sort((a, b) => a.year - b.year || a.order - b.order);
+const items = [
+  ...cars.map((m) => ({ id: m.slug, model: m.slug, pieces: null, title: pick(m.title, lang), kicker: `${t.car} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+  ...all
+    .filter((m) => m.kind === "engine" && m.parent && has(m.parent))
+    .map((m) => ({ id: m.slug, model: m.parent!, pieces: ["engine"], title: pick(m.title, lang), kicker: `${t.engine} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+  ...cars.flatMap((m: any) => {
+    const groups = m.figure?.live?.[lang]?.groups ?? {};
+    const name = pick(m.title, lang).replace(/^Ferrari /, "");
+    return [
+      ["frontWing", ["frontWing"]],
+      ["front", ["frontN"]],
+      ["gearbox", ["gearbox"]],
+      ["rearWing", ["rearWing"]],
+    ]
+      .filter(([id]) => groups[id as string])
+      .map(([id, pieces]) => ({ id: `${m.slug}:${id}`, model: m.slug, pieces, title: groups[id as string].name, kicker: sub(name), href: `${href(lang, m.slug)}?part=${id}`, lang }));
+  }),
+];
+const start = 0;
+const models = [...new Set(items.map((i) => i.model))];
+const available = items.length > 0;
+const words = {
+  tr: { prev: "Önceki", next: "Sonraki", open: "Aç", label: "Makine vitrini: modeli seçmek için kaydırın ya da ok tuşlarını kullanın, açmak için ortadakine tıklayın" },
+  en: { prev: "Previous", next: "Next", open: "Open", label: "Machine showcase: swipe or use the arrow keys to choose, click the centre model to open it" },
+}[lang];
+---
+{available && (
+  <section class="showcase" data-showcase tabindex="0" aria-label={words.label} data-start={start} data-models={models.join(",")}>
+    <div class="showcase-stage" data-stage></div>
+    <div class="showcase-caption">
+      <button type="button" class="nav" data-prev aria-label={words.prev}>←</button>
+      <div class="showcase-text">
+        <span class="mono" data-kicker>{items[start].kicker}</span>
+        <a class="showcase-title" data-title href={items[start].href} lang={items[start].lang}>{items[start].title}</a>
+      </div>
+      <button type="button" class="nav" data-next aria-label={words.next}>→</button>
+    </div>
+    <script type="application/json" data-items set:html={JSON.stringify(items)}></script>
+  </section>
+)}
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-showcase]");
+  if (root) {
+    const items = JSON.parse(root.querySelector("[data-items]")!.textContent!);
+    // Keep the title link in step with the centre model.
+    const link = root.querySelector<HTMLAnchorElement>("[data-title]")!;
+    new MutationObserver(() => {
+      const item = items.find((i: { id: string }) => i.id === root.dataset.current);
+      if (item) link.href = item.href;
+    }).observe(root, { attributes: true, attributeFilter: ["data-current"] });
+    let ok = false;
+    try {
+      const c = document.createElement("canvas");
+      ok = Boolean(c.getContext("webgl2") || c.getContext("webgl"));
+    } catch {}
+    if (!ok) root.dataset.fallback = "1";
+    else {
+      const io = new IntersectionObserver(async (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        const slugs = root.dataset.models!.split(",");
+        const [{ mountShowcase }, ...datas] = await Promise.all([import("../scripts/showcase"), ...slugs.map((slug) => fetch(`/models/${slug}.mesh.json`).then((r) => r.json()))]);
+        mountShowcase(root, Object.fromEntries(slugs.map((slug, i) => [slug, datas[i]])), items, Number(root.dataset.start));
+      }, { rootMargin: "200px 0px" });
+      io.observe(root);
+    }
+  }
+</script>
+
+<style>
+  .showcase{position:relative;margin:48px 0 8px;outline:none}
+  .showcase-stage{position:relative;width:100%;height:clamp(300px,42vw,520px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16%,#000 84%,transparent 100%)}
+  .showcase-stage :global(canvas){display:block;width:100%!important;height:100%!important;touch-action:pan-y}
+  .showcase[data-fallback] .showcase-stage{display:none}
+  .showcase-caption{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:4px}
+  .showcase-text{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:min(420px,60vw);text-align:center}
+  .showcase-text .mono{color:var(--muted);text-transform:uppercase}
+  .showcase-title{font:600 clamp(26px,3.4vw,40px)/1 var(--sans);letter-spacing:-.02em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+  .nav{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--fg);font:16px/1 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+  .nav:hover,.nav:focus-visible{border-color:var(--fg)}
+  .showcase:focus-visible .showcase-stage{outline:1px solid var(--muted);outline-offset:4px}
+</style>

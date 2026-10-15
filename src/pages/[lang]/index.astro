@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Display from "../../components/Display.astro";
 import Roll from "../../components/Roll.astro";
+import Showcase from "../../components/Showcase.astro";
 import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
 import { machines } from "../../lib/machines";
 
@@ -29,6 +30,7 @@ const copy = {
 <Base lang={lang} title={t.tagline} description={copy.lede} path="">
   <Display text={copy.head} dim={copy.dim} />
   <p class="lede">{copy.lede}</p>
+  <Showcase lang={lang} />
   <div class="count"><span><Roll value={String(list.length).padStart(2, "0")} /> {copy.count}</span><span>2004 —</span></div>
   <ol class="rows">
     {list.map((m, i) => (

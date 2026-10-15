@@ -133,3 +133,23 @@ test("F2004 3D: renders, a drag turns it, a part comes off and Esc puts it back"
   await page.keyboard.press("Escape");
   await expect(view).toHaveAttribute("data-open", "0", { timeout: 5000 });
 });
+
+test("home showcase: models render, arrows move, the centre opens its page", async ({ page }) => {
+  await page.goto("/en/");
+  const show = page.locator("[data-showcase]");
+  await show.scrollIntoViewIfNeeded();
+  await expect(show).toHaveAttribute("data-ready", "1", { timeout: 20000 });
+  await expect(show).toHaveAttribute("data-current", "ferrari-f2004");
+  await show.locator("[data-next]").click();
+  await expect(show).toHaveAttribute("data-current", "ferrari-tipo-053");
+  await expect(show.locator("[data-title]")).toHaveText("Ferrari Tipo 053 V10");
+  await show.locator("[data-title]").click();
+  await expect(page).toHaveURL(/\/en\/ferrari-tipo-053\/$/);
+});
+
+test("a ?part= link opens the 3D car with that system off", async ({ page }) => {
+  await page.goto("/tr/ferrari-f2004/?part=gearbox");
+  const view = page.locator("[data-car3d]");
+  await expect(view).toHaveAttribute("data-selected", "gearbox", { timeout: 20000 });
+  await expect(view).toHaveAttribute("data-open", "2", { timeout: 6000 });
+});
