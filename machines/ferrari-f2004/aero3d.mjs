@@ -39,11 +39,11 @@ export function frontWing(CAR, M = model()) {
   // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
   // a small turning vane inside, and the flap adjuster brackets with their bolts.
   const top = curve([[T - 51, 24], [T - 40, 27.5], [T - 24, 26], [T - 10, 21], [T - 1, 15]]);
-  const outline = plate({ front: T + 1, rear: T - 52, zb: 4.5, top, rearTop: 22, frontTop: 12 });
+  const outline = plate({ front: T - 0.5, rear: T - 52, zb: 4.5, top, rearTop: 22, frontTop: 12 });
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span : -span - 1.2;
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "red", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
-    M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 1 : -span - 5.5, 4.5], [T + 1, side > 0 ? span + 5.5 : -span + 1, 5.3], { r: 0.5, name: "frontWing.footplate", label: "footplate" });
+    M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 1 : -span - 5.5, 4.5], [T - 0.5, side > 0 ? span + 5.5 : -span + 1, 5.3], { r: 0.5, name: "frontWing.footplate", label: "footplate" });
     const vane = plate({ front: T - 6, rear: T - 30, zb: 5, top: curve([[T - 30, 15], [T - 18, 17], [T - 6, 13]]), rearTop: 14, frontTop: 11 });
     const vy = side > 0 ? span - 9 : -span + 9 - 0.8;
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.vane", F: YF, A: vane, B: vane, s0: vy, s1: vy + 0.8, label: "vane" });

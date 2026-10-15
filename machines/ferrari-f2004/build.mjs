@@ -605,8 +605,9 @@ function corner(piece, { x, yc, width, side, host, wishbones, pushTop, rocker, t
   const top = [pushTop[0], side * pushTop[1], pushTop[2]];
   ballAt(piece, "steel", top, 1.4, { name: `${piece}.rockerball` });
   link(piece, "polish", pushLow, BR, top, 1.4, 0.8, { name: `${piece}.pushrod` });
-  // Rocker: a bell crank on the host, under the pushrod's top ball.
-  boxAt(host.piece, "ti", [rocker[0] - 3, side > 0 ? rocker[1] : -rocker[1] - 4, host.topAt ? host.topAt(rocker[0] + 3) - 0.1 : rocker[2]], [rocker[0] + 3, side > 0 ? rocker[1] + 4 : -rocker[1], top[2] - 1.4], { name: `${host.piece}.rocker`, r: 0.8, bevel: 0.2 });
+  // Rocker: a bell crank on the host, under the pushrod's top ball. At the front the rockers sit inside the nose,
+  // under their hatches, and the pushrod's top ball is the fitting where it enters the nose's upper flank.
+  if (rocker) boxAt(host.piece, "ti", [rocker[0] - 3, side > 0 ? rocker[1] : -rocker[1] - 4, host.topAt ? host.topAt(rocker[0] + 3) - 0.1 : rocker[2]], [rocker[0] + 3, side > 0 ? rocker[1] + 4 : -rocker[1], top[2] - 1.4], { name: `${host.piece}.rocker`, r: 0.8, bevel: 0.2 });
   if (trackRod) {
     const outer = [x + trackRod.dx, faceY - side * 1.3, trackRod.z];
     ballAt(piece, "steel", outer, 1.3, { name: `${piece}.trackball` });
@@ -630,8 +631,8 @@ for (const side of [1, -1]) {
       { dx: -1, z: CAR.tyreR - 10, inner: [[CAR.frontAxle - 18, 24], [CAR.frontAxle + 12, 24]] },
       { dx: 1, z: CAR.tyreR + 10, inner: [[CAR.frontAxle - 16, 46], [CAR.frontAxle + 10, 46]] },
     ],
-    pushTop: [CAR.frontAxle + 1.5, 13, 66],
-    rocker: [CAR.frontAxle + 1.5, 9, 58],
+    pushTop: [CAR.frontAxle + 1.5, 19.7, 54.7],
+    rocker: null,
     trackRod: { dx: 4, z: CAR.tyreR + 2, x: CAR.frontAxle + 8 },
   });
   corner(side > 0 ? "rearN" : "rearF", {
@@ -769,11 +770,11 @@ const fwPlate = (x, z) => [x, SPAN_F + 1.25, z];
 const fwSlot = panelOn(fwPlate, CAR.noseTip - 31.2, 11.5, 2.4, 11, 1.1, 3);
 const fwPins = Dots([[CAR.noseTip - 4, 10], [CAR.noseTip - 16, 10], [CAR.noseTip - 40, 21], [CAR.noseTip - 46, 21]].map(([x, z]) => at(fwPlate(x, z))), { size: 0.45, tone: "hi" });
 for (const side of [1, -1]) {
-  prism("frontWing", "carbon", YF, [[CAR.noseTip + 1, 7], [CAR.noseTip - 50, 7], [CAR.noseTip - 50, 24], [CAR.noseTip - 12, 24]], side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([200, 207, 214, 221, 228].map((x) => at([x, -SPAN_F + 0.05, 22.4])), { size: 0.45, tone: "hi" }) });
+  prism("frontWing", "carbon", YF, [[CAR.noseTip - 0.5, 7], [CAR.noseTip - 50, 7], [CAR.noseTip - 50, 24], [CAR.noseTip - 12, 24]], side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([200, 207, 214, 221, 228].map((x) => at([x, -SPAN_F + 0.05, 22.4])), { size: 0.45, tone: "hi" }) });
   prism("frontWing", "carbon", YF, [[CAR.noseTip - 11, 12 + 0.58], [CAR.noseTip - 23, 11 + 0.58], [CAR.noseTip - 23, 20], [CAR.noseTip - 11, 20]], side * 7 - 0.6, side * 7 + 0.6, { name: "frontWing.pylon" });
   // Footplate: a flat plate along the endplate's foot, turned outboard.
   const outer = side > 0 ? SPAN_F + 1.2 : -SPAN_F - 1.2;
-  boxAt("frontWing", "carbon2", [CAR.noseTip - 50, side > 0 ? outer : outer - 4, 7], [CAR.noseTip + 1, side > 0 ? outer + 4 : outer, 8], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
+  boxAt("frontWing", "carbon2", [CAR.noseTip - 50, side > 0 ? outer : outer - 4, 7], [CAR.noseTip - 0.5, side > 0 ? outer + 4 : outer, 8], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
   // Flap adjuster: a thumbwheel on the endplate's outer face at the flap's pivot, and the slot it rides in.
   const AF = G.frameOf([CAR.noseTip - 30, outer, 17], [0, side, 0], [1, 0, 0], [0, 0, 1]);
   discAt("frontWing", "polish", AF, 0, 1.4, 2.2, { name: "frontWing.adjuster", extra: side > 0 ? Dots(G.dotsOf(AF, 1.4, 1.2, 6, P, { all: true }), { size: 0.35, tone: "hi" }) : "" });
@@ -876,7 +877,7 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

@@ -173,6 +173,14 @@ for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-
     const first = view.locator("[data-group3d]").first();
     await first.click();
     await expect(view).not.toHaveAttribute("data-open", "0", { timeout: 6000 });
+    // Pointing at and clicking every part, the base included, and pressing Space must not throw.
+    const box = await view.locator("canvas").first().boundingBox();
+    for (let i = 1; i < 8; i++) {
+      for (let j = 1; j < 5; j++) {
+        await page.mouse.click(box.x + (box.width * i) / 8, box.y + (box.height * j) / 5);
+      }
+    }
+    await page.keyboard.press("Space");
   });
 }
 

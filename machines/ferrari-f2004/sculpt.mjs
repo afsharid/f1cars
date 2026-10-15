@@ -178,7 +178,7 @@ export function sculpt(CAR) {
   const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 5], [CAR.noseRoot, 5], [230, 3], [CAR.noseTip, 2.4]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [235, 4], [CAR.noseTip, 2.4]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
-  // to 28 at the front; its floor (the seat) 26 below the rim, so the helmet sits down between high sides.
+  // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
   const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
   const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 230, 2.5).slice(1), ...range(231, CAR.noseTip, 1)];
@@ -263,7 +263,7 @@ export function sculpt(CAR) {
   });
   // Front wing endplates, after photographs: thin, tall at the back, a curved top falling to the nose.
   const fwTop = curve([[CAR.noseTip - 51, 24], [CAR.noseTip - 40, 27.5], [CAR.noseTip - 24, 26], [CAR.noseTip - 10, 21], [CAR.noseTip - 1, 15]]);
-  const fwPlate = plate({ front: CAR.noseTip + 1, rear: CAR.noseTip - 52, zb: 4.5, top: fwTop, rearTop: 22, frontTop: 12 });
+  const fwPlate = plate({ front: CAR.noseTip - 0.5, rear: CAR.noseTip - 52, zb: 4.5, top: fwTop, rearTop: 22, frontTop: 12 });
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span : -span - 1.2;
     parts.push({ kind: "loft", piece: "frontWing", mat: "red", name: "sculpt.fwendplate", F: YF, A: fwPlate, B: fwPlate, s0, s1: s0 + 1.2 });
@@ -305,8 +305,11 @@ export function sculpt(CAR) {
     for (let i = 0; i < bbX.length - 1; i++) parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(bbX[i]), B: section(bbX[i + 1]), s0: r3(bbX[i]), s1: r3(bbX[i + 1]) });
   }
 
-  // A generic helmet in the cockpit (no driver, no design): white shell, a red band, a dark visor.
-  parts.push({ kind: "helmet", piece: "chassis", mat: "helmet", name: "sculpt.helmet", c: [-4, 0, 66.5], r: 12.5 });
+  // The driver's seat in the cockpit well (floor at z 38), no driver: a moulded shell with a cushion, a back
+  // leaning towards the headrest and a bolster along each side.
+  parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
+  parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
+  for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
   return parts;
 }
 

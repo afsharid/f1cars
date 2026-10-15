@@ -877,11 +877,13 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   const groupOf: Record<string, string> = {};
   for (const id of ids) {
     const owners = Object.entries(data.groups).filter(([, list]) => list.includes(id)).sort((a, b) => a[1].length - b[1].length);
-    groupOf[id] = owners.length ? owners[0][0] : "chassis";
+    // A part in no group belongs to the chassis; a single-system model has no chassis group, so its base is not pickable.
+    const own = owners.length ? owners[0][0] : text.groups.chassis ? "chassis" : null;
+    if (own) groupOf[id] = own;
   }
-  groupOf.chassis = "chassis";
+  if (text.groups.chassis) groupOf.chassis = "chassis";
   // Clicking the engine cover takes the bodywork off; the engine group lifts it too.
-  if (ids.includes("cover")) groupOf.cover = "bodywork";
+  if (ids.includes("cover") && data.groups.bodywork) groupOf.cover = "bodywork";
   let clock = 0;
   let selected: string | null = null;
   let hovered: string | null = null;
@@ -967,7 +969,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   renderer.domElement.addEventListener("pointerleave", () => labelled.size && light(null));
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape") select(null);
-    else if (e.key === " ") select(selected === "chassis" ? null : "chassis");
+    else if (e.key === " " && text.groups.chassis) select(selected === "chassis" ? null : "chassis");
     else return;
     e.preventDefault();
   });
