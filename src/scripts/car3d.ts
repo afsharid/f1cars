@@ -17,7 +17,8 @@ type Part =
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
   | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][] }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
-  | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number };
+  | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
+  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; stations: { s: number; poly: [number, number][] }[] };
 interface MeshData {
   parts: Part[];
   mats: Record<string, string>;
@@ -154,6 +155,79 @@ function loftGeometry(part: Extract<Part, { kind: "loft" }>) {
   return toCreasedNormals(geometry, THREE.MathUtils.degToRad(body ? 62 : 38));
 }
 
+// A smooth swept surface through closed sections (all with the same point count), capped at both ends.
+// Groups: 0 the sides (smooth normals), 1 the first cap, 2 the last cap (flat).
+function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
+  const { F, stations } = part;
+  const n = stations[0].poly.length;
+  const at = (s: number, [x, y]: [number, number]) => v3(F.o).addScaledVector(v3(F.a), s).addScaledVector(v3(F.u), x).addScaledVector(v3(F.v), y);
+  const positions: number[] = [];
+  const uvs: number[] = [];
+  const index: number[] = [];
+  stations.forEach((st, k) => {
+    let along = 0;
+    st.poly.forEach((p, i) => {
+      const q = at(st.s, p);
+      positions.push(q.x, q.y, q.z);
+      if (i) along += Math.hypot(p[0] - st.poly[i - 1][0], p[1] - st.poly[i - 1][1]);
+      uvs.push(st.s / 12, along / 12);
+    });
+    void k;
+  });
+  // Wind outward: compare the first section's orientation with the sweep direction.
+  let area = 0;
+  const p0 = stations[0].poly;
+  for (let i = 0; i < n; i++) area += p0[i][0] * p0[(i + 1) % n][1] - p0[(i + 1) % n][0] * p0[i][1];
+  const handed = v3(F.u).cross(v3(F.v)).dot(v3(F.a));
+  const flip = area * handed * (stations[stations.length - 1].s - stations[0].s) < 0;
+  for (let k = 0; k < stations.length - 1; k++)
+    for (let i = 0; i < n; i++) {
+      const a = k * n + i;
+      const b = k * n + ((i + 1) % n);
+      const c = (k + 1) * n + ((i + 1) % n);
+      const d = (k + 1) * n + i;
+      if (!flip) index.push(a, b, c, a, c, d);
+      else index.push(a, c, b, a, d, c);
+    }
+  const sideCount = index.length;
+  // Caps: their own vertices so they stay flat-shaded.
+  const capStart = positions.length / 3;
+  const cap = (k: number, reverse: boolean) => {
+    const base = positions.length / 3;
+    const st = stations[k];
+    let cx = 0;
+    let cy = 0;
+    st.poly.forEach(([x, y]) => ((cx += x / n), (cy += y / n)));
+    const c = at(st.s, [cx, cy]);
+    positions.push(c.x, c.y, c.z);
+    uvs.push(0, 0);
+    st.poly.forEach((p) => {
+      const q = at(st.s, p);
+      positions.push(q.x, q.y, q.z);
+      uvs.push(p[0] / 12, p[1] / 12);
+    });
+    for (let i = 0; i < n; i++) {
+      const a = base + 1 + i;
+      const b = base + 1 + ((i + 1) % n);
+      if (reverse) index.push(base, a, b);
+      else index.push(base, b, a);
+    }
+  };
+  void capStart;
+  cap(0, flip);
+  const firstCap = index.length - sideCount;
+  cap(stations.length - 1, !flip);
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+  geometry.setIndex(index);
+  geometry.addGroup(0, sideCount, 0);
+  geometry.addGroup(sideCount, firstCap, 1);
+  geometry.addGroup(sideCount + firstCap, index.length - sideCount - firstCap, 2);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 function frameMatrix(F: Frame) {
   const u = v3(F.u).normalize();
   const a = v3(F.a).normalize();
@@ -263,6 +337,15 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
     let geometry: THREE.BufferGeometry;
     let position: THREE.Vector3 | null = null;
+    if (part.kind === "sweep") {
+      const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
+      const mesh = new THREE.Mesh(sweepGeometry(part), [matFor(part.piece, part.mat), caps[0], caps[1]]);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      mesh.userData.piece = part.piece;
+      group.add(mesh);
+      continue;
+    }
     if (part.kind === "loft") geometry = loftGeometry(part);
     else if (part.kind === "lathe") geometry = latheGeometry(part);
     else if (part.kind === "tube") geometry = tubeGeometry(part);

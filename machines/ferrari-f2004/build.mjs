@@ -11,6 +11,7 @@ import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SCULPTED, sculpt } from "./sculpt.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const META = readMeta(HERE);
@@ -850,7 +851,7 @@ const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: [
 
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
-writeFileSync(join(OUT, `${META.slug}.mesh.json`), JSON.stringify({ unit: "10 mm", parts: MESH, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR }));
+writeFileSync(join(OUT, `${META.slug}.mesh.json`), JSON.stringify({ unit: "10 mm", parts: [...MESH.filter((part) => !SCULPTED.test(part.name)), ...sculpt(CAR)], mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR }));
 console.log(`mesh · ${MESH.length} parts`);
 
 emitFigure({
