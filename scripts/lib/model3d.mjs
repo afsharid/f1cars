@@ -65,6 +65,7 @@ export function model() {
     // Open or ring lathe through [r, s] points as given.
     ring: (piece, mat, F, points, { name = `${piece}.ring`, segments } = {}) => parts.push({ kind: "ring", piece, mat, name, F, points, segments }),
     torus: (piece, mat, F, s, R, r, { name = `${piece}.torus` } = {}) => parts.push({ kind: "torus", piece, mat, name, F, s, R, r }),
+    gear: (piece, mat, F, s0, s1, r, teeth, { name = `${piece}.gear`, label, depth, bore } = {}) => parts.push(tag({ kind: "gear", piece, mat, name, F, s0, s1, r, teeth, depth, bore }, { label })),
     box: (piece, mat, min, max, { r = 0.3, name = `${piece}.box`, label } = {}) => parts.push(tag({ kind: "box", piece, mat, name, min, max, r }, { label })),
     ball: (piece, mat, c, r, { name = `${piece}.ball` } = {}) => parts.push({ kind: "ball", piece, mat, name, c, r }),
     tube: (piece, mat, points, r, { name = `${piece}.tube`, mats = null } = {}) => parts.push({ kind: "tube", piece, mat, name, points, r, mats }),

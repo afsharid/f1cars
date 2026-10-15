@@ -19,6 +19,7 @@ export type Part =
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
   | { kind: "ring"; piece: string; mat: string; name: string; F: Frame; points: [number, number][]; segments?: number }
+  | { kind: "gear"; piece: string; mat: string; name: string; F: Frame; s0: number; s1: number; r: number; teeth: number; depth?: number; bore?: number }
   | { kind: "torus"; piece: string; mat: string; name: string; F: Frame; s: number; R: number; r: number }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; stations: { s: number; poly: [number, number][]; shade?: number[] }[] };
@@ -88,8 +89,8 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("rubber", { color: new THREE.Color("#151515"), roughness: 0.92, metalness: 0, sheen: 0.3, sheenRoughness: 0.8 });
   physical("rim", { color: new THREE.Color("#a7adb4"), roughness: 0.22, metalness: 0.85, clearcoat: 0.5, clearcoatRoughness: 0.1 });
   // Cast aluminium and magnesium: a fine sand-cast grain in the bump and roughness.
-  physical("alu", { color: new THREE.Color("#c3c7cc"), roughness: 0.42, roughnessMap: grain, bumpMap: grain, bumpScale: 0.35, metalness: 1 });
-  physical("mag", { color: new THREE.Color("#9a9fa4"), roughness: 0.55, roughnessMap: grain, bumpMap: grain, bumpScale: 0.45, metalness: 0.85 });
+  physical("alu", { color: new THREE.Color("#d7dbe0"), roughness: 0.36, roughnessMap: grain, bumpMap: grain, bumpScale: 0.35, metalness: 1 });
+  physical("mag", { color: new THREE.Color("#bcc1c7"), roughness: 0.48, roughnessMap: grain, bumpMap: grain, bumpScale: 0.45, metalness: 0.85 });
   physical("steel", { color: new THREE.Color("#a4abb3"), roughness: 0.28, metalness: 1 });
   physical("ti", { color: new THREE.Color("#9a9283"), roughness: 0.4, roughnessMap: grain, metalness: 1 });
   physical("polish", { color: new THREE.Color("#e3e6ea"), roughness: 0.1, metalness: 1 });
@@ -437,6 +438,24 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     const geometry = new THREE.LatheGeometry(part.points.map(([r, s]) => new THREE.Vector2(Math.max(0.001, r), s)), part.segments ?? 48);
     geometry.applyMatrix4(frameMatrix(part.F));
     return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(40)), matFor(part.piece, part.mat)));
+  }
+  if (part.kind === "gear") {
+    // A spur gear: an involute-ish tooth outline round the pitch circle, a bore, extruded to its face width.
+    const depth = part.depth ?? Math.max(0.25, part.r * 0.09);
+    const outline: THREE.Vector2[] = [];
+    for (let i = 0; i < part.teeth; i++) {
+      const a0 = (i / part.teeth) * Math.PI * 2;
+      const step = (Math.PI * 2) / part.teeth;
+      for (const [f, rr] of [[0, part.r - depth], [0.18, part.r - depth], [0.3, part.r + depth * 0.55], [0.5, part.r + depth * 0.6], [0.62, part.r + depth * 0.55], [0.74, part.r - depth], [1, part.r - depth]] as [number, number][])
+        outline.push(new THREE.Vector2(rr * Math.cos(a0 + f * step), rr * Math.sin(a0 + f * step)));
+    }
+    const shape = new THREE.Shape(outline);
+    const bore = part.bore ?? part.r * 0.3;
+    shape.holes.push(new THREE.Path(Array.from({ length: 24 }, (_, i) => new THREE.Vector2(bore * Math.cos((i / 24) * Math.PI * 2), bore * Math.sin((i / 24) * Math.PI * 2)))));
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: part.s1 - part.s0, bevelEnabled: false, curveSegments: 4 });
+    geometry.applyMatrix4(new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
+    geometry.translate(...(v3(part.F.o).addScaledVector(v3(part.F.a), part.s0).toArray() as [number, number, number]));
+    return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(30)), matFor(part.piece, part.mat)));
   }
   if (part.kind === "torus") {
     const torus = new THREE.Mesh(new THREE.TorusGeometry(part.R, part.r, 12, 64), matFor(part.piece, part.mat));
