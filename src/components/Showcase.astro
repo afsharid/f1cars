@@ -11,19 +11,18 @@ const t = UI[lang];
 const all = machines();
 const has = (slug: string) => existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
 const sub = (car: string) => (lang === "tr" ? `${car} sistemi` : `${car} system`);
-// Cars first (by year), then their engines, then the systems of each car. More cars of the era slot in at
-// the front of the row as soon as their models exist.
+// Car by car (by year, then order): each car, then its engine, then its systems; the next car follows.
 const cars = all.filter((m) => m.kind === "car" && has(m.slug)).sort((a, b) => a.year - b.year || a.order - b.order);
-const items = [
-  ...cars.map((m) => ({ id: m.slug, model: m.slug, pieces: null, title: pick(m.title, lang), kicker: `${t.car} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+const items = cars.flatMap((car) => [
+  { id: car.slug, model: car.slug, pieces: null, title: pick(car.title, lang), kicker: `${t.car} · ${car.year}`, href: href(lang, car.slug), lang: "en" },
   // Engines and systems with their own detailed models; an engine without one borrows its car's.
   ...all
-    .filter((m) => m.kind === "engine" && (has(m.slug) || (m.parent && has(m.parent))))
-    .map((m) => ({ id: m.slug, model: has(m.slug) ? m.slug : m.parent!, pieces: has(m.slug) ? null : ["engine"], title: pick(m.title, lang), kicker: `${t.engine} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+    .filter((m) => m.parent === car.slug && m.kind === "engine" && (has(m.slug) || has(car.slug)))
+    .map((m) => ({ id: m.slug, model: has(m.slug) ? m.slug : car.slug, pieces: has(m.slug) ? null : ["engine"], title: pick(m.title, lang), kicker: `${t.engine} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
   ...all
-    .filter((m) => m.kind === "system" && has(m.slug))
+    .filter((m) => m.parent === car.slug && m.kind === "system" && has(m.slug))
     .map((m) => ({ id: m.slug, model: m.slug, pieces: null, title: pick(m.title, lang), kicker: `${t.system} · ${m.year}`, href: href(lang, m.slug), lang })),
-];
+]);
 const start = 0;
 const models = [...new Set(items.map((i) => i.model))];
 const available = items.length > 0;

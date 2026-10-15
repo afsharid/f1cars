@@ -1,0 +1,3 @@
+- No official drawing or switch map of the FW26 wheel was published. The 3D model follows the general layout seen in period photographs of Williams wheels: a squarish carbon body, two grips, a display under shift lights, rotary switches, push buttons, paddles behind and a quick-release hub.
+- Switch colours, positions and functions are representative, not a copy of the real panel. The functions listed are those known on 2004 Formula One wheels.
+- [Williams FW26 — Wikipedia](https://en.wikipedia.org/wiki/Williams_FW26): semi-automatic paddle shift; launch control and fully automatic gearboxes banned for 2004.

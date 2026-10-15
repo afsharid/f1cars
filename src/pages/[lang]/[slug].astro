@@ -18,6 +18,7 @@ const m = all[index];
 const fig = fragment(slug, lang);
 const parent = m.parent ? all.find((item) => item.slug === m.parent) : undefined;
 const children = all.filter((item) => item.parent === m.slug);
+const engine = children.find((item) => item.kind === "engine");
 const sources = Object.entries(import.meta.glob("../../../machines/*/sources.md", { eager: true })).find(([file]) => file.includes(`/machines/${slug}/`))?.[1] as { Content: any } | undefined;
 const Sources = sources?.Content;
 // 3D view text: a car's comes from its figure; a system's from its own model3d block.
@@ -36,7 +37,7 @@ const words = {
   {hasModel(slug) && live && (
     <>
       <div class="section-h"><h2>{words.model}</h2><span class="mono muted">WebGL · PBR</span></div>
-      <Car3D slug={slug} lang={lang} groups={live.groups} order={Object.keys(live.groups)} rest={live.rest} openEngine={live.openEngine ?? ""} labels={live.labels} controls={live.controls} controlsNote={live.controlsNote} />
+      <Car3D slug={slug} lang={lang} groups={live.groups} order={Object.keys(live.groups)} rest={live.rest} openEngine={live.openEngine ?? ""} labels={live.labels} controls={live.controls} controlsNote={live.controlsNote} cutaway={engine ? href(lang, engine.slug) : undefined} />
     </>
   )}
 
