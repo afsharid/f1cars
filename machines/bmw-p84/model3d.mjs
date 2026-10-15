@@ -12,6 +12,7 @@ const L = 60; // block length, front face to rear face
 const CRANK = 12;
 const S2 = Math.SQRT1_2;
 const AXIAL = (x0 = 0) => frame([x0, 0, 0], [-1, 0, 0], Y, Z); // outlines in (y, z), extruded rearward from x0
+const SIDE = frame([0, 0, 0], Y, X, Z); // outlines in (x, z), extruded across y
 
 // A point on a bank: t along the cylinder axis from the crank, w across it (positive toward the vee's outside).
 const onBank = (side, t, w) => [side * (S2 * t + S2 * w), CRANK + S2 * t - S2 * w];
@@ -53,6 +54,13 @@ for (const side of [1, -1]) {
   }
 }
 
+// Blue braided lines along the top of each head (fuel and oil), and yellow filler caps at the front.
+for (const side of [1, -1]) {
+  const [y0, z0] = onBank(side, 31.8, 8.4);
+  M.tube("heads", "anod_blue", smoothPath([[2, y0, z0 + 1.5], [-3, y0, z0 + 0.6], [-L + 6, y0, z0 + 0.6], [-L + 1, y0 - side * 1.5, z0 - 3]], 8), 0.55, { name: "heads.hose", label: "head" });
+}
+M.cyl("ancillary", "knob_yellow", frameAlong([-3, -19.4, 15], [0, -1, 0]), 0, 1.4, 1.5, { name: "ancillary.watercap", label: "oilcap" });
+
 // ---------- front: timing cover, water pumps, engine mounts ----------
 const FRONT = frame([0, 0, 0], X, Y, Z);
 const timing = rounded([[-17, 2], [17, 2], [17, 15], [onBank(1, 33, 7)[0], onBank(1, 33, 7)[1]], [onBank(1, 35, -6)[0], onBank(1, 35, -6)[1]], [0, 24], [onBank(-1, 35, -6)[0], onBank(-1, 35, -6)[1]], [onBank(-1, 33, 7)[0], onBank(-1, 33, 7)[1]], [-17, 15]], 2, 5);
@@ -92,17 +100,22 @@ for (const side of [1, -1]) {
   M.cyl("intake", "polish", frameAlong([-2, ry, rz + 3], [-1, 0, 0]), 0, 54, 0.9, { name: "intake.rail", label: "rail" });
   for (let i = 0; i < 5; i++) M.cyl("intake", "black", frameAlong([-6.5 - i * 10.4, ry, rz + 2], Z), -1.2, 0.2, 0.7, { name: "intake.injector", label: "rail" });
 }
-// Airbox: a box between the heads (U-section) with front and rear walls, wrapped in heat-reflective foil as
-// on the BMW V10s on show; the rim is close to the full width of the heads.
+// Airbox: a plenum between the heads (U-section) with front and rear walls, wrapped in heat-reflective foil,
+// closed by a carbon lid: a raised hump over the front cylinders and a lower saddle behind, as on the P84/5 at
+// the BMW Museum. (The Ferrari 053's airbox is an open carbon tray; this one is closed.)
 const U = [[-26.5, 58], [-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60], [26.5, 58], [25.2, 58], [22.2, 42], [8.6, 35], [-8.6, 35], [-22.2, 42], [-25.2, 58]];
 M.shape("airbox", "alu", AXIAL(-0.5), rounded(U, 0.6, 2), 0, L - 1, { bevel: 0.2, name: "airbox.shell", label: "airbox" });
 for (const x0 of [-0.5, -L + 1.5]) M.shape("airbox", "alu", AXIAL(x0), rounded([[-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60]], 1, 3), 0, 1, { bevel: 0.2, name: "airbox.end", label: "airbox" });
+const LID = rounded([[1, 59.6], [1, 66], [-1.5, 69], [-21, 69], [-27, 63.6], [-L + 2, 63.6], [-L, 61.6], [-L, 59.6]], 1.4, 4);
+M.shape("airbox", "carbon", SIDE, LID, -26.9, 26.9, { bevel: 1.1, name: "airbox.lid", label: "airbox" });
 for (let x = -4; x > -L + 3; x -= 7) for (const side of [1, -1]) {
   M.cyl("airbox", "steel", frameAlong([x, side * 26.4, 57.5], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
   M.cyl("airbox", "steel", frameAlong([x, side * 24.2, 46], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
 }
 
-// ---------- exhausts: five polished primaries per bank into a collector and an upward periscope ----------
+// ---------- exhausts: five primaries per bank into a collector that runs back low, beside the gearbox ----------
+// As on the P84/5 at the BMW Museum: darker, heat-tinted steel, and a straight tailpipe with a flared mouth
+// instead of the Ferrari's upturned periscope. The FW26's own exit was not found in any source: representative.
 for (const side of [1, -1]) {
   const tag = side > 0 ? "N" : "F";
   for (let i = 0; i < 5; i++) {
@@ -118,15 +131,15 @@ for (const side of [1, -1]) {
       [-L + 4, side * (28 + lane * 1.3), 12.5 + lane * 2.9],
       [-L - 4, side * 25, 13],
     ];
-    M.tube(`exhaust${tag}`, "chrome", smoothPath(points, 10), 2.25, { name: `exhaust${tag}.primary`, label: "primary" });
+    M.tube(`exhaust${tag}`, "steel", smoothPath(points, 10), 2.25, { name: `exhaust${tag}.primary`, label: "primary" });
     M.cyl(`exhaust${tag}`, "polish", frameAlong([x, port[0], port[1]], [0, side * S2, -S2]), -0.6, 0.8, 2.6, { name: `exhaust${tag}.flange`, label: "primary" });
   }
-  // Collector: the five pipes merge into one, which turns up and back as the periscope, its mouth flared.
+  // Collector: the five pipes merge into one, which runs straight back as the tailpipe, its mouth flared.
   const C0 = [-L - 4, side * 25, 13];
-  M.lathe(`exhaust${tag}`, "chrome", frameAlong(C0, [-1, 0, 0]), [[0, 7.4], [3, 6.6], [7, 4.4]], { name: `exhaust${tag}.collector`, label: "collector" });
-  const peri = smoothPath([[-L - 11, side * 25, 13], [-L - 15, side * 25, 15], [-L - 18, side * 24, 24], [-L - 20, side * 22, 34]], 10);
-  M.tube(`exhaust${tag}`, "chrome", peri, 4.4, { name: `exhaust${tag}.periscope`, label: "periscope" });
-  M.ring(`exhaust${tag}`, "chrome", frameAlong([-L - 20, side * 22, 34], [-0.25, -side * 0.15, 1]), [[4.4, 0], [4.9, 3], [6.6, 6.5], [7.6, 7.8]], { name: `exhaust${tag}.mouth`, label: "periscope", segments: 48 });
+  M.lathe(`exhaust${tag}`, "steel", frameAlong(C0, [-1, 0, 0]), [[0, 7.4], [3, 6.6], [7, 4.4]], { name: `exhaust${tag}.collector`, label: "collector" });
+  M.cyl(`exhaust${tag}`, "steel", frameAlong([-L - 11, side * 25, 13], [-1, 0, 0]), 0, 14, 4.4, { name: `exhaust${tag}.tailpipe`, label: "tailpipe" });
+  M.torus(`exhaust${tag}`, "polish", frameAlong([-L - 13, side * 25, 13], [-1, 0, 0]), 0, 4.55, 0.35, { name: `exhaust${tag}.clamp`, label: "tailpipe" });
+  M.ring(`exhaust${tag}`, "steel", frameAlong([-L - 25, side * 25, 13], [-1, 0, 0]), [[4.4, 0], [4.8, 2], [6, 4.5], [6.6, 5.4]], { name: `exhaust${tag}.mouth`, label: "tailpipe", segments: 48 });
 }
 
 // ---------- rear: clutch and flywheel ----------

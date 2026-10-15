@@ -184,7 +184,7 @@
         },
         "airbox": {
           "name": "Hava kutusu",
-          "does": "kokpit üstündeki ağızdan gelen havayı emme borularına dağıtan, ısı folyosuyla sarılı kutu"
+          "does": "basamaklı karbon kapağın altında, ısı folyosuyla sarılı bir hazne; kokpit üstündeki ağızdan gelen havayı emme borularına dağıtır"
         },
         "primary": {
           "name": "Egzoz borusu",
@@ -194,9 +194,9 @@
           "name": "Toplayıcı",
           "does": "beş boruyu tek boruda birleştirir"
         },
-        "periscope": {
-          "name": "Periskop çıkış",
-          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kollektör şanzımanın yanından alçakta düz geriye uzanır ve genişleyen bir ağızla açılır (müzedeki P84/5'teki gibi; FW26'nın kendi çıkışı temsilîdir)"
         },
         "clutch": {
           "name": "Debriyaj",
@@ -289,7 +289,7 @@
         },
         "airbox": {
           "name": "Airbox",
-          "does": "the foil-wrapped box that spreads air from the intake above the cockpit to the trumpets"
+          "does": "a foil-wrapped plenum under a stepped carbon lid; it spreads air from the intake above the cockpit to the trumpets"
         },
         "primary": {
           "name": "Exhaust primary",
@@ -299,9 +299,9 @@
           "name": "Collector",
           "does": "merges five primaries into one pipe"
         },
-        "periscope": {
-          "name": "Periscope exit",
-          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the collector runs straight back low beside the gearbox and opens into a flared mouth (as on the P84/5 on show; the FW26's own exit is representative)"
         },
         "clutch": {
           "name": "Clutch",
