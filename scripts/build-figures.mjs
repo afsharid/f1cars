@@ -2,7 +2,7 @@
 //   node scripts/build-figures.mjs [--no-audit] [--no-lines] [--only slug,slug]
 // Fails (exit 1) on any audit problem or any floating line end.
 import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -36,6 +36,10 @@ const models = readdirSync(join(ROOT, "machines"), { withFileTypes: true })
   .map((entry) => entry.name)
   .filter((slug) => !only || only.includes(slug));
 for (const result of await Promise.all(models.map((slug) => run([join("machines", slug, "model3d.mjs")], `${slug} 3D model`)))) {
+  // A Blender-made GLB of the same model (machines/<slug>/blender), committed, shown on ?gltf=1.
+  const slug = result.label.split(" ")[0];
+  const glb = join(ROOT, "machines", slug, `${slug}.glb`);
+  if (existsSync(glb)) copyFileSync(glb, join(ROOT, "public", "models", `${slug}.glb`));
   console.log(`• ${result.label}: ${result.code === 0 ? "ok" : "FAILED"}\n  ${result.out.trim().split("\n").slice(-1)[0]}`);
   if (result.code !== 0) failures.push(result.label);
 }

@@ -19,6 +19,8 @@ interface Props {
 }
 const { slug, lang, groups, order, rest, openEngine, labels, controls, controlsNote, cutaway } = Astro.props;
 const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
+// A Blender-made GLB of the same model, shown instead of the part data on ?gltf=1 (an experiment).
+const gltf = existsSync(join(process.cwd(), "public", "models", `${slug}.glb`));
 const T = {
   tr: { pt: "Foto gerçekçi", ptTitle: "Model durunca yol izleme ile fotoğraf kalitesinde çizer", drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
   en: { pt: "Photoreal", ptTitle: "When the model stops, a path tracer renders it at photographic quality", drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
@@ -26,7 +28,7 @@ const T = {
 const text = { rest, openEngine, drag: T.drag, groups, labels };
 ---
 {mesh && (
-  <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={cutaway ?? `/${lang}/ferrari-tipo-053/`}>
+  <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={cutaway ?? `/${lang}/ferrari-tipo-053/`} data-gltf={gltf ? "1" : undefined}>
     <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span><div class="car3d-tip" data-tip hidden></div><button type="button" class="car3d-pt" data-pt aria-pressed="false" title={T.ptTitle}><span class="dot"></span>{T.pt}</button></div>
     <div class="car3d-hud">
       <span class="car3d-hint">{T.drag}</span>
@@ -69,7 +71,11 @@ const text = { rest, openEngine, drag: T.drag, groups, labels };
       root.dataset.fallback = "1";
     } else {
       const start = async () => {
-        const [{ mount }, data] = await Promise.all([import("../scripts/car3d"), fetch(`/models/${root.dataset.slug}.mesh.json`).then((r) => r.json())]);
+        const [{ mount, loadGltf }, data] = await Promise.all([import("../scripts/car3d"), fetch(`/models/${root.dataset.slug}.mesh.json`).then((r) => r.json())]);
+        if (root.dataset.gltf && new URLSearchParams(location.search).get("gltf") === "1") {
+          data.gltf = await loadGltf(`/models/${root.dataset.slug}.glb`);
+          root.dataset.source = "gltf";
+        }
         const text = JSON.parse(root.querySelector("[data-text]")!.textContent!);
         root.querySelector(".car3d-loading")?.remove();
         mount(root, data, text, root.dataset.cutaway!);
