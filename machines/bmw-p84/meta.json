@@ -1,0 +1,319 @@
+{
+  "slug": "bmw-p84",
+  "kind": "engine",
+  "year": 2004,
+  "order": 22,
+  "parent": "williams-fw26",
+  "title": {
+    "en": "BMW P84 V10",
+    "tr": "BMW P84 V10"
+  },
+  "summary": {
+    "en": "The 3.0-litre 90° V10 BMW built in Munich for the 2004 Williams FW26, two seasons before Formula One moved to V8s. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "BMW'nin Münih'te 2004 Williams FW26 için yaptığı 3,0 litre 90° V10; Formula 1 V8'e geçmeden iki sezon önce. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V10, mid-mounted, longitudinal; two overhead camshafts per bank",
+        "tr": "atmosferik 90° V10, ortadan, boyuna; her bankta iki üstten eksantrik"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,998 cc",
+        "tr": "2.998 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "over 950 hp at 19,000 rpm",
+        "tr": "19.000 d/d'da 950 hp'nin üstünde"
+      }
+    },
+    {
+      "label": {
+        "en": "Valves",
+        "tr": "Supaplar"
+      },
+      "value": {
+        "en": "four per cylinder, closed by compressed air (pneumatic)",
+        "tr": "silindir başına dört, basınçlı havayla kapanır (pnömatik)"
+      }
+    },
+    {
+      "label": {
+        "en": "Block and heads",
+        "tr": "Blok ve kafalar"
+      },
+      "value": {
+        "en": "aluminium; steel crankshaft",
+        "tr": "alüminyum; çelik krank mili"
+      }
+    },
+    {
+      "label": {
+        "en": "Lubrication",
+        "tr": "Yağlama"
+      },
+      "value": {
+        "en": "dry sump",
+        "tr": "kuru karter"
+      }
+    },
+    {
+      "label": {
+        "en": "Clutch",
+        "tr": "Debriyaj"
+      },
+      "value": {
+        "en": "AP Racing multi-plate carbon",
+        "tr": "AP Racing çok plakalı karbon"
+      }
+    },
+    {
+      "label": {
+        "en": "Life",
+        "tr": "Ömür"
+      },
+      "value": {
+        "en": "one engine for a whole race weekend (new for 2004): about 800 km, twice the P83's",
+        "tr": "bütün bir yarış hafta sonu tek motor (2004'te yeni kural): yaklaşık 800 km, P83'ün iki katı"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "not published; BMW said it kept the P83's size and weight (the P83: under 90 kg)",
+        "tr": "açıklanmadı; BMW, P83'ün ölçü ve ağırlığını koruduğunu söyledi (P83: 90 kg'ın altında)"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V10 · 2.998 cc · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "hava kutusu kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "karbon kapaklar kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan alüminyum döküm"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "kuru karter: yağ burada toplanmaz, pompalarla tanka çekilir"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karterden yağı emen pompa dizisi"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "mavi kapak; yağ dolumu"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "karbon kapak; altında eksantrikler ve pnömatik supap yayları"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "iki pompa; soğutma suyunu radyatörlere yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir parlak boru; uzunluğu devire göre ayarlanır"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Hava kutusu",
+          "does": "kokpit üstündeki ağızdan gelen havayı emme borularına dağıtan, ısı folyosuyla sarılı kutu"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her silindirden bir; eşit uzunlukta, cilalı paslanmaz çelik"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "beş boruyu tek boruda birleştirir"
+        },
+        "periscope": {
+          "name": "Periskop çıkış",
+          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "AP Racing çok plakalı karbon debriyaj; yaklaşık 10 cm çapında"
+        },
+        "pneumatic": {
+          "name": "Pnömatik supap havası",
+          "does": "bir regülatör araçtaki tüpten gelen basınçlı havayı kafalara verir; supapları 19.000 d/d'da çelik yay değil bu hava kapatır"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. BMW ölçü açıklamadı; ölçüler BMW'nin sergilenen 2004-2005 V10'larının fotoğraflarından tahmin edilmiştir."
+    },
+    "en": {
+      "rest": "90° V10 · 2,998 cc · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the airbox lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the carbon covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the aluminium casting that carries the cylinders and the crankshaft"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "dry sump: oil does not collect here, pumps draw it to a tank"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the stack of scavenge pumps that empty the dry sump"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the blue cap; oil goes in here"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "carbon cover; the cams and the pneumatic valve springs sit under it"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps send the coolant to the radiators"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one polished trumpet per cylinder; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Airbox",
+          "does": "the foil-wrapped box that spreads air from the intake above the cockpit to the trumpets"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder; equal length, polished stainless steel"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges five primaries into one pipe"
+        },
+        "periscope": {
+          "name": "Periscope exit",
+          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "AP Racing multi-plate carbon clutch, about 10 cm across"
+        },
+        "pneumatic": {
+          "name": "Pneumatic valve air",
+          "does": "a regulator feeds compressed air from a bottle in the car to the heads; the air, not steel springs, closes the valves at 19,000 rpm"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. BMW published no dimensions; they are estimated from photographs of BMW's 2004-2005 V10s on show."
+    }
+  }
+}

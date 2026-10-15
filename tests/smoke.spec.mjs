@@ -164,7 +164,7 @@ test("F2004 gallery: credited photographs, arrows move", async ({ page }) => {
   await expect(gallery).toHaveAttribute("data-index", "1", { timeout: 4000 });
 });
 
-for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]) {
+for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor", "bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]) {
   test(`${slug}: 3D model loads and a group comes off`, async ({ page }) => {
     await page.goto(`/en/${slug}/?pt=0`);
     const view = page.locator("[data-car3d]");
@@ -186,6 +186,87 @@ for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-
 
 test("steering wheel: pointing at a control in the list explains it", async ({ page }) => {
   await page.goto("/tr/ferrari-f2004-steering/?pt=0");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await view.locator('[data-label="pit"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("Pit limiti");
+});
+
+test("FW26: the drawing renders, a click takes the front wing off, Esc puts it back", async ({ page }) => {
+  await page.goto("/en/williams-fw26/");
+  const stage = page.locator(".f-stage");
+  await expect(stage.locator("svg.f-back")).toBeVisible();
+  expect(await stage.locator(".it").count()).toBeGreaterThan(150);
+  await stage.scrollIntoViewIfNeeded();
+  // The walrus tusks belong to the front wing: clicking one takes the wing off.
+  const tusk = stage.locator('.it[data-piece="frontWing"]').first();
+  const box = await tusk.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(stage).toHaveAttribute("data-selected", "frontWing");
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 4000 });
+  await page.keyboard.press("Escape");
+  await expect(stage).toHaveAttribute("data-open", "0", { timeout: 4000 });
+});
+
+test("FW26: the engine's second click opens the BMW P84 page", async ({ page }) => {
+  await page.goto("/tr/williams-fw26/");
+  const stage = page.locator(".f-stage");
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 6000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(page).toHaveURL(/\/tr\/bmw-p84\/$/);
+});
+
+test("FW26 3D: renders in its livery, a part comes off, clicks across the canvas do not throw", async ({ page }) => {
+  await page.goto("/en/williams-fw26/?pt=0");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-cutaway", "/en/bmw-p84/");
+  const canvas = view.locator("canvas");
+  // The canvas has drawn the dark blue of the livery, not just the backdrop.
+  const blue = await canvas.evaluate((c) => {
+    const probe = document.createElement("canvas");
+    probe.width = 96;
+    probe.height = 54;
+    const g = probe.getContext("2d");
+    g.drawImage(c, 0, 0, 96, 54);
+    const d = g.getImageData(0, 0, 96, 54).data;
+    let n = 0;
+    for (let i = 0; i < d.length; i += 4) if (d[i + 2] > 60 && d[i + 2] > d[i] * 1.6 && d[i + 2] > d[i + 1] * 1.2) n++;
+    return n;
+  });
+  expect(blue).toBeGreaterThan(5);
+  await view.locator('[data-group3d="frontWing"]').click();
+  await expect(view).toHaveAttribute("data-open", "1", { timeout: 5000 });
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveAttribute("data-open", "0", { timeout: 5000 });
+  const box = await canvas.boundingBox();
+  for (let i = 1; i < 8; i++) for (let j = 1; j < 5; j++) await page.mouse.click(box.x + (box.width * i) / 8, box.y + (box.height * j) / 5);
+  await page.keyboard.press("Space");
+});
+
+test("FW26 gallery: credited photographs", async ({ page }) => {
+  await page.goto("/en/williams-fw26/");
+  const gallery = page.locator("[data-gallery]");
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.locator("[data-slide]")).toHaveCount(11);
+  await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText("CC BY 2.0");
+});
+
+test("home showcase: the FW26 follows the F2004 and its systems", async ({ page }) => {
+  await page.goto("/en/");
+  const items = JSON.parse(await page.locator("[data-showcase] [data-items]").textContent());
+  const ids = items.map((item) => item.id);
+  const fw26 = ids.indexOf("williams-fw26");
+  expect(fw26).toBeGreaterThan(ids.indexOf("ferrari-f2004-floor"));
+  expect(ids.slice(fw26, fw26 + 2)).toEqual(["williams-fw26", "bmw-p84"]);
+  expect(ids.filter((id) => id.startsWith("williams-fw26-")).length).toBe(6);
+});
+
+test("FW26 steering wheel: pointing at a control in the list explains it", async ({ page }) => {
+  await page.goto("/tr/williams-fw26-steering/?pt=0");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });

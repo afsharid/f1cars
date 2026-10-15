@@ -1,0 +1,4 @@
+- Shapes follow photographs of the FW26 in its launch ("walrus" nose) specification; see the car's gallery. Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [Williams FW26 — Wikipedia](https://en.wikipedia.org/wiki/Williams_FW26): overall size; the walrus nose (a short, stubby nose cone joined to the front wing by sloping spars, with twin-keel front suspension) and its replacement by a conventional nose from the 2004 Hungarian Grand Prix.
+- 2004 FIA Formula One technical regulations: front wing at most 1,400 mm wide, rear wing at most 1,000 mm wide, nothing more than 150 mm behind the rear axle above 800 mm from the reference plane. The model's wings follow these limits.
+- [BMW Williams FW26 specs — f1-fansite.com](https://www.f1-fansite.com/f1-cars/williams-fw26-specs-info/): two water and two oil radiators, one pair each side of the chassis.

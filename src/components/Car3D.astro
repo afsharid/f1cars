@@ -14,8 +14,10 @@ interface Props {
   labels?: Record<string, { name: string; does: string }>;
   controls?: string;
   controlsNote?: string;
+  // Where the engine's second click leads: the car's own engine page.
+  cutaway?: string;
 }
-const { slug, lang, groups, order, rest, openEngine, labels, controls, controlsNote } = Astro.props;
+const { slug, lang, groups, order, rest, openEngine, labels, controls, controlsNote, cutaway } = Astro.props;
 const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
 const T = {
   tr: { pt: "Foto gerçekçi", ptTitle: "Model durunca yol izleme ile fotoğraf kalitesinde çizer", drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
@@ -24,7 +26,7 @@ const T = {
 const text = { rest, openEngine, drag: T.drag, groups, labels };
 ---
 {mesh && (
-  <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={`/${lang}/ferrari-tipo-053/`}>
+  <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={cutaway ?? `/${lang}/ferrari-tipo-053/`}>
     <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span><div class="car3d-tip" data-tip hidden></div><button type="button" class="car3d-pt" data-pt aria-pressed="false" title={T.ptTitle}><span class="dot"></span>{T.pt}</button></div>
     <div class="car3d-hud">
       <span class="car3d-hint">{T.drag}</span>

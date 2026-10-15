@@ -1,0 +1,290 @@
+{
+  "slug": "williams-fw26",
+  "kind": "car",
+  "year": 2004,
+  "order": 20,
+  "title": {
+    "en": "Williams-BMW FW26",
+    "tr": "Williams-BMW FW26"
+  },
+  "summary": {
+    "en": "The 2004 Williams with the \"walrus\" nose: a short, blunt nose cone and two sloping tusks that carry the front wing, over twin keels for the front suspension. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the BMW P84 V10's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "\"Mors\" burunlu 2004 Williams: kısa, küt bir burun konisi ve ön kanadı taşıyan iki eğik \"fildişi\"; altında ön süspansiyonu taşıyan ikiz omurga. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca BMW P84 V10'un kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-aramid epoxy composite monocoque, built by Williams",
+        "tr": "Williams yapımı karbon-aramid epoksi kompozit monokok"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "BMW P84, 3.0-litre 90° V10 (2,998 cc), mid-mounted",
+        "tr": "BMW P84, 3,0 litre 90° V10 (2.998 cc), ortadan motorlu"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "over 950 hp at 19,000 rpm",
+        "tr": "19.000 d/d'da 950 hp'nin üstünde"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Williams, longitudinal, 7 speeds + reverse (6 or 7 used by circuit), sequential semi-automatic with paddles, limited-slip differential",
+        "tr": "Williams, boyuna, 7 ileri + geri (piste göre 6 ya da 7), kulakçıklı sıralı yarı otomatik, kısmi kilitli diferansiyel"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones and pushrods, torsion bar springs; twin-keel lower wishbone mounts",
+        "tr": "çift salıncak ve itme çubukları, burulma yayları; alt salıncaklar ikiz omurgada"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones and pushrods, coil springs",
+        "tr": "çift salıncak ve itme çubukları, helezon yaylar"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Carbone Industrie carbon discs and pads, AP Racing calipers",
+        "tr": "Carbone Industrie karbon disk ve balatalar, AP Racing kaliperler"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheels and tyres",
+        "tr": "Jantlar ve lastikler"
+      },
+      "value": {
+        "en": "O.Z. Racing 13 in rims (13 × 12 front, 13 × 13.7 rear); Michelin",
+        "tr": "O.Z. Racing 13 inç jant (önde 13 × 12, arkada 13 × 13,7); Michelin"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "two water and two oil radiators, one pair each side of the chassis",
+        "tr": "iki su ve iki yağ radyatörü, şasinin her yanında bir çift"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "over 4,600 × 1,800 × 950 mm",
+        "tr": "4.600'ün üstünde × 1.800 × 950 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "605 kg with driver and camera",
+        "tr": "sürücü ve kamerayla 605 kg"
+      }
+    },
+    {
+      "label": {
+        "en": "Nose",
+        "tr": "Burun"
+      },
+      "value": {
+        "en": "\"walrus\" nose from the launch; a conventional nose from the 2004 Hungarian Grand Prix",
+        "tr": "lansmandan itibaren \"mors\" burun; 2004 Macaristan Grand Prix'sinden itibaren alışıldık burun"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuç"
+      },
+      "value": {
+        "en": "1 win (Brazil, Juan Pablo Montoya) in 18 races; 4th in the 2004 constructors' championship, 88 points",
+        "tr": "18 yarışta 1 galibiyet (Brezilya, Juan Pablo Montoya); 2004 takımlar şampiyonasında 88 puanla 4."
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "FW26 · 2004 · walrus nose · engine cover off",
+      "tr": "FW26 · 2004 · mors burun · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2004 Williams-BMW FW26 Formula One car in a plain white and dark blue livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque ends in a short, blunt nose; two sloping tusks run down from it to the front wing, and two keels under the nose carry the lower front wishbones. Behind the cockpit sit the V10 with its exhaust primaries, the gearbox, the diffuser and the rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Logosuz düz beyaz ve lacivert renkli, motor kapağı çıkarılmış 2004 Williams-BMW FW26 Formula 1 aracının bir sergi kaidesi üzerindeki izometrik çizimi. Karbon gövde kısa ve küt bir burunla biter; burundan ön kanada iki eğik fildişi iner, burnun altındaki iki omurga alt ön salıncakları taşır. Kokpitin arkasında egzoz borularıyla V10, şanzıman, difüzör ve arka kanat yer alır. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Williams FW26 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the BMW P84 V10's page.",
+      "tr": "Williams FW26 anatomisi. Bir sistemi araçtan ayırmak için tıklayın ya da ok tuşlarını kullanın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk bütün sistemleri ayırır. Motor ayrıkken Enter BMW P84 V10 sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired white and dark blue, no marks",
+          "tr": "Kaporta, esinlenme beyaz ve lacivert, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The FW26 is drawn to its published size: 4,600 mm long from wing to wing, 1,800 mm wide and 950 mm tall. Williams did not publish the wheelbase or the tracks: the drawing uses an estimated 3,050 mm wheelbase and tracks of 1,480 mm front and 1,420 mm rear, chosen so the width over the tyres is the published 1,800 mm. It shows the car's launch specification with the walrus nose, which Williams replaced with a conventional nose from the 2004 Hungarian Grand Prix. The engine cover is left off so the V10 shows. The livery is a plain white and dark blue inspired by the car, with no team or sponsor marks.",
+      "tr": "FW26, açıklanan ölçülerine göre çizilmiştir: kanattan kanada 4.600 mm uzunluk, 1.800 mm genişlik, 950 mm yükseklik. Williams dingil mesafesini ve iz genişliklerini açıklamadı: çizim tahmini 3.050 mm dingil mesafesi ve önde 1.480 mm, arkada 1.420 mm iz kullanır; bu izler lastiklerin üstünden genişliği açıklanan 1.800 mm'ye getirir. Çizim aracın lansmandaki mors burunlu hâlini gösterir; Williams bu burnu 2004 Macaristan Grand Prix'sinden itibaren alışıldık bir burunla değiştirdi. V10 görünsün diye motor kapağı çizilmemiştir. Renk düzeni araçtan esinlenmiş düz beyaz ve laciverttir; takım veya sponsor işareti yoktur."
+    },
+    "live": {
+      "en": {
+        "rest": "605 kg · BMW 3.0 V10 · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · main plane, outboard flaps · hung from the nose on two tusks"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · two elements on a central pylon"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones on twin keels, pushrod, torsion bar"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pushrod to coil springs on the gearbox"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "BMW P84 V10 · over 950 hp at 19,000 rpm"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 7 speeds + reverse · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "605 kg · BMW 3,0 V10 · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · ana yüzey, dış flaplar · burna iki fildişiyle asılı"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · orta direkte iki eleman"
+          },
+          "bodywork": {
+            "name": "Yan bölmeler",
+            "say": "yan bölmeler · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · ikiz omurgada salıncaklar, itme çubuğu, burulma yayı"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzıman üstündeki helezon yaylara itme çubuğu"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "BMW P84 V10 · 19.000 d/d'da 950 hp'nin üstünde"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 7 ileri + geri · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "monokok · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

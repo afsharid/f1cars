@@ -1,0 +1,191 @@
+{
+  "slug": "williams-fw26-frontwing",
+  "kind": "system",
+  "year": 2004,
+  "order": 26,
+  "parent": "williams-fw26",
+  "title": {
+    "en": "FW26 front wing",
+    "tr": "FW26 ön kanadı"
+  },
+  "summary": {
+    "en": "The FW26's front wing hung from the walrus nose: a spoon-shaped main plane carried on two sloping tusks, flaps only outboard of them, endplates with footplates and vanes. With no long nose above it, the middle of the wing is left open so more air reaches the floor.",
+    "tr": "FW26'nın mors burna asılı ön kanadı: iki eğik fildişinin taşıdığı kaşık biçimli ana yüzey, yalnız onların dışında kalan flap'ler, ayak plakalı ve kanatçıklı uç plakaları. Üstünde uzun bir burun olmadığı için kanadın ortası açık kalır; tabana daha çok hava gider."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Main plane",
+        "tr": "Ana yüzey"
+      },
+      "value": {
+        "en": "spoon-shaped: flat in the middle, drooping outboard",
+        "tr": "kaşık biçimli: ortada düz, dışa doğru alçalan"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flap'ler"
+      },
+      "value": {
+        "en": "two each side, outboard of the tusks only; angle adjusted for each circuit",
+        "tr": "her yanda iki tane, yalnız fildişlerinin dışında; açısı piste göre ayarlanır"
+      }
+    },
+    {
+      "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "tall, curved top, footplate turned out, inner vane",
+        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two sloping tusks from the short nose down to the main plane (the \"walrus\" nose), used until the 2004 Hungarian Grand Prix",
+        "tr": "kısa burundan ana yüzeye inen iki eğik fildişi (\"mors\" burun); 2004 Macaristan Grand Prix'sine kadar kullanıldı"
+      }
+    },
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,400 mm over the endplates, the most the 2004 rules allowed",
+        "tr": "uç plakalarıyla 1.400 mm, 2004 kurallarının izin verdiği en geniş ölçü"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "tusks": {
+          "name": "Fildişleri",
+          "say": "kanadı burna asan iki fildişi"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana yüzey",
+          "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "fildişlerinin dışında; açısı değiştirilerek ön-arka denge ayarlanır"
+        },
+        "fwflap2": {
+          "name": "Üst flap",
+          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarı",
+          "does": "pit stopta flap açısını değiştiren braket"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "kanat ucundaki girdabı yönetir, havayı tekerleğin dışına iter"
+        },
+        "footplate": {
+          "name": "Ayak plakası",
+          "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "tusk": {
+          "name": "Fildişi",
+          "does": "mors burnun iki eğik taşıyıcısından biri: kanadı kısa burna asar, burnun altını açık bırakır"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW26'nın lansman hâlinin fotoğraflarına göre çizildi; gerçek profiller ve açılar açıklanmadı."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "tusks": {
+          "name": "Tusks",
+          "say": "the two tusks that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; the middle is the flat section the rules require"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the tusks; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Upper flap",
+          "does": "outboard and steeper; turns the air heading for the front wheel"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the bracket used to change the flap angle at a stop"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "manages the wingtip vortex and pushes air outside the wheel"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate turned out at the endplate's foot; keeps the vortex low"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "tusk": {
+          "name": "Tusk",
+          "does": "one of the walrus nose's two sloping spars: it hangs the wing from the short nose and leaves the space under the nose open"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the FW26 in its launch specification; real profiles and settings were not published."
+    }
+  }
+}

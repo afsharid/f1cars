@@ -1,0 +1,175 @@
+{
+  "slug": "williams-fw26-rearwing",
+  "kind": "system",
+  "year": 2004,
+  "order": 27,
+  "parent": "williams-fw26",
+  "title": {
+    "en": "FW26 rear wing",
+    "tr": "FW26 arka kanadı"
+  },
+  "summary": {
+    "en": "Two elements between big louvred endplates, a beam wing below and one central pylon. It makes the rear downforce that balances the car.",
+    "tr": "Panjurlu büyük uç plakaları arasında iki eleman, altta kiriş kanat ve tek orta direk. Aracı dengeleyen arka bastırma kuvvetini üretir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Elements",
+        "tr": "Elemanlar"
+      },
+      "value": {
+        "en": "main plane and a steep flap with a Gurney strip",
+        "tr": "ana yüzey ve Gurney şeritli dik flap"
+      }
+    },
+    {
+      "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "large, with five louvres near the top rear",
+        "tr": "büyük, üst arkada beş panjur"
+      }
+    },
+    {
+      "label": {
+        "en": "Beam wing",
+        "tr": "Kiriş kanat"
+      },
+      "value": {
+        "en": "low element working with the diffuser",
+        "tr": "difüzörle birlikte çalışan alçak eleman"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "central pylon on the gearbox's crash structure",
+        "tr": "şanzımanın çarpışma yapısında orta direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Ölçü"
+      },
+      "value": {
+        "en": "1,000 mm between the endplates, the 2004 limit; top 800 mm above the reference plane, the most allowed that far behind the rear axle",
+        "tr": "uç plakaları arasında 1.000 mm, 2004 sınırı; üstü referans düzleminden 800 mm yukarıda, arka aksın bu kadar gerisinde izin verilen en yüksek değer"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "arka kanat · 5 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "say": "alt kanat iner"
+        },
+        "pylon": {
+          "name": "Direk",
+          "say": "orta direk ayrılır"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana yüzey",
+          "does": "arka bastırmanın temeli"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "dik açısıyla bastırmayı artırır; düşük bastırmalı pistlerde düzleştirilir"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "flap kenarında küçük dik şerit"
+        },
+        "rwendplate": {
+          "name": "Uç plakası",
+          "does": "kanat uçlarındaki basınç farkını ayırır; panjurlar girdabı zayıflatır"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "does": "difüzörün çekişini artıran alçak kanat"
+        },
+        "rwpylon": {
+          "name": "Orta direk",
+          "does": "kanadı çarpışma yapısına bağlar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW26'nın lansman hâlinin fotoğraflarına göre çizildi; gerçek profiller ve açılar açıklanmadı."
+    },
+    "en": {
+      "rest": "rear wing · 5 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap lifts off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "say": "the lower wing drops away"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "say": "the central pylon comes away"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the base of the rear downforce"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "its steep angle adds downforce; flattened for low-downforce circuits"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the flap's edge"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "keeps the pressures apart at the tips; the louvres weaken the vortex"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "does": "the low wing that helps the diffuser pull"
+        },
+        "rwpylon": {
+          "name": "Central pylon",
+          "does": "carries the wing on the crash structure"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the FW26 in its launch specification; real profiles and settings were not published."
+    }
+  }
+}
