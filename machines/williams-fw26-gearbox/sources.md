@@ -1,0 +1,3 @@
+- [Williams FW26 — Wikipedia](https://en.wikipedia.org/wiki/Williams_FW26): Williams 6/7-speed + 1 reverse sequential semi-automatic paddle shift with limited-slip differential; AP Racing multi-plate carbon clutch; rear suspension double wishbone, coil spring, pushrod; launch control and fully automatic gearboxes banned for 2004.
+- Ratios, case material and the internal layout were not published. The 3D model shows a representative arrangement of the period: input shaft over a layshaft, seven pairs, a reverse idler, a selector barrel turned by a hydraulic actuator, and a crown-wheel differential.
+- The case outline, the rocker and damper positions and the crash structure follow the car's own 3D model and drawing; they are estimated.
