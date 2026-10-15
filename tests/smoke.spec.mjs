@@ -163,3 +163,24 @@ test("F2004 gallery: credited photographs, arrows move", async ({ page }) => {
   await gallery.locator("[data-next]").click();
   await expect(gallery).toHaveAttribute("data-index", "1", { timeout: 4000 });
 });
+
+for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]) {
+  test(`${slug}: 3D model loads and a group comes off`, async ({ page }) => {
+    await page.goto(`/en/${slug}/?pt=0`);
+    const view = page.locator("[data-car3d]");
+    await view.scrollIntoViewIfNeeded();
+    await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+    const first = view.locator("[data-group3d]").first();
+    await first.click();
+    await expect(view).not.toHaveAttribute("data-open", "0", { timeout: 6000 });
+  });
+}
+
+test("steering wheel: pointing at a control in the list explains it", async ({ page }) => {
+  await page.goto("/tr/ferrari-f2004-steering/?pt=0");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await view.locator('[data-label="pit"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("Pit limiti");
+});

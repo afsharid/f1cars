@@ -208,10 +208,11 @@ export function sculpt(CAR) {
   // the crest: about 18 cm wide, its spine falling from the airbox to the rear wing.
   const wb = curve([[-190, 10], [-160, 19], [-136, 25], [-118, 31], [-104, 40], [-95, 42], [-40, 42]]);
   const wm = curve([[-190, 9], [-160, 16], [-130, 26], [-104, 31], [-60, 31], [-40, 28]]);
-  const zm = curve([[-190, 30], [-160, 38], [-130, 50], [-110, 60], [-60, 62.5], [-40, 63]]);
+  // The shoulder sits high enough over the engine to cover its airbox (about 68 above the plinth).
+  const zm = curve([[-190, 30], [-160, 38], [-130, 52], [-110, 64], [-100, 69], [-60, 69.5], [-40, 66]]);
   const ft = curve([[-190, 5], [-150, 7.5], [-100, 9], [-50, 9.5], [-40, 9.5]]);
   const cz = curve([[-190, 22], [-170, 20], [-140, 14], [-110, 8], [-40, 8]]);
-  const ct = curve([[-190, 44], [-160, 54], [-130, 62], [-100, 71], [-70, 80], [-50, 87], [-40, 91]]);
+  const ct = curve([[-190, 44], [-160, 54], [-130, 64], [-110, 72], [-100, 76], [-70, 82], [-50, 88], [-40, 91]]);
   parts.push({
     kind: "sweep",
     piece: "cover",

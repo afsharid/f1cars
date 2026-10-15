@@ -13,6 +13,7 @@ import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
 import { SCULPTED, sculpt } from "./sculpt.mjs";
 import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
+import { place } from "../../scripts/lib/transform.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const META = readMeta(HERE);
@@ -850,6 +851,19 @@ const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
 const STAGGER3D = ["cover", ...STAGGER];
 const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
 
+// The detailed system models, read from their built files and placed in the car.
+function detailed() {
+  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
+  return [
+    // Engine: its front face against the tub's rear bulkhead, its sump plate on the floor.
+    ...place(load("ferrari-tipo-053"), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
+    // Gearbox: modelled in the car's own coordinates.
+    ...place(load("ferrari-f2004-gearbox"), { piece: "gearbox" }),
+    // Steering wheel in the cockpit, its display turned to face the driver.
+    ...place(load("ferrari-f2004-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
+  ];
+}
+
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
@@ -857,17 +871,19 @@ mkdirSync(MODELS, { recursive: true });
 const MESH_JSON = JSON.stringify({
   unit: "10 mm",
   // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module (the same parts their own pages show).
+  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
+  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw)/.test(part.name)),
+    ...detailed(),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,
     ...sidepodDetails(CAR).parts,
     ...floorDetails(CAR).parts,
   ],
   // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
-  scale3d: { engine: [1, 0.75, 1] }, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
+  scale3d: {}, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
