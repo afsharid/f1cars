@@ -153,3 +153,13 @@ test("a ?part= link opens the 3D car with that system off", async ({ page }) => 
   await expect(view).toHaveAttribute("data-selected", "gearbox", { timeout: 20000 });
   await expect(view).toHaveAttribute("data-open", "2", { timeout: 6000 });
 });
+
+test("F2004 gallery: credited photographs, arrows move", async ({ page }) => {
+  await page.goto("/en/ferrari-f2004/");
+  const gallery = page.locator("[data-gallery]");
+  await gallery.scrollIntoViewIfNeeded();
+  await expect(gallery.locator("[data-slide]")).toHaveCount(11);
+  await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText("CC BY-SA 2.0");
+  await gallery.locator("[data-next]").click();
+  await expect(gallery).toHaveAttribute("data-index", "1", { timeout: 4000 });
+});

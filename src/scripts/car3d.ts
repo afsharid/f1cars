@@ -367,6 +367,31 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     group.position.copy(v3(part.c));
     return finish(group);
   }
+  if (part.kind === "tube" && /\.(leg|pushrod|trackrod)$/.test(part.name)) {
+    // Suspension members are streamlined carbon blades on the real car: an ellipse about 4.5 cm by 1.2 cm,
+    // its long axis lying flat across the airflow.
+    const a = v3(part.points[0]);
+    const b = v3(part.points[part.points.length - 1]);
+    const d = new THREE.Vector3().subVectors(b, a);
+    const length = d.length();
+    d.normalize();
+    let flat = new THREE.Vector3().crossVectors(d, new THREE.Vector3(0, 0, 1));
+    if (flat.lengthSq() < 1e-6) flat = new THREE.Vector3(1, 0, 0);
+    flat.normalize();
+    const thin = new THREE.Vector3().crossVectors(flat, d).normalize();
+    const blade = new THREE.CylinderGeometry(1, 1, length, 20, 1, false);
+    blade.scale(part.name.endsWith(".leg") ? 2.3 : 1.4, 1, part.name.endsWith(".leg") ? 0.6 : 0.7);
+    const mesh = new THREE.Mesh(blade, matFor(part.piece, part.name.endsWith(".leg") ? "carbon" : part.mat));
+    mesh.applyMatrix4(new THREE.Matrix4().makeBasis(flat, d, thin));
+    mesh.position.copy(a).addScaledVector(d, length / 2);
+    return finish(mesh);
+  }
+  if (part.kind === "ball" && /(balljoint|innerball|pushball|rockerball|trackball|rackball)$/.test(part.name)) {
+    // Spherical bearings, smaller and darker than the drawing's legible balls.
+    const ball = new THREE.Mesh(new THREE.SphereGeometry(part.r * 0.7, 16, 12), matFor(part.piece, "ti"));
+    ball.position.copy(v3(part.c));
+    return finish(ball);
+  }
   if (part.kind === "tube" && part.mats) {
     const base = matFor(part.piece, part.mats[3]) as THREE.MeshPhysicalMaterial;
     const tinted = base.clone();

@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Car3D from "../../components/Car3D.astro";
 import Roll from "../../components/Roll.astro";
+import Gallery from "../../components/Gallery.astro";
 import { LANGS, UI, href, pick, type Lang } from "../../lib/i18n";
 import { fragment, machines, scriptSafe } from "../../lib/machines";
 
@@ -62,4 +63,6 @@ const words = {
       <Sources />
     </section>
   )}
+
+  <Gallery slug={slug} lang={lang} />
 </Base>

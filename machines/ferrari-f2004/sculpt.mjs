@@ -127,6 +127,29 @@ function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04
   return out;
 }
 
+// Counter-clockwise in its own plane, as the loft builder expects.
+function ccw(poly) {
+  let area = 0;
+  for (let i = 0; i < poly.length; i++) {
+    const [x0, y0] = poly[i];
+    const [x1, y1] = poly[(i + 1) % poly.length];
+    area += x0 * y1 - x1 * y0;
+  }
+  return area < 0 ? [...poly].reverse() : poly;
+}
+
+// A flat plate (endplate) with a curved top edge: bottom from front to rear, up the rear edge, along `top`
+// (sampled from rear to front), down the front edge. Lofted through its thickness along y.
+function plate({ front, rear, zb, top, rearTop, frontTop, steps = 18 }) {
+  const out = [[front, zb], [rear, zb], [rear, rearTop]];
+  for (let i = 1; i < steps; i++) {
+    const x = rear + ((front - rear) * i) / steps;
+    out.push([x, top(x)]);
+  }
+  out.push([front, frontTop]);
+  return roundPoly(ccw(out));
+}
+
 export function sculpt(CAR) {
   const parts = [];
 
@@ -202,6 +225,50 @@ export function sculpt(CAR) {
     caps: ["red", "red"],
     stations: ys.map((y) => ({ s: r3(y), poly: roundPoly(aerofoil({ le: CAR.noseTip - 25, chord: 19, z: 14.6 + spoon(y, 3.6), thickness: 0.07, incidence: 16 + spoon(y, 6) })) })),
   });
+  // Front wing endplates, after photographs: thin, tall at the back, a curved top falling to the nose.
+  const fwTop = curve([[CAR.noseTip - 51, 24], [CAR.noseTip - 40, 27.5], [CAR.noseTip - 24, 26], [CAR.noseTip - 10, 21], [CAR.noseTip - 1, 15]]);
+  const fwPlate = plate({ front: CAR.noseTip + 1, rear: CAR.noseTip - 52, zb: 4.5, top: fwTop, rearTop: 22, frontTop: 12 });
+  for (const side of [1, -1]) {
+    const s0 = side > 0 ? span : -span - 1.2;
+    parts.push({ kind: "loft", piece: "frontWing", mat: "red", name: "sculpt.fwendplate", F: YF, A: fwPlate, B: fwPlate, s0, s1: s0 + 1.2 });
+    // A second, steeper flap on the outer part of the wing.
+    const ys2 = range(side * 20, side * span, 2);
+    parts.push({
+      kind: "sweep",
+      piece: "frontWing",
+      mat: "red",
+      name: "sculpt.fwflap2",
+      F: YF,
+      caps: ["red", "red"],
+      stations: (side > 0 ? ys2 : ys2.reverse()).map((y) => ({ s: r3(y), poly: roundPoly(aerofoil({ le: CAR.noseTip - 39, chord: 12, z: 20.5 + spoon(y, 3.6), thickness: 0.07, incidence: 28 + spoon(y, 6) })) })),
+    });
+  }
+
+  // Rear wing: aerofoil main plane and a steep flap between big endplates, a beam wing low down.
+  const rspan = 50;
+  const yr = range(-rspan, rspan, 2.5);
+  const element = (name, le, chord, z, incidence, mat) =>
+    parts.push({ kind: "sweep", piece: "rearWing", mat, name, F: YF, caps: [mat, mat], stations: yr.map((y) => ({ s: r3(y), poly: roundPoly(aerofoil({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 })) })) });
+  element("sculpt.rwmain", -185, 22, 79, 8, "red");
+  element("sculpt.rwflap", -199, 15, 87.5, 34, "red");
+  element("sculpt.rwbeam", -196.5, 11, 41.5, 4, "carbon");
+  const rwTop = curve([[-216, 97], [-206, 99], [-196, 96.5], [-188, 91]]);
+  const rwPlate = plate({ front: -184, rear: -216, zb: 38, top: rwTop, rearTop: 97, frontTop: 84 });
+  for (const side of [1, -1]) {
+    const s0 = side > 0 ? rspan : -rspan - 1.4;
+    parts.push({ kind: "loft", piece: "rearWing", mat: "red", name: "sculpt.rwendplate", F: YF, A: rwPlate, B: rwPlate, s0, s1: s0 + 1.4 });
+  }
+
+  // Barge boards: tall thin plates behind the front wheels, low at the front and rising toward the sidepod
+  // mouth, turning outward as they go back. A chain of short lofts so each panel stays crisp.
+  const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
+  const bbH = curve([[54, 34], [60, 37], [70, 34.5], [86, 25], [100, 14]]);
+  const bbX = range(54, 100, 4);
+  for (const side of [1, -1]) {
+    const section = (x) => roundPoly(ccw([[side * bbY(x) - 0.45, CAR.floorZ], [side * bbY(x) + 0.45, CAR.floorZ], [side * bbY(x) + 0.45, bbH(x)], [side * bbY(x) - 0.45, bbH(x)]]));
+    for (let i = 0; i < bbX.length - 1; i++) parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(bbX[i]), B: section(bbX[i + 1]), s0: r3(bbX[i]), s1: r3(bbX[i + 1]) });
+  }
+
   // A generic helmet in the cockpit (no driver, no design): white shell, a red band, a dark visor.
   parts.push({ kind: "helmet", piece: "chassis", mat: "helmet", name: "sculpt.helmet", c: [-4, 0, 66.5], r: 12.5 });
   return parts;
@@ -209,4 +276,4 @@ export function sculpt(CAR) {
 
 // Parts of the drawing that the sculpted surfaces replace in the 3D view.
 // The periscope tailpipes leave through the bodywork on the real car, so the 3D view leaves them out.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|frontWing\.(main|flap)|engine\.(tailpipe|tailtip)[NF])$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|frontWing\.(main|flap|endplate)|rearWing\.(main|flap|beam|endplate)|chassis\.bargeboard|engine\.(tailpipe|tailtip)[NF])$/;
