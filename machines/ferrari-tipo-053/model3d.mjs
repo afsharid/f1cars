@@ -83,10 +83,14 @@ for (const side of [1, -1]) {
   for (let i = 0; i < 5; i++) M.cyl("intake", "black", frameAlong([-6.5 - i * 10.4, ry, rz + 2], Z), -1.2, 0.2, 0.7, { name: "intake.injector", label: "rail" });
 }
 // Airbox: an open-topped carbon tub between the heads (U-section), with front and rear walls.
-const U = [[-27, 50], [-27, 52.5], [-9.5, 33], [9.5, 33], [27, 52.5], [27, 50], [24.6, 50], [8.3, 35.5], [-8.3, 35.5], [-24.6, 50]];
+// Tall, nearly vertical walls as in the photographs; the rim is close to the full width of the heads.
+const U = [[-26.5, 58], [-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60], [26.5, 58], [25.2, 58], [22.2, 42], [8.6, 35], [-8.6, 35], [-22.2, 42], [-25.2, 58]];
 M.shape("airbox", "carbon", AXIAL(-0.5), rounded(U, 0.6, 2), 0, L - 1, { bevel: 0.2, name: "airbox.shell", label: "airbox" });
-for (const x0 of [-0.5, -L + 1.5]) M.shape("airbox", "carbon", AXIAL(x0), rounded([[-27, 52.5], [-9.5, 33], [9.5, 33], [27, 52.5]], 1, 3), 0, 1, { bevel: 0.2, name: "airbox.end", label: "airbox" });
-for (let x = -4; x > -L + 3; x -= 7) for (const side of [1, -1]) M.cyl("airbox", "steel", frameAlong([x, side * 26.2, 51], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
+for (const x0 of [-0.5, -L + 1.5]) M.shape("airbox", "carbon", AXIAL(x0), rounded([[-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60]], 1, 3), 0, 1, { bevel: 0.2, name: "airbox.end", label: "airbox" });
+for (let x = -4; x > -L + 3; x -= 7) for (const side of [1, -1]) {
+  M.cyl("airbox", "steel", frameAlong([x, side * 26.4, 57.5], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
+  M.cyl("airbox", "steel", frameAlong([x, side * 24.2, 46], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
+}
 
 // ---------- exhausts: five polished primaries per bank into a collector and an upward periscope ----------
 for (const side of [1, -1]) {
@@ -100,19 +104,19 @@ for (const side of [1, -1]) {
     const points = [
       [x, port[0], port[1]],
       [x - 1.5, out[0], out[1]],
-      [x - 6, side * (29 + Math.abs(lane) * 0.6), 13 + lane * 2.6],
-      [-L + 4, side * (27.5 + lane * 1.2), 12 + lane * 2.4],
+      [x - 6, side * (29.5 + Math.abs(lane) * 0.8), 13 + lane * 3.1],
+      [-L + 4, side * (28 + lane * 1.3), 12.5 + lane * 2.9],
       [-L - 4, side * 25, 13],
     ];
-    M.tube(`exhaust${tag}`, "chrome", smoothPath(points, 10), 1.9, { name: `exhaust${tag}.primary`, label: "primary" });
+    M.tube(`exhaust${tag}`, "chrome", smoothPath(points, 10), 2.25, { name: `exhaust${tag}.primary`, label: "primary" });
     M.cyl(`exhaust${tag}`, "polish", frameAlong([x, port[0], port[1]], [0, side * S2, -S2]), -0.6, 0.8, 2.6, { name: `exhaust${tag}.flange`, label: "primary" });
   }
   // Collector: the five pipes merge into one, which turns up and back as the periscope, its mouth flared.
   const C0 = [-L - 4, side * 25, 13];
-  M.lathe(`exhaust${tag}`, "chrome", frameAlong(C0, [-1, 0, 0]), [[0, 6.2], [3, 5.6], [7, 4]], { name: `exhaust${tag}.collector`, label: "collector" });
+  M.lathe(`exhaust${tag}`, "chrome", frameAlong(C0, [-1, 0, 0]), [[0, 7.4], [3, 6.6], [7, 4.4]], { name: `exhaust${tag}.collector`, label: "collector" });
   const peri = smoothPath([[-L - 11, side * 25, 13], [-L - 15, side * 25, 15], [-L - 18, side * 24, 24], [-L - 20, side * 22, 34]], 10);
-  M.tube(`exhaust${tag}`, "chrome", peri, 4.0, { name: `exhaust${tag}.periscope`, label: "periscope" });
-  M.ring(`exhaust${tag}`, "chrome", frameAlong([-L - 20, side * 22, 34], [-0.25, -side * 0.15, 1]), [[4.0, 0], [4.4, 2.5], [5.6, 5.5], [6.3, 6.4]], { name: `exhaust${tag}.mouth`, label: "periscope", segments: 40 });
+  M.tube(`exhaust${tag}`, "chrome", peri, 4.4, { name: `exhaust${tag}.periscope`, label: "periscope" });
+  M.ring(`exhaust${tag}`, "chrome", frameAlong([-L - 20, side * 22, 34], [-0.25, -side * 0.15, 1]), [[4.4, 0], [4.9, 3], [6.6, 6.5], [7.6, 7.8]], { name: `exhaust${tag}.mouth`, label: "periscope", segments: 48 });
 }
 
 // ---------- rear: clutch and flywheel ----------

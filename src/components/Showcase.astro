@@ -16,21 +16,13 @@ const sub = (car: string) => (lang === "tr" ? `${car} sistemi` : `${car} system`
 const cars = all.filter((m) => m.kind === "car" && has(m.slug)).sort((a, b) => a.year - b.year || a.order - b.order);
 const items = [
   ...cars.map((m) => ({ id: m.slug, model: m.slug, pieces: null, title: pick(m.title, lang), kicker: `${t.car} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+  // Engines and systems with their own detailed models; an engine without one borrows its car's.
   ...all
-    .filter((m) => m.kind === "engine" && m.parent && has(m.parent))
-    .map((m) => ({ id: m.slug, model: m.parent!, pieces: ["engine"], title: pick(m.title, lang), kicker: `${t.engine} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
-  ...cars.flatMap((m: any) => {
-    const groups = m.figure?.live?.[lang]?.groups ?? {};
-    const name = pick(m.title, lang).replace(/^Ferrari /, "");
-    return [
-      ["frontWing", ["frontWing"]],
-      ["front", ["frontN"]],
-      ["gearbox", ["gearbox"]],
-      ["rearWing", ["rearWing"]],
-    ]
-      .filter(([id]) => groups[id as string])
-      .map(([id, pieces]) => ({ id: `${m.slug}:${id}`, model: m.slug, pieces, title: groups[id as string].name, kicker: sub(name), href: `${href(lang, m.slug)}?part=${id}`, lang }));
-  }),
+    .filter((m) => m.kind === "engine" && (has(m.slug) || (m.parent && has(m.parent))))
+    .map((m) => ({ id: m.slug, model: has(m.slug) ? m.slug : m.parent!, pieces: has(m.slug) ? null : ["engine"], title: pick(m.title, lang), kicker: `${t.engine} · ${m.year}`, href: href(lang, m.slug), lang: "en" })),
+  ...all
+    .filter((m) => m.kind === "system" && has(m.slug))
+    .map((m) => ({ id: m.slug, model: m.slug, pieces: null, title: pick(m.title, lang), kicker: `${t.system} · ${m.year}`, href: href(lang, m.slug), lang })),
 ];
 const start = 0;
 const models = [...new Set(items.map((i) => i.model))];

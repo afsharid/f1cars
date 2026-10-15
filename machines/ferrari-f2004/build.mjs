@@ -12,6 +12,7 @@ import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
 import { SCULPTED, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const META = readMeta(HERE);
@@ -856,7 +857,15 @@ mkdirSync(MODELS, { recursive: true });
 const MESH_JSON = JSON.stringify({
   unit: "10 mm",
   // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  parts: [...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball)$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)), ...sculpt(CAR)],
+  // The wings, floor and diffuser come from the detailed aero module (the same parts their own pages show).
+  parts: [
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw)/.test(part.name)),
+    ...frontWing3d(CAR).parts,
+    ...rearWing3d(CAR).parts,
+    ...sidepodDetails(CAR).parts,
+    ...floorDetails(CAR).parts,
+  ],
   // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
   scale3d: { engine: [1, 0.75, 1] }, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);

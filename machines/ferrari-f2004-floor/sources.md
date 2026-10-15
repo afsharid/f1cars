@@ -1,0 +1,2 @@
+- Shapes follow photographs of the F2004 (see the car's gallery). Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [Ferrari F2004 — Wikipedia](https://en.wikipedia.org/wiki/Ferrari_F2004): overall size and the car's history.

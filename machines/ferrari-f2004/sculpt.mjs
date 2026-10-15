@@ -26,7 +26,7 @@ export function curve(points) {
   };
 }
 
-const range = (a, b, step) => {
+export const range = (a, b, step) => {
   const out = [];
   const count = Math.max(1, Math.round(Math.abs(b - a) / step));
   for (let i = 0; i <= count; i++) out.push(a + ((b - a) * i) / count);
@@ -128,7 +128,7 @@ function podSection({ inner, yo, zb, zt, N = 48 }) {
 }
 
 // A thin cambered aerofoil (u = x along the chord, v = z), inverted for downforce: the trailing edge rises.
-function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04, N = 32 }) {
+export function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04, N = 32 }) {
   const out = [];
   const inc = (incidence * Math.PI) / 180;
   const half = N / 2;
@@ -145,7 +145,7 @@ function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04
 }
 
 // Counter-clockwise in its own plane, as the loft builder expects.
-function ccw(poly) {
+export function ccw(poly) {
   let area = 0;
   for (let i = 0; i < poly.length; i++) {
     const [x0, y0] = poly[i];
@@ -157,7 +157,7 @@ function ccw(poly) {
 
 // A flat plate (endplate) with a curved top edge: bottom from front to rear, up the rear edge, along `top`
 // (sampled from rear to front), down the front edge. Lofted through its thickness along y.
-function plate({ front, rear, zb, top, rearTop, frontTop, steps = 18 }) {
+export function plate({ front, rear, zb, top, rearTop, frontTop, steps = 18 }) {
   const out = [[front, zb], [rear, zb], [rear, rearTop]];
   for (let i = 1; i < steps; i++) {
     const x = rear + ((front - rear) * i) / steps;

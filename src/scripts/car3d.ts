@@ -593,12 +593,35 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
   if (part.kind === "sweep") {
     const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
     const geometry = sweepGeometry(part);
-    let side = matFor(part.piece, part.mat);
-    if (geometry.getAttribute("color")) {
-      side = side.clone();
-      (side as THREE.MeshPhysicalMaterial).vertexColors = true;
-    }
-    mesh = new THREE.Mesh(geometry, [side, caps[0], caps[1]]);
+    // One mesh per material (sides, first cap, last cap): the path tracer maps a single material per mesh
+    // reliably, while multi-material groups got crossed. A well (the cockpit) becomes its own dark mesh.
+    const group = new THREE.Group();
+    const all = geometry.getIndex()!.array;
+    const shade = geometry.getAttribute("color");
+    geometry.deleteAttribute("color");
+    const add = (indices: number[], material: THREE.Material) => {
+      if (!indices.length) return;
+      const piece = new THREE.BufferGeometry();
+      for (const name of Object.keys(geometry.attributes)) piece.setAttribute(name, geometry.getAttribute(name));
+      piece.setIndex(indices);
+      group.add(new THREE.Mesh(piece, material));
+    };
+    [matFor(part.piece, part.mat), caps[0], caps[1]].forEach((material, k) => {
+      const g = geometry.groups[k];
+      if (!g || !g.count) return;
+      const tris = Array.from(all.slice(g.start, g.start + g.count));
+      if (k === 0 && shade) {
+        const outside: number[] = [];
+        const inside: number[] = [];
+        for (let i = 0; i < tris.length; i += 3) {
+          const dark = (shade.getX(tris[i]) + shade.getX(tris[i + 1]) + shade.getX(tris[i + 2])) / 3 < 0.6;
+          (dark ? inside : outside).push(tris[i], tris[i + 1], tris[i + 2]);
+        }
+        add(outside, material);
+        add(inside, matFor(part.piece, part.interior ?? "carbon2"));
+      } else add(tris, material);
+    });
+    return finish(group);
   } else {
     let geometry: THREE.BufferGeometry;
     let position: THREE.Vector3 | null = null;
