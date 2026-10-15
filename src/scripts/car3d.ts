@@ -36,8 +36,11 @@ export interface MeshData {
   scale3d?: Record<string, [number, number, number]>;
   // Staging for models that are not the whole car: no plinth, or an auto-fitted one, and the first view.
   stage?: { auto?: boolean; az?: number; el?: number; zoom?: number };
-  // Optional: the parts as a loaded glTF scene (?gltf=1). Each mesh carries extras {piece, label?, mat}.
+  // Optional: a Blender-made glTF scene of the model. Each mesh carries extras {piece, label?, mat}.
   gltf?: THREE.Object3D;
+  // When the glTF covers only some parts (a car's bodywork), a pattern of the part names it replaces; the rest
+  // are still built from the part data. Without it the glTF is the whole model.
+  gltfReplaces?: string;
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -684,7 +687,8 @@ function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: strin
 }
 
 // ---------- the view ----------
-// A model made in Blender (machines/<slug>/blender): load its GLB. Only on ?gltf=1; the part data stays the default.
+// A model made in Blender (machines/<slug>/blender): load its GLB. Shown by default where one exists; ?gltf=0 or a
+// failed load falls back to the part data.
 export async function loadGltf(url: string) {
   const [{ GLTFLoader }, { MeshoptDecoder }] = await Promise.all([import("three/examples/jsm/loaders/GLTFLoader.js"), import("three/examples/jsm/libs/meshopt_decoder.module.js")]);
   return (await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(url)).scene;
@@ -800,11 +804,12 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     return cache.get(key)!;
   };
   if (data.gltf) addGltf(data.gltf, pieces, matFor);
-  else
-    for (const part of data.parts) {
-      const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
-      group.add(buildPart(part, matFor));
-    }
+  const replaced = data.gltf ? (data.gltfReplaces ? new RegExp(data.gltfReplaces) : /^/) : null;
+  for (const part of data.parts) {
+    if (replaced?.test(part.name)) continue;
+    const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
+    group.add(buildPart(part, matFor));
+  }
   // Controls with a label (steering-wheel switches and the like): light up and explain on hover.
   const labelled = new Map<string, THREE.Mesh[]>();
   for (const group of Object.values(pieces))

@@ -19,7 +19,7 @@ interface Props {
 }
 const { slug, lang, groups, order, rest, openEngine, labels, controls, controlsNote, cutaway } = Astro.props;
 const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.json`));
-// A Blender-made GLB of the same model, shown instead of the part data on ?gltf=1 (an experiment).
+// A Blender-made GLB of the same model: loaded with the 3D view (not on first paint), shown unless ?gltf=0.
 const gltf = existsSync(join(process.cwd(), "public", "models", `${slug}.glb`));
 const T = {
   tr: { pt: "Foto gerçekçi", ptTitle: "Model durunca yol izleme ile fotoğraf kalitesinde çizer", drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
@@ -72,9 +72,14 @@ const text = { rest, openEngine, drag: T.drag, groups, labels };
     } else {
       const start = async () => {
         const [{ mount, loadGltf }, data] = await Promise.all([import("../scripts/car3d"), fetch(`/models/${root.dataset.slug}.mesh.json`).then((r) => r.json())]);
-        if (root.dataset.gltf && new URLSearchParams(location.search).get("gltf") === "1") {
-          data.gltf = await loadGltf(`/models/${root.dataset.slug}.glb`);
-          root.dataset.source = "gltf";
+        root.dataset.source = "parts";
+        if (root.dataset.gltf && new URLSearchParams(location.search).get("gltf") !== "0") {
+          try {
+            data.gltf = await loadGltf(`/models/${root.dataset.slug}.glb`);
+            root.dataset.source = "gltf";
+          } catch {
+            // The part data is the fallback.
+          }
         }
         const text = JSON.parse(root.querySelector("[data-text]")!.textContent!);
         root.querySelector(".car3d-loading")?.remove();

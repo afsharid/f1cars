@@ -313,8 +313,16 @@ test.describe("photoreal mode", () => {
   }
 });
 
-test("BMW P84 ?gltf=1: the Blender model loads, a group comes off, a part explains itself", async ({ page }) => {
-  await page.goto("/en/bmw-p84/?gltf=1&pt=0");
+test("BMW P84: the Blender model is the default, ?gltf=0 falls back to the part data", async ({ page }) => {
+  await page.goto("/en/bmw-p84/?gltf=0&pt=0");
+  const fallback = page.locator("[data-car3d]");
+  await fallback.scrollIntoViewIfNeeded();
+  await expect(fallback).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await expect(fallback).toHaveAttribute("data-source", "parts");
+});
+
+test("BMW P84: the Blender model loads, a group comes off, a part explains itself", async ({ page }) => {
+  await page.goto("/en/bmw-p84/?pt=0");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
