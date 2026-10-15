@@ -2,3 +2,4 @@
 - [Ferrari F2004 — ferrari.com](https://www.ferrari.com/en-EN/formula1/f2004): official car history page, technical sheet.
 - Bore and stroke were never published. The drawing uses 98 × 39.75 mm, chosen to give the published 2,997 cc; piston speed and firing rate in the readout are computed from them.
 - Materials and colours (magnesium cam covers, titanium rods and valves, Inconel exhaust) follow period V10 practice and photographs; they are an illustration, not a factory drawing.
+- Photographs of the Tipo 053 on show at the Museo Ferrari, Maranello (front, side and rear), Wikimedia Commons, CC BY-SA 3.0: the 3D model's layout (open carbon airbox with fuel rails, red cam covers, polished five-into-one exhausts with periscope exits, multi-plate clutch, pumps at the front) follows them; dimensions are estimated from them.

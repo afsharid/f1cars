@@ -141,5 +141,209 @@
         }
       }
     }
+  },
+  "model3d": {
+    "tr": {
+      "rest": "90° V10 · 2.997 cc · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "karbon kutu kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "kırmızı kapaklar kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan alüminyum döküm"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "kuru karter: yağ burada toplanmaz, pompalarla tanka çekilir"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karterden yağı emen pompa dizisi"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "kırmızı kapak; yağ dolumu"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "kırmızı magnezyum kapak; altında eksantrikler ve pnömatik supap yayları"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "iki pompa; soğutma suyunu radyatörlere yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir parlak boru; uzunluğu devire göre ayarlanır"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Hava kutusu",
+          "does": "kokpit üstündeki ağızdan gelen havayı emme borularına dağıtan karbon kutu"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her silindirden bir; eşit uzunlukta, cilalı paslanmaz çelik"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "beş boruyu tek boruda birleştirir"
+        },
+        "periscope": {
+          "name": "Periskop çıkış",
+          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj; yaklaşık 10 cm çapında"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Ölçüler Museo Ferrari'deki motorun fotoğraflarından tahmin edilmiştir."
+    },
+    "en": {
+      "rest": "90° V10 · 2,997 cc · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the carbon box lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the red covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the aluminium casting that carries the cylinders and the crankshaft"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "dry sump: oil does not collect here, pumps draw it to a tank"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the stack of scavenge pumps that empty the dry sump"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the red cap; oil goes in here"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "red magnesium cover; the cams and pneumatic valve springs sit under it"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps send the coolant to the radiators"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one polished trumpet per cylinder; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Airbox",
+          "does": "the carbon box that spreads air from the intake above the cockpit to the trumpets"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder; equal length, polished stainless steel"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges five primaries into one pipe"
+        },
+        "periscope": {
+          "name": "Periscope exit",
+          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "a multi-plate carbon clutch, about 10 cm across"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Dimensions are estimated from photographs of the engine at the Museo Ferrari."
+    }
   }
 }

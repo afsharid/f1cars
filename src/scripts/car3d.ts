@@ -8,6 +8,8 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
+import { DenoiseMaterial, WebGLPathTracer } from "three-gpu-pathtracer";
+import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 
 type V3 = [number, number, number];
 type Frame = { o: V3; a: V3; u: V3; v: V3 };
@@ -50,10 +52,10 @@ const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 // strips and a cool rim panel behind. Gloss paint picks up their crisp reflections, like a showroom photograph.
 export function studioEnvironment() {
   const env = new THREE.Scene();
-  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 16, 40), new THREE.MeshBasicMaterial({ color: "#1b1c1f", side: THREE.BackSide }));
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 16, 40), new THREE.MeshBasicMaterial({ color: "#3a3d43", side: THREE.BackSide }));
   room.position.y = 6;
   env.add(room);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: "#2a2b2e" }));
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: "#55575c" }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -1.9;
   env.add(floor);
@@ -69,7 +71,53 @@ export function studioEnvironment() {
   panel(1.2, 7, 4, "#f2f6ff", [9, 3, -4], [0, 1, 0]); // cool strip, back right
   panel(8, 2.2, 2.5, "#cfe0ff", [0, 3.5, -12], [0, 1, 0]); // rim panel behind
   panel(6, 1.4, 1.2, "#ffffff", [0, 1.2, 12], [0, 1, 0]); // low front fill
+  // Two big diffuse side panels, so polished metal (exhausts, trumpets) has something bright to mirror.
+  panel(14, 6, 1.6, "#f4f6fa", [-14, 3, -2], [0, 2, 0]);
+  panel(14, 6, 1.4, "#fff8f0", [14, 3, 2], [0, 2, 0]);
+  panel(16, 5, 1.0, "#ffffff", [2, 3, 16], [0, 2, 0]);
   return env;
+}
+
+// The same studio as an HDR equirectangular map, which both the rasteriser (through PMREM) and the path
+// tracer read: a dim room, a large overhead softbox, tall side strips, a rim panel behind and a front fill.
+export function studioEquirect() {
+  const W = 1024;
+  const H = 512;
+  const data = new Float32Array(W * H * 4);
+  const box = (u: number, v: number, u0: number, u1: number, v0: number, v1: number, soft = 0.012) => {
+    const du = Math.min(u - u0, u1 - u) / soft;
+    const dv = Math.min(v - v0, v1 - v) / soft;
+    const f = (x: number) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x));
+    return f(du) * f(dv);
+  };
+  for (let j = 0; j < H; j++) {
+    const v = j / (H - 1); // 0 top (up) .. 1 bottom
+    for (let i = 0; i < W; i++) {
+      const u = i / (W - 1); // azimuth 0..1
+      let r = 0.16, g = 0.165, b = 0.18; // room
+      if (v > 0.5) (r = 0.09), (g = 0.09), (b = 0.095); // floor
+      const add = (k: number, c: [number, number, number]) => ((r += k * c[0]), (g += k * c[1]), (b += k * c[2]));
+      add(box(u, v, 0, 1, 0, 0.13, 0.03) * 7, [1, 1, 1]); // overhead softbox
+      add(box(u, v, 0.2, 0.3, 0.2, 0.47) * 6, [1, 0.96, 0.9]); // warm strip
+      add(box(u, v, 0.7, 0.8, 0.2, 0.47) * 5, [0.92, 0.96, 1]); // cool strip
+      add(box(u, v, 0.45, 0.55, 0.3, 0.46) * 3, [0.85, 0.9, 1]); // rim panel behind
+      add(box(u, v, 0.93, 1, 0.38, 0.5) * 2 + box(u, v, 0, 0.07, 0.38, 0.5) * 2, [1, 1, 1]); // front fill
+      add(box(u, v, 0.02, 0.18, 0.28, 0.48) * 1.6 + box(u, v, 0.55, 0.68, 0.28, 0.48) * 1.4, [1, 1, 1]); // big side panels
+      const k = (j * W + i) * 4;
+      data[k] = r;
+      data[k + 1] = g;
+      data[k + 2] = b;
+      data[k + 3] = 1;
+    }
+  }
+  const texture = new THREE.DataTexture(data, W, H, THREE.RGBAFormat, THREE.FloatType);
+  texture.mapping = THREE.EquirectangularReflectionMapping;
+  texture.colorSpace = THREE.LinearSRGBColorSpace;
+  texture.magFilter = THREE.LinearFilter;
+  texture.minFilter = THREE.LinearFilter;
+  texture.generateMipmaps = false;
+  texture.needsUpdate = true;
+  return texture;
 }
 
 // ---------- materials ----------
@@ -84,8 +132,8 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("red", { color: new THREE.Color("#c00010"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, sheen: 0.2, sheenColor: new THREE.Color("#ff2030") });
   physical("red2", { color: new THREE.Color("#8c000a"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
-  physical("carbon", { color: new THREE.Color("#7c828c"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
-  physical("carbon2", { color: new THREE.Color("#585d66"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
+  physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   physical("rubber", { color: new THREE.Color("#151515"), roughness: 0.92, metalness: 0, sheen: 0.3, sheenRoughness: 0.8 });
   physical("rim", { color: new THREE.Color("#a7adb4"), roughness: 0.22, metalness: 0.85, clearcoat: 0.5, clearcoatRoughness: 0.1 });
   // Cast aluminium and magnesium: a fine sand-cast grain in the bump and roughness.
@@ -201,15 +249,15 @@ function carbonTexture() {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const g = canvas.getContext("2d")!;
-  g.fillStyle = "#3a3d42";
+  g.fillStyle = "#6a6e75";
   g.fillRect(0, 0, size, size);
   const cell = size / 8;
   for (let y = 0; y < 8; y++)
     for (let x = 0; x < 8; x++) {
       const on = (x + y) % 4 < 2;
       const grad = g.createLinearGradient(x * cell, y * cell, (x + (on ? 1 : 0)) * cell, (y + (on ? 0 : 1)) * cell);
-      grad.addColorStop(0, on ? "#4a4e54" : "#2c2f33");
-      grad.addColorStop(1, on ? "#383b40" : "#25282b");
+      grad.addColorStop(0, on ? "#9aa0a8" : "#40444a");
+      grad.addColorStop(1, on ? "#6c7178" : "#33363b");
       g.fillStyle = grad;
       g.fillRect(x * cell, y * cell, cell, cell);
     }
@@ -221,6 +269,28 @@ function carbonTexture() {
 }
 
 // ---------- geometry ----------
+// Apply a frame's basis to a geometry; a mirrored basis (determinant < 0) reverses every triangle's winding,
+// so the faces would turn inside out and light wrongly: put the winding back.
+function applyBasis(geometry: THREE.BufferGeometry, basis: THREE.Matrix4) {
+  geometry.applyMatrix4(basis);
+  if (basis.determinant() < 0) {
+    const index = geometry.getIndex();
+    if (index) {
+      const a = index.array as Uint16Array | Uint32Array;
+      for (let i = 0; i < a.length; i += 3) [a[i + 1], a[i + 2]] = [a[i + 2], a[i + 1]];
+      index.needsUpdate = true;
+    } else
+      for (const name of Object.keys(geometry.attributes)) {
+        const attr = geometry.getAttribute(name) as THREE.BufferAttribute;
+        const n = attr.itemSize;
+        const arr = attr.array as Float32Array;
+        for (let i = 0; i < attr.count; i += 3)
+          for (let k = 0; k < n; k++) [arr[(i + 1) * n + k], arr[(i + 2) * n + k]] = [arr[(i + 2) * n + k], arr[(i + 1) * n + k]];
+        attr.needsUpdate = true;
+      }
+  }
+  return geometry;
+}
 // Round each corner of a convex section with a short arc, the same number of points on every section.
 function rounded(poly: [number, number][], radius: number, steps = 4) {
   const n = poly.length;
@@ -429,7 +499,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     const geometry = new THREE.ExtrudeGeometry(shape, { depth: Math.abs(depth) - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 24 });
     geometry.translate(0, 0, bevel);
     const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize().multiplyScalar(Math.sign(depth) || 1));
-    geometry.applyMatrix4(basis);
+    applyBasis(geometry, basis);
     geometry.translate(...(v3(part.F.o).addScaledVector(v3(part.F.a), part.s0).toArray() as [number, number, number]));
     return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(35)), matFor(part.piece, part.mat)));
   }
@@ -453,7 +523,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     const bore = part.bore ?? part.r * 0.3;
     shape.holes.push(new THREE.Path(Array.from({ length: 24 }, (_, i) => new THREE.Vector2(bore * Math.cos((i / 24) * Math.PI * 2), bore * Math.sin((i / 24) * Math.PI * 2)))));
     const geometry = new THREE.ExtrudeGeometry(shape, { depth: part.s1 - part.s0, bevelEnabled: false, curveSegments: 4 });
-    geometry.applyMatrix4(new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
+    applyBasis(geometry, new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
     geometry.translate(...(v3(part.F.o).addScaledVector(v3(part.F.a), part.s0).toArray() as [number, number, number]));
     return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(30)), matFor(part.piece, part.mat)));
   }
@@ -599,13 +669,16 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 0.9;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   canvasHost.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(studioEnvironment(), 0.02).texture;
+  // The HDR studio drives every reflection; the page's own stage gradient shows through the transparent canvas.
+  const studio = studioEquirect();
+  scene.environment = studio;
   scene.environmentIntensity = 0.85;
+  void pmrem;
 
   // Stage: a soft radial backdrop in the page's own stage colours, redrawn when the theme changes.
   const backdrop = document.createElement("canvas");
@@ -623,8 +696,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     backTexture.needsUpdate = true;
     wake();
   };
-  scene.background = backTexture;
-  new MutationObserver(paintBackdrop).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  scene.background = null;
 
   // Key light from high front-left, casting soft shadows onto the plinth; a cool fill from behind.
   const key = new THREE.DirectionalLight("#fff6ea", 2.2);
@@ -689,6 +761,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
           }
       legend.forEach((el) => el.toggleAttribute("data-on", el.dataset.label === id));
       lit = id;
+      if (pt) forTracer(() => pt!.updateMaterials());
+      ptReset();
       wake();
     }
     const info = id ? text.labels?.[id] : null;
@@ -799,13 +873,15 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     wake();
   }
   function tint() {
+    if (pt) forTracer(() => pt!.updateMaterials());
+    ptReset();
     for (const [piece, list] of Object.entries(pieceMaterials)) {
       const g = groupOf[piece];
       const on = selected && (selected === "chassis" ? piece === "chassis" : data.groups[selected].includes(piece));
       const hot = !on && hovered && (hovered === "chassis" ? piece === "chassis" : data.groups[hovered].includes(piece));
       for (const m of list) {
         if (m.name === "lamp" || m.emissiveIntensity > 1) continue;
-        m.emissive.set(on ? "#3a0a0a" : hot ? "#262626" : "#000000");
+        m.emissive.set(on ? "#160404" : hot ? "#1c1c1c" : "#000000");
       }
       void g;
     }
@@ -875,20 +951,115 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   document.addEventListener("keydown", (e) => e.key === "Escape" && selected && select(null));
 
   // Idle tour: a slow turn until someone touches the model.
-  let touring = !still.matches;
+  // The idle turn only runs when the path tracer is off: with it on, the model holds still and develops.
+  let touring = !still.matches && (matchMedia("(pointer: coarse)").matches || /\bpt=0\b/.test(location.search));
   let idle = 0;
   function stopTour() {
     touring = false;
     controls.autoRotate = false;
     clearTimeout(idle);
     idle = window.setTimeout(() => {
-      if (still.matches) return;
+      if (still.matches || ptOn) return;
       touring = true;
       wake();
     }, 6000);
   }
   controls.addEventListener("start", stopTour);
-  controls.addEventListener("change", wake);
+  controls.addEventListener("change", () => {
+    ptReset();
+    wake();
+  });
+
+  // ---------- path tracing ----------
+  // While the model moves, the rasteriser draws it. When it stops, a GPU path tracer accumulates samples and
+  // fades in on top: soft light, indirect bounces, true reflections. Any change resets it.
+  const coarse = matchMedia("(pointer: coarse)").matches;
+  let pt: WebGLPathTracer | null = null;
+  let ptOn = !coarse && !still.matches && !/\bpt=0\b/.test(location.search);
+  let ptStale = true;
+  const PT_SAMPLES = 300;
+  const ptButton = root.querySelector<HTMLButtonElement>("[data-pt]");
+  const syncButton = () => {
+    if (!ptButton) return;
+    ptButton.setAttribute("aria-pressed", String(ptOn));
+  };
+  // The tracer reads materials when the scene or materials are handed to it. Clearcoat comes out black in
+  // this version, so hand it the gloss as a lower roughness instead, then put the rasteriser's values back.
+  function forTracer(run: () => void) {
+    // Fine bump maps (cast grain, weave) turn into speckle under sampling: the tracer sees smooth surfaces.
+    const saved: [THREE.MeshPhysicalMaterial, number, number, THREE.Texture | null][] = [];
+    scene.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshPhysicalMaterial[]) {
+        if (!m || !m.isMeshPhysicalMaterial || (!m.clearcoat && !m.bumpMap) || saved.some(([x]) => x === m)) continue;
+        saved.push([m, m.clearcoat, m.roughness, m.bumpMap]);
+        if (m.clearcoat) m.roughness = Math.min(m.roughness, 0.18 + (m.clearcoatRoughness ?? 0));
+        m.clearcoat = 0;
+        m.bumpMap = null;
+      }
+    });
+    try {
+      run();
+    } finally {
+      for (const [m, c, r, b] of saved) (m.clearcoat = c), (m.roughness = r), (m.bumpMap = b);
+    }
+  }
+  function ptStart() {
+    if (!ptOn) return;
+    if (!pt) {
+      try {
+        pt = new WebGLPathTracer(renderer);
+        pt.tiles.set(2, 2);
+        pt.bounces = 6;
+        pt.transmissiveBounces = 4;
+        pt.filterGlossyFactor = 0.35;
+        pt.minSamples = 2;
+        pt.renderDelay = 60;
+        pt.fadeDuration = 450;
+        pt.rasterizeScene = false;
+        pt.renderScale = Math.min(1, 1.25 / renderer.getPixelRatio());
+        // An edge-aware denoise over the accumulated image: clean surfaces early, detail kept at edges.
+        const denoise = new FullScreenQuad(new DenoiseMaterial({ map: pt.target.texture, blending: THREE.CustomBlending, premultipliedAlpha: renderer.getContextAttributes()?.premultipliedAlpha ?? true }));
+        pt.renderToCanvasCallback = (target, r, quad) => {
+          const m = denoise.material as InstanceType<typeof DenoiseMaterial>;
+          m.map = target.texture;
+          m.sigma = 3.5;
+          m.kSigma = 1;
+          m.threshold = Math.max(0.012, 0.06 - pt!.samples * 0.0003);
+          m.opacity = (quad.material as THREE.MeshBasicMaterial).opacity;
+          const auto = r.autoClear;
+          r.autoClear = false;
+          denoise.render(r);
+          r.autoClear = auto;
+        };
+      } catch {
+        ptOn = false;
+        pt = null;
+        syncButton();
+        return;
+      }
+    }
+    if (ptStale) {
+      ground.visible = false;
+      forTracer(() => pt!.setScene(scene, camera));
+      ground.visible = true;
+      ptStale = false;
+    }
+  }
+  const ptReset = (geometry = false) => {
+    if (geometry) ptStale = true;
+    if (pt && !ptStale) pt.updateCamera();
+    root.dataset.pt = "0";
+  };
+  ptButton?.addEventListener("click", () => {
+    ptOn = !ptOn;
+    if (ptOn) stopTour();
+    syncButton();
+    ptReset();
+    wake();
+  });
+  syncButton();
 
   // ---------- loop (renders only while something moves) ----------
   let frame = 0;
@@ -929,8 +1100,19 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     controls.autoRotate = touring;
     const damping = controls.update();
     composer.render();
+    const settled = !moving && !touring && !damping;
+    let tracing = false;
+    if (moving) ptStale = true;
+    if (settled && ptOn) {
+      ptStart();
+      if (pt && pt.samples < PT_SAMPLES) {
+        pt.renderSample();
+        tracing = true;
+      }
+      if (pt) root.dataset.pt = String(Math.floor(pt.samples));
+    }
     if (selected === "engine" && !moving) readout.textContent = `${text.groups.engine.say} · ${text.openEngine}`;
-    frame = visible && (moving || touring || damping) ? requestAnimationFrame(tick) : 0;
+    frame = visible && (moving || touring || damping || tracing) ? requestAnimationFrame(tick) : 0;
   }
   function wake() {
     if (!frame && visible) {
@@ -944,7 +1126,6 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     if (visible) wake();
   }).observe(root);
   resize();
-  paintBackdrop();
   readout.textContent = text.rest;
   root.dataset.ready = "1";
   root.dataset.open = "0";
@@ -955,5 +1136,5 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.scrollIntoView({ block: "center" });
     window.setTimeout(() => select(asked), 350);
   }
-  (window as any).__car3d = { camera, controls, select, state: () => ({ selected, open: root.dataset.open }) };
+  (window as any).__car3d = { camera, controls, select, light, state: () => ({ selected, open: root.dataset.open }) };
 }
