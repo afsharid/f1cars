@@ -853,7 +853,12 @@ const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: [
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({ unit: "10 mm", parts: [...MESH.filter((part) => !SCULPTED.test(part.name)), ...sculpt(CAR)], mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
+const MESH_JSON = JSON.stringify({
+  unit: "10 mm",
+  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
+  parts: [...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|front[NF]\.rockerball)$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)), ...sculpt(CAR)],
+  // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
+  scale3d: { engine: [1, 0.75, 1] }, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);

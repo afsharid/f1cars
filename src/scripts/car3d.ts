@@ -2,7 +2,6 @@
 // World units are 10 mm, z up; the whole model sits in one group turned so z is three.js's y.
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
@@ -18,6 +17,7 @@ export type Part =
   | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][] }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
+  | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; stations: { s: number; poly: [number, number][] }[] };
 export interface MeshData {
   parts: Part[];
@@ -27,6 +27,7 @@ export interface MeshData {
   stagger: string[];
   spring: { stagger: number; stiffness: number; damping: number; substeps: number };
   car: Record<string, number>;
+  scale3d?: Record<string, [number, number, number]>;
 }
 interface Text {
   rest: string;
@@ -37,6 +38,33 @@ interface Text {
 
 const v3 = (p: number[]) => new THREE.Vector3(p[0], p[1], p[2]);
 
+// ---------- studio light ----------
+// A dark studio with softboxes, rendered once into the environment map: a long overhead box, two tall side
+// strips and a cool rim panel behind. Gloss paint picks up their crisp reflections, like a showroom photograph.
+export function studioEnvironment() {
+  const env = new THREE.Scene();
+  const room = new THREE.Mesh(new THREE.BoxGeometry(40, 16, 40), new THREE.MeshBasicMaterial({ color: "#1b1c1f", side: THREE.BackSide }));
+  room.position.y = 6;
+  env.add(room);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshBasicMaterial({ color: "#2a2b2e" }));
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.y = -1.9;
+  env.add(floor);
+  const panel = (w: number, h: number, intensity: number, tint: string, at: [number, number, number], look: [number, number, number]) => {
+    const material = new THREE.MeshBasicMaterial({ color: new THREE.Color(tint).multiplyScalar(intensity), side: THREE.DoubleSide });
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), material);
+    mesh.position.set(...at);
+    mesh.lookAt(...look);
+    env.add(mesh);
+  };
+  panel(9, 3.2, 7, "#ffffff", [0, 9, 0], [0, 0, 0]); // overhead softbox
+  panel(1.2, 7, 5, "#fff3e4", [-9, 3, 4], [0, 1, 0]); // warm strip, front left
+  panel(1.2, 7, 4, "#f2f6ff", [9, 3, -4], [0, 1, 0]); // cool strip, back right
+  panel(8, 2.2, 2.5, "#cfe0ff", [0, 3.5, -12], [0, 1, 0]); // rim panel behind
+  panel(6, 1.4, 1.2, "#ffffff", [0, 1.2, 12], [0, 1, 0]); // low front fill
+  return env;
+}
+
 // ---------- materials ----------
 export function makeMaterials(colors: Record<string, string>) {
   const out: Record<string, THREE.MeshPhysicalMaterial> = {};
@@ -45,20 +73,24 @@ export function makeMaterials(colors: Record<string, string>) {
     out[name].name = name;
   };
   const color = (name: string, fallback = "#808080") => new THREE.Color(colors[name] ?? fallback);
+  const grain = grainTexture();
   physical("red", { color: new THREE.Color("#c00010"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, sheen: 0.2, sheenColor: new THREE.Color("#ff2030") });
   physical("red2", { color: new THREE.Color("#8c000a"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
-  physical("carbon", { color: new THREE.Color("#2a2d31"), map: carbon, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
-  physical("carbon2", { color: new THREE.Color("#1f2124"), map: carbon, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  physical("carbon", { color: new THREE.Color("#2a2d31"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
+  physical("carbon2", { color: new THREE.Color("#1f2124"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   physical("rubber", { color: new THREE.Color("#151515"), roughness: 0.92, metalness: 0, sheen: 0.3, sheenRoughness: 0.8 });
-  physical("rim", { color: new THREE.Color("#5f656c"), roughness: 0.32, metalness: 0.9 });
-  physical("alu", { color: new THREE.Color("#c3c7cc"), roughness: 0.34, metalness: 1 });
-  physical("mag", { color: new THREE.Color("#9a9fa4"), roughness: 0.48, metalness: 0.85 });
+  physical("rim", { color: new THREE.Color("#a7adb4"), roughness: 0.22, metalness: 0.85, clearcoat: 0.5, clearcoatRoughness: 0.1 });
+  // Cast aluminium and magnesium: a fine sand-cast grain in the bump and roughness.
+  physical("alu", { color: new THREE.Color("#c3c7cc"), roughness: 0.42, roughnessMap: grain, bumpMap: grain, bumpScale: 0.35, metalness: 1 });
+  physical("mag", { color: new THREE.Color("#9a9fa4"), roughness: 0.55, roughnessMap: grain, bumpMap: grain, bumpScale: 0.45, metalness: 0.85 });
   physical("steel", { color: new THREE.Color("#a4abb3"), roughness: 0.28, metalness: 1 });
-  physical("ti", { color: new THREE.Color("#9a9283"), roughness: 0.36, metalness: 1 });
+  physical("ti", { color: new THREE.Color("#9a9283"), roughness: 0.4, roughnessMap: grain, metalness: 1 });
   physical("polish", { color: new THREE.Color("#e3e6ea"), roughness: 0.1, metalness: 1 });
   physical("gold", { color: new THREE.Color("#d4a94e"), roughness: 0.26, metalness: 1 });
-  physical("brake", { color: new THREE.Color("#2b2725"), roughness: 0.75, metalness: 0.1 });
+  physical("brake", { color: new THREE.Color("#2b2725"), roughness: 0.8, roughnessMap: grain, bumpMap: grain, bumpScale: 0.8, metalness: 0.1 });
+  physical("helmet", { color: new THREE.Color("#f2f2f0"), roughness: 0.25, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
+  physical("visor", { color: new THREE.Color("#0b0d12"), roughness: 0.05, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 0.6, iridescenceIOR: 1.5 });
   physical("black", { color: new THREE.Color("#1c1d20"), roughness: 0.55, metalness: 0.2 });
   physical("pad", { color: new THREE.Color("#202124"), roughness: 0.9, metalness: 0 });
   physical("plate", { color: new THREE.Color("#3d4249"), roughness: 0.45, metalness: 0.6 });
@@ -70,6 +102,43 @@ export function makeMaterials(colors: Record<string, string>) {
     if (!out[name]) physical(name, { color: color(name), roughness: 0.5, metalness: 0.3 });
     return out[name];
   };
+}
+
+// Fine grain for cast metal: smoothed noise, tiling.
+function grainTexture() {
+  const size = 128;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = size;
+  const g = canvas.getContext("2d")!;
+  const image = g.createImageData(size, size);
+  let seed = 7;
+  const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < size * size; i++) {
+    const v = 150 + rand() * 70;
+    image.data.set([v, v, v, 255], i * 4);
+  }
+  g.putImageData(image, 0, 0);
+  g.filter = "blur(0.6px)";
+  g.drawImage(canvas, 0, 0);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+  texture.repeat.set(3, 3);
+  return texture;
+}
+
+// Heat tint along an exhaust pipe: the colours from the port end to the collector, as a strip texture.
+function heatStrip(colors: string[]) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 256;
+  canvas.height = 4;
+  const g = canvas.getContext("2d")!;
+  const grad = g.createLinearGradient(0, 0, 256, 0);
+  colors.forEach((c, i) => grad.addColorStop(i / (colors.length - 1), c));
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 256, 4);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
 }
 
 // A 2x2 twill weave as a small tiling texture.
@@ -123,7 +192,8 @@ function rounded(poly: [number, number][], radius: number, steps = 4) {
 function loftGeometry(part: Extract<Part, { kind: "loft" }>) {
   const { F } = part;
   const span = Math.min(...[part.A, part.B].map((poly) => Math.min(...poly.map((p, i) => Math.hypot(p[0] - poly[(i + 1) % poly.length][0], p[1] - poly[(i + 1) % poly.length][1])))));
-  const body = part.mat.startsWith("red") || part.name.includes("tub") || part.name.includes("nose") || part.name.includes("pod");
+  // Big rounded corners only for bodywork; wings, endplates and fences keep crisp edges.
+  const body = /tub|nose|scuttle|bulkhead|pod|airbox|cover/.test(part.name);
   const radius = Math.max(0.15, Math.min(body ? 9 : 2.5, span * (body ? 0.48 : 0.4)));
   const A = rounded(part.A, radius, body ? 8 : 4);
   const B = rounded(part.B, radius, body ? 8 : 4);
@@ -251,7 +321,67 @@ function tubeGeometry(part: Extract<Part, { kind: "tube" }>) {
 }
 
 // One part as a mesh, in world units (z up). `matFor(piece, name)` supplies its material.
-export function buildPart(part: Part, matFor: (piece: string, name: string) => THREE.Material) {
+export function buildPart(part: Part, matFor: (piece: string, name: string) => THREE.Material): THREE.Object3D {
+  const finish = (o: THREE.Object3D) => {
+    o.traverse((c) => {
+      c.castShadow = true;
+      c.receiveShadow = true;
+      c.userData.piece = part.piece;
+    });
+    return o;
+  };
+  if (part.kind === "lathe" && part.name.endsWith(".rim")) return finish(wheelFace(part, matFor));
+  if (part.kind === "lathe" && part.name.endsWith(".tyre")) {
+    const group = new THREE.Group();
+    // In 3D the tyre is a ring round a 13 in rim barrel, so the dished wheel face shows inside it.
+    const prof = part.profile;
+    const rim = 17;
+    const ring = [new THREE.Vector2(rim, prof[0][0]), ...prof.map(([s, r]) => new THREE.Vector2(r, s)), new THREE.Vector2(rim, prof[prof.length - 1][0]), new THREE.Vector2(rim, prof[0][0])];
+    const tyre = new THREE.LatheGeometry(ring, 96);
+    tyre.applyMatrix4(frameMatrix(part.F));
+    group.add(new THREE.Mesh(toCreasedNormals(tyre, THREE.MathUtils.degToRad(40)), matFor(part.piece, part.mat)));
+    // Four circumferential grooves, as on the 2004 grooved tyres.
+    const w = part.profile[part.profile.length - 1][0];
+    const rMax = Math.max(...part.profile.map((p) => p[1]));
+    for (const f of [0.2, 0.4, 0.6, 0.8]) {
+      const groove = new THREE.Mesh(new THREE.TorusGeometry(rMax - 0.05, 0.32, 6, 96), matFor(part.piece, "black"));
+      groove.applyMatrix4(new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
+      groove.position.copy(v3(part.F.o).addScaledVector(v3(part.F.a), 8 + (w - 16) * f));
+      group.add(groove);
+    }
+    return finish(group);
+  }
+  if (part.kind === "helmet") {
+    // Generic helmet: shell, a red band round it, a dark visor facing forward (+x).
+    const group = new THREE.Group();
+    const shell = new THREE.Mesh(new THREE.SphereGeometry(part.r, 48, 32, 0, Math.PI * 2, 0, Math.PI * 0.62), matFor(part.piece, "helmet"));
+    shell.rotation.x = Math.PI / 2;
+    shell.scale.set(1, 1.12, 1);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(part.r * 0.97, part.r * 0.07, 10, 64), matFor(part.piece, "red"));
+    band.position.z = -part.r * 0.05;
+    // Sphere angles: phi = pi faces +x (forward); theta from the crown down.
+    const visor = new THREE.Mesh(new THREE.SphereGeometry(part.r * 1.015, 32, 16, Math.PI - 0.62, 1.24, Math.PI * 0.36, Math.PI * 0.17), matFor(part.piece, "visor"));
+    visor.rotation.x = Math.PI / 2;
+    visor.scale.set(1, 1.12, 1);
+    group.add(shell, band, visor);
+    group.position.copy(v3(part.c));
+    return finish(group);
+  }
+  if (part.kind === "tube" && part.mats) {
+    const base = matFor(part.piece, part.mats[3]) as THREE.MeshPhysicalMaterial;
+    const tinted = base.clone();
+    tinted.color.set("#ffffff");
+    tinted.map = heatStrip(part.mats.map((name) => `#${(matFor(part.piece, name) as THREE.MeshPhysicalMaterial).color.getHexString()}`));
+    return finish(new THREE.Mesh(tubeGeometry(part), tinted));
+  }
+  if (part.kind === "box" && part.name.endsWith(".mirror")) {
+    // Mirrors: a rounded pod fitted to the drawing's box.
+    const size = [0, 1, 2].map((i) => part.max[i] - part.min[i]);
+    const pod = new THREE.Mesh(new THREE.SphereGeometry(0.5, 24, 16), matFor(part.piece, part.mat));
+    pod.scale.set(size[0] * 0.7, size[1] * 1.15, size[2] * 0.85);
+    pod.position.set((part.min[0] + part.max[0]) / 2, (part.min[1] + part.max[1]) / 2, (part.min[2] + part.max[2]) / 2);
+    return finish(pod);
+  }
   let mesh: THREE.Mesh;
   if (part.kind === "sweep") {
     const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
@@ -274,10 +404,43 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     mesh = new THREE.Mesh(geometry, matFor(part.piece, part.kind === "tube" && part.mats ? part.mats[3] : part.mat));
     if (position) mesh.position.copy(position);
   }
-  mesh.castShadow = true;
-  mesh.receiveShadow = true;
-  mesh.userData.piece = part.piece;
-  return mesh;
+  return finish(mesh);
+}
+
+// A BBS-style wheel face where the drawing has a flat rim disc: a dished face, ten spokes and a polished lip.
+function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
+  const group = new THREE.Group();
+  const [s0, r] = part.profile[0];
+  const s1 = part.profile[part.profile.length - 1][0];
+  const out = Math.sign(s1 - s0) || 1;
+  const face = s1;
+  const dish = new THREE.LatheGeometry(
+    [
+      [r, face],
+      [r - 0.6, face - 0.35 * out],
+      [r - 1.6, face - 1.5 * out],
+      [5.2, face - 2.4 * out],
+      [0.01, face - 2.4 * out],
+    ].map(([x, y]) => new THREE.Vector2(x, y)),
+    72,
+  );
+  dish.applyMatrix4(frameMatrix(part.F));
+  group.add(new THREE.Mesh(toCreasedNormals(dish, THREE.MathUtils.degToRad(30)), matFor(part.piece, "rim")));
+  const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize());
+  const centre = (s: number) => v3(part.F.o).addScaledVector(v3(part.F.a), s);
+  for (let i = 0; i < 10; i++) {
+    const angle = (i / 10) * Math.PI * 2;
+    const spoke = new THREE.Mesh(new RoundedBoxGeometry(r - 6.2, 1.5, 1.1, 2, 0.3), matFor(part.piece, "rim"));
+    const local = new THREE.Matrix4().makeRotationZ(angle).multiply(new THREE.Matrix4().makeTranslation((r - 6.2) / 2 + 5, 0, 0));
+    spoke.applyMatrix4(new THREE.Matrix4().copy(basis).multiply(local));
+    spoke.position.add(centre(face - 1.0 * out));
+    group.add(spoke);
+  }
+  const lip = new THREE.Mesh(new THREE.TorusGeometry(r - 0.3, 0.32, 8, 96), matFor(part.piece, "polish"));
+  lip.applyMatrix4(basis);
+  lip.position.copy(centre(face - 0.1 * out));
+  group.add(lip);
+  return group;
 }
 
 // ---------- the view ----------
@@ -298,8 +461,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.55;
+  scene.environment = pmrem.fromScene(studioEnvironment(), 0.02).texture;
+  scene.environmentIntensity = 0.85;
 
   // Stage: a soft radial backdrop in the page's own stage colours, redrawn when the theme changes.
   const backdrop = document.createElement("canvas");
@@ -367,7 +530,11 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
     group.add(buildPart(part, matFor));
   }
-  for (const group of Object.values(pieces)) root3.add(group);
+  for (const [id, group] of Object.entries(pieces)) {
+    const k = data.scale3d?.[id];
+    if (k) group.scale.set(k[0], k[1], k[2]);
+    root3.add(group);
+  }
 
   // Camera on the drawing's azimuth and elevation, so the first view matches the figure.
   const camera = new THREE.PerspectiveCamera(28, 1, 5, 6000);

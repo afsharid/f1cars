@@ -1,9 +1,8 @@
 // Home-page coverflow: live scale models in clear display cases, side by side, the centre one large and
 // turning. Click a side case to bring it to the centre; click the centre case to open its page.
 import * as THREE from "three";
-import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { buildPart, makeMaterials, type MeshData } from "./car3d";
+import { buildPart, makeMaterials, studioEnvironment, type MeshData } from "./car3d";
 
 export interface Item {
   id: string;
@@ -33,8 +32,8 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
 
   const scene = new THREE.Scene();
   const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-  scene.environmentIntensity = 0.7;
+  scene.environment = pmrem.fromScene(studioEnvironment(), 0.02).texture;
+  scene.environmentIntensity = 0.95;
   const key = new THREE.DirectionalLight("#fff4e6", 2.0);
   key.position.set(2, 5, 4);
   scene.add(key);
@@ -62,9 +61,13 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
     const parts = data.parts.filter((p) => !item.pieces || item.pieces.includes(p.piece));
     for (const part of parts) {
       const mesh = buildPart(part, (_piece, name) => material(name));
-      mesh.castShadow = false;
-      mesh.receiveShadow = false;
-      model.add(mesh);
+      const k = data.scale3d?.[part.piece];
+      if (k) {
+        const holder = new THREE.Group();
+        holder.scale.set(k[0], k[1], k[2]);
+        holder.add(mesh);
+        model.add(holder);
+      } else model.add(mesh);
     }
     model.rotation.x = -Math.PI / 2;
     const box = new THREE.Box3().setFromObject(model);
