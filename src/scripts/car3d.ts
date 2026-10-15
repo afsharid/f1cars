@@ -17,6 +17,9 @@ export type Part =
   | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][] }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
+  | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
+  | { kind: "ring"; piece: string; mat: string; name: string; F: Frame; points: [number, number][]; segments?: number }
+  | { kind: "torus"; piece: string; mat: string; name: string; F: Frame; s: number; R: number; r: number }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; stations: { s: number; poly: [number, number][]; shade?: number[] }[] };
 export interface MeshData {
@@ -28,8 +31,11 @@ export interface MeshData {
   spring: { stagger: number; stiffness: number; damping: number; substeps: number };
   car: Record<string, number>;
   scale3d?: Record<string, [number, number, number]>;
+  // Staging for models that are not the whole car: no plinth, or an auto-fitted one, and the first view.
+  stage?: { auto?: boolean; az?: number; el?: number; zoom?: number };
 }
 interface Text {
+  labels?: Record<string, { name: string; does: string }>;
   rest: string;
   openEngine: string;
   drag: string;
@@ -77,8 +83,8 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("red", { color: new THREE.Color("#c00010"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, sheen: 0.2, sheenColor: new THREE.Color("#ff2030") });
   physical("red2", { color: new THREE.Color("#8c000a"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
-  physical("carbon", { color: new THREE.Color("#2a2d31"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
-  physical("carbon2", { color: new THREE.Color("#1f2124"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
+  physical("carbon", { color: new THREE.Color("#7c828c"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
+  physical("carbon2", { color: new THREE.Color("#585d66"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   physical("rubber", { color: new THREE.Color("#151515"), roughness: 0.92, metalness: 0, sheen: 0.3, sheenRoughness: 0.8 });
   physical("rim", { color: new THREE.Color("#a7adb4"), roughness: 0.22, metalness: 0.85, clearcoat: 0.5, clearcoatRoughness: 0.1 });
   // Cast aluminium and magnesium: a fine sand-cast grain in the bump and roughness.
@@ -96,12 +102,59 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("plate", { color: new THREE.Color("#3d4249"), roughness: 0.45, metalness: 0.6 });
   physical("lamp", { color: new THREE.Color("#ff2a2a"), emissive: new THREE.Color("#ff1010"), emissiveIntensity: 1.6, roughness: 0.3 });
   physical("void", { color: new THREE.Color("#050506"), roughness: 0.9 });
+  // Cockpit and controls.
+  physical("suede", { color: new THREE.Color("#141416"), roughness: 0.95, sheen: 1, sheenRoughness: 0.6, sheenColor: new THREE.Color("#3a3a40") });
+  physical("white", { color: new THREE.Color("#f4f4f2"), roughness: 0.4 });
+  const screen = lcdTexture();
+  physical("lcd", { color: new THREE.Color("#ffffff"), map: screen, emissive: new THREE.Color("#ffffff"), emissiveMap: screen, emissiveIntensity: 0.55, roughness: 0.06, clearcoat: 1, clearcoatRoughness: 0.02 });
+  physical("led_g", { color: new THREE.Color("#0f3"), emissive: new THREE.Color("#2bff6a"), emissiveIntensity: 1.4, roughness: 0.2 });
+  physical("led_r", { color: new THREE.Color("#f22"), emissive: new THREE.Color("#ff2222"), emissiveIntensity: 1.4, roughness: 0.2 });
+  physical("led_b", { color: new THREE.Color("#25f"), emissive: new THREE.Color("#3a6bff"), emissiveIntensity: 1.4, roughness: 0.2 });
+  for (const [name, c] of Object.entries({ knob_red: "#c8141e", knob_yellow: "#f2b705", knob_white: "#ececec", knob_blue: "#1f5bd6", btn_red: "#d0101c", btn_yellow: "#f5c400", btn_white: "#f0f0f0", btn_green: "#1aa64a", btn_blue: "#1e58d8" }))
+    physical(name, { color: new THREE.Color(c), roughness: 0.35, clearcoat: 0.8, clearcoatRoughness: 0.1 });
+  physical("anod_red", { color: new THREE.Color("#b3121c"), roughness: 0.3, metalness: 0.85 });
+  physical("anod_blue", { color: new THREE.Color("#1d3fb8"), roughness: 0.3, metalness: 0.85 });
+  physical("chrome", { color: new THREE.Color("#f2f4f7"), roughness: 0.05, metalness: 1 });
+  physical("gear", { color: new THREE.Color("#8d949c"), roughness: 0.25, metalness: 1 });
+  physical("green", { color: new THREE.Color("#1f8a5a"), roughness: 0.5, metalness: 0.2 });
   // Heat-tinted exhaust: blued and straw-coloured stainless.
   for (let i = 0; i < 6; i++) physical(`heat${i}`, { color: color(`heat${i}`), roughness: 0.3, metalness: 1, iridescence: 0.35, iridescenceIOR: 1.6 });
   return (name: string) => {
     if (!out[name]) physical(name, { color: color(name), roughness: 0.5, metalness: 0.3 });
     return out[name];
   };
+}
+
+// A period-style dash display: the gear in the middle, a rev bar, lap time and delta, readouts in the corners.
+function lcdTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 512;
+  canvas.height = 256;
+  const g = canvas.getContext("2d")!;
+  g.fillStyle = "#0b1a14";
+  g.fillRect(0, 0, 512, 256);
+  g.fillStyle = "#123326";
+  for (let i = 0; i < 40; i++) g.fillRect(20 + i * 12, 18, 9, 22);
+  g.fillStyle = "#58ffb0";
+  for (let i = 0; i < 31; i++) g.fillRect(20 + i * 12, 18, 9, 22);
+  g.font = "bold 150px monospace";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText("6", 256, 150);
+  g.font = "bold 34px monospace";
+  g.textAlign = "left";
+  g.fillText("1:21.04", 24, 90);
+  g.fillText("17840", 24, 215);
+  g.textAlign = "right";
+  g.fillText("-0.31", 488, 90);
+  g.fillText("98 °C", 488, 215);
+  // The box's face UVs run up the side, so turn the picture a quarter to read upright.
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.center.set(0.5, 0.5);
+  texture.rotation = Math.PI / 2;
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = 4;
+  return texture;
 }
 
 // Fine grain for cast metal: smoothed noise, tiling.
@@ -330,11 +383,18 @@ function tubeGeometry(part: Extract<Part, { kind: "tube" }>) {
 
 // One part as a mesh, in world units (z up). `matFor(piece, name)` supplies its material.
 export function buildPart(part: Part, matFor: (piece: string, name: string) => THREE.Material): THREE.Object3D {
+  const label = (part as { label?: string }).label;
   const finish = (o: THREE.Object3D) => {
     o.traverse((c) => {
       c.castShadow = true;
       c.receiveShadow = true;
       c.userData.piece = part.piece;
+      // A labelled control gets its own material, so it can light up alone when pointed at.
+      if (label) {
+        c.userData.label = label;
+        const mesh = c as THREE.Mesh;
+        if (mesh.material) mesh.material = Array.isArray(mesh.material) ? mesh.material.map((m) => m.clone()) : mesh.material.clone();
+      }
     });
     return o;
   };
@@ -358,6 +418,31 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
       group.add(groove);
     }
     return finish(group);
+  }
+  if (part.kind === "shape") {
+    // Any 2D outline (u, v in the frame), with holes, extruded from s0 to s1 along the frame's axis, bevelled.
+    const shape = new THREE.Shape(part.outline.map(([u, v]) => new THREE.Vector2(u, v)));
+    for (const hole of part.holes ?? []) shape.holes.push(new THREE.Path(hole.map(([u, v]) => new THREE.Vector2(u, v))));
+    const depth = part.s1 - part.s0;
+    const bevel = Math.min(part.bevel ?? 0, Math.abs(depth) * 0.45);
+    const geometry = new THREE.ExtrudeGeometry(shape, { depth: Math.abs(depth) - 2 * bevel, bevelEnabled: bevel > 0, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 24 });
+    geometry.translate(0, 0, bevel);
+    const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize().multiplyScalar(Math.sign(depth) || 1));
+    geometry.applyMatrix4(basis);
+    geometry.translate(...(v3(part.F.o).addScaledVector(v3(part.F.a), part.s0).toArray() as [number, number, number]));
+    return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(35)), matFor(part.piece, part.mat)));
+  }
+  if (part.kind === "ring") {
+    // A lathe through the given (r, s) points as they are: grips, caps, bells, open or closed.
+    const geometry = new THREE.LatheGeometry(part.points.map(([r, s]) => new THREE.Vector2(Math.max(0.001, r), s)), part.segments ?? 48);
+    geometry.applyMatrix4(frameMatrix(part.F));
+    return finish(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(40)), matFor(part.piece, part.mat)));
+  }
+  if (part.kind === "torus") {
+    const torus = new THREE.Mesh(new THREE.TorusGeometry(part.R, part.r, 12, 64), matFor(part.piece, part.mat));
+    torus.applyMatrix4(new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
+    torus.position.copy(v3(part.F.o).addScaledVector(v3(part.F.a), part.s));
+    return finish(torus);
   }
   if (part.kind === "helmet") {
     // Generic helmet: shell, a red band round it, a dark visor facing forward (+x).
@@ -541,16 +626,6 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   root3.rotation.x = -Math.PI / 2; // world z up → three y up
   scene.add(root3);
 
-  // Plinth: a dark satin slab with a polished edge strip.
-  const plinth = new THREE.Mesh(new RoundedBoxGeometry(560, 240, 10, 4, 4), new THREE.MeshPhysicalMaterial({ color: "#2b2f35", roughness: 0.42, metalness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 }));
-  plinth.position.set(0, 0, -5);
-  plinth.receiveShadow = true;
-  root3.add(plinth);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.ShadowMaterial({ opacity: 0.12 }));
-  ground.position.z = -17;
-  ground.receiveShadow = true;
-  root3.add(ground);
-
   // One group per assembly, so an explode is a translation of that group.
   const pieces: Record<string, THREE.Group> = {};
   const pieceMaterials: Record<string, THREE.MeshPhysicalMaterial[]> = {};
@@ -569,27 +644,103 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
     group.add(buildPart(part, matFor));
   }
+  // Controls with a label (steering-wheel switches and the like): light up and explain on hover.
+  const labelled = new Map<string, THREE.Mesh[]>();
+  for (const group of Object.values(pieces))
+    group.traverse((o) => {
+      const id = o.userData.label as string | undefined;
+      if (id && (o as THREE.Mesh).isMesh) (labelled.get(id) ?? labelled.set(id, []).get(id)!).push(o as THREE.Mesh);
+    });
+  const tip = root.querySelector<HTMLElement>("[data-tip]");
+  const legend = [...root.parentElement!.querySelectorAll<HTMLElement>("[data-label]")];
+  let lit: string | null = null;
+  function light(id: string | null, at?: { x: number; y: number }) {
+    if (id !== lit) {
+      for (const [key, meshes] of labelled)
+        for (const mesh of meshes)
+          for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshPhysicalMaterial[]) {
+            m.userData.base ??= { color: m.emissive.clone(), intensity: m.emissiveIntensity };
+            if (key === id) {
+              m.emissive.set("#ffb21a");
+              m.emissiveIntensity = Math.max(0.6, m.userData.base.intensity);
+            } else {
+              m.emissive.copy(m.userData.base.color);
+              m.emissiveIntensity = m.userData.base.intensity;
+            }
+          }
+      legend.forEach((el) => el.toggleAttribute("data-on", el.dataset.label === id));
+      lit = id;
+      wake();
+    }
+    const info = id ? text.labels?.[id] : null;
+    if (tip) {
+      if (info && at) {
+        tip.innerHTML = `<b>${info.name}</b><span>${info.does}</span>`;
+        tip.style.left = `${at.x}px`;
+        tip.style.top = `${at.y}px`;
+        tip.hidden = false;
+      } else tip.hidden = true;
+    }
+    if (info) readout.textContent = `${info.name} · ${info.does}`;
+    else if (!selected && !hovered) readout.textContent = text.rest;
+  }
+  legend.forEach((el) => {
+    el.addEventListener("pointerenter", () => light(el.dataset.label!));
+    el.addEventListener("focus", () => light(el.dataset.label!));
+    el.addEventListener("pointerleave", () => light(null));
+    el.addEventListener("blur", () => light(null));
+  });
+
   for (const [id, group] of Object.entries(pieces)) {
     const k = data.scale3d?.[id];
     if (k) group.scale.set(k[0], k[1], k[2]);
     root3.add(group);
   }
 
-  // Camera on the drawing's azimuth and elevation, so the first view matches the figure.
-  const camera = new THREE.PerspectiveCamera(28, 1, 5, 6000);
-  const target = new THREE.Vector3(-10, 22, 0);
-  const az = THREE.MathUtils.degToRad(57);
-  const el = THREE.MathUtils.degToRad(24);
-  const distance = 760;
+  // Staging. The whole car keeps the drawing's view and its plinth; a single system (engine, gearbox,
+  // steering wheel) is fitted to its own size on a plinth of its own.
+  const auto = Boolean(data.stage?.auto);
+  const box = new THREE.Box3().setFromObject(root3);
+  const centre = box.getCenter(new THREE.Vector3());
+  const size = box.getSize(new THREE.Vector3());
+  const span = auto ? Math.max(size.x, size.y, size.z) : 600;
+  const plinthW = auto ? size.x * 1.35 + span * 0.1 : 560;
+  const plinthD = auto ? size.z * 1.35 + span * 0.1 : 240;
+  const plinthH = auto ? span * 0.025 : 10;
+  const plinth = new THREE.Mesh(new RoundedBoxGeometry(plinthW, plinthD, plinthH, 4, plinthH * 0.4), new THREE.MeshPhysicalMaterial({ color: "#2b2f35", roughness: 0.42, metalness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 }));
+  // root3 turns z up into y up: a plinth in world (x, y) under the model.
+  plinth.position.set(auto ? centre.x : 0, auto ? -centre.z : 0, auto ? box.min.y - plinthH / 2 - span * 0.02 : -5);
+  plinth.receiveShadow = true;
+  root3.add(plinth);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(span * 8, span * 8), new THREE.ShadowMaterial({ opacity: 0.12 }));
+  ground.position.set(plinth.position.x, plinth.position.y, plinth.position.z - plinthH / 2 - span * 0.002);
+  ground.receiveShadow = true;
+  root3.add(ground);
+  if (auto) {
+    const k = span / 600;
+    key.position.set(centre.x + 260 * k, centre.y + 520 * k, centre.z + 300 * k);
+    key.target.position.copy(centre);
+    scene.add(key.target);
+    Object.assign(sc, { left: -span, right: span, top: span, bottom: -span, near: span * 0.05, far: span * 4 });
+    sc.updateProjectionMatrix();
+    rim.position.set(centre.x - 400 * k, centre.y + 260 * k, centre.z - 300 * k);
+  }
+
+  // Camera: the car on the drawing's azimuth and elevation; a system at its own framing.
+  const target = auto ? centre.clone() : new THREE.Vector3(-10, 22, 0);
+  const az = THREE.MathUtils.degToRad(data.stage?.az ?? 57);
+  const el = THREE.MathUtils.degToRad(data.stage?.el ?? 24);
+  const distance = auto ? span * (data.stage?.zoom ?? 2.1) : 760;
+  const camera = new THREE.PerspectiveCamera(28, 1, auto ? span * 0.01 : 5, auto ? span * 20 : 6000);
   // World (x, y) maps to three (x, -z).
   camera.position.set(target.x + distance * Math.cos(el) * Math.cos(az), target.y + distance * Math.sin(el), target.z - distance * Math.cos(el) * Math.sin(az));
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.target.copy(target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
-  controls.minDistance = 420;
-  controls.maxDistance = 1800;
-  controls.maxPolarAngle = THREE.MathUtils.degToRad(86);
+  controls.minDistance = auto ? span * 0.6 : 420;
+  controls.maxDistance = auto ? span * 5 : 1800;
+  controls.maxPolarAngle = THREE.MathUtils.degToRad(auto ? 120 : 86);
   controls.enablePan = false;
   controls.autoRotateSpeed = 0.55;
   controls.update();
@@ -680,7 +831,13 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   });
   renderer.domElement.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch" || e.buttons) return;
-    const id = pick(e);
+    const id = pick(e); // also aims the ray at the pointer
+    if (labelled.size) {
+      const box = renderer.domElement.getBoundingClientRect();
+      const hit = ray.intersectObjects(Object.values(pieces), true)[0];
+      const control = (hit?.object.userData.label as string | undefined) ?? null;
+      light(control, { x: e.clientX - box.left, y: e.clientY - box.top });
+    }
     if (id !== hovered) {
       hovered = id;
       renderer.domElement.style.cursor = id ? "pointer" : "grab";
@@ -689,6 +846,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     }
   });
   buttons.forEach((b) => b.addEventListener("click", () => (stopTour(), activate(b.dataset.group3d!))));
+  renderer.domElement.addEventListener("pointerleave", () => labelled.size && light(null));
   root.addEventListener("keydown", (e) => {
     if (e.key === "Escape") select(null);
     else if (e.key === " ") select(selected === "chassis" ? null : "chassis");

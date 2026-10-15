@@ -5,7 +5,7 @@ import type { Lang } from "./i18n";
 type Text = { en: string; tr: string };
 export interface Machine {
   slug: string;
-  kind: "car" | "engine";
+  kind: "car" | "engine" | "system";
   year: number;
   order: number;
   parent?: string;
@@ -34,11 +34,18 @@ export function machines(): Machine[] {
     .sort((a, b) => a.order - b.order);
 }
 
-export function fragment(slug: string, lang: Lang): Fragment {
+// A machine's isometric drawing, when it has one (systems shown only in 3D have none).
+export function fragment(slug: string, lang: Lang): Fragment | null {
   const file = join(FIGURES, `${slug}.${lang}.json`);
-  if (!existsSync(file)) throw new Error(`missing figure ${file}: run npm run figures first`);
+  if (!existsSync(file)) {
+    if (existsSync(join(MACHINES, slug, "build.mjs"))) throw new Error(`missing figure ${file}: run npm run figures first`);
+    return null;
+  }
   return JSON.parse(readFileSync(file, "utf8")) as Fragment;
 }
+
+// Whether a machine has a 3D model on the site.
+export const hasModel = (slug: string) => existsSync(join(ROOT, "public", "models", `${slug}.mesh.json`));
 
 // A script body safe to put inside <script>.
 export const scriptSafe = (source: string) => source.replace(/<\/(script)/gi, "<\\/$1");

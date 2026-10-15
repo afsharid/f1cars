@@ -30,6 +30,15 @@ function run(args, label) {
 
 mkdirSync(join(ROOT, "shots"), { recursive: true });
 const failures = [];
+// Detailed 3D models of single systems (engine, gearbox, steering wheel, aero parts): one script each.
+const models = readdirSync(join(ROOT, "machines"), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory() && existsSync(join(ROOT, "machines", entry.name, "model3d.mjs")))
+  .map((entry) => entry.name)
+  .filter((slug) => !only || only.includes(slug));
+for (const result of await Promise.all(models.map((slug) => run([join("machines", slug, "model3d.mjs")], `${slug} 3D model`)))) {
+  console.log(`• ${result.label}: ${result.code === 0 ? "ok" : "FAILED"}\n  ${result.out.trim().split("\n").slice(-1)[0]}`);
+  if (result.code !== 0) failures.push(result.label);
+}
 const builds = await Promise.all(slugs.map((slug) => run([join("machines", slug, "build.mjs"), ...(audit ? ["--audit"] : [])], `${slug} build${audit ? " + audit" : ""}`)));
 for (const result of builds) {
   const tail = result.out.trim().split("\n").slice(-3).join("\n  ");
