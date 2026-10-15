@@ -11,7 +11,7 @@ export const CAR = {
   frontAxle: 150,
   rearAxle: -155,
   frontY: 73.5,
-  rearY: 70,
+  rearY: 70.25,
   // 13 in rims; 660 mm tyre diameter (period maximum). Front 32, rear 38 units wide.
   tyreR: 33,
   rimR: 17,
