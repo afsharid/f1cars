@@ -36,7 +36,9 @@ const r3 = (v) => Math.round(v * 1000) / 1000;
 const roundPoly = (poly) => poly.map(([u, v]) => [r3(u), r3(v)]);
 
 // A superellipse section centred on y = 0: half-width a, from zb to zt, its own exponent above and below.
-function superSection({ a, zb, zt, nTop, nBot, N = 48 }) {
+// taper (0..1) draws the sides in over the upper part of the top half, so the top is that much narrower than
+// the base; below about three quarters of the height the width is untouched.
+function superSection({ a, zb, zt, nTop, nBot, taper = 0, N = 48 }) {
   const zc = (zb + zt) / 2;
   const h = (zt - zb) / 2;
   const out = [];
@@ -45,7 +47,9 @@ function superSection({ a, zb, zt, nTop, nBot, N = 48 }) {
     const c = Math.cos(t);
     const s = Math.sin(t);
     const n = s >= 0 ? nTop : nBot;
-    out.push([a * Math.sign(c) * Math.abs(c) ** (2 / n), zc + h * Math.sign(s) * Math.abs(s) ** (2 / n)]);
+    const q = Math.sign(s) * Math.abs(s) ** (2 / n);
+    const narrow = 1 - taper * smooth01((q - 0.45) / 0.55);
+    out.push([a * narrow * Math.sign(c) * Math.abs(c) ** (2 / n), zc + h * q]);
   }
   return out;
 }
@@ -175,7 +179,9 @@ export function sculpt(CAR) {
   const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [200, 14.5], [232, 9], [241, 6], [CAR.noseTip, 1.2]]);
   const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [236, 20], [242, 22], [CAR.noseTip, 25.5]]);
   const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [195, 49], [228, 37], [240, 33], [CAR.noseTip, 27]]);
-  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 5], [CAR.noseRoot, 5], [230, 3], [CAR.noseTip, 2.4]]);
+  // After photographs of the car: the nose's sides lean in towards a rounded top, where the cockpit's stay upright.
+  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [230, 2.8], [CAR.noseTip, 2.4]]);
+  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.34], [230, 0.3], [CAR.noseTip, 0.15]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [235, 4], [CAR.noseTip, 2.4]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
@@ -191,7 +197,7 @@ export function sculpt(CAR) {
     caps: ["red", "red"],
     interior: "carbon2",
     stations: xs.map((x) => {
-      const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x) }, { w: wellW(x), d: wellD(x) });
+      const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
       return { s: r3(x), poly: roundPoly(poly), shade };
     }),
   });
@@ -224,8 +230,10 @@ export function sculpt(CAR) {
   });
 
   // Sidepods: undercut, a dark radiator mouth at the front, coke-bottle taper at the back.
-  const yo = curve([[-104, 44.5], [-84, 50], [-56, 60], [-30, 67], [-10, 71], [16, 72], [36, 69.5], [CAR.podFront, 63]]);
-  const pt = curve([[-104, 26], [-80, 36], [-50, 41.5], [-14, 45.5], [10, 47.5], [36, 47], [CAR.podFront, 45]]);
+  // After photographs of the car: a tall, full front behind the inlet, then the top falls away steeply from
+  // the cockpit's rear and the sides draw in hard (the coke bottle) well ahead of the rear wheels.
+  const yo = curve([[-104, 43.6], [-84, 46], [-60, 52.5], [-36, 62], [-14, 69], [10, 72], [36, 70], [CAR.podFront, 64]]);
+  const pt = curve([[-104, 13], [-90, 18.5], [-70, 28], [-50, 37], [-30, 43], [-10, 46.8], [10, 48], [36, 47.6], [CAR.podFront, 46]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-104, CAR.podFront, 2).map((x) => {
