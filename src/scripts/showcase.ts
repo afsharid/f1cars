@@ -2,7 +2,7 @@
 // turning. Click a side case to bring it to the centre; click the centre case to open its page.
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { buildPart, makeMaterials, studioEnvironment, type MeshData } from "./car3d";
+import { addDecals, buildPart, makeMaterials, studioEnvironment, type MeshData } from "./car3d";
 
 export interface Item {
   id: string;
@@ -99,6 +99,20 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
     holder.userData.index = index;
     holder.traverse((o) => (o.userData.index = index));
     scene.add(holder);
+    // The car's logos, as on its own page (whole cars only; a system shown alone has none).
+    if (data.logos?.length && !item.pieces)
+      void addDecals(data.logos, {
+        targets: (name) => {
+          const out: THREE.Mesh[] = [];
+          model.traverse((o) => (o as THREE.Mesh).isMesh && o.userData.part === name && out.push(o as THREE.Mesh));
+          return out;
+        },
+        frame: () => model,
+      }).then((count) => {
+        model.traverse((o) => (o.userData.index = index));
+        root.dataset.logos = String(Number(root.dataset.logos ?? 0) + count);
+        wake();
+      });
     return { holder, turn, spin: 0 };
   });
 

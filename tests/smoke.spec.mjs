@@ -334,3 +334,10 @@ test("legal page: the logos are trademarks shown for historical accuracy", async
   await page.goto("/tr/legal/");
   await expect(page.locator("main")).toContainText("tarihsel doğruluk için");
 });
+
+test("home showcase: the cars carry their logos too", async ({ page }) => {
+  await page.goto("/en/");
+  const show = page.locator("[data-showcase]");
+  await show.scrollIntoViewIfNeeded();
+  await expect(show).toHaveAttribute("data-logos", "41", { timeout: 30000 });
+});
