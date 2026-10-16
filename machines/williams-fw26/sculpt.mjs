@@ -3,6 +3,9 @@
 // cover). Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
 // meet the surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
+import { paintBands } from "../../scripts/lib/livery.mjs";
+import { mirrors } from "../../scripts/lib/mirrors.mjs";
+
 const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
 const YF = { o: [0, 0, 0], a: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1] };
 
@@ -198,9 +201,17 @@ export function sculpt(CAR) {
     F: XF,
     caps: ["white", "white"],
     interior: "carbon2",
+    // Livery after photographs of the car (colour fields only, no marks): two navy stripes along the top of
+    // the nose, drawing together towards the tip.
+    paint: "navy",
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      return { s: r3(x), poly: roundPoly(poly), shade };
+      const zc = (zb(x) + zt(x)) / 2;
+      const h = (zt(x) - zb(x)) / 2;
+      const centre = curve([[112, 0.52], [170, 0.45], [CAR.noseTip, 0.28]])(x);
+      const u = ([y]) => Math.abs(y) / a(x);
+      const banded = paintBands(poly, u, [centre - 0.1, centre + 0.1], (p) => x > 112 && (p[1] - zc) / h > 0.3 && Math.abs(u(p) - centre) < 0.1, 16, [shade]);
+      return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0], paint: banded.paint };
     }),
   });
 
@@ -247,11 +258,22 @@ export function sculpt(CAR) {
   // Barge boards: tall thin plates behind the front wheels, low at the front and rising toward the sidepod
   // mouth, turning outward as they go back. A chain of short lofts so each panel stays crisp.
   const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
-  const bbH = curve([[54, 34], [60, 37], [70, 34.5], [86, 25], [100, 14]]);
-  const bbX = range(54, 100, 4);
+  // After photographs of the car: the top edge swoops down from the sidepod to the front in a concave curve,
+  // and a horizontal slot splits the middle of the board into a lower plate and an upper vane.
+  const bbH = curve([[54, 31], [60, 31.5], [68, 29], [78, 24], [88, 18.5], [100, 12]]);
+  const bbX = range(54, 100, 2);
+  const slot = (x) => x > 61 && x < 85;
   for (const side of [1, -1]) {
-    const section = (x) => roundPoly(ccw([[side * bbY(x) - 0.45, CAR.floorZ], [side * bbY(x) + 0.45, CAR.floorZ], [side * bbY(x) + 0.45, bbH(x)], [side * bbY(x) - 0.45, bbH(x)]]));
-    for (let i = 0; i < bbX.length - 1; i++) parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(bbX[i]), B: section(bbX[i + 1]), s0: r3(bbX[i]), s1: r3(bbX[i + 1]) });
+    const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
+    const plate = (x0, x1, f0, f1) => {
+      const z = (x, f) => CAR.floorZ + (bbH(x) - CAR.floorZ) * f;
+      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
+    };
+    for (let i = 0; i < bbX.length - 1; i++) {
+      const [x0, x1] = [bbX[i], bbX[i + 1]];
+      if (slot((x0 + x1) / 2)) (plate(x0, x1, 0, 0.52), plate(x0, x1, 0.64, 1));
+      else plate(x0, x1, 0, 1);
+    }
   }
 
   // The driver's seat in the cockpit well (floor at z 38), no driver: a moulded shell with a cushion, a back
@@ -259,9 +281,11 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
+  // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
+  parts.push(...mirrors("navy"));
   return parts;
 }
 
 // Parts of the drawing that the sculpted surfaces replace in the 3D view.
 // The periscope tailpipes leave through the bodywork on the real car, so the 3D view leaves them out.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|chassis\.bargeboard|engine\.(tailpipe|tailtip)[NF])$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|chassis\.bargeboard|chassis\.mirror|chassis\.mirrorpost|engine\.(tailpipe|tailtip)[NF])$/;

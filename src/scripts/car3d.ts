@@ -24,7 +24,7 @@ export type Part =
   | { kind: "gear"; piece: string; mat: string; name: string; F: Frame; s0: number; s1: number; r: number; teeth: number; depth?: number; bore?: number }
   | { kind: "torus"; piece: string; mat: string; name: string; F: Frame; s: number; R: number; r: number }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
-  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; stations: { s: number; poly: [number, number][]; shade?: number[] }[] };
+  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; paint?: string; stations: { s: number; poly: [number, number][]; shade?: number[]; paint?: number[] }[] };
 export interface MeshData {
   parts: Part[];
   mats: Record<string, string>;
@@ -363,6 +363,9 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
   const uvs: number[] = [];
   const colors: number[] = [];
   const shaded = stations.some((st) => st.shade);
+  // A second paint (a livery field) on the points that carry it, from part.paint.
+  const paints: number[] = [];
+  const painted = stations.some((st) => st.paint);
   const index: number[] = [];
   stations.forEach((st, k) => {
     let along = 0;
@@ -372,6 +375,7 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
       // Points inside a well (the cockpit) are darkened toward its carbon interior.
       const dark = 1 - 0.86 * (st.shade?.[i] ?? 0);
       colors.push(dark, dark, dark);
+      paints.push(st.paint?.[i] ?? 0);
       if (i) along += Math.hypot(p[0] - st.poly[i - 1][0], p[1] - st.poly[i - 1][1]);
       uvs.push(st.s / 12, along / 12);
     });
@@ -426,6 +430,7 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
   if (shaded) geometry.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+  if (painted) geometry.setAttribute("paint", new THREE.Float32BufferAttribute([...paints, ...new Array(positions.length / 3 - paints.length).fill(0)], 1));
   geometry.setIndex(index);
   geometry.addGroup(0, sideCount, 0);
   geometry.addGroup(sideCount, firstCap, 1);
@@ -602,7 +607,9 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     const group = new THREE.Group();
     const all = geometry.getIndex()!.array;
     const shade = geometry.getAttribute("color");
+    const paint = geometry.getAttribute("paint");
     geometry.deleteAttribute("color");
+    geometry.deleteAttribute("paint");
     const add = (indices: number[], material: THREE.Material) => {
       if (!indices.length) return;
       const piece = new THREE.BufferGeometry();
@@ -614,15 +621,25 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
       const g = geometry.groups[k];
       if (!g || !g.count) return;
       const tris = Array.from(all.slice(g.start, g.start + g.count));
-      if (k === 0 && shade) {
+      if (k === 0 && (shade || paint)) {
         const outside: number[] = [];
         const inside: number[] = [];
-        for (let i = 0; i < tris.length; i += 3) {
-          const dark = (shade.getX(tris[i]) + shade.getX(tris[i + 1]) + shade.getX(tris[i + 2])) / 3 < 0.6;
-          (dark ? inside : outside).push(tris[i], tris[i + 1], tris[i + 2]);
+        const livery: number[] = [];
+        // The sides come as quads (two triangles each): sort whole quads, so a field that starts between two
+        // stations ends in a straight edge rather than in triangle teeth.
+        const avg = (a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute, i: number) => {
+          const quad = new Set(tris.slice(i, i + 6));
+          let sum = 0;
+          for (const v of quad) sum += a.getX(v);
+          return sum / quad.size;
+        };
+        for (let i = 0; i < tris.length; i += 6) {
+          const to = shade && avg(shade, i) < 0.6 ? inside : paint && part.paint && avg(paint, i) > 0.5 ? livery : outside;
+          to.push(...tris.slice(i, i + 6));
         }
         add(outside, material);
         add(inside, matFor(part.piece, part.interior ?? "carbon2"));
+        if (part.paint) add(livery, matFor(part.piece, part.paint));
       } else add(tris, material);
     });
     return finish(group);

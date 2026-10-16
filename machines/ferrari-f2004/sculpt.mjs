@@ -3,6 +3,9 @@
 // front wing). Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
 // meet the surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
+import { paintBands } from "../../scripts/lib/livery.mjs";
+import { mirrors } from "../../scripts/lib/mirrors.mjs";
+
 const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
 const YF = { o: [0, 0, 0], a: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1] };
 
@@ -226,7 +229,14 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["red", "red"],
-    stations: range(-190, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    // Livery after photographs of the car (colour fields only, no marks): the crest behind the airbox is white.
+    paint: "white",
+    stations: range(-190, -40, 2.5).map((x) => {
+      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
+      const line = zm(x) + 0.2 * (ct(x) - zm(x));
+      const banded = paintBands(poly, ([, z]) => z, [line], ([, z]) => x > -112 && x < -46 && z > line, 4);
+      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
+    }),
   });
 
   // Sidepods: undercut, a dark radiator mouth at the front, coke-bottle taper at the back.
@@ -238,10 +248,15 @@ export function sculpt(CAR) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-104, CAR.podFront, 2).map((x) => {
       let poly = podSection({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x) });
-      if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
-      return { s: r3(x), poly: roundPoly(poly) };
+      // A white band along the undercut, at the front of the pod, as in photographs of the car.
+      const band = CAR.floorZ + 0.32 * (pt(x) - CAR.floorZ);
+      const banded = paintBands(poly, ([, z]) => z, [band], ([y, z]) => x > -24 && y > 43 && z < band, 4);
+      poly = banded.poly;
+      let paint = banded.paint;
+      if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
+      return { s: r3(x), poly: roundPoly(poly), paint };
     });
-    parts.push({ kind: "sweep", piece, mat: "red", name: `sculpt.${piece}`, F: XF, caps: ["red", "void"], stations });
+    parts.push({ kind: "sweep", piece, mat: "red", name: `sculpt.${piece}`, F: XF, caps: ["red", "void"], paint: "white", stations });
   }
 
   // Front wing: a spoon-shaped main plane (low in the middle, rising to the endplates) and a flap above it.
@@ -306,11 +321,22 @@ export function sculpt(CAR) {
   // Barge boards: tall thin plates behind the front wheels, low at the front and rising toward the sidepod
   // mouth, turning outward as they go back. A chain of short lofts so each panel stays crisp.
   const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
-  const bbH = curve([[54, 34], [60, 37], [70, 34.5], [86, 25], [100, 14]]);
-  const bbX = range(54, 100, 4);
+  // After photographs of the car: the top edge swoops down from the sidepod to the front in a concave curve,
+  // and a horizontal slot splits the middle of the board into a lower plate and an upper vane.
+  const bbH = curve([[54, 31], [60, 31.5], [68, 29], [78, 24], [88, 18.5], [100, 12]]);
+  const bbX = range(54, 100, 2);
+  const slot = (x) => x > 61 && x < 85;
   for (const side of [1, -1]) {
-    const section = (x) => roundPoly(ccw([[side * bbY(x) - 0.45, CAR.floorZ], [side * bbY(x) + 0.45, CAR.floorZ], [side * bbY(x) + 0.45, bbH(x)], [side * bbY(x) - 0.45, bbH(x)]]));
-    for (let i = 0; i < bbX.length - 1; i++) parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(bbX[i]), B: section(bbX[i + 1]), s0: r3(bbX[i]), s1: r3(bbX[i + 1]) });
+    const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
+    const plate = (x0, x1, f0, f1) => {
+      const z = (x, f) => CAR.floorZ + (bbH(x) - CAR.floorZ) * f;
+      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
+    };
+    for (let i = 0; i < bbX.length - 1; i++) {
+      const [x0, x1] = [bbX[i], bbX[i + 1]];
+      if (slot((x0 + x1) / 2)) (plate(x0, x1, 0, 0.52), plate(x0, x1, 0.64, 1));
+      else plate(x0, x1, 0, 1);
+    }
   }
 
   // The driver's seat in the cockpit well (floor at z 38), no driver: a moulded shell with a cushion, a back
@@ -318,9 +344,11 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
+  // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
+  parts.push(...mirrors("red"));
   return parts;
 }
 
 // Parts of the drawing that the sculpted surfaces replace in the 3D view.
 // The periscope tailpipes leave through the bodywork on the real car, so the 3D view leaves them out.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|frontWing\.(main|flap|endplate)|rearWing\.(main|flap|beam|endplate)|chassis\.bargeboard|engine\.(tailpipe|tailtip)[NF])$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|frontWing\.(main|flap|endplate)|rearWing\.(main|flap|beam|endplate)|chassis\.bargeboard|chassis\.mirror|chassis\.mirrorpost|engine\.(tailpipe|tailtip)[NF])$/;
