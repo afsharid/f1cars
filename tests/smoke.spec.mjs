@@ -167,7 +167,7 @@ test("F2004 gallery: credited photographs, arrows move", async ({ page }) => {
 
 for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor", "bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]) {
   test(`${slug}: 3D model loads and a group comes off`, async ({ page }) => {
-    await page.goto(`/en/${slug}/?pt=0`);
+    await page.goto(`/en/${slug}/`);
     const view = page.locator("[data-car3d]");
     await view.scrollIntoViewIfNeeded();
     await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
@@ -186,7 +186,7 @@ for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-
 }
 
 test("steering wheel: pointing at a control in the list explains it", async ({ page }) => {
-  await page.goto("/tr/ferrari-f2004-steering/?pt=0");
+  await page.goto("/tr/ferrari-f2004-steering/");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
@@ -220,7 +220,7 @@ test("FW26: the engine's second click opens the BMW P84 page", async ({ page }) 
 });
 
 test("FW26 3D: renders in its livery, a part comes off, clicks across the canvas do not throw", async ({ page }) => {
-  await page.goto("/en/williams-fw26/?pt=0");
+  await page.goto("/en/williams-fw26/");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
@@ -264,13 +264,13 @@ test("home showcase: whole cars only, the FW26 after the F2004", async ({ page }
 
 for (const [car, parts] of [["ferrari-f2004", ["ferrari-tipo-053", "ferrari-f2004-gearbox", "ferrari-f2004-steering", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]], ["williams-fw26", ["bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]]]) {
   test(`${car}: its page links to its engine and every system`, async ({ page }) => {
-    await page.goto(`/tr/${car}/?pt=0`);
+    await page.goto(`/tr/${car}/`);
     for (const slug of parts) await expect(page.locator(`a[href="/tr/${slug}/"]`).first()).toBeAttached();
   });
 }
 
 test("FW26 steering wheel: pointing at a control in the list explains it", async ({ page }) => {
-  await page.goto("/tr/williams-fw26-steering/?pt=0");
+  await page.goto("/tr/williams-fw26-steering/");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
@@ -278,43 +278,8 @@ test("FW26 steering wheel: pointing at a control in the list explains it", async
   await expect(view.locator("[data-readout3d]")).toContainText("Pit limiti");
 });
 
-// The photoreal mode: left still, the path tracer accumulates and its image has no stuck pixels (single pixels far
-// from both neighbours that never average out). The desktop project runs Chrome on the GPU (playwright.config).
-test.describe("photoreal mode", () => {
-  for (const slug of ["ferrari-f2004", "williams-fw26"]) {
-    test(`${slug}: the trace accumulates and converges without specks`, async ({ page, isMobile }) => {
-      test.skip(isMobile, "the tracer is off on touch devices");
-      test.setTimeout(120000);
-      await page.goto(`/en/${slug}/`);
-      const view = page.locator("[data-car3d]");
-      await view.scrollIntoViewIfNeeded();
-      await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
-      await page.waitForFunction(() => Number(document.querySelector("[data-car3d]").dataset.pt) >= 40, null, { timeout: 90000 });
-      const specks = await page.evaluate(() => {
-        const { renderer, tracer } = window.__car3d;
-        const t = tracer().target;
-        const w = t.width, h = t.height;
-        const buf = new Float32Array(w * h * 4);
-        renderer.readRenderTargetPixels(t, 0, 0, w, h, buf);
-        const lum = (i) => 0.2126 * buf[i * 4] + 0.7152 * buf[i * 4 + 1] + 0.0722 * buf[i * 4 + 2];
-        let lit = 0, odd = 0;
-        for (let y = 0; y < h; y++) for (let x = 1; x < w - 1; x++) {
-          const i = y * w + x;
-          if (buf[i * 4 + 3] < 0.5) continue;
-          lit++;
-          const l = lum(i), a = lum(i - 1), b = lum(i + 1);
-          if (Math.abs(a - b) < 0.05 && Math.abs(l - (a + b) / 2) > 0.35) odd++;
-        }
-        return odd / lit;
-      });
-      // Measured on an M4: about 0.1 % once fixed, about 0.7 % with the stratified sampler's stuck pixels.
-      expect(specks).toBeLessThan(0.003);
-    });
-  }
-});
-
 test("BMW P84: the Blender model is the default, ?gltf=0 falls back to the part data", async ({ page }) => {
-  await page.goto("/en/bmw-p84/?gltf=0&pt=0");
+  await page.goto("/en/bmw-p84/?gltf=0");
   const fallback = page.locator("[data-car3d]");
   await fallback.scrollIntoViewIfNeeded();
   await expect(fallback).toHaveAttribute("data-ready", "1", { timeout: 30000 });
@@ -322,7 +287,7 @@ test("BMW P84: the Blender model is the default, ?gltf=0 falls back to the part 
 });
 
 test("BMW P84: the Blender model loads, a group comes off, a part explains itself", async ({ page }) => {
-  await page.goto("/en/bmw-p84/?pt=0");
+  await page.goto("/en/bmw-p84/");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });

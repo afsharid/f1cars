@@ -22,14 +22,14 @@ const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.js
 // A Blender-made GLB of the same model: loaded with the 3D view (not on first paint), shown unless ?gltf=0.
 const gltf = existsSync(join(process.cwd(), "public", "models", `${slug}.glb`));
 const T = {
-  tr: { pt: "Foto gerçekçi", ptTitle: "Model durunca yol izleme ile fotoğraf kalitesinde çizer", drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
-  en: { pt: "Photoreal", ptTitle: "When the model stops, a path tracer renders it at photographic quality", drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
+  tr: { drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
+  en: { drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
 }[lang];
 const text = { rest, openEngine, drag: T.drag, groups, labels };
 ---
 {mesh && (
   <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={cutaway ?? `/${lang}/ferrari-tipo-053/`} data-gltf={gltf ? "1" : undefined}>
-    <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span><div class="car3d-tip" data-tip hidden></div><button type="button" class="car3d-pt" data-pt aria-pressed="false" title={T.ptTitle}><span class="dot"></span>{T.pt}</button></div>
+    <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span><div class="car3d-tip" data-tip hidden></div></div>
     <div class="car3d-hud">
       <span class="car3d-hint">{T.drag}</span>
       <span class="car3d-readout" data-readout3d aria-live="polite">{rest}</span>
@@ -112,9 +112,6 @@ const text = { rest, openEngine, drag: T.drag, groups, labels };
   .car3d-parts button[data-on] span{color:var(--bg)}
   .car3d:focus-visible .car3d-canvas{outline:1px solid var(--muted);outline-offset:4px}
   .car3d-fallback{margin:8px 0 0;color:var(--muted)}
-  .car3d-pt{position:absolute;right:14px;bottom:14px;z-index:2;display:inline-flex;gap:8px;align-items:center;font:11px/1 var(--mono);letter-spacing:.04em;color:var(--fg);background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--line);border-radius:999px;padding:8px 12px;cursor:pointer;backdrop-filter:blur(6px)}
-  .car3d-pt .dot{width:7px;height:7px;border-radius:50%;background:var(--soft)}
-  .car3d-pt[aria-pressed="true"] .dot{background:#2bd46a;box-shadow:0 0 8px #2bd46a}
   .car3d-tip{position:absolute;z-index:2;transform:translate(14px,-50%);max-width:280px;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:13px/1.4 var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:2px}
   .car3d-tip b{font-weight:600}
   .car3d-tip span{color:var(--muted);font-size:12px}

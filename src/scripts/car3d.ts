@@ -8,8 +8,6 @@ import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
-import { DenoiseMaterial, WebGLPathTracer } from "three-gpu-pathtracer";
-import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 
 type V3 = [number, number, number];
 type Frame = { o: V3; a: V3; u: V3; v: V3 };
@@ -80,8 +78,8 @@ export function studioEnvironment() {
   return env;
 }
 
-// The same studio as an HDR equirectangular map, which both the rasteriser (through PMREM) and the path
-// tracer read: a dim room, a large overhead softbox, tall side strips, a rim panel behind and a front fill.
+// The same studio as an HDR equirectangular map, which the rasteriser reads through PMREM: a dim room, a large
+// overhead softbox, tall side strips, a rim panel behind and a front fill.
 export function studioEquirect() {
   const W = 1024;
   const H = 512;
@@ -602,8 +600,8 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
   if (part.kind === "sweep") {
     const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
     const geometry = sweepGeometry(part);
-    // One mesh per material (sides, first cap, last cap): the path tracer maps a single material per mesh
-    // reliably, while multi-material groups got crossed. A well (the cockpit) becomes its own dark mesh.
+    // One mesh per material (sides, first cap, last cap); a well (the cockpit) and a livery field each become
+    // their own mesh too.
     const group = new THREE.Group();
     const all = geometry.getIndex()!.array;
     const shade = geometry.getAttribute("color");
@@ -849,8 +847,6 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
           }
       legend.forEach((el) => el.toggleAttribute("data-on", el.dataset.label === id));
       lit = id;
-      if (pt) forTracer(() => pt!.updateMaterials());
-      ptReset();
       wake();
     }
     const info = id ? text.labels?.[id] : null;
@@ -963,8 +959,6 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     wake();
   }
   function tint() {
-    if (pt) forTracer(() => pt!.updateMaterials());
-    ptReset();
     for (const [piece, list] of Object.entries(pieceMaterials)) {
       const g = groupOf[piece];
       const on = selected && (selected === "chassis" ? piece === "chassis" : data.groups[selected].includes(piece));
@@ -1041,121 +1035,20 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   document.addEventListener("keydown", (e) => e.key === "Escape" && selected && select(null));
 
   // Idle tour: a slow turn until someone touches the model.
-  // The idle turn only runs when the path tracer is off: with it on, the model holds still and develops.
-  let touring = !still.matches && (matchMedia("(pointer: coarse)").matches || /\bpt=0\b/.test(location.search));
+  let touring = !still.matches;
   let idle = 0;
   function stopTour() {
     touring = false;
     controls.autoRotate = false;
     clearTimeout(idle);
     idle = window.setTimeout(() => {
-      if (still.matches || ptOn) return;
+      if (still.matches) return;
       touring = true;
       wake();
     }, 6000);
   }
   controls.addEventListener("start", stopTour);
-  controls.addEventListener("change", () => {
-    ptReset();
-    wake();
-  });
-
-  // ---------- path tracing ----------
-  // While the model moves, the rasteriser draws it. When it stops, a GPU path tracer accumulates samples and
-  // fades in on top: soft light, indirect bounces, true reflections. Any change resets it.
-  const coarse = matchMedia("(pointer: coarse)").matches;
-  let pt: WebGLPathTracer | null = null;
-  let ptOn = !coarse && !still.matches && !/\bpt=0\b/.test(location.search);
-  let ptStale = true;
-  const PT_SAMPLES = 600;
-  const ptButton = root.querySelector<HTMLButtonElement>("[data-pt]");
-  const syncButton = () => {
-    if (!ptButton) return;
-    ptButton.setAttribute("aria-pressed", String(ptOn));
-  };
-  // The tracer reads materials when the scene or materials are handed to it. Clearcoat comes out black in
-  // this version, so hand it the gloss as a lower roughness instead, then put the rasteriser's values back.
-  function forTracer(run: () => void) {
-    // Fine bump maps (cast grain, weave) turn into speckle under sampling: the tracer sees smooth surfaces.
-    const saved: [THREE.MeshPhysicalMaterial, number, number, THREE.Texture | null][] = [];
-    scene.traverse((o) => {
-      const mesh = o as THREE.Mesh;
-      if (!mesh.isMesh) return;
-      for (const m of (Array.isArray(mesh.material) ? mesh.material : [mesh.material]) as THREE.MeshPhysicalMaterial[]) {
-        if (!m || !m.isMeshPhysicalMaterial || (!m.clearcoat && !m.bumpMap) || saved.some(([x]) => x === m)) continue;
-        saved.push([m, m.clearcoat, m.roughness, m.bumpMap]);
-        if (m.clearcoat) m.roughness = Math.min(m.roughness, 0.18 + (m.clearcoatRoughness ?? 0));
-        m.clearcoat = 0;
-        m.bumpMap = null;
-      }
-    });
-    try {
-      run();
-    } finally {
-      for (const [m, c, r, b] of saved) (m.clearcoat = c), (m.roughness = r), (m.bumpMap = b);
-    }
-  }
-  function ptStart() {
-    if (!ptOn) return;
-    if (!pt) {
-      try {
-        pt = new WebGLPathTracer(renderer);
-        // One whole-frame sample per animation frame (no tiling) and four bounces: a studio scene of mostly
-        // opaque paint and metal looks clean by about 150 samples (about 15 s on an M4 under load).
-        pt.tiles.set(1, 1);
-        pt.bounces = 4;
-        pt.transmissiveBounces = 2;
-        pt.filterGlossyFactor = 0.35;
-        pt.minSamples = 2;
-        pt.renderDelay = 60;
-        pt.fadeDuration = 450;
-        pt.rasterizeScene = false;
-        // The default stratified sampler hands some pixels the same sample every frame on Apple's Metal GPUs: they
-        // never converge and stay as black or white specks. A PCG hash per pixel and sample converges cleanly.
-        const tracingMaterial = (pt as unknown as { _pathTracer?: { material?: THREE.ShaderMaterial & { setDefine?: (k: string, v: number) => void } } })._pathTracer?.material;
-        tracingMaterial?.setDefine?.("RANDOM_TYPE", 0);
-        pt.renderScale = Math.min(1, 1.25 / renderer.getPixelRatio());
-        // An edge-aware denoise over the accumulated image: clean surfaces early, detail kept at edges.
-        const denoise = new FullScreenQuad(new DenoiseMaterial({ map: pt.target.texture, blending: THREE.CustomBlending, premultipliedAlpha: renderer.getContextAttributes()?.premultipliedAlpha ?? true }));
-        pt.renderToCanvasCallback = (target, r, quad) => {
-          const m = denoise.material as InstanceType<typeof DenoiseMaterial>;
-          m.map = target.texture;
-          m.sigma = 3.5;
-          m.kSigma = 1;
-          m.threshold = Math.max(0.012, 0.06 - pt!.samples * 0.0003);
-          m.opacity = (quad.material as THREE.MeshBasicMaterial).opacity;
-          const auto = r.autoClear;
-          r.autoClear = false;
-          denoise.render(r);
-          r.autoClear = auto;
-        };
-      } catch {
-        ptOn = false;
-        pt = null;
-        syncButton();
-        return;
-      }
-    }
-    if (ptStale) {
-      ground.visible = false;
-      forTracer(() => pt!.setScene(scene, camera));
-      ground.visible = true;
-      ptStale = false;
-    }
-  }
-  const ptReset = (geometry = false) => {
-    if (geometry) ptStale = true;
-    if (pt && !ptStale) pt.updateCamera();
-    root.dataset.pt = "0";
-  };
-  ptButton?.addEventListener("click", () => {
-    ptOn = !ptOn;
-    if (ptOn) stopTour();
-    syncButton();
-    ptReset();
-    wake();
-  });
-  syncButton();
+  controls.addEventListener("change", wake);
 
   // ---------- loop (renders only while something moves) ----------
   let frame = 0;
@@ -1195,22 +1088,9 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.dataset.open = String(ids.filter((id) => state[id].x > 0.5).length);
     controls.autoRotate = touring;
     const damping = controls.update();
-    const settled = !moving && !touring && !damping;
-    // A finished trace stays on the canvas; drawing the rasterised frame again would replace it.
-    const done = settled && ptOn && pt !== null && !ptStale && pt.samples >= PT_SAMPLES;
-    if (!done) composer.render();
-    let tracing = false;
-    if (moving) ptStale = true;
-    if (settled && ptOn) {
-      ptStart();
-      if (pt && pt.samples < PT_SAMPLES) {
-        pt.renderSample();
-        tracing = true;
-      }
-      if (pt) root.dataset.pt = String(Math.floor(pt.samples));
-    }
+    composer.render();
     if (selected === "engine" && !moving) readout.textContent = `${text.groups.engine.say} · ${text.openEngine}`;
-    frame = visible && (moving || touring || damping || tracing) ? requestAnimationFrame(tick) : 0;
+    frame = visible && (moving || touring || damping) ? requestAnimationFrame(tick) : 0;
   }
   function wake() {
     if (!frame && visible) {
@@ -1234,5 +1114,5 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.scrollIntoView({ block: "center" });
     window.setTimeout(() => select(asked), 350);
   }
-  (window as any).__car3d = { camera, scene, controls, select, light, renderer, tracer: () => pt, state: () => ({ selected, open: root.dataset.open }) };
+  (window as any).__car3d = { camera, scene, controls, select, light, renderer, state: () => ({ selected, open: root.dataset.open }) };
 }
