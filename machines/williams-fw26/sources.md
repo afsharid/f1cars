@@ -3,3 +3,18 @@
 - 2004 FIA Formula One technical regulations: front wing at most 1,400 mm wide, rear wing at most 1,000 mm wide; nothing more than 150 mm behind the rear axle may stand over 800 mm above the reference plane, so the rear wing's top sits at that height; grooved tyres, 13 in rims, 660 mm tyre diameter. The model's wing spans follow these limits.
 - Estimated: the wheelbase and tracks. Williams did not publish them, and the period spec table at flyinglap.com.br that gives the F2004's has none for the FW26. One car database ([FastestLaps](https://fastestlaps.com/models/williams-fw26)) lists a 2,880 mm wheelbase with no source and no second source agrees, so the model uses an estimated 3,050 mm, the era's usual length. The tracks (1,480 mm front, 1,420 mm rear) are chosen so the width over the tyres is the published 1,800 mm.
 - Not published anywhere we found: the exact shapes of the bodywork, nose, tusks and wing profiles, which follow the photographs in the gallery below (launch specification with the walrus nose). The livery is a plain white and dark blue inspired by the car, with no team or sponsor marks.
+
+## Logos on the 3D model
+
+Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
+
+- BMW: [BMW.svg](https://commons.wikimedia.org/wiki/File:BMW.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- HP: [HP logo 2008.svg](https://commons.wikimedia.org/wiki/File:HP_logo_2008.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- FedEx: [FedEx Corporation logo.svg](https://commons.wikimedia.org/wiki/File:FedEx_Corporation_logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Allianz: [Allianz logo.svg](https://commons.wikimedia.org/wiki/File:Allianz_logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Petrobras: [Petrobras horizontal logo.svg](https://commons.wikimedia.org/wiki/File:Petrobras_horizontal_logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Michelin: [Michelin Wordmark.svg](https://commons.wikimedia.org/wiki/File:Michelin_Wordmark.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Reuters: [Reuters Logo.svg](https://commons.wikimedia.org/wiki/File:Reuters_Logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Accenture: [Accenture.svg](https://commons.wikimedia.org/wiki/File:Accenture.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Castrol: [Castrol logo.svg](https://en.wikipedia.org/wiki/File:Castrol_logo.svg), non-free; © and ™ of its owner; no licence (an English Wikipedia upload whose fair-use rationale covers Wikipedia only).
+- Where the 2004 version of a mark was not available as vector artwork, a later version of the same mark is used: HP (2008), Accenture, Reuters, FedEx and Castrol (2001-2023 drawing).

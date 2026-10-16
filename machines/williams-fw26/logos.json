@@ -1,0 +1,179 @@
+{
+  "note": "Placements after period photographs of the FW26 (Donington Grand Prix Collection, the gallery's race photographs). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "bmw",
+      "part": "sculpt.tubnose",
+      "from": [
+        204,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 7
+    },
+    {
+      "logo": "reuters",
+      "part": "sculpt.tubnose",
+      "from": [
+        176,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 17
+    },
+    {
+      "logo": "hp",
+      "part": "sculpt.cover",
+      "from": [
+        -92,
+        200,
+        58
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true
+    },
+    {
+      "logo": "accenture",
+      "part": "sculpt.cover",
+      "from": [
+        -128,
+        200,
+        52
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "both": true
+    },
+    {
+      "logo": "castrol",
+      "part": "sculpt.podN",
+      "from": [
+        4,
+        200,
+        29
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 34
+    },
+    {
+      "logo": "castrol",
+      "part": "sculpt.podF",
+      "from": [
+        4,
+        -200,
+        29
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 34
+    },
+    {
+      "logo": "petrobras",
+      "part": "sculpt.mirror",
+      "from": [
+        39,
+        31,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 10,
+      "both": true
+    },
+    {
+      "logo": "fedex",
+      "part": "frontWing.main",
+      "from": [
+        236,
+        42,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 24,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "michelin",
+      "part": "frontWing.endplate",
+      "from": [
+        224,
+        200,
+        9
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "allianz",
+      "part": "rearWing.endplate",
+      "from": [
+        -196,
+        200,
+        60
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true
+    },
+    {
+      "logo": "hp",
+      "part": "rearWing.endplate",
+      "from": [
+        -196,
+        200,
+        74
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "both": true
+    }
+  ]
+}

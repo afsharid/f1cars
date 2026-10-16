@@ -229,7 +229,7 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["red", "red"],
-    // Livery after photographs of the car (colour fields only, no marks): the crest behind the airbox is white.
+    // Livery after photographs of the car: the crest behind the airbox is white (the logos are decals, logos.json).
     paint: "white",
     stations: range(-190, -40, 2.5).map((x) => {
       const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });

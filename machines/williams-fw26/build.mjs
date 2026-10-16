@@ -899,7 +899,9 @@ const MESH_JSON = JSON.stringify({
     ...floorDetails(CAR).parts,
   ],
   // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
-  scale3d: {}, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR });
+  scale3d: {}, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);

@@ -45,6 +45,13 @@ const builds = await Promise.all(slugs.map((slug) => run([join("machines", slug,
 for (const entry of readdirSync(join(ROOT, "machines"), { withFileTypes: true })) {
   const glb = join(ROOT, "machines", entry.name, `${entry.name}.glb`);
   if (entry.isDirectory() && existsSync(glb)) copyFileSync(glb, join(ROOT, "public", "models", `${entry.name}.glb`));
+  // Logo artwork for the 3D decals.
+  const logos = join(ROOT, "machines", entry.name, "logos");
+  if (entry.isDirectory() && existsSync(logos)) {
+    const out = join(ROOT, "public", "models", "logos", entry.name);
+    mkdirSync(out, { recursive: true });
+    for (const file of readdirSync(logos)) if (file.endsWith(".svg")) copyFileSync(join(logos, file), join(out, file));
+  }
 }
 for (const result of builds) {
   const tail = result.out.trim().split("\n").slice(-3).join("\n  ");

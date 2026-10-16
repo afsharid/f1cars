@@ -1,6 +1,7 @@
 // The 3D orbit view of a machine, built from the same part data as its drawing (dist-figures/<slug>.mesh.json).
 // World units are 10 mm, z up; the whole model sits in one group turned so z is three.js's y.
 import * as THREE from "three";
+import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
@@ -36,6 +37,11 @@ export interface MeshData {
   stage?: { auto?: boolean; az?: number; el?: number; zoom?: number };
   // Optional: a Blender-made glTF scene of the model. Each mesh carries extras {piece, label?, mat}.
   gltf?: THREE.Object3D;
+  // Logos as decals, after period photographs: a ray from `from` along `dir` (model units) finds the surface of
+  // the part named `part`; the artwork is projected there, `width` wide, its top towards `up`; `both` repeats it
+  // on the other side (y mirrored); `tint` repaints the artwork in one colour, as the car carried it.
+  // `knockout` first clears the artwork's white, so the paint underneath shows through it (a white logo on red).
+  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean }[];
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -467,6 +473,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
       c.castShadow = true;
       c.receiveShadow = true;
       c.userData.piece = part.piece;
+      c.userData.part = part.name;
       // A labelled control gets its own material, so it can light up alone when pointed at.
       if (label) {
         c.userData.label = label;
@@ -872,6 +879,131 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     const k = data.scale3d?.[id];
     if (k) group.scale.set(k[0], k[1], k[2]);
     root3.add(group);
+  }
+
+  // A decal's box reaches through thin parts (a wing endplate) to their far face, where the artwork would read
+  // mirrored: keep only the triangles that face the way the artwork was projected from.
+  function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3) {
+    const pos = geometry.getAttribute("position");
+    const keep: number[] = [];
+    const a = new THREE.Vector3();
+    const b = new THREE.Vector3();
+    const c = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i += 3) {
+      a.fromBufferAttribute(pos, i);
+      b.fromBufferAttribute(pos, i + 1);
+      c.fromBufferAttribute(pos, i + 2);
+      if (c.sub(b).cross(a.sub(b)).normalize().dot(towards) > 0.15) keep.push(i, i + 1, i + 2);
+    }
+    const out = new THREE.BufferGeometry();
+    for (const name of Object.keys(geometry.attributes)) {
+      const src = geometry.getAttribute(name);
+      const data = new Float32Array(keep.length * src.itemSize);
+      keep.forEach((v, k) => {
+        for (let j = 0; j < src.itemSize; j++) data[k * src.itemSize + j] = src.array[v * src.itemSize + j];
+      });
+      out.setAttribute(name, new THREE.BufferAttribute(data, src.itemSize));
+    }
+    geometry.dispose();
+    return out;
+  }
+
+  // ---------- logos (decals) ----------
+  // Each placement casts a ray at its part, projects the artwork onto the surface there, and puts the decal in
+  // the part's assembly so it comes away with it. Off with ?logos=0.
+  if (data.logos?.length && !/\blogos=0\b/.test(location.search)) void addLogos(data.logos);
+  async function addLogos(list: NonNullable<MeshData["logos"]>) {
+    const art = new Map<string, Promise<{ texture: THREE.Texture; aspect: number } | null>>();
+    const artwork = (url: string, tint?: string, knockout = false) => {
+      const key = `${url}|${tint ?? ""}|${knockout}`;
+      if (!art.has(key))
+        art.set(
+          key,
+          (async () => {
+            try {
+              // Give the SVG a pixel size from its viewBox, so the browser rasterises it sharply.
+              const doc = new DOMParser().parseFromString(await (await fetch(url)).text(), "image/svg+xml");
+              const svg = doc.documentElement;
+              const box = (svg.getAttribute("viewBox") ?? "").split(/[\s,]+/).map(Number);
+              const w = box.length === 4 ? box[2] : parseFloat(svg.getAttribute("width") ?? "100");
+              const h = box.length === 4 ? box[3] : parseFloat(svg.getAttribute("height") ?? "100");
+              // Without a viewBox the drawing would not scale with the new size.
+              if (box.length !== 4) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+              const scale = 1024 / Math.max(w, h);
+              svg.setAttribute("width", String(Math.round(w * scale)));
+              svg.setAttribute("height", String(Math.round(h * scale)));
+              const blob = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
+              const img = new Image();
+              await new Promise((ok, fail) => ((img.onload = ok), (img.onerror = fail), (img.src = blob)));
+              URL.revokeObjectURL(blob);
+              const canvas = document.createElement("canvas");
+              canvas.width = img.width;
+              canvas.height = img.height;
+              const g = canvas.getContext("2d")!;
+              g.drawImage(img, 0, 0);
+              if (knockout) {
+                const pixels = g.getImageData(0, 0, canvas.width, canvas.height);
+                const d = pixels.data;
+                for (let i = 0; i < d.length; i += 4) if (d[i] > 225 && d[i + 1] > 225 && d[i + 2] > 225) d[i + 3] = 0;
+                g.putImageData(pixels, 0, 0);
+              }
+              if (tint) {
+                g.globalCompositeOperation = "source-in";
+                g.fillStyle = tint;
+                g.fillRect(0, 0, canvas.width, canvas.height);
+              }
+              const texture = new THREE.CanvasTexture(canvas);
+              texture.colorSpace = THREE.SRGBColorSpace;
+              texture.anisotropy = 8;
+              return { texture, aspect: canvas.width / canvas.height };
+            } catch {
+              return null;
+            }
+          })(),
+        );
+      return art.get(key)!;
+    };
+    const ray = new THREE.Raycaster();
+    const meshesOf = (name: string) => {
+      const out: THREE.Mesh[] = [];
+      for (const group of Object.values(pieces)) group.traverse((o) => (o as THREE.Mesh).isMesh && o.userData.part === name && out.push(o as THREE.Mesh));
+      return out;
+    };
+    const placements = list.flatMap((p) => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir }] : [p]));
+    for (const p of placements) {
+      const look = await artwork(p.url, p.tint, p.knockout);
+      const targets = meshesOf(p.part);
+      if (!look || !targets.length) continue;
+      const group = pieces[targets[0].userData.piece];
+      group.updateMatrixWorld(true);
+      // Model coordinates are the assembly's coordinates at rest, so a part that is already off still works.
+      const from = group.localToWorld(v3(p.from));
+      const dir = v3(p.dir).transformDirection(group.matrixWorld);
+      ray.set(from, dir);
+      const hit = ray.intersectObjects(targets, false)[0];
+      if (!hit) continue;
+      const up = v3(p.up ?? (Math.abs(p.dir[2]) > 0.7 ? [-1, 0, 0] : [0, 0, 1])).transformDirection(group.matrixWorld);
+      // The decal's z points out of the surface, towards the viewer; its y is the artwork's top.
+      const z = dir.clone().negate();
+      const x = up.clone().cross(z).normalize();
+      const y = z.clone().cross(x);
+      const orientation = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+      const size = new THREE.Vector3(p.width, p.width / look.aspect, Math.max(6, p.width * 0.6));
+      const material = new THREE.MeshPhysicalMaterial({ map: look.texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.08 });
+      (pieceMaterials[group.name] ??= []).push(material);
+      const inverse = group.matrixWorld.clone().invert();
+      for (const target of targets) {
+        const geometry = facing(new DecalGeometry(target, hit.point, orientation, size), z);
+        if (!geometry.getAttribute("position").count) continue;
+        geometry.applyMatrix4(inverse);
+        const decal = new THREE.Mesh(geometry, material);
+        decal.userData = { piece: group.name, logo: p.url };
+        decal.renderOrder = 2;
+        group.add(decal);
+      }
+    }
+    root.dataset.logos = String(Object.values(pieces).reduce((n, g) => n + g.children.filter((c) => c.userData.logo).length, 0));
+    wake();
   }
 
   // Staging. The whole car keeps the drawing's view and its plinth; a single system (engine, gearbox,

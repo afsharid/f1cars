@@ -201,7 +201,7 @@ export function sculpt(CAR) {
     F: XF,
     caps: ["white", "white"],
     interior: "carbon2",
-    // Livery after photographs of the car (colour fields only, no marks): two navy stripes along the top of
+    // Livery after photographs of the car (the logos are decals, logos.json): two navy stripes along the top of
     // the nose, drawing together towards the tip.
     paint: "navy",
     stations: xs.map((x) => {

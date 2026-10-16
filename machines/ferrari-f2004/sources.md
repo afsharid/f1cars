@@ -4,3 +4,17 @@
 - [Ferrari F2004 — flyinglap.com.br, spec table](https://www.flyinglap.com.br/ferrari-f2004/): 3,050 mm wheelbase, 1,470 mm front and 1,405 mm rear track; BBS wheels; Sachs rotary dampers at the rear. The model uses these.
 - Not published anywhere we found: the exact shapes of the bodywork and wing profiles, which follow the photographs in the gallery below.
 - [Atlas F1 — Technical Analysis: Ferrari F2004 (Craig Scarborough, Jan 2004)](http://www.atlasf1.com/2004/jan28/scarborough.html): the lower beam wing has deep sections at its outer ends and a full-width Gurney; the gearbox case is cast titanium, mostly wrapped in a carbon-fibre skin. Both are shown in the 3D model.
+
+## Logos on the 3D model
+
+Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. Marlboro is shown as the car carried it where tobacco branding was allowed in 2004; at other rounds it raced with a white-and-red bar code in the same places.
+
+- Marlboro (Philip Morris): [Marlboro Logo.svg](https://commons.wikimedia.org/wiki/File:Marlboro_Logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Vodafone: [Vodafone Logo.svg](https://commons.wikimedia.org/wiki/File:Vodafone_Logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- AMD: [AMD logo pre-2013.svg](https://commons.wikimedia.org/wiki/File:AMD_logo_pre-2013.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Bridgestone: [Bridgestone logo.svg](https://commons.wikimedia.org/wiki/File:Bridgestone_logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Fiat: [Fiat logo.svg](https://commons.wikimedia.org/wiki/File:Fiat_logo.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Shell: [Shell logo.svg](https://en.wikipedia.org/wiki/File:Shell_logo.svg), non-free; © and ™ of its owner; no licence (an English Wikipedia upload whose fair-use rationale covers Wikipedia only).
+- Ferrari prancing horse: [Prancing horse.svg](https://en.wikipedia.org/wiki/File:Prancing_horse.svg), non-free; © and ™ of its owner; no licence (an English Wikipedia upload whose fair-use rationale covers Wikipedia only).
+- Ferrari wordmark: [Ferrari wordmark vector HQ.svg](https://en.wikipedia.org/wiki/File:Ferrari_wordmark_vector_HQ.svg), public domain as tagged at the source (a simple text or geometric logo; still a trademark of its owner).
+- Where the 2004 version of a mark was not available as vector artwork, a later version of the same mark is used: Vodafone (the speech mark in its 2017 drawing) and Fiat (its text logo).

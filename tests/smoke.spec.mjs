@@ -309,3 +309,28 @@ test("BMW P84: the Blender model loads, a group comes off, a part explains itsel
   await view.locator('[data-label="trumpet"]').hover();
   await expect(view.locator("[data-readout3d]")).toContainText("Intake trumpet");
 });
+
+// Logos as decals on the 3D cars; ?logos=0 leaves them off.
+for (const [car, count] of [["ferrari-f2004", 21], ["williams-fw26", 20]]) {
+  test(`${car}: the 2004 logos sit on the 3D model as decals`, async ({ page }) => {
+    await page.goto(`/en/${car}/`);
+    const view = page.locator("[data-car3d]");
+    await view.scrollIntoViewIfNeeded();
+    await expect(view).toHaveAttribute("data-logos", String(count), { timeout: 30000 });
+  });
+  test(`${car}: ?logos=0 leaves the logos off`, async ({ page }) => {
+    await page.goto(`/en/${car}/?logos=0`);
+    const view = page.locator("[data-car3d]");
+    await view.scrollIntoViewIfNeeded();
+    await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+    await page.waitForTimeout(1500);
+    await expect(view).not.toHaveAttribute("data-logos", /.+/);
+  });
+}
+
+test("legal page: the logos are trademarks shown for historical accuracy", async ({ page }) => {
+  await page.goto("/en/legal/");
+  await expect(page.locator("main")).toContainText("shown only for historical accuracy");
+  await page.goto("/tr/legal/");
+  await expect(page.locator("main")).toContainText("tarihsel doğruluk için");
+});
