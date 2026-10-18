@@ -1,4 +1,4 @@
-// Williams FW26 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon.
+// Renault R25 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR } from "../renault-r25/model.mjs";

@@ -1,9 +1,8 @@
-// Williams FW26 steering wheel, 3D. Williams published only that the wheel carries the gearshift paddles
-// (semi-automatic, paddle shift) and that launch control and fully automatic shifting were banned for 2004.
-// The layout follows period photographs of Williams wheels of 2003-2004: a squarer carbon body than its
-// rivals', two grips, a display high in the middle under a row of shift lights, rotary switches in a row
-// below it, push buttons by the thumbs, paddles behind, a quick-release hub. Exact switch functions and
-// positions were never published; they are representative. Units: 10 mm, z up; the driver looks along -x.
+// Renault R25 steering wheel, 3D. Renault published no drawing or switch map of the R25 wheel, and no freely
+// licensed close-up of it was found: this is a representative wheel of the period (the same layout as this
+// site's FW26 wheel): a carbon body, two grips, a display under a row of shift lights, rotary switches below
+// it, push buttons by the thumbs, gearshift and clutch paddles behind, a quick-release hub. Switch functions
+// and positions are representative. Units: 10 mm, z up; the driver looks along -x.
 import { X, Y, Z, circle, frame, frameAlong, model, rect, rounded, slot, writeModel } from "../../scripts/lib/model3d.mjs";
 
 const M = model();

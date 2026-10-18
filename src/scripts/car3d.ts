@@ -137,6 +137,8 @@ export function makeMaterials(colors: Record<string, string>) {
   const grain = grainTexture();
   physical("red", { color: new THREE.Color("#c00010"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.03, sheen: 0.2, sheenColor: new THREE.Color("#ff2030") });
   physical("red2", { color: new THREE.Color("#8c000a"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
+  // The R25's livery paints: lacquered like the Ferrari's red, in the colours the model gives.
+  for (const name of ["blue", "yellow"]) physical(name, { color: color(name), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
   physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });

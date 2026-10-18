@@ -1,10 +1,9 @@
-// Williams FW26 gearbox, 3D. Published: Williams' own longitudinal gearbox, seven forward gears (six or seven
-// by circuit) and reverse, sequential and semi-automatic with paddle shift, a limited-slip differential; the
-// rear suspension is push-rod with coil springs. The case material, ratios and internal layout were not
-// published: the internals follow the usual layout of the period (input shaft over a layshaft, seven pairs, a
-// reverse idler, a selector barrel, a crown-wheel differential) and are drawn as a representative arrangement.
-// Same coordinates as the car: 10 mm units, x forward, the engine's rear face at x = -108, the rear axle at
-// x = -155.
+// Renault R25 gearbox, 3D. Published (Wikipedia, en and fr): Renault's own six-speed sequential semi-automatic
+// gearbox in a titanium casing; at the rear the pushrods work vertical torsion bars and horizontal dampers on
+// top of the gearbox (the launch specification). Ratios and the internal layout were not published: the
+// internals follow the usual layout of the period (input shaft over a layshaft, six pairs, a reverse idler, a
+// selector barrel, a crown-wheel differential) and are drawn as a representative arrangement. Same
+// coordinates as the car: 10 mm units, x forward, the engine's rear face at x = -108, the rear axle at x = -155.
 import { X, Y, Z, circle, frame, frameAlong, model, rect, rounded, smoothPath, writeModel } from "../../scripts/lib/model3d.mjs";
 
 const M = model();
@@ -23,11 +22,11 @@ const inset = (poly, d) => {
     return [x - (dx / l) * d, z - (dz / l) * d];
   });
 };
-M.shape("case", "mag", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
-M.shape("case", "mag", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
-M.shape("cover", "mag", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
+M.shape("case", "ti", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
+M.shape("case", "ti", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
+M.shape("cover", "ti", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
 // Stiffening ribs cast into the cover, and its ring of bolts.
-for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "mag", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
+for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "ti", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
 const coverBolts = inset(CASE, 0.9).filter((_, i) => i % 3 === 0);
 for (const [x, z] of coverBolts) M.bolt("cover", [x, 12, z], Y, 0.8, 0.45);
 for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.45);
@@ -35,23 +34,23 @@ for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.
 // ---------- bellhousing flange that bolts to the engine ----------
 const BELL = frame([-108, 0, 0], [-1, 0, 0], Y, Z);
 const bell = rounded(rect(-20, 8, 20, 33), 4, 6);
-M.shape("case", "mag", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
+M.shape("case", "ti", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
 for (const [y, z] of [[-17, 11], [-17, 20], [-17, 30], [17, 11], [17, 20], [17, 30], [-8, 31], [8, 31], [-8, 10], [8, 10]]) M.bolt("case", [-114, y, z], [-1, 0, 0], 1, 0.6);
 // Input shaft spline showing in the bellhousing, where the clutch hub goes.
 M.cyl("internals", "gear", frameAlong([-103, 0, 22], X), -3, 0, 2.2, { name: "internals.input", label: "input" });
 
-// ---------- gear cluster: an input shaft over a layshaft, seven pairs and a reverse idler ----------
+// ---------- gear cluster: an input shaft over a layshaft, six pairs and a reverse idler ----------
 const MAIN = { y: 4, z: 32 };
 const LAY = { y: 4, z: 21.5 };
 const C = MAIN.z - LAY.z; // centre distance
 M.cyl("internals", "gear", ALONG(MAIN.y, MAIN.z), -112, -178, 1.2, { name: "internals.mainshaft", label: "mainshaft" });
 M.cyl("internals", "gear", ALONG(LAY.y, LAY.z), -112, -178, 1.2, { name: "internals.layshaft", label: "layshaft" });
-for (let i = 0; i < 7; i++) {
-  const x0 = -121 - i * 3.2;
-  // First gear: smallest on the input shaft; seventh: largest.
-  const rm = 2.6 + i * 0.62;
+for (let i = 0; i < 6; i++) {
+  const x0 = -121 - i * 3.6;
+  // First gear: smallest on the input shaft; sixth: largest.
+  const rm = 2.6 + i * 0.74;
   const rl = C - rm;
-  const width = 2.0 - i * 0.12;
+  const width = 2.2 - i * 0.14;
   const pitch = 0.38;
   M.gear("internals", "gear", ALONG(MAIN.y, MAIN.z), x0 - width, x0, rm, Math.max(10, Math.round((rm * 2 * Math.PI) / pitch / 2.6)), { name: `internals.gear${i + 1}m`, label: `g${i + 1}`, depth: 0.32 });
   M.gear("internals", "steel", ALONG(LAY.y, LAY.z), x0 - width, x0, rl, Math.max(10, Math.round((rl * 2 * Math.PI) / pitch / 2.6)), { name: `internals.gear${i + 1}l`, label: `g${i + 1}`, depth: 0.32 });
@@ -94,22 +93,19 @@ const CRASH = rounded([[-186, 22], [-186, 33], [-206, 31], [-206, 24]], 1.2, 4);
 M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
 M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
 
-// ---------- rear suspension mounts on top: rockers and coil-spring dampers ----------
+// ---------- rear suspension on top: rockers on vertical torsion bars, horizontal dampers ----------
 for (const side of [1, -1]) {
   M.box("case", "ti", [-156.5, side > 0 ? 4 : -8, 39.2], [-150.5, side > 0 ? 8 : -4, 43.6], { r: 0.8, name: "case.rocker", label: "rocker" });
-  // Coil-over damper lying along the top, from the rocker forward to a bracket on the case: a damper body,
-  // a coil spring round it, and the rod's eye at the rocker.
+  // The torsion bar stands upright under the rocker, in a boss on the case; the rocker twists it.
+  const T = frameAlong([-153.5, side * 6, 35], Z);
+  M.cyl("case", "ti", T, 0, 4.2, 1.6, { name: "case.torsionboss", label: "torsion" });
+  M.cyl("case", "steel", T, 4.2, 10.2, 0.75, { name: "case.torsionbar", label: "torsion" });
+  M.cyl("case", "anod_blue", T, 10.2, 10.9, 1.1, { name: "case.torsioncap", label: "torsion" });
+  // Damper lying along the top, from the rocker forward to a bracket on the case.
   const A = ALONG(side * 3.5, 41.9);
   M.lathe("case", "alu", A, [[-149, 0], [-149, 1.05], [-140, 1.05], [-140, 0]], { name: "case.damper", label: "damper" });
   M.lathe("case", "chrome", A, [[-150.5, 0.45], [-149, 0.45]], { name: "case.damperrod", label: "damper" });
   M.cyl("case", "anod_blue", A, -140, -138.5, 1.25, { name: "case.dampercap", label: "damper" });
-  const coil = [];
-  for (let i = 0; i <= 96; i++) {
-    const t = i / 96;
-    const a = t * Math.PI * 2 * 5;
-    coil.push([-147.5 + t * 7.5, side * 3.5 + 1.5 * Math.cos(a), 41.9 + 1.5 * Math.sin(a)]);
-  }
-  M.tube("case", "anod_blue", coil, 0.28, { name: "case.spring", label: "spring" });
   M.box("case", "ti", [-138.5, side > 0 ? 2 : -5, 40], [-136, side > 0 ? 5 : -2, 43.4], { r: 0.4, name: "case.damperbracket", label: "damper" });
 }
 

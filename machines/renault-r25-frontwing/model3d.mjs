@@ -1,4 +1,4 @@
-// Williams FW26 front wing, 3D: the same parts as on the car (launch spec, with the walrus nose's two tusks),
+// Renault R25 front wing, 3D: the same parts as on the car (raised 50 mm for 2005, on two short pylons),
 // split into groups that come apart.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
@@ -14,12 +14,12 @@ const parts = regroup(frontWing(CAR).parts, {
   endplate: side("endN", "endF"),
   footplate: side("endN", "endF"),
   vane: side("endN", "endF"),
-  tusk: "tusks",
+  pylon: "pylons",
 });
 writeModel("renault-r25-frontwing", {
   parts,
-  pieces: { main: { move: [0, 0, 0] }, flaps: { move: [0, 0, 14] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, tusks: { move: [-14, 0, 22] } },
-  groups: { flaps: ["flaps"], endplates: ["endN", "endF"], tusks: ["tusks"], main: ["flaps", "endN", "endF", "tusks"] },
-  stagger: ["tusks", "flaps", "endN", "endF", "main"],
+  pieces: { main: { move: [0, 0, 0] }, flaps: { move: [0, 0, 14] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, pylons: { move: [-14, 0, 22] } },
+  groups: { flaps: ["flaps"], endplates: ["endN", "endF"], pylons: ["pylons"], main: ["flaps", "endN", "endF", "pylons"] },
+  stagger: ["pylons", "flaps", "endN", "endF", "main"],
   stage: { auto: true, az: 35, el: 28, zoom: 1.6 },
 });

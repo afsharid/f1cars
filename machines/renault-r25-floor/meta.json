@@ -1,0 +1,115 @@
+{
+  "slug": "renault-r25-floor",
+  "kind": "system",
+  "year": 2005,
+  "order": 39,
+  "parent": "renault-r25",
+  "title": {
+    "en": "R25 floor and diffuser",
+    "tr": "R25 tabanı ve difüzörü"
+  },
+  "summary": {
+    "en": "The flat, stepped floor, the wooden plank with its titanium skid blocks, and the diffuser, cut down for 2005 to at most 125 mm high, whose channels make the floor's downforce.",
+    "tr": "Düz, basamaklı taban, titanyum kayma bloklu ahşap plaka ve 2005 için en çok 125 mm yüksekliğe indirilen, kanallarıyla tabanın bastırmasını üreten difüzör."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom, as the rules required from 1995",
+        "tr": "1995'ten beri kuralların istediği basamaklı düz alt yüzey"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Plaka"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap plaka; aşınması yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "rising ramp behind the rear axle, divided by fences; at most 125 mm high from 2005",
+        "tr": "arka aksın arkasında, perdelerle bölünmüş yükselen rampa; 2005'ten itibaren en çok 125 mm yüksek"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altındaki havayı yavaşlatıp genişleterek alçak basınç yaratır"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler R25'in 2005 Mild Seven renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the R25 in its 2005 Mild Seven livery; real profiles and settings were not published."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+- [Renault R25 — Wikipedia](https://en.wikipedia.org/wiki/Renault_R25): Renault 6-speed sequential semi-automatic gearbox.
+- [Renault R25 — Wikipédia (fr)](https://fr.wikipedia.org/wiki/Renault_R25): six speeds, sequential semi-automatic, titanium casing.
+- The R25 launch specification, as relayed at [F1Technical's forum](https://f1technical.net/forum/viewtopic.php?p=9592): at the rear, carbon wishbones working vertical torsion bars and horizontal dampers mounted on top of the gearbox casing (a forum transcription of the launch sheet, not a first-party page).
+- [2005 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship): the 2005 rules brought the rear wing 150 mm forward, so its pylon stands on the gearbox rather than on the crash structure behind it.
+- Ratios, the gearbox's orientation in so many words and the internal layout were not published. The 3D model shows a representative arrangement of the period: input shaft over a layshaft, six pairs, a reverse idler, a selector barrel and a crown-wheel differential.
+- The case outline, the rocker, torsion-bar and damper positions and the crash structure follow the car's own 3D model and drawing; they are estimated.

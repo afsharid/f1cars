@@ -1,0 +1,2 @@
+- No official drawing or switch map of the R25 wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [Renault R25 — Wikipedia](https://en.wikipedia.org/wiki/Renault_R25): six-speed sequential semi-automatic gearbox, shifted from the wheel.

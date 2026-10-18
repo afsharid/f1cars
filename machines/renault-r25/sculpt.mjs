@@ -1,6 +1,6 @@
-// Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the FW26's shapes more closely
-// than the drawing's faceted prisms (the short, blunt "walrus" nose, undercut coke-bottle sidepods, engine
-// cover). Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
+// Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the R25's shapes more closely
+// than the drawing's faceted prisms (the long, high nose, undercut coke-bottle sidepods, engine cover), after
+// the photographs in the gallery (Museo Fernando Alonso, 2017). Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
 // meet the surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
 import { paintBands } from "../../scripts/lib/livery.mjs";
@@ -178,39 +178,36 @@ export function sculpt(CAR) {
   const parts = [];
 
   // Monocoque and nose as one surface: cockpit section, scuttle, the vertical-sided bulkhead where the front
-  // rockers mount, then the walrus nose: high, flat-bottomed and still wide where it stops, blunt, well
-  // behind the front wing (two tusks carry the wing; they are in aero3d.mjs).
-  // After photographs of the car: ahead of the suspension the cone draws in quickly to a narrow, round-topped
-  // nose, its sides leaning in; the cockpit's sides stay upright.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [180, 15], [195, 12.5], [207, 11], [211.5, 9.5], [CAR.noseTip, 7]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseTip, 20]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [190, 47], [207, 39.5], [211.5, 37], [CAR.noseTip, 33]]);
-  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseTip, 2.8]]);
-  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.34], [CAR.noseTip, 0.3]]);
-  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [CAR.noseTip, 5]]);
+  // rockers mount, then the long, high nose: its underside rising a little toward the tip over the raised 2005
+  // front wing, its top falling steadily, drawing in to a narrow rounded tip at the wing's leading edge.
+  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [200, 15.5], [232, 11], [252, 7.5], [261, 5], [CAR.noseTip, 1.6]]);
+  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [240, 23], [256, 24.5], [CAR.noseTip, 27.5]]);
+  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [205, 49.5], [238, 40.5], [256, 35.5], [CAR.noseTip, 30]]);
+  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [240, 2.8], [CAR.noseTip, 2.4]]);
+  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.34], [240, 0.3], [CAR.noseTip, 0.15]]);
+  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [245, 4], [CAR.noseTip, 2.4]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
   const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
-  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 205, 2.5).slice(1), ...range(206, CAR.noseTip, 1)];
+  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 250, 2.5).slice(1), ...range(251, CAR.noseTip, 1)];
   parts.push({
     kind: "sweep",
     piece: "chassis",
-    mat: "white",
+    mat: "yellow",
     name: "sculpt.tubnose",
     F: XF,
-    caps: ["white", "white"],
+    caps: ["yellow", "blue"],
     interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): two navy stripes along the top of
-    // the nose, drawing together towards the tip.
-    paint: "navy",
+    // Livery after photographs of the car (the logos are decals, logos.json): Renault yellow over the top and
+    // upper sides, Mild Seven blue on the lower flanks of the nose and over its front third.
+    paint: "blue",
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
       const zc = (zb(x) + zt(x)) / 2;
       const h = (zt(x) - zb(x)) / 2;
-      const centre = curve([[112, 0.52], [170, 0.45], [CAR.noseTip, 0.28]])(x);
-      const u = ([y]) => Math.abs(y) / a(x);
-      const banded = paintBands(poly, u, [centre - 0.1, centre + 0.1], (p) => x > 112 && (p[1] - zc) / h > 0.3 && Math.abs(u(p) - centre) < 0.1, 16, [shade]);
+      const line = zc - 0.15 * h;
+      const banded = paintBands(poly, ([, z]) => z, [line], ([, z]) => (x > 186 && z < line) || x > 222, 4, [shade]);
       return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0], paint: banded.paint };
     }),
   });
@@ -218,7 +215,7 @@ export function sculpt(CAR) {
   // Airbox over the roll hoop, its intake a dark cap facing forward.
   const ab = curve([[-40, 16], [-30, 12], [-24, 9]]);
   const abTop = curve([[-40, 91], [-32, 94], [-24, 95.5]]);
-  parts.push({ kind: "sweep", piece: "chassis", mat: "white", name: "sculpt.airbox", F: XF, caps: ["white", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "blue", name: "sculpt.airbox", F: XF, caps: ["blue", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
 
   // Engine cover: wide and low where it meets the sidepods, a rounded crown over the vee, coke-bottle waist.
   // Lower body over the banks (narrowed engine: half-width about 28), shoulder near the sidepod tops, then
@@ -233,10 +230,10 @@ export function sculpt(CAR) {
   parts.push({
     kind: "sweep",
     piece: "cover",
-    mat: "white",
+    mat: "blue",
     name: "sculpt.cover",
     F: XF,
-    caps: ["white", "white"],
+    caps: ["blue", "blue"],
     stations: range(-190, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
   });
 
@@ -247,10 +244,15 @@ export function sculpt(CAR) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-104, CAR.podFront, 2).map((x) => {
       let poly = podSection({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x) });
-      if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
-      return { s: r3(x), poly: roundPoly(poly) };
+      // A dark blue band along the undercut, as in photographs of the car.
+      const band = CAR.floorZ + 0.3 * (pt(x) - CAR.floorZ);
+      const banded = paintBands(poly, ([, z]) => z, [band], ([y, z]) => y > 43 && z < band, 4);
+      poly = banded.poly;
+      let paint = banded.paint;
+      if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
+      return { s: r3(x), poly: roundPoly(poly), paint };
     });
-    parts.push({ kind: "sweep", piece, mat: "navy", name: `sculpt.${piece}`, F: XF, caps: ["navy", "void"], stations });
+    parts.push({ kind: "sweep", piece, mat: "blue", name: `sculpt.${piece}`, F: XF, caps: ["blue", "void"], paint: "navy", stations });
   }
 
   // The wings are in aero3d.mjs.
@@ -282,7 +284,7 @@ export function sculpt(CAR) {
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
   // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
-  parts.push(...mirrors("navy"));
+  parts.push(...mirrors("blue"));
   return parts;
 }
 
