@@ -1,0 +1,236 @@
+{
+  "slug": "renault-rs25",
+  "kind": "engine",
+  "year": 2005,
+  "order": 32,
+  "parent": "renault-r25",
+  "title": {
+    "en": "Renault RS25 V10",
+    "tr": "Renault RS25 V10"
+  },
+  "summary": {
+    "en": "TODO",
+    "tr": "TODO"
+  },
+  "specs": [],
+  "model3d": {
+    "tr": {
+      "rest": "72° V10 · 2.998 cc · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "karbon kubbe kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "siyah kapaklar kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan alüminyum döküm; iki bank arasında 72° var, 90°lik V10'lardan daha dar"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "kuru karter: yağ burada toplanmaz, pompalarla tanka çekilir"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karterden yağı emen pompa dizisi; sarı rakorlarla"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "sarı kapak; yağ dolumu"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "düz üstlü siyah kapak, ortasında buji sırası, dış kenarında sarı şerit; altında eksantrikler ve pnömatik supap yayları"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "ön yüzde alçakta iki pompa; soğutma suyunu radyatörlere, hortumlarla kafalara yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir kısa parlak boru, dar V'nin ortasına doğru eğik; uzunluğu motoru devire göre ayarlar"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Hava kutusu",
+          "does": "dar V'ye oturan karbon hazne; öne doğru yükselen kubbesinin ağzı aracın sürücü başı üstündeki hava girişine bağlanır"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her silindirden bir boru; seramik kaplı, mat gri-beyaz"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "beş boru iki aşamada birleşir: önce üçlü ve ikili, sonra tek boru (5-2-1)"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuyruk borusu yaklaşık 30° yukarı ve geriye kalkar, oval bir ağızla biter; aracın gövdesinin üstünden çıkar (temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj; yaklaşık 9 cm çapında"
+        },
+        "pneumatic": {
+          "name": "Pnömatik supap havası",
+          "does": "bir regülatör araçtaki tüpten gelen basınçlı havayı kafalara verir; supapları çelik yay değil bu hava kapatır"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindire bir bobin, doğrudan bujinin üstünde"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Renault ölçü açıklamadı; ölçüler sergilenen Renault V10'larının fotoğraflarından tahmin edilmiştir."
+    },
+    "en": {
+      "rest": "72° V10 · 2,998 cc · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the carbon dome lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the black covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the aluminium casting that carries the cylinders and the crankshaft; its banks are 72° apart, narrower than a 90° V10"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "dry sump: oil does not collect here, pumps draw it to a tank"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the row of scavenge pumps that empty the dry sump, with yellow unions"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the yellow cap; oil goes in here"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a flat-topped black cover with the spark plugs down its middle and a yellow band on its outer edge; the cams and the pneumatic valve springs sit under it"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps low on the front face; they send the coolant to the radiators and, through hoses, to the heads"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one short polished trumpet per cylinder, leaning into the narrow vee; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Airbox",
+          "does": "a carbon plenum sitting in the narrow vee; the neck at the front of its dome meets the car's intake above the driver's head"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one pipe per cylinder; ceramic-coated, matt grey-white"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "five pipes merge in two stages: a three and a two, then one (5-2-1)"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the tailpipe rises up and back at about 30° to an oval mouth that exits through the top of the bodywork (representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "multi-plate carbon clutch, about 9 cm across"
+        },
+        "pneumatic": {
+          "name": "Pneumatic valve air",
+          "does": "a regulator feeds compressed air from a bottle in the car to the heads; the air, not steel springs, closes the valves"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one coil per cylinder, straight on top of its spark plug"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Renault published no dimensions; they are estimated from photographs of Renault V10s on show."
+    }
+  }
+}

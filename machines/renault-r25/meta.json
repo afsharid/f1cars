@@ -1,0 +1,320 @@
+{
+  "slug": "renault-r25",
+  "kind": "car",
+  "year": 2005,
+  "order": 30,
+  "title": {
+    "en": "Renault R25",
+    "tr": "Renault R25"
+  },
+  "summary": {
+    "en": "The 2005 champion: the car that won Fernando Alonso and Renault both world titles, built to the year's new rules with a higher front wing, a rear wing moved forward and one set of tyres for the whole race. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Renault RS25 V10's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2005 şampiyonu: Fernando Alonso'ya ve Renault'ya iki dünya şampiyonluğunu da kazandıran araç; yılın yeni kurallarına göre, daha yüksek bir ön kanat, öne alınmış bir arka kanat ve bütün yarış için tek takım lastikle yapıldı. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca Renault RS25 V10'un kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre and aluminium-honeycomb composite monocoque; the engine is fully stressed",
+        "tr": "kalıplanmış karbon fiber ve alüminyum petek kompozit monokok; motor taşıyıcıdır"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Renault RS25, 3.0-litre 72° V10, 40 valves, mid-mounted, longitudinal",
+        "tr": "Renault RS25, 3,0 litre 72° V10, 40 supap, ortadan motorlu, boyuna"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 800–900 hp at 19,000 rpm; over 900 hp at 19,000 rpm; 930 hp at 19,250 rpm",
+        "tr": "açıklanan değerler farklı: 19.000 d/d'da 800–900 hp; 19.000 d/d'da 900 hp'nin üstünde; 19.250 d/d'da 930 hp"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Renault, 6 speeds, sequential semi-automatic, titanium casing",
+        "tr": "Renault, 6 ileri, sıralı yarı otomatik, titanyum gövde"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones, pushrod to a titanium rocker, torsion bar and damper; lower wishbones on a V-keel",
+        "tr": "karbon salıncaklar, titanyum kola itme çubuğu, burulma yayı ve amortisör; alt salıncaklar V omurgada"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones and pushrods; vertical torsion bars, horizontal dampers on top of the gearbox",
+        "tr": "karbon salıncaklar ve itme çubukları; dikey burulma yayları, şanzımanın üstünde yatay amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Hitco carbon discs and pads, AP Racing calipers",
+        "tr": "Hitco karbon disk ve balatalar, AP Racing kaliperler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres",
+        "tr": "Lastikler"
+      },
+      "value": {
+        "en": "Michelin, grooved, 13 in rims; one set for qualifying and the whole race (2005 rule)",
+        "tr": "Michelin, oluklu, 13 inç jant; sıralama ve bütün yarış için tek takım (2005 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Electronics",
+        "tr": "Elektronik"
+      },
+      "value": {
+        "en": "Magneti Marelli \"Step 11\" control system for engine and chassis",
+        "tr": "motor ve şasi için Magneti Marelli \"Step 11\" kontrol sistemi"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Elf",
+        "tr": "Elf"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "4,600 × 1,800 × 950 mm",
+        "tr": "4.600 × 1.800 × 950 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "3,100 mm; tracks 1,450 mm front, 1,400 mm rear",
+        "tr": "3.100 mm; izler önde 1.450 mm, arkada 1.400 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "605 kg with driver, camera and ballast (the 2005 minimum)",
+        "tr": "sürücü, kamera ve balastla 605 kg (2005 alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "2005 rules",
+        "tr": "2005 kuralları"
+      },
+      "value": {
+        "en": "front wing 50 mm higher, rear wing 150 mm further forward, diffuser at most 125 mm high; one engine for two race weekends",
+        "tr": "ön kanat 50 mm daha yüksek, arka kanat 150 mm daha önde, difüzör en çok 125 mm yüksek; iki yarış hafta sonu için tek motor"
+      }
+    },
+    {
+      "label": {
+        "en": "Mass damper",
+        "tr": "Kütle sönümleyici"
+      },
+      "value": {
+        "en": "a tuned mass damper in the suspension from the 2005 Brazilian Grand Prix; ruled illegal in 2006",
+        "tr": "2005 Brezilya Grand Prix'sinden itibaren süspansiyonda ayarlı bir kütle sönümleyici; 2006'da kural dışı sayıldı"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuç"
+      },
+      "value": {
+        "en": "19 races, 8 wins, 7 poles, 191 points; 2005 drivers' title (Fernando Alonso) and constructors' title",
+        "tr": "19 yarış, 8 galibiyet, 7 pol, 191 puan; 2005 pilotlar (Fernando Alonso) ve takımlar şampiyonluğu"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "R25 · 2005 · engine cover off",
+      "tr": "R25 · 2005 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2005 Renault R25 Formula One car in a plain blue and yellow livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a long, high nose over the front wing, with two keel plates under it that carry the lower front wishbones. Behind the cockpit sit the V10 with its exhaust primaries, the gearbox, the diffuser and the rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Logosuz düz mavi ve sarı renkli, motor kapağı çıkarılmış 2005 Renault R25 Formula 1 aracının bir sergi kaidesi üzerindeki izometrik çizimi. Karbon gövde ön kanadın üstünde uzun ve yüksek bir burunla öne uzanır; burnun altındaki iki omurga plakası alt ön salıncakları taşır. Kokpitin arkasında egzoz borularıyla V10, şanzıman, difüzör ve arka kanat yer alır. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Renault R25 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Renault RS25 V10's page.",
+      "tr": "Renault R25 anatomisi. Bir sistemi araçtan ayırmak için tıklayın ya da ok tuşlarını kullanın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk bütün sistemleri ayırır. Motor ayrıkken Enter Renault RS25 V10 sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired blue and yellow, no marks",
+          "tr": "Kaporta, esinlenme mavi ve sarı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The R25 is drawn to its published size: 4,600 mm long from wing to wing, 1,800 mm wide and 950 mm tall, on its published 3,100 mm wheelbase with tracks of 1,450 mm front and 1,400 mm rear. It follows the 2005 rules: the front wing sits 50 mm higher than in 2004, the rear wing 150 mm further forward, and the diffuser stops 125 mm above the floor. The engine cover is left off so the V10 shows. The drawing keeps a plain blue and yellow livery; the 3D model above carries the car's 2005 team and sponsor logos, for historical accuracy.",
+      "tr": "R25, açıklanan ölçülerine göre çizilmiştir: kanattan kanada 4.600 mm uzunluk, 1.800 mm genişlik, 950 mm yükseklik; açıklanan 3.100 mm dingil mesafesi, önde 1.450 mm ve arkada 1.400 mm iz. Çizim 2005 kurallarına uyar: ön kanat 2004'e göre 50 mm daha yüksekte, arka kanat 150 mm daha öndedir, difüzör tabanın 125 mm üstünde biter. V10 görünsün diye motor kapağı çizilmemiştir. Çizim düz mavi ve sarıdır; yukarıdaki 3B model, aracın 2005 takım ve sponsor logolarını tarihsel doğruluk için taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "605 kg · Renault 3.0 V10 · 6 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · main plane and flaps · 50 mm higher for 2005, under the nose on two pylons"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · two elements on a central pylon · 150 mm further forward for 2005"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones on a V-keel, pushrod, torsion bar"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pushrod to torsion bars and dampers on the gearbox"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Renault RS25 72° V10 · 800–930 hp at 19,000 rpm, by source"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 6 speeds, titanium casing · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "605 kg · Renault 3,0 V10 · 6 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · ana yüzey ve flaplar · 2005 için 50 mm yüksek, burnun altında iki direkte"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · orta direkte iki eleman · 2005 için 150 mm daha önde"
+          },
+          "bodywork": {
+            "name": "Yan bölmeler",
+            "say": "yan bölmeler · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · V omurgada salıncaklar, itme çubuğu, burulma yayı"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzıman üstündeki burulma yayları ve amortisörlere itme çubuğu"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Renault RS25 72° V10 · kaynağa göre 19.000 d/d'da 800–930 hp"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 6 ileri, titanyum gövde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "monokok · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

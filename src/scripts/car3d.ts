@@ -1056,9 +1056,11 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
 
   // Camera: the car on the drawing's azimuth and elevation; a system at its own framing.
   const target = auto ? centre.clone() : new THREE.Vector3(-10, 22, 0);
-  const az = THREE.MathUtils.degToRad(data.stage?.az ?? 57);
-  const el = THREE.MathUtils.degToRad(data.stage?.el ?? 24);
-  const distance = auto ? span * (data.stage?.zoom ?? 2.1) : 760;
+  // ?view=az,el[,zoom] fixes the camera (and stops the idle tour), so a shot can be repeated against a photograph.
+  const view = (new URLSearchParams(window.location.search).get("view") ?? "").split(",").map(Number).filter((n) => Number.isFinite(n));
+  const az = THREE.MathUtils.degToRad(view.length >= 2 ? view[0] : data.stage?.az ?? 57);
+  const el = THREE.MathUtils.degToRad(view.length >= 2 ? view[1] : data.stage?.el ?? 24);
+  const distance = auto ? span * (view[2] ?? data.stage?.zoom ?? 2.1) : 760 * (view[2] ?? 1);
   const camera = new THREE.PerspectiveCamera(28, 1, auto ? span * 0.01 : 5, auto ? span * 20 : 6000);
   // World (x, y) maps to three (x, -z).
   camera.position.set(target.x + distance * Math.cos(el) * Math.cos(az), target.y + distance * Math.sin(el), target.z - distance * Math.cos(el) * Math.sin(az));
@@ -1186,7 +1188,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   document.addEventListener("keydown", (e) => e.key === "Escape" && selected && select(null));
 
   // Idle tour: a slow turn until someone touches the model.
-  let touring = !still.matches;
+  let touring = !still.matches && view.length < 2;
   let idle = 0;
   function stopTour() {
     touring = false;
