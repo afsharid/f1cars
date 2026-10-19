@@ -1,0 +1,337 @@
+{
+  "slug": "ferrari-f2004-gearbox",
+  "kind": "system",
+  "year": 2004,
+  "order": 4,
+  "parent": "ferrari-f2004",
+  "title": {
+    "en": "F2004 gearbox",
+    "tr": "F2004 şanzımanı"
+  },
+  "summary": {
+    "en": "Seven gears and reverse in a case that also carries the rear suspension and wing. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "Arka süspansiyonu ve kanadı da taşıyan bir kutuda yedi ileri ve bir geri vites. Kapağı çıkarıp dişli kümesini görün; ne işe yaradığını görmek için herhangi bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Type",
+        "tr": "Tip"
+      },
+      "value": {
+        "en": "Ferrari, longitudinal, semi-automatic",
+        "tr": "Ferrari, boyuna, yarı otomatik"
+      }
+    },
+    {
+      "label": {
+        "en": "Gears",
+        "tr": "Vitesler"
+      },
+      "value": {
+        "en": "7 forward + reverse",
+        "tr": "7 ileri + geri"
+      }
+    },
+    {
+      "label": {
+        "en": "Shift",
+        "tr": "Vites değişimi"
+      },
+      "value": {
+        "en": "electro-hydraulic, paddles on the steering wheel",
+        "tr": "elektro-hidrolik, direksiyondaki kulakçıklarla"
+      }
+    },
+    {
+      "label": {
+        "en": "Also carries",
+        "tr": "Ayrıca taşır"
+      },
+      "value": {
+        "en": "rear suspension, rear wing pylon, crash structure",
+        "tr": "arka süspansiyon, arka kanat direği, çarpışma yapısı"
+      }
+    },
+    {
+      "label": {
+        "en": "Internals",
+        "tr": "İç düzen"
+      },
+      "value": {
+        "en": "cast titanium case wrapped in carbon fibre; ratios and internal layout not published (shown representative)",
+        "tr": "karbon fiberle sarılı dökme titanyum gövde; oranlar ve iç düzen açıklanmadı (temsilî gösterilir)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "push-rod, twin wishbones, torsion bars, rotary dampers (Ferrari)",
+        "tr": "itme çubuğu, çift salıncak, burulma yayları, döner amortisörler (Ferrari)"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "7 ileri + geri · 6 grup",
+      "groups": {
+        "cover": {
+          "name": "Yan kapak",
+          "say": "kapak çıkar, dişliler görünür"
+        },
+        "internals": {
+          "name": "Dişli kümesi",
+          "say": "7 çift, geri vites ve seçici tambur"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "say": "taç dişli ve akslar"
+        },
+        "actuator": {
+          "name": "Aktüatör",
+          "say": "hidrolik vites değiştirme"
+        },
+        "crash": {
+          "name": "Çarpışma yapısı",
+          "say": "karbon arka çarpışma kutusu"
+        },
+        "case": {
+          "name": "Gövde",
+          "say": "her şey gövdeden ayrılır"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Döküm gövde",
+          "does": "karbon fiberle sarılı dökme titanyum; yağı ve dişlileri taşır; arka süspansiyon ve arka kanat buna bağlanır"
+        },
+        "cover": {
+          "name": "Yan kapak",
+          "does": "sökülünce dişli kümesi görünür; cıvatalı ve nervürlü"
+        },
+        "bell": {
+          "name": "Çan muhafaza",
+          "does": "motorun arka yüzüne cıvatalanır; içinde debriyaj göbeği"
+        },
+        "input": {
+          "name": "Giriş mili",
+          "does": "debriyajdan gelen dönüşü kutuya alır"
+        },
+        "mainshaft": {
+          "name": "Ana mil",
+          "does": "dişliler bu milin üstünde döner"
+        },
+        "layshaft": {
+          "name": "Ara mil",
+          "does": "ana milin altındaki ikinci mil; dişli çiftlerinin eşi"
+        },
+        "g1": {
+          "name": "1. vites",
+          "does": "en küçük ana mil dişlisi: en yüksek çevrim, kalkış ve yavaş virajlar"
+        },
+        "g2": {
+          "name": "2. vites",
+          "does": "dişli çifti; oranlar takıma özeldi ve açıklanmadı"
+        },
+        "g3": {
+          "name": "3. vites",
+          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+        },
+        "g4": {
+          "name": "4. vites",
+          "does": "dişli çifti"
+        },
+        "g5": {
+          "name": "5. vites",
+          "does": "dişli çifti"
+        },
+        "g6": {
+          "name": "6. vites",
+          "does": "dişli çifti"
+        },
+        "g7": {
+          "name": "7. vites",
+          "does": "en büyük ana mil dişlisi: en uzun oran, düzlükler"
+        },
+        "rev": {
+          "name": "Geri vites",
+          "does": "araya giren kırmızı ara dişli dönüş yönünü çevirir"
+        },
+        "barrel": {
+          "name": "Seçici tambur",
+          "does": "döndükçe çatallar kayar ve bir sonraki vitesi takar"
+        },
+        "valves": {
+          "name": "Valf bloğu",
+          "does": "direksiyondaki kulakçıktan gelen komutla yağı aktüatöre yollar"
+        },
+        "actuator": {
+          "name": "Vites aktüatörü",
+          "does": "hidrolik silindir; seçici tamburu döndürür"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "does": "taç dişli; virajda iç ve dış tekerleğin farklı hızda dönmesine izin verir"
+        },
+        "cv": {
+          "name": "Aks ve homokinetik mafsal",
+          "does": "dönüşü arka tekerleklere taşır, süspansiyon hareketine izin verir"
+        },
+        "crash": {
+          "name": "Arka çarpışma yapısı",
+          "does": "arkadan darbede enerjiyi sönümleyen karbon kutu"
+        },
+        "light": {
+          "name": "Stop lambası",
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+        },
+        "rocker": {
+          "name": "Rocker",
+          "does": "itme çubuğunun kuvvetini burulma yayına çevirir"
+        },
+        "torsion": {
+          "name": "Burulma yayı",
+          "does": "arka süspansiyonun yayı; rocker döndükçe burulur"
+        },
+        "rotary": {
+          "name": "Döner amortisör",
+          "does": "Ferrari'nin teknik tablosundaki arka döner amortisör: rocker ekseninde dönen sönümleyici"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. İç düzen temsilîdir."
+    },
+    "en": {
+      "rest": "7 forward + reverse · 6 groups",
+      "groups": {
+        "cover": {
+          "name": "Side cover",
+          "say": "the cover comes off, the gears show"
+        },
+        "internals": {
+          "name": "Gear cluster",
+          "say": "7 pairs, reverse and the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "say": "crown wheel and drive shafts"
+        },
+        "actuator": {
+          "name": "Actuator",
+          "say": "hydraulic gearshift"
+        },
+        "crash": {
+          "name": "Crash structure",
+          "say": "carbon rear crash box"
+        },
+        "case": {
+          "name": "Case",
+          "say": "everything comes off the case"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Cast case",
+          "does": "cast titanium wrapped in carbon fibre; carries the oil and gears; the rear suspension and rear wing mount on it"
+        },
+        "cover": {
+          "name": "Side cover",
+          "does": "comes off to show the gear cluster; bolted and ribbed"
+        },
+        "bell": {
+          "name": "Bellhousing",
+          "does": "bolts to the engine's rear face; the clutch hub sits inside"
+        },
+        "input": {
+          "name": "Input shaft",
+          "does": "takes the drive from the clutch into the box"
+        },
+        "mainshaft": {
+          "name": "Main shaft",
+          "does": "the gears turn on this shaft"
+        },
+        "layshaft": {
+          "name": "Layshaft",
+          "does": "the second shaft below the main shaft, carrying each pair's partner"
+        },
+        "g1": {
+          "name": "1st gear",
+          "does": "smallest main-shaft gear: the highest reduction, for the start and slow corners"
+        },
+        "g2": {
+          "name": "2nd gear",
+          "does": "a gear pair; ratios were the team's own and never published"
+        },
+        "g3": {
+          "name": "3rd gear",
+          "does": "a gear pair; ratios were changed for each circuit"
+        },
+        "g4": {
+          "name": "4th gear",
+          "does": "a gear pair"
+        },
+        "g5": {
+          "name": "5th gear",
+          "does": "a gear pair"
+        },
+        "g6": {
+          "name": "6th gear",
+          "does": "a gear pair"
+        },
+        "g7": {
+          "name": "7th gear",
+          "does": "largest main-shaft gear: the longest ratio, for the straights"
+        },
+        "rev": {
+          "name": "Reverse",
+          "does": "the red idler between the shafts turns the drive the other way"
+        },
+        "barrel": {
+          "name": "Selector barrel",
+          "does": "as it turns, the forks slide and engage the next gear"
+        },
+        "valves": {
+          "name": "Valve block",
+          "does": "sends oil to the actuator when the driver pulls a paddle"
+        },
+        "actuator": {
+          "name": "Shift actuator",
+          "does": "a hydraulic cylinder that turns the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "does": "a crown wheel; lets the inside and outside wheels turn at different speeds in a corner"
+        },
+        "cv": {
+          "name": "Drive shaft and CV joint",
+          "does": "takes the drive to the rear wheels while the suspension moves"
+        },
+        "crash": {
+          "name": "Rear crash structure",
+          "does": "a carbon box that absorbs energy in a rear impact"
+        },
+        "light": {
+          "name": "Rain light",
+          "does": "the red rear light used in rain and low visibility"
+        },
+        "rocker": {
+          "name": "Rocker",
+          "does": "turns the pushrod's force into a twist of the torsion bar"
+        },
+        "torsion": {
+          "name": "Torsion bar",
+          "does": "the rear suspension's spring; it twists as the rocker turns"
+        },
+        "rotary": {
+          "name": "Rotary damper",
+          "does": "the rear rotary damper on Ferrari's spec sheet: a damper that turns on the rocker's axis"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. The internal layout is representative."
+    }
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "slug": "renault-r25-rearwing",
+  "kind": "system",
+  "year": 2005,
+  "order": 37,
+  "parent": "renault-r25",
+  "title": {
+    "en": "R25 rear wing",
+    "tr": "R25 arka kanadı"
+  },
+  "summary": {
+    "en": "Two elements between big louvred endplates, a beam wing below and one central pylon on the gearbox, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
+    "tr": "Büyük panjurlu uç plakaları arasında iki eleman, altta bir kiriş kanat ve şanzımanın üstünde tek orta direk; 2005 kurallarıyla hepsi 2004'e göre 150 mm daha önde. Aracı dengeleyen arka bastırmayı üretir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Elements",
+        "tr": "Elemanlar"
+      },
+      "value": {
+        "en": "main plane and a steep flap with a Gurney strip",
+        "tr": "ana yüzey ve Gurney şeritli dik bir flap"
+      }
+    },
+    {
+      "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "large, with five louvres near the top rear",
+        "tr": "büyük, üst arkada beş panjurlu"
+      }
+    },
+    {
+      "label": {
+        "en": "Beam wing",
+        "tr": "Kiriş kanat"
+      },
+      "value": {
+        "en": "low element working with the diffuser",
+        "tr": "difüzörle birlikte çalışan alçak eleman"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "central pylon on the gearbox",
+        "tr": "şanzımanın üstünde orta direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Position",
+        "tr": "Konum"
+      },
+      "value": {
+        "en": "150 mm further forward than in 2004 (2005 rules); top 800 mm above the reference plane",
+        "tr": "2004'e göre 150 mm daha önde (2005 kuralları); üstü referans düzleminin 800 mm üstünde"
+      }
+    },
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "980 mm between the endplates in the model (the rule's limit is 1,000 mm; the real figure was not published)",
+        "tr": "modelde uç plakaları arasında 980 mm (kural sınırı 1.000 mm; gerçek değer açıklanmadı)"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "arka kanat · 5 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "say": "alt kanat iner"
+        },
+        "pylon": {
+          "name": "Direk",
+          "say": "orta direk ayrılır"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana yüzey",
+          "does": "arka bastırmanın temeli"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "dik açısıyla bastırmayı artırır; düşük bastırmalı pistlerde düzleştirilir"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "flap kenarında küçük dik şerit"
+        },
+        "rwendplate": {
+          "name": "Uç plakası",
+          "does": "kanat uçlarındaki basınç farkını ayırır; panjurlar girdabı zayıflatır"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "does": "difüzörün çekişini artıran alçak kanat"
+        },
+        "rwpylon": {
+          "name": "Orta direk",
+          "does": "kanadı şanzımanna bağlar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler R25'in 2005 Mild Seven renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
+    },
+    "en": {
+      "rest": "rear wing · 5 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap lifts off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "say": "the lower wing drops away"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "say": "the central pylon comes away"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the base of the rear downforce"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "its steep angle adds downforce; flattened for low-downforce circuits"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the flap's edge"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "keeps the pressures apart at the tips; the louvres weaken the vortex"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "does": "the low wing that helps the diffuser pull"
+        },
+        "rwpylon": {
+          "name": "Central pylon",
+          "does": "carries the wing on the gearbox"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the R25 in its 2005 Mild Seven livery; real profiles and settings were not published."
+    }
+  }
+}

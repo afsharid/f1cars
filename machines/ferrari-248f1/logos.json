@@ -1,0 +1,177 @@
+{
+  "note": "Placements after photographs of the R25 in its Mild Seven livery (Museo Fernando Alonso, 2017, and the gallery's 2005 photographs). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "mildseven",
+      "part": "sculpt.tubnose",
+      "from": [
+        240,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 15
+    },
+    {
+      "logo": "renault-diamond",
+      "part": "sculpt.tubnose",
+      "from": [
+        206,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 7
+    },
+    {
+      "logo": "hanjin",
+      "part": "sculpt.tubnose",
+      "from": [
+        24,
+        200,
+        55
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 30,
+      "both": true,
+      "tint": "#1c3f94"
+    },
+    {
+      "logo": "elf",
+      "part": "sculpt.tubnose",
+      "from": [
+        72,
+        200,
+        44
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 13,
+      "both": true
+    },
+    {
+      "logo": "mildseven",
+      "part": "sculpt.podN",
+      "from": [
+        -34,
+        200,
+        28
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 44
+    },
+    {
+      "logo": "mildseven",
+      "part": "sculpt.podF",
+      "from": [
+        -34,
+        -200,
+        28
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 44
+    },
+    {
+      "logo": "renault-diamond",
+      "part": "sculpt.cover",
+      "from": [
+        -62,
+        200,
+        72
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 8,
+      "both": true
+    },
+    {
+      "logo": "telefonica",
+      "part": "frontWing.endplate",
+      "from": [
+        238,
+        200,
+        19
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 32,
+      "both": true
+    },
+    {
+      "logo": "telefonica",
+      "part": "rearWing.main",
+      "from": [
+        -171,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 46
+    },
+    {
+      "logo": "mildseven",
+      "part": "rearWing.flap",
+      "from": [
+        -182,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 44
+    },
+    {
+      "logo": "michelin",
+      "part": "rearWing.endplate",
+      "from": [
+        -181,
+        200,
+        74
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    }
+  ]
+}

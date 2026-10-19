@@ -1,0 +1,4 @@
+- Shapes follow photographs of the R25 in its 2005 Mild Seven livery (Museo Fernando Alonso, 2017; see the car's gallery). Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [2005 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship): for 2005 the front wings were lifted by 50 mm and the rear wings brought forward by 150 mm, to cut downforce by roughly a quarter.
+- [Renault R25 — Wikipédia (fr)](https://fr.wikipedia.org/wiki/Renault_R25): the V-keel nose and front suspension; overall size.
+- F1Technical's summary of the 2005 regulations (via the research notes; the page refused automated fetching): diffuser at most 125 mm high. Front wing at most 1,400 mm wide and rear wing at most 1,000 mm, as in 2004; the model's wings follow these limits.
