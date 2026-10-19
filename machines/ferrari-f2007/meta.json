@@ -1,0 +1,310 @@
+{
+  "slug": "ferrari-f2007",
+  "kind": "car",
+  "year": 2007,
+  "order": 50,
+  "title": {
+    "en": "Ferrari F2007",
+    "tr": "Ferrari F2007"
+  },
+  "summary": {
+    "en": "The 2007 champion: Kimi Räikkönen won the drivers' title by one point and Ferrari the constructors'. Built on a wheelbase 85 mm longer than the 248 F1's, it was the last Ferrari with traction control, in the first year of the 19,000 rpm limit and the frozen engines. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open its V8's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2007 şampiyonu: Kimi Räikkönen pilotlar şampiyonluğunu bir puan farkla, Ferrari de takımlar şampiyonluğunu kazandı. Dingil mesafesi 248 F1'inkinden 85 mm uzundur. Çekiş kontrollü son Ferrari'dir; 19.000 d/d sınırının ve dondurulan motorların ilk yılında yarıştı. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca V8'in kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre and honeycomb composite monocoque; the engine is fully stressed",
+        "tr": "karbon fiber ve petek kompozit monokok; motor taşıyıcıdır"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Ferrari Tipo 056 (2007), 2.4-litre 90° V8, 32 valves, mid-mounted, longitudinal; 19,000 rpm limit",
+        "tr": "Ferrari Tipo 056 (2007), 2,4 litre 90° V8, 32 supap, ortadan motorlu, boyuna; 19.000 d/d sınırı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 800 hp at 19,000 rpm; 770 CV (about 760 hp) at 19,000 rpm",
+        "tr": "açıklanan değerler farklı: 19.000 d/d'da 800 hp; 19.000 d/d'da 770 CV (yaklaşık 760 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Ferrari \"Quickshift\", longitudinal, 7 speeds and reverse, carbon-fibre case, limited-slip differential",
+        "tr": "Ferrari \"Quickshift\", boyuna, 7 ileri ve geri, karbon fiber gövde, kaymayı sınırlayan diferansiyel"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "zero keel: double wishbones on the chassis, pushrod to inboard spring and damper",
+        "tr": "sıfır omurga: şasiye bağlı çift salıncak, içteki yay ve amortisöre itme çubuğu"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones, torsion bars, Sachs rotary dampers",
+        "tr": "çift salıncak, burulma yayları, Sachs döner amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "ventilated carbon discs",
+        "tr": "havalandırmalı karbon diskler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres",
+        "tr": "Lastikler"
+      },
+      "value": {
+        "en": "Bridgestone, the sole supplier from 2007, grooved, 13 in rims",
+        "tr": "Bridgestone, 2007'den itibaren tek tedarikçi, oluklu, 13 inç jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Electronics",
+        "tr": "Elektronik"
+      },
+      "value": {
+        "en": "Magneti Marelli injection and ignition; traction control (banned from 2008)",
+        "tr": "Magneti Marelli enjeksiyon ve ateşleme; çekiş kontrolü (2008'den itibaren yasak)"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Shell V-Power",
+        "tr": "Shell V-Power"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "4,545 × 1,796 × 959 mm (one source, the same as the 248 F1's)",
+        "tr": "4.545 × 1.796 × 959 mm (tek kaynak, 248 F1'inkiyle aynı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz"
+      },
+      "value": {
+        "en": "3,135 mm, 85 mm longer than the 248 F1's; tracks 1,470 mm front, 1,405 mm rear",
+        "tr": "3.135 mm, 248 F1'inkinden 85 mm uzun; iz önde 1.470 mm, arkada 1.405 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "600 kg with driver (the minimum)",
+        "tr": "sürücüyle 600 kg (alt sınır)"
+      }
+    },
+    {
+      "label": {
+        "en": "2007 rules",
+        "tr": "2007 kuralları"
+      },
+      "value": {
+        "en": "engines limited to 19,000 rpm and frozen at their late-2006 specification; Bridgestone the only tyre supplier",
+        "tr": "motorlar 19.000 d/d ile sınırlandı ve 2006 sonundaki özelliklerinde donduruldu; tek lastik tedarikçisi Bridgestone"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuçlar"
+      },
+      "value": {
+        "en": "17 races, 9 wins, 9 poles, 12 fastest laps, 204 points; constructors' title, and the drivers' title for Kimi Räikkönen (110 points, one ahead of Lewis Hamilton and Fernando Alonso)",
+        "tr": "17 yarış, 9 galibiyet, 9 pol, 12 en hızlı tur, 204 puan; takımlar şampiyonluğu ve Kimi Räikkönen'e pilotlar şampiyonluğu (110 puan, Lewis Hamilton ve Fernando Alonso'dan bir puan önde)"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "F2007 · 2007 · engine cover off",
+      "tr": "F2007 · 2007 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2007 Ferrari F2007 Formula One car in a plain red livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a high nose over the front wing. Behind the cockpit sit the V8 with its four exhaust primaries a side, the gearbox, the diffuser and the rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Logosuz düz kırmızı renkli, motor kapağı çıkarılmış 2007 Ferrari F2007 Formula 1 aracının bir sergi kaidesi üzerindeki izometrik çizimi. Karbon gövde ön kanadın üstünde yüksek bir burunla öne uzanır. Kokpitin arkasında her yanda dört egzoz borusuyla V8, şanzıman, difüzör ve arka kanat yer alır. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Ferrari F2007 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Ferrari Tipo 056 V8's 2007 page.",
+      "tr": "Ferrari F2007 anatomisi. Bir sistemi araçtan ayırmak için tıklayın ya da ok tuşlarını kullanın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk bütün sistemleri ayırır. Motor ayrıkken Enter Ferrari Tipo 056 V8'in 2007 sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired red, no marks",
+          "tr": "Kaporta, esinlenme kırmızı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The F2007 is drawn to its published size: 4,545 mm long from wing to wing, 1,796 mm wide and 959 mm tall, on its published 3,135 mm wheelbase, 85 mm longer than the 248 F1's, with tracks of 1,470 mm front and 1,405 mm rear. The extra length sits between the cockpit and the front wheels. The 2005 aero rules still applied: the front wing sits 50 mm higher than in 2004, the rear wing 150 mm further forward, and the diffuser stops 125 mm above the floor. The engine cover is left off so the V8 shows. The drawing keeps a plain red livery; the 3D model above carries the car's 2007 team and sponsor logos, for historical accuracy.",
+      "tr": "F2007, açıklanan ölçülerine göre çizilmiştir: kanattan kanada 4.545 mm uzunluk, 1.796 mm genişlik, 959 mm yükseklik; açıklanan 3.135 mm dingil mesafesi (248 F1'inkinden 85 mm uzun), önde 1.470 mm ve arkada 1.405 mm iz. Ek uzunluk kokpitle ön tekerlekler arasındadır. 2005 aerodinamik kuralları sürüyordu: ön kanat 2004'e göre 50 mm daha yüksekte, arka kanat 150 mm daha öndedir, difüzör tabanın 125 mm üstünde biter. V8 görünsün diye motor kapağı çizilmemiştir. Çizim düz kırmızıdır; yukarıdaki 3B model, aracın 2007 takım ve sponsor logolarını tarihsel doğruluk için taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "600 kg · Ferrari 2.4 V8 · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · main plane and flaps · 50 mm higher under the 2005 rules, on two pylons"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · two elements on a central pylon · 150 mm further forward under the 2005 rules"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · zero keel: wishbones on the chassis, pushrod"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, torsion bars, rotary dampers"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Ferrari Tipo 056 90° V8 · 19,000 rpm limit · 760–800 hp, by source"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 7 speeds, Quickshift, carbon case · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "600 kg · Ferrari 2,4 V8 · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · ana yüzey ve flaplar · 2005 kurallarıyla 50 mm yüksek, iki direkte"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · orta direkte iki eleman · 2005 kurallarıyla 150 mm daha önde"
+          },
+          "bodywork": {
+            "name": "Yan bölmeler",
+            "say": "yan bölmeler · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · sıfır omurga: şasiye bağlı salıncaklar, itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, burulma yayları, döner amortisörler"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Ferrari Tipo 056 90° V8 · 19.000 d/d sınırı · kaynağa göre 760–800 hp"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 7 ileri, Quickshift, karbon gövde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "monokok · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

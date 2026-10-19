@@ -1,0 +1,301 @@
+{
+  "slug": "ferrari-tipo-056-2007",
+  "kind": "engine",
+  "year": 2007,
+  "order": 51,
+  "parent": "ferrari-f2007",
+  "title": {
+    "en": "Ferrari Tipo 056 V8 (2007)",
+    "tr": "Ferrari Tipo 056 V8 (2007)"
+  },
+  "summary": {
+    "en": "The F2007's 2.4-litre 90° V8: the 2006 Tipo 056, frozen by the rules at its late-2006 specification and limited to 19,000 rpm. Next to the Tipo 053 V10 of 2004 it has two cylinders fewer, one on each bank, and a block about 100 mm shorter. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "F2007'nin 2,4 litre 90° V8'i: kurallarla 2006 sonundaki özelliklerinde dondurulan ve 19.000 d/d ile sınırlanan 2006 Tipo 056. 2004'ün Tipo 053 V10'una göre iki silindiri, her bankta bir tane, eksiktir ve bloğu yaklaşık 100 mm kısadır. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V8, mid-mounted, longitudinal, fully stressed; 32 valves, pneumatic valve springs",
+        "tr": "atmosferik 90° V8, ortadan, boyuna, taşıyıcı; 32 supap, pnömatik supap yayları"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,398 cc",
+        "tr": "2.398 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore × stroke",
+        "tr": "Çap × strok"
+      },
+      "value": {
+        "en": "98 × 39.74 mm (98 mm is the 2006 rules' maximum bore)",
+        "tr": "98 × 39,74 mm (98 mm, 2006 kurallarının izin verdiği en büyük çap)"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 800 hp at 19,000 rpm; 770 CV (about 760 hp) at 19,000 rpm",
+        "tr": "açıklanan değerler farklı: 19.000 d/d'da 800 hp; 19.000 d/d'da 770 CV (yaklaşık 760 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "about 95 kg, the minimum",
+        "tr": "yaklaşık 95 kg, alt sınır"
+      }
+    },
+    {
+      "label": {
+        "en": "Block, fuel feed",
+        "tr": "Blok, yakıt besleme"
+      },
+      "value": {
+        "en": "cast aluminium block; Magneti Marelli digital injection and ignition; Shell fuel and oil",
+        "tr": "dökme alüminyum blok; Magneti Marelli dijital enjeksiyon ve ateşleme; Shell yakıt ve yağ"
+      }
+    },
+    {
+      "label": {
+        "en": "V10 → V8",
+        "tr": "V10 → V8"
+      },
+      "value": {
+        "en": "Tipo 053 (2004): 2,997 cc, 10 cylinders, 865 hp at 18,300 rpm. Tipo 056 (2007): 2,398 cc, 8 cylinders, a block about 100 mm shorter (estimated), 760–800 hp at 19,000 rpm",
+        "tr": "Tipo 053 (2004): 2.997 cc, 10 silindir, 18.300 d/d'da 865 hp. Tipo 056 (2007): 2.398 cc, 8 silindir, yaklaşık 100 mm kısa blok (tahmin), 19.000 d/d'da 760–800 hp"
+      }
+    },
+    {
+      "label": {
+        "en": "2007 rules",
+        "tr": "2007 kuralları"
+      },
+      "value": {
+        "en": "at most 19,000 rpm; engines frozen at their late-2006 specification (homologation), with only limited changes allowed",
+        "tr": "en çok 19.000 d/d; motorlar 2006 sonundaki özelliklerinde donduruldu (homologasyon), yalnız sınırlı değişikliğe izin verildi"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V8 · 2.398 cc · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "siyah plenum kalkar, trompetler görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "alüminyum kapaklar kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "dökme alüminyum blok: 90° açılı banklarda dörder, toplam sekiz silindir; V10'unkinden bir silindir aralığı kısa"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "kuru karter: yağ burada toplanmaz, pompalarla tanka çekilir"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karterden yağı emen pompa dizisi"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "kırmızı kapak; yağ dolumu"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantriklerin ve pnömatik supap yaylarının üstünde çıplak alüminyum kapak (053'ünkiler kırmızıydı)"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "iki pompa; soğutma suyunu radyatörlere yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir parlak boru; uzunluğu devire göre ayarlanır"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Hava kutusu",
+          "does": "banklar arasında, kokpitin üstündeki girişten gelen havayı trompetlere dağıtan açık siyah plenum"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her silindirden bir; eşit uzunlukta, cilalı paslanmaz çelik"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "bir bankın dört borusunu tek boruda birleştirir"
+        },
+        "periscope": {
+          "name": "Periskop çıkış",
+          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj; yaklaşık 10 cm çapında"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Ölçüler tahminidir: model 2006 Tipo 056'nınkidir; renkleri Museo Ferrari'deki bu 2007 motorunun fotoğraflarına göre."
+    },
+    "en": {
+      "rest": "90° V8 · 2,398 cc · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the black plenum lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the aluminium covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the cast aluminium block: eight cylinders, four a bank at 90°, one pitch shorter than the V10's"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "dry sump: oil does not collect here, pumps draw it to a tank"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the stack of scavenge pumps that empty the dry sump"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the red cap; oil goes in here"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "bare aluminium cover over the camshafts and the pneumatic valve springs (the 053's were red)"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps send the coolant to the radiators"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one polished trumpet per cylinder; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Airbox",
+          "does": "an open black plenum between the banks that spreads the air from the intake above the cockpit to the trumpets"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder; equal length, polished stainless steel"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges a bank's four primaries into one pipe"
+        },
+        "periscope": {
+          "name": "Periscope exit",
+          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "a multi-plate carbon clutch, about 10 cm across"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Dimensions are estimated: the model is the 2006 Tipo 056's, coloured after photographs of this 2007 engine at the Museo Ferrari."
+    }
+  }
+}

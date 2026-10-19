@@ -1,0 +1,14 @@
+# Wikimedia Commons file titles for the F2007 gallery, best first.
+# "Ferrari 248 F1 - 001/002" are titled as a 248 F1 on Commons, but the car wears the 2007 livery (Alice and the
+# bar code on the nose); they are shown as a show car in the F2007's colours.
+# Refresh credits with: node scripts/fetch-photos.mjs ferrari-f2007, then restore the captions of those two in photos.json.
+2007 Ferrari F2007 - chassis no. 259.jpg
+Kimi Raikkonen won 2007 Brazil GP side.jpg
+Kimi Raikkonen 2007 Malaysia.jpg
+Felipe Massa 2007 Malaysia.jpg
+Kimi Raikkonen 2007 Britain.jpg
+Felipe Massa 2007 Belgium.jpg
+Ferrari F2007 (8924696709).jpg
+2007 Monaco Grand Prix - Kimi Raikkonen at Anthony Noghès.jpg
+Ferrari 248 F1 - 001.jpg
+Ferrari 248 F1 - 002.jpg

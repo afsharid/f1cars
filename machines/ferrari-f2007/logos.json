@@ -1,0 +1,260 @@
+{
+  "note": "Placements after photographs of the F2007 in 2007 (Malaysia, Britain, Belgium, Brazil; chassis 259 on show). Marlboro as the car carried it where tobacco branding was allowed in 2007 (Bahrain, Monaco, China), in white lettering; elsewhere a bar code stood in the same places. Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "marlboro",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        95
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.3
+      ],
+      "width": 40,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "marlboro",
+      "part": "rearWing.endplate",
+      "from": [
+        -181,
+        200,
+        70
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "marlboro",
+      "part": "sculpt.tubnose",
+      "from": [
+        118,
+        200,
+        46
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 34,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.podN",
+      "from": [
+        -30,
+        200,
+        28
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.podF",
+      "from": [
+        -30,
+        -200,
+        28
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 22
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.tubnose",
+      "from": [
+        202,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 13
+    },
+    {
+      "logo": "alice",
+      "part": "sculpt.tubnose",
+      "from": [
+        216,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 11
+    },
+    {
+      "logo": "martini",
+      "part": "sculpt.tubnose",
+      "from": [
+        228,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 10
+    },
+    {
+      "logo": "bridgestone",
+      "part": "frontWing.endplate",
+      "from": [
+        236,
+        200,
+        13.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 26,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "fiat",
+      "part": "sculpt.tubnose",
+      "from": [
+        240,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 6,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "prancing-horse",
+      "part": "sculpt.tubnose",
+      "from": [
+        72,
+        200,
+        47
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 6,
+      "both": true
+    },
+    {
+      "logo": "prancing-horse",
+      "part": "sculpt.tubnose",
+      "from": [
+        252,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 3
+    },
+    {
+      "logo": "alice",
+      "part": "frontWing.endplate",
+      "from": [
+        238,
+        200,
+        20
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true
+    },
+    {
+      "logo": "amd",
+      "part": "rearWing.endplate",
+      "from": [
+        -181,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "acer",
+      "part": "sculpt.podN",
+      "from": [
+        -64,
+        200,
+        14
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "acer",
+      "part": "sculpt.podF",
+      "from": [
+        -64,
+        -200,
+        14
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    }
+  ]
+}

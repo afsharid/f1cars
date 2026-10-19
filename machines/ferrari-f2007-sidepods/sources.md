@@ -1,0 +1,6 @@
+- Shapes follow photographs of the F2007 in its 2007 livery (see the car's gallery). Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [2005 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2005_Formula_One_World_Championship): for 2005 the front wings were lifted by 50 mm and the rear wings brought forward by 150 mm, to cut downforce by roughly a quarter. These aero rules still applied in 2007.
+- [Ferrari F2007 — Wikipedia](https://en.wikipedia.org/wiki/Ferrari_F2007): the zero-keel front; the car launched with the 248 F1's wings to hide its new ones.
+- [Ferrari F2007 — Wikipedia (it)](https://it.wikipedia.org/wiki/Ferrari_F2007): overall size; a wheelbase 85 mm longer than the 248 F1's, the extra between the cockpit and the front wheels.
+- F1Technical's summary of the 2005 regulations (via the R25 research notes; the page refused automated fetching): diffuser at most 125 mm high. Front wing at most 1,400 mm wide and rear wing at most 1,000 mm; the model's wings follow these limits.
+- The number and layout of the F2007's radiators were not published; the cores in the model are representative.
