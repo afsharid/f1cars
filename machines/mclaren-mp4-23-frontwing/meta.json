@@ -1,0 +1,201 @@
+{
+  "slug": "mclaren-mp4-23-frontwing",
+  "kind": "system",
+  "year": 2008,
+  "order": 64,
+  "parent": "mclaren-mp4-23",
+  "title": {
+    "en": "MP4-23 front wing",
+    "tr": "MP4-23 ön kanadı"
+  },
+  "summary": {
+    "en": "The MP4-23's front wing, raised 50 mm by the 2005 rules, which still held in 2008: a spoon-shaped main plane hung from the high nose on two short pylons, flaps outboard of the nose, endplates with footplates and vanes.",
+    "tr": "MP4-23'ün, 2008'de de geçerli 2005 kurallarıyla 50 mm yükselen ön kanadı: yüksek burna iki kısa direkle asılı kaşık biçimli ana yüzey, burnun dışında flap'ler, ayak plakalı ve kanatçıklı uç plakaları."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Main plane",
+        "tr": "Ana yüzey"
+      },
+      "value": {
+        "en": "spoon-shaped: flat in the middle, drooping outboard",
+        "tr": "kaşık biçimli: ortası düz, dışa doğru sarkık"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flap'ler"
+      },
+      "value": {
+        "en": "two each side, outboard of the nose; angle adjusted for each circuit",
+        "tr": "her yanda iki tane, burnun dışında; açısı piste göre ayarlanır"
+      }
+    },
+    {
+      "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "tall, curved top, footplate turned out, inner vane",
+        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two short pylons under the long, high nose",
+        "tr": "uzun ve yüksek burnun altında iki kısa direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Height",
+        "tr": "Yükseklik"
+      },
+      "value": {
+        "en": "50 mm higher than on the 2004 cars (2005 rules)",
+        "tr": "2004 araçlarından 50 mm daha yüksek (2005 kuralları)"
+      }
+    },
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,400 mm over the endplates, the most the rules allowed",
+        "tr": "uç plakalarının üstünden 1.400 mm, kuralların izin verdiği en çok değer"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "kanadı burna asan iki direk"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana yüzey",
+          "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "burnun dışında; açısı değiştirilerek ön-arka denge ayarlanır"
+        },
+        "fwflap2": {
+          "name": "Üst flap",
+          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarı",
+          "does": "pit stopta flap açısını değiştiren braket"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "kanat ucundaki girdabı yönetir, havayı tekerleğin dışına iter"
+        },
+        "footplate": {
+          "name": "Ayak plakası",
+          "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "kanadı burna asan iki kısa taşıyıcıdan biri; 2005 kanadı 50 mm daha yüksekte olduğu için kısa"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-23'ün 2008 renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; the middle is the flat section the rules require"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Upper flap",
+          "does": "outboard and steeper; turns the air heading for the front wheel"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the bracket used to change the flap angle at a stop"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "manages the wingtip vortex and pushes air outside the wheel"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate turned out at the endplate's foot; keeps the vortex low"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of two short struts that hang the wing from the nose; short because the 2005 wing sits 50 mm higher"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-23 in its 2008 livery; real profiles and settings were not published."
+    }
+  }
+}

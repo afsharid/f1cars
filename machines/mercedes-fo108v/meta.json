@@ -1,0 +1,301 @@
+{
+  "slug": "mercedes-fo108v",
+  "kind": "engine",
+  "year": 2008,
+  "order": 61,
+  "parent": "mclaren-mp4-23",
+  "title": {
+    "en": "Mercedes-Benz FO 108V",
+    "tr": "Mercedes-Benz FO 108V"
+  },
+  "summary": {
+    "en": "The 2.4-litre 90° V8 Mercedes-Benz built for McLaren in 2008, the engine of Lewis Hamilton's title. Next to the 3.0 V10s of 2004 it has two cylinders fewer and 600 cc less, and it was held to 19,000 rpm. No photograph of it was found under a free licence, so its 3D model is a representative V8 of the period. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Mercedes-Benz'in 2008'de McLaren için yaptığı 2,4 litre 90° V8; Lewis Hamilton'ın şampiyonluğunun motoru. 2004'ün 3,0 V10'larına göre iki silindiri ve 600 cc hacmi eksiktir; 19.000 d/d ile sınırlıydı. Özgür lisanslı fotoğrafı bulunamadığı için 3B modeli dönemin temsilî bir V8'idir. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V8, mid-mounted",
+        "tr": "atmosferik 90° V8, ortadan motorlu"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2.4 litres (2,398 cc for the FO 108 family)",
+        "tr": "2,4 litre (FO 108 ailesi için 2.398 cc)"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore × stroke",
+        "tr": "Çap × strok"
+      },
+      "value": {
+        "en": "bore 98 mm (one spec sheet); stroke not published",
+        "tr": "çap 98 mm (tek bir teknik tablo); strok açıklanmadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 810 hp at 19,000 rpm; 560–600 kW (about 750–800 hp)",
+        "tr": "açıklanan değerler farklı: 19.000 d/d'da 810 hp; 560–600 kW (yaklaşık 750–800 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "19,000 rpm, the limit since 2007",
+        "tr": "19.000 d/d, 2007'den beri sınır"
+      }
+    },
+    {
+      "label": {
+        "en": "Name",
+        "tr": "Ad"
+      },
+      "value": {
+        "en": "FO 108S (2006), FO 108T (2007), FO 108V (2008); Commons files it as \"FO110V\"",
+        "tr": "FO 108S (2006), FO 108T (2007), FO 108V (2008); Commons'ta \"FO110V\" adıyla geçer"
+      }
+    },
+    {
+      "label": {
+        "en": "V10 → V8",
+        "tr": "V10 → V8"
+      },
+      "value": {
+        "en": "the 2006 rules replaced the 3.0-litre V10s with 2.4-litre 90° V8s: two cylinders fewer, bore at most 98 mm",
+        "tr": "2006 kuralları 3,0 litrelik V10'ların yerine 2,4 litrelik 90° V8'leri getirdi: iki silindir eksik, çap en çok 98 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight, materials",
+        "tr": "Ağırlık, malzemeler"
+      },
+      "value": {
+        "en": "not published",
+        "tr": "açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V8 · 2,4 litre · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "plenum kalkar, trompetler görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "eksantrik kapakları kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "90° açılı banklarda dörder, sekiz silindirli döküm blok (malzeme açıklanmadı)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "kuru karter: pompalar yağı bir tanka çeker (dönemin uygulaması; bu motor için açıklanmadı)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karterden yağı emen pompa dizisi"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "dolum kapağı; yağ buradan girer"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantriklerin ve pnömatik supap yaylarının üstündeki kapak (burada karbon: temsilî)"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "iki pompa; soğutma suyunu radyatörlere yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir parlak boru; uzunluğu devire göre ayarlanır"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Hava kutusu",
+          "does": "banklar arasında, kokpitin üstündeki girişten gelen havayı trompetlere dağıtan açık plenum (temsilî)"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her silindirden bir; eşit uzunlukta, cilalı paslanmaz çelik"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "bir bankın dört borusunu tek boruda birleştirir"
+        },
+        "periscope": {
+          "name": "Periskop çıkış",
+          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj; yaklaşık 10 cm çapında"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Motorun özgür lisanslı fotoğrafı bulunamadı: model dönemin temsilî bir 2,4 V8'idir (sitenin Tipo 056 düzeni, karbon kapaklarla); bütün ölçüler tahminidir."
+    },
+    "en": {
+      "rest": "90° V8 · 2.4 litres · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the plenum lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the cam covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "cast block with eight cylinders, four a bank at 90° (material not published)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "dry sump: pumps draw the oil to a tank (the period's practice; not published for this engine)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the stack of scavenge pumps that empty the dry sump"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the filler cap; oil goes in here"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "cover over the camshafts and the pneumatic valve springs (carbon here: representative)"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps send the coolant to the radiators"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one polished trumpet per cylinder; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Airbox",
+          "does": "an open plenum between the banks that spreads the air from the intake above the cockpit to the trumpets (representative)"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder; equal length, polished stainless steel"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges a bank's four primaries into one pipe"
+        },
+        "periscope": {
+          "name": "Periscope exit",
+          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "a multi-plate carbon clutch, about 10 cm across"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. No free photograph of the engine was found: the model is a representative 2.4 V8 of the period (the site's Tipo 056 layout with carbon covers), and every dimension is estimated."
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "slug": "mclaren-mp4-23-sidepods",
+  "kind": "system",
+  "year": 2008,
+  "order": 66,
+  "parent": "mclaren-mp4-23",
+  "title": {
+    "en": "MP4-23 sidepods and barge boards",
+    "tr": "MP4-23 yan bölmeleri ve barge board'lar"
+  },
+  "summary": {
+    "en": "The radiators' housings: undercut pods tapering into the coke bottle, chimney outlets, flip-ups ahead of the rear wheels, and the curved barge boards that clean the air before it reaches them.",
+    "tr": "Radyatörlerin yuvası: kola şişesi biçiminde daralan alttan oyulmuş bölmeler, baca çıkışları, arka tekerleklerin önünde flip-up'lar ve havayı onlara ulaşmadan düzenleyen kavisli barge board'lar."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Bölmeler"
+      },
+      "value": {
+        "en": "undercut, tapering to the gearbox (coke bottle)",
+        "tr": "alttan oyulmuş, şanzımana doğru daralan (kola şişesi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod; hot air leaves through chimneys (layout representative)",
+        "tr": "her bölmede radyatörler; sıcak hava bacalardan çıkar (düzen temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Barge board'lar"
+      },
+      "value": {
+        "en": "curved plates behind the front wheels",
+        "tr": "ön tekerleklerin arkasında kavisli plakalar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan bölmeler · 5 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "flipups": {
+          "name": "Kanatçıklar",
+          "say": "arka tekerlek önündeki kanatçıklar"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "chimney": {
+          "name": "Baca",
+          "does": "sıcak havayı bölmenin üstünden atar"
+        },
+        "flipup": {
+          "name": "Kanatçık",
+          "does": "arka tekerleğin önünde ek bastırma"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-23'ün 2008 renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
+    },
+    "en": {
+      "rest": "sidepods · 5 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "flipups": {
+          "name": "Flip-ups",
+          "say": "the winglets ahead of the rear wheels"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "chimney": {
+          "name": "Chimney",
+          "does": "lets hot air out through the top of the pod"
+        },
+        "flipup": {
+          "name": "Flip-up",
+          "does": "extra downforce ahead of the rear wheel"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-23 in its 2008 livery; real profiles and settings were not published."
+    }
+  }
+}

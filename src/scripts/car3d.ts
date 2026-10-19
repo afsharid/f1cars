@@ -139,6 +139,9 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("red2", { color: new THREE.Color("#8c000a"), roughness: 0.5, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   // The R25's livery paints: lacquered like the Ferrari's red, in the colours the model gives.
   for (const name of ["blue", "yellow"]) physical(name, { color: color(name), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
+  // The MP4-23's chrome silver (a metallic paint under lacquer) and its red-orange.
+  physical("silver", { color: color("silver"), roughness: 0.22, metalness: 0.85, clearcoat: 1, clearcoatRoughness: 0.03 });
+  physical("orange", { color: color("orange"), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
   physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });

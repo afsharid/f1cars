@@ -1,0 +1,290 @@
+{
+  "slug": "mclaren-mp4-23",
+  "kind": "car",
+  "year": 2008,
+  "order": 60,
+  "title": {
+    "en": "McLaren-Mercedes MP4-23",
+    "tr": "McLaren-Mercedes MP4-23"
+  },
+  "summary": {
+    "en": "The car Lewis Hamilton drove to the 2008 drivers' title, decided at the last corner of the last lap in Brazil. It raced in the first year of the standard ECU, with no traction control, behind a Mercedes-Benz V8. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Mercedes FO 108V's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Lewis Hamilton'ın 2008 pilotlar şampiyonluğunu kazandığı araç; şampiyonluk Brezilya'da son turun son virajında belirlendi. Standart elektronik kontrol ünitesinin ilk yılında, çekiş kontrolü olmadan ve Mercedes-Benz V8 ile yarıştı. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca Mercedes FO 108V'nin kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre and aluminium-honeycomb composite, with front and side impact structures",
+        "tr": "ön ve yan çarpışma yapılarıyla kalıplanmış karbon fiber ve alüminyum petek kompozit"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Mercedes-Benz FO 108V, 2.4-litre 90° V8, mid-mounted; 19,000 rpm limit",
+        "tr": "Mercedes-Benz FO 108V, 2,4 litre 90° V8, ortadan motorlu; 19.000 d/d sınırı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 810 hp at 19,000 rpm; 560–600 kW (about 750–800 hp)",
+        "tr": "açıklanan değerler farklı: 19.000 d/d'da 810 hp; 560–600 kW (yaklaşık 750–800 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "McLaren, 7 speeds and reverse, sequential semi-automatic, paddle shift, epicyclic differential, multi-plate clutch",
+        "tr": "McLaren, 7 ileri ve geri, sıralı yarı otomatik, kulakçıkla vites, episiklik diferansiyel, çok plakalı debriyaj"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "adjustable double wishbones front and rear",
+        "tr": "önde ve arkada ayarlanabilir çift salıncak"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Bridgestone Potenza, grooved; Enkei 13 in rims",
+        "tr": "Bridgestone Potenza, oluklu; Enkei 13 inç jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Electronics",
+        "tr": "Elektronik"
+      },
+      "value": {
+        "en": "the FIA's standard ECU (McLaren Electronic Systems): no traction control, the first McLaren without it since 2001",
+        "tr": "FIA'nın standart kontrol ünitesi (McLaren Electronic Systems): çekiş kontrolü yok; 2001'den beri bunsuz ilk McLaren"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Mobil Synergy fuel (5.75% biofuel), Mobil 1",
+        "tr": "Mobil Synergy yakıt (%5,75 biyoyakıt), Mobil 1"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "4,630 × 1,800 × 950 mm",
+        "tr": "4.630 × 1.800 × 950 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz"
+      },
+      "value": {
+        "en": "3,100 mm; tracks not published (representative in the model)",
+        "tr": "3.100 mm; iz açıklanmadı (modelde temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "605 kg",
+        "tr": "605 kg"
+      }
+    },
+    {
+      "label": {
+        "en": "2008 rules",
+        "tr": "2008 kuralları"
+      },
+      "value": {
+        "en": "one standard ECU for every team, so traction control and the other driver aids went; engines still limited to 19,000 rpm",
+        "tr": "bütün takımlara tek standart kontrol ünitesi; böylece çekiş kontrolü ve öteki sürüş yardımları kalktı; motorlar hâlâ 19.000 d/d ile sınırlı"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuçlar"
+      },
+      "value": {
+        "en": "18 races, 6 wins, 8 poles, 3 fastest laps, 151 points; the drivers' title for Lewis Hamilton, 2nd in the constructors' championship behind Ferrari",
+        "tr": "18 yarış, 6 galibiyet, 8 pol, 3 en hızlı tur, 151 puan; Lewis Hamilton'a pilotlar şampiyonluğu, takımlarda Ferrari'nin ardından ikinci"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "MP4-23 · 2008 · engine cover off",
+      "tr": "MP4-23 · 2008 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2008 McLaren-Mercedes MP4-23 Formula One car in a plain silver livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a long, high nose over the front wing. Behind the cockpit sit the V8 with its four exhaust primaries a side, the gearbox, the diffuser and the rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Logosuz düz gümüş renkli, motor kapağı çıkarılmış 2008 McLaren-Mercedes MP4-23 Formula 1 aracının bir sergi kaidesi üzerindeki izometrik çizimi. Karbon gövde ön kanadın üstünde uzun ve yüksek bir burunla öne uzanır. Kokpitin arkasında her yanda dört egzoz borusuyla V8, şanzıman, difüzör ve arka kanat yer alır. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "McLaren MP4-23 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes-Benz FO 108V's page.",
+      "tr": "McLaren MP4-23 anatomisi. Bir sistemi araçtan ayırmak için tıklayın ya da ok tuşlarını kullanın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk bütün sistemleri ayırır. Motor ayrıkken Enter Mercedes-Benz FO 108V sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired silver, no marks",
+          "tr": "Kaporta, esinlenme gümüş, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The MP4-23 is drawn to its published size: 4,630 mm long from wing to wing, 1,800 mm wide and 950 mm tall, on its published 3,100 mm wheelbase; its tracks were not published, so the drawing uses representative ones. The 2005 aero rules still applied: the front wing sits 50 mm higher than in 2004, the rear wing 150 mm further forward, and the diffuser stops 125 mm above the floor. The engine cover is left off so the V8 shows. The drawing keeps a plain silver livery; the 3D model above carries the car's 2008 team and sponsor logos, for historical accuracy.",
+      "tr": "MP4-23, açıklanan ölçülerine göre çizilmiştir: kanattan kanada 4.630 mm uzunluk, 1.800 mm genişlik, 950 mm yükseklik; açıklanan 3.100 mm dingil mesafesi. İz genişlikleri açıklanmadığı için çizim temsilî değerler kullanır. 2005 aerodinamik kuralları sürüyordu: ön kanat 2004'e göre 50 mm daha yüksekte, arka kanat 150 mm daha öndedir, difüzör tabanın 125 mm üstünde biter. V8 görünsün diye motor kapağı çizilmemiştir. Çizim düz gümüştür; yukarıdaki 3B model, aracın 2008 takım ve sponsor logolarını tarihsel doğruluk için taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "605 kg · Mercedes 2.4 V8 · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · main plane and flaps · 50 mm higher under the 2005 rules, on two pylons"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · two elements on a central pylon · 150 mm further forward under the 2005 rules"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · adjustable double wishbones"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · adjustable double wishbones"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Mercedes-Benz FO 108V 90° V8 · 19,000 rpm limit · 750–810 hp, by source"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · McLaren, 7 speeds · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "605 kg · Mercedes 2,4 V8 · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · ana yüzey ve flaplar · 2005 kurallarıyla 50 mm yüksek, iki direkte"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · orta direkte iki eleman · 2005 kurallarıyla 150 mm daha önde"
+          },
+          "bodywork": {
+            "name": "Yan bölmeler",
+            "say": "yan bölmeler · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · ayarlanabilir çift salıncak"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · ayarlanabilir çift salıncak"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Mercedes-Benz FO 108V 90° V8 · 19.000 d/d sınırı · kaynağa göre 750–810 hp"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · McLaren, 7 ileri · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "monokok · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

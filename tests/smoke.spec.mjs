@@ -14,8 +14,8 @@ for (const lang of ["tr", "en"]) {
   test(`${lang}: home lists the cars only`, async ({ page }) => {
     await page.goto(`/${lang}/`);
     const rows = page.locator(".row a");
-    await expect(rows).toHaveCount(3);
-    expect(await rows.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual([`/${lang}/ferrari-f2004/`, `/${lang}/williams-fw26/`, `/${lang}/renault-r25/`]);
+    await expect(rows).toHaveCount(6);
+    expect(await rows.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual([`/${lang}/ferrari-f2004/`, `/${lang}/williams-fw26/`, `/${lang}/renault-r25/`, `/${lang}/ferrari-248f1/`, `/${lang}/ferrari-f2007/`, `/${lang}/mclaren-mp4-23/`]);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 
@@ -165,7 +165,7 @@ test("F2004 gallery: credited photographs, arrows move", async ({ page }) => {
   await expect(gallery).toHaveAttribute("data-index", "1", { timeout: 4000 });
 });
 
-for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor", "bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor", "renault-rs25", "renault-r25-gearbox", "renault-r25-steering", "renault-r25-frontwing", "renault-r25-rearwing", "renault-r25-sidepods", "renault-r25-floor"]) {
+for (const slug of ["ferrari-f2004-steering", "ferrari-f2004-gearbox", "ferrari-tipo-053", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor", "bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor", "renault-rs25", "renault-r25-gearbox", "renault-r25-steering", "renault-r25-frontwing", "renault-r25-rearwing", "renault-r25-sidepods", "renault-r25-floor", "ferrari-tipo-056", "ferrari-248f1-gearbox", "ferrari-248f1-steering", "ferrari-248f1-frontwing", "ferrari-248f1-rearwing", "ferrari-248f1-sidepods", "ferrari-248f1-floor", "ferrari-tipo-056-2007", "ferrari-f2007-gearbox", "ferrari-f2007-steering", "ferrari-f2007-frontwing", "ferrari-f2007-rearwing", "ferrari-f2007-sidepods", "ferrari-f2007-floor", "mercedes-fo108v", "mclaren-mp4-23-gearbox", "mclaren-mp4-23-steering", "mclaren-mp4-23-frontwing", "mclaren-mp4-23-rearwing", "mclaren-mp4-23-sidepods", "mclaren-mp4-23-floor"]) {
   test(`${slug}: 3D model loads and a group comes off`, async ({ page }) => {
     await page.goto(`/en/${slug}/`);
     const view = page.locator("[data-car3d]");
@@ -256,13 +256,13 @@ test("FW26 gallery: credited photographs", async ({ page }) => {
   await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText("CC BY 2.0");
 });
 
-test("home showcase: whole cars only, in historical order: the two 2004 cars, then the R25", async ({ page }) => {
+test("home showcase: whole cars only, in historical order: the two 2004 cars, the R25, the 248 F1, the F2007, the MP4-23", async ({ page }) => {
   await page.goto("/en/");
   const items = JSON.parse(await page.locator("[data-showcase] [data-items]").textContent());
-  expect(items.map((item) => item.id)).toEqual(["ferrari-f2004", "williams-fw26", "renault-r25"]);
+  expect(items.map((item) => item.id)).toEqual(["ferrari-f2004", "williams-fw26", "renault-r25", "ferrari-248f1", "ferrari-f2007", "mclaren-mp4-23"]);
 });
 
-for (const [car, parts] of [["ferrari-f2004", ["ferrari-tipo-053", "ferrari-f2004-gearbox", "ferrari-f2004-steering", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]], ["williams-fw26", ["bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]], ["renault-r25", ["renault-rs25", "renault-r25-gearbox", "renault-r25-steering", "renault-r25-frontwing", "renault-r25-rearwing", "renault-r25-sidepods", "renault-r25-floor"]]]) {
+for (const [car, parts] of [["ferrari-f2004", ["ferrari-tipo-053", "ferrari-f2004-gearbox", "ferrari-f2004-steering", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]], ["williams-fw26", ["bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]], ["renault-r25", ["renault-rs25", "renault-r25-gearbox", "renault-r25-steering", "renault-r25-frontwing", "renault-r25-rearwing", "renault-r25-sidepods", "renault-r25-floor"]], ["ferrari-248f1", ["ferrari-tipo-056", "ferrari-248f1-gearbox", "ferrari-248f1-steering", "ferrari-248f1-frontwing", "ferrari-248f1-rearwing", "ferrari-248f1-sidepods", "ferrari-248f1-floor"]], ["ferrari-f2007", ["ferrari-tipo-056-2007", "ferrari-f2007-gearbox", "ferrari-f2007-steering", "ferrari-f2007-frontwing", "ferrari-f2007-rearwing", "ferrari-f2007-sidepods", "ferrari-f2007-floor"]], ["mclaren-mp4-23", ["mercedes-fo108v", "mclaren-mp4-23-gearbox", "mclaren-mp4-23-steering", "mclaren-mp4-23-frontwing", "mclaren-mp4-23-rearwing", "mclaren-mp4-23-sidepods", "mclaren-mp4-23-floor"]]]) {
   test(`${car}: its page links to its engine and every system`, async ({ page }) => {
     await page.goto(`/tr/${car}/`);
     for (const slug of parts) await expect(page.locator(`a[href="/tr/${slug}/"]`).first()).toBeAttached();
@@ -311,7 +311,7 @@ test("BMW P84: the Blender model loads, a group comes off, a part explains itsel
 });
 
 // Logos as decals on the 3D cars; ?logos=0 leaves them off.
-for (const [car, count] of [["ferrari-f2004", 21], ["williams-fw26", 20], ["renault-r25", 16]]) {
+for (const [car, count] of [["ferrari-f2004", 21], ["williams-fw26", 20], ["renault-r25", 16], ["ferrari-248f1", 22], ["ferrari-f2007", 23], ["mclaren-mp4-23", 15]]) {
   test(`${car}: its season's logos sit on the 3D model as decals`, async ({ page }) => {
     await page.goto(`/en/${car}/`);
     const view = page.locator("[data-car3d]");
@@ -339,7 +339,7 @@ test("home showcase: the cars carry their logos too", async ({ page }) => {
   await page.goto("/en/");
   const show = page.locator("[data-showcase]");
   await show.scrollIntoViewIfNeeded();
-  await expect(show).toHaveAttribute("data-logos", "57", { timeout: 30000 });
+  await expect(show).toHaveAttribute("data-logos", "117", { timeout: 30000 });
 });
 
 test("R25: the drawing renders, a click takes the front wing off, Esc puts it back", async ({ page }) => {

@@ -1,0 +1,6 @@
+- [McLaren MP4-23 — Wikipedia](https://en.wikipedia.org/wiki/McLaren_MP4-23): Mercedes-Benz FO 108V, 2.4-litre 90° V8, mid-mounted, 810 hp at 19,000 rpm; engine designer Andy Cowell.
+- [Mercedes-Benz FO engine — Wikipedia](https://en.wikipedia.org/wiki/Mercedes-Benz_FO_engine): the family's names by year (FO 108S 2006, FO 108T 2007, FO 108V 2008), 2,398 cc, 19,000 rpm; 560–600 kW for the FO 108V. The power figures disagree, so the site gives both.
+- Bore 98 mm: a ConceptCarz specification sheet (via the research notes' search summary; one source). The stroke, the weight and the materials were not published.
+- [2006 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2006_Formula_One_World_Championship) and [Honda RA806E — Honda](https://global.honda/en/POWEREDbyHONDA/2006_ra806e/): the V8 rules from 2006 (2.4 litres, 90°, bore at most 98 mm).
+- Commons files the engine's sound recordings under "Mercedes-Benz FO110V engine"; FO 110 was the name of Mercedes' earlier V10s, so the site uses FO 108V, as Wikipedia does.
+- No freely licensed photograph of the FO 108V was found. The 3D model is a representative 2.4 V8 of the period: the site's Tipo 056 layout (two banks of four at 90°, an open plenum, four-into-one exhausts) with carbon cam covers and plenum. Every dimension, colour and fitting is representative.

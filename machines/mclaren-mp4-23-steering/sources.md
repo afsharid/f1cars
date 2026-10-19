@@ -1,0 +1,2 @@
+- No official drawing or switch map of the MP4-23 wheel was published. Commons has a photograph of the wheel at a London exhibition; the model does not copy it. The 3D model is the site's representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [McLaren MP4-23 — Wikipedia](https://en.wikipedia.org/wiki/McLaren_MP4-23): seven-speed sequential gearbox with paddle shift; the standard ECU of 2008 ended traction control.

@@ -1,0 +1,159 @@
+{
+  "note": "Placements after photographs of the MP4-23 in 2008 (British Grand Prix; the car at the Mercedes-Benz Stars and Cars event, Stuttgart). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "vodafone",
+      "part": "sculpt.podN",
+      "from": [
+        10,
+        200,
+        30
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 34,
+      "tint": "#ffffff",
+      "knockout": true
+    },
+    {
+      "logo": "vodafone",
+      "part": "sculpt.podF",
+      "from": [
+        10,
+        -200,
+        30
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 34,
+      "tint": "#ffffff",
+      "knockout": true
+    },
+    {
+      "logo": "vodafone",
+      "part": "rearWing.main",
+      "from": [
+        -172,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 64,
+      "tint": "#ffffff",
+      "knockout": true
+    },
+    {
+      "logo": "vodafone",
+      "part": "frontWing.main",
+      "from": [
+        258,
+        40,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff",
+      "knockout": true
+    },
+    {
+      "logo": "mobil1",
+      "part": "sculpt.cover",
+      "from": [
+        -58,
+        200,
+        76
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.3
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#141414"
+    },
+    {
+      "logo": "mercedes-star",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        68
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.3
+      ],
+      "width": 6,
+      "both": true,
+      "tint": "#141414"
+    },
+    {
+      "logo": "santander",
+      "part": "sculpt.cover",
+      "from": [
+        -47,
+        200,
+        86
+      ],
+      "dir": [
+        0,
+        -1,
+        -0.3
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#141414"
+    },
+    {
+      "logo": "johnnie-walker",
+      "part": "rearWing.endplate",
+      "from": [
+        -181,
+        200,
+        72
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#141414"
+    },
+    {
+      "logo": "aigo",
+      "part": "sculpt.tubnose",
+      "from": [
+        70,
+        200,
+        48
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#141414"
+    }
+  ]
+}
