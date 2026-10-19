@@ -1,6 +1,6 @@
-// Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the R25's shapes more closely
-// than the drawing's faceted prisms (the long, high nose, undercut coke-bottle sidepods, engine cover), after
-// the photographs in the gallery (Museo Fernando Alonso, 2017). Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
+// Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the 248 F1's shapes more closely
+// than the drawing's faceted prisms (the high nose over the 2005-rules front wing, the F2004 family's undercut
+// coke-bottle sidepods and engine cover), after the photographs in the gallery. Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still
 // meet the surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
 import { paintBands } from "../../scripts/lib/livery.mjs";
@@ -180,9 +180,9 @@ export function sculpt(CAR) {
   // Monocoque and nose as one surface: cockpit section, scuttle, the vertical-sided bulkhead where the front
   // rockers mount, then the long, high nose: its underside rising a little toward the tip over the raised 2005
   // front wing, its top falling steadily, drawing in to a narrow rounded tip at the wing's leading edge.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [200, 15.5], [232, 11], [252, 7.5], [261, 5], [CAR.noseTip, 1.6]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [240, 23], [256, 24.5], [CAR.noseTip, 27.5]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [205, 49.5], [238, 40.5], [256, 35.5], [CAR.noseTip, 30]]);
+  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [197, 15], [229, 10.5], [249, 7], [258, 4.6], [CAR.noseTip, 1.6]]);
+  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [237, 23], [253, 24.5], [CAR.noseTip, 27.5]]);
+  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [200, 49.5], [234, 40.5], [252, 35.5], [CAR.noseTip, 30]]);
   const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [240, 2.8], [CAR.noseTip, 2.4]]);
   const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.34], [240, 0.3], [CAR.noseTip, 0.15]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [245, 4], [CAR.noseTip, 2.4]]);
@@ -190,32 +190,26 @@ export function sculpt(CAR) {
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
   const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
-  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 250, 2.5).slice(1), ...range(251, CAR.noseTip, 1)];
+  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, 247.5, 2.5).slice(1), ...range(248.5, CAR.noseTip, 1)];
   parts.push({
     kind: "sweep",
     piece: "chassis",
-    mat: "yellow",
+    mat: "red",
     name: "sculpt.tubnose",
     F: XF,
-    caps: ["yellow", "blue"],
+    caps: ["red", "red"],
     interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): Renault yellow over the top and
-    // upper sides, Mild Seven blue on the lower flanks of the nose and over its front third.
-    paint: "blue",
+    // Ferrari red all over (the logos are decals, logos.json).
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      const zc = (zb(x) + zt(x)) / 2;
-      const h = (zt(x) - zb(x)) / 2;
-      const line = zc - 0.15 * h;
-      const banded = paintBands(poly, ([, z]) => z, [line], ([, z]) => (x > 186 && z < line) || x > 222, 4, [shade]);
-      return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0], paint: banded.paint };
+      return { s: r3(x), poly: roundPoly(poly), shade };
     }),
   });
 
   // Airbox over the roll hoop, its intake a dark cap facing forward.
   const ab = curve([[-40, 16], [-30, 12], [-24, 9]]);
   const abTop = curve([[-40, 91], [-32, 94], [-24, 95.5]]);
-  parts.push({ kind: "sweep", piece: "chassis", mat: "blue", name: "sculpt.airbox", F: XF, caps: ["blue", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "red", name: "sculpt.airbox", F: XF, caps: ["red", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
 
   // Engine cover: wide and low where it meets the sidepods, a rounded crown over the vee, coke-bottle waist.
   // Lower body over the banks (narrowed engine: half-width about 28), shoulder near the sidepod tops, then
@@ -230,29 +224,40 @@ export function sculpt(CAR) {
   parts.push({
     kind: "sweep",
     piece: "cover",
-    mat: "blue",
+    mat: "red",
     name: "sculpt.cover",
     F: XF,
-    caps: ["blue", "blue"],
-    stations: range(-190, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    caps: ["red", "red"],
+    // Livery after photographs of the car (Monaco, 2006): a white field on the cover's upper flanks behind the
+    // airbox, where the Marlboro name or its bar code sat.
+    paint: "white",
+    stations: range(-190, -40, 2.5).map((x) => {
+      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
+      // The field reaches down the flank to about the sidepods' height.
+      const line = cz(x) + 0.55 * (zm(x) - cz(x));
+      const banded = paintBands(poly, ([, z]) => z, [line], ([, z]) => x > -98 && x < -44 && z > line, 4);
+      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
+    }),
   });
 
   // Sidepods: undercut, a dark radiator mouth at the front, coke-bottle taper at the back.
-  const yo = curve([[-104, 44.5], [-84, 50], [-56, 60], [-30, 67], [-10, 71], [16, 72], [36, 69.5], [CAR.podFront, 63]]);
-  const pt = curve([[-104, 26], [-80, 36], [-50, 41.5], [-14, 45.5], [10, 47.5], [36, 47], [CAR.podFront, 45]]);
+  // After photographs of the car: the F2004 family's tall, full front behind a smaller inlet, the top falling
+  // away steeply from the cockpit's rear and the sides drawing in hard well ahead of the rear wheels.
+  const yo = curve([[-104, 43.6], [-84, 46], [-60, 52.5], [-36, 62], [-14, 69], [10, 72], [36, 70], [CAR.podFront, 64]]);
+  const pt = curve([[-104, 13], [-90, 18.5], [-70, 28], [-50, 37], [-30, 43], [-10, 46.8], [10, 48], [36, 47.6], [CAR.podFront, 46]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-104, CAR.podFront, 2).map((x) => {
       let poly = podSection({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x) });
-      // A dark blue band along the undercut, as in photographs of the car.
-      const band = CAR.floorZ + 0.3 * (pt(x) - CAR.floorZ);
-      const banded = paintBands(poly, ([, z]) => z, [band], ([y, z]) => y > 43 && z < band, 4);
+      // A white band along the undercut at the front of the pod, running on from the white barge boards.
+      const band = CAR.floorZ + 0.32 * (pt(x) - CAR.floorZ);
+      const banded = paintBands(poly, ([, z]) => z, [band], ([y, z]) => x > -24 && y > 43 && z < band, 4);
       poly = banded.poly;
       let paint = banded.paint;
       if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
       return { s: r3(x), poly: roundPoly(poly), paint };
     });
-    parts.push({ kind: "sweep", piece, mat: "blue", name: `sculpt.${piece}`, F: XF, caps: ["blue", "void"], paint: "navy", stations });
+    parts.push({ kind: "sweep", piece, mat: "red", name: `sculpt.${piece}`, F: XF, caps: ["red", "void"], paint: "white", stations });
   }
 
   // The wings are in aero3d.mjs.
@@ -269,7 +274,7 @@ export function sculpt(CAR) {
     const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
     const plate = (x0, x1, f0, f1) => {
       const z = (x, f) => CAR.floorZ + (bbH(x) - CAR.floorZ) * f;
-      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
+      parts.push({ kind: "loft", piece: "chassis", mat: "white", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
     };
     for (let i = 0; i < bbX.length - 1; i++) {
       const [x0, x1] = [bbX[i], bbX[i + 1]];
@@ -283,8 +288,9 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
-  parts.push(...mirrors("blue"));
+    // The 248's mirrors moved out to the sidepods' outer edges (Wikipedia; grandprix.com's launch report), on
+  // short stalks from the pod tops.
+  parts.push(...mirrors("red", { y: 60, z: 55, rear: 24, front: 35, foot: [30, 60, 46.5] }));
   return parts;
 }
 

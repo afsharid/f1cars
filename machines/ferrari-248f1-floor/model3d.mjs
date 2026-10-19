@@ -1,4 +1,4 @@
-// Renault R25 floor and diffuser, 3D: the stepped floor, the plank with its skid blocks and the
+// Ferrari 248 F1 floor and diffuser, 3D: the stepped floor, the plank with its skid blocks and the
 // diffuser's channels.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup } from "../../scripts/lib/regroup.mjs";

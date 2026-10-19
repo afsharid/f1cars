@@ -1,16 +1,16 @@
 {
-  "slug": "renault-rs25",
+  "slug": "ferrari-tipo-056",
   "kind": "engine",
-  "year": 2005,
-  "order": 32,
-  "parent": "renault-r25",
+  "year": 2006,
+  "order": 41,
+  "parent": "ferrari-248f1",
   "title": {
-    "en": "Renault RS25 V10",
-    "tr": "Renault RS25 V10"
+    "en": "Ferrari Tipo 056 V8",
+    "tr": "Ferrari Tipo 056 V8"
   },
   "summary": {
-    "en": "The 3.0-litre 72° V10 Renault built for the 2005 R25, the engine that won both world titles that year. Its banks are 18° closer together than the 90° Ferrari and BMW engines on this site. Turn it, click a group to take it off, and point at a part to see what it does.",
-    "tr": "Renault'nun 2005 R25 için yaptığı, o yıl iki dünya şampiyonluğunu da kazanan 3,0 litre 72° V10. Bankları, bu sitedeki 90°lik Ferrari ve BMW motorlarından 18° daha yakın. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+    "en": "The 2.4-litre 90° V8 Ferrari built for 2006, when the rules replaced the 3.0-litre V10s. Next to the Tipo 053 V10 of the F2004 it has two cylinders fewer, one on each bank, so its block is about 100 mm shorter, and 600 cc less. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Kurallar 3,0 litrelik V10'ları kaldırınca Ferrari'nin 2006 için yaptığı 2,4 litre 90° V8. F2004'ün Tipo 053 V10'una göre iki silindiri, her bankta bir tane, eksiktir. Bu yüzden bloğu yaklaşık 100 mm kısadır ve hacmi 600 cc azdır. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Düzen"
       },
       "value": {
-        "en": "normally aspirated 72° V10, mid-mounted, longitudinal, fully stressed; four valves per cylinder (40)",
-        "tr": "atmosferik 72° V10, ortadan, boyuna, taşıyıcı; silindir başına dört supap (40)"
+        "en": "normally aspirated 90° V8, mid-mounted, longitudinal, fully stressed; 32 valves, pneumatic valve springs",
+        "tr": "atmosferik 90° V8, ortadan, boyuna, taşıyıcı; 32 supap, pnömatik supap yayları"
       }
     },
     {
@@ -29,8 +29,8 @@
         "tr": "Silindir hacmi"
       },
       "value": {
-        "en": "3.0 litres",
-        "tr": "3,0 litre"
+        "en": "2,398 cc",
+        "tr": "2.398 cc"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Çap × strok"
       },
       "value": {
-        "en": "98 × 39.75 mm",
-        "tr": "98 × 39,75 mm"
+        "en": "98 × 39.74 mm (98 mm is the 2006 rules' maximum bore)",
+        "tr": "98 × 39,74 mm (98 mm, 2006 kurallarının izin verdiği en büyük çap)"
       }
     },
     {
@@ -49,58 +49,68 @@
         "tr": "Güç"
       },
       "value": {
-        "en": "published figures differ: 800–900 hp at 19,000 rpm; over 900 hp at 19,000 rpm; 930 hp at 19,250 rpm",
-        "tr": "açıklanan değerler farklı: 19.000 d/d'da 800–900 hp; 19.000 d/d'da 900 hp'nin üstünde; 19.250 d/d'da 930 hp"
+        "en": "published figures differ: about 730 hp at the start of 2006, 785 hp at 19,000 rpm by its end; 785 hp at 19,500 rpm; 740 rising to 796 hp",
+        "tr": "açıklanan değerler farklı: 2006 başında yaklaşık 730 hp, sonunda 19.000 d/d'da 785 hp; 19.500 d/d'da 785 hp; 740'tan 796 hp'ye"
       }
     },
     {
       "label": {
-        "en": "Injection",
-        "tr": "Yakıt sistemi"
+        "en": "Weight",
+        "tr": "Ağırlık"
       },
       "value": {
-        "en": "electronic fuel injection; Elf fuel and oil",
-        "tr": "elektronik yakıt enjeksiyonu; Elf yakıt ve yağ"
+        "en": "95 kg, the 2006 minimum",
+        "tr": "95 kg, 2006 alt sınırı"
       }
     },
     {
       "label": {
-        "en": "Life",
-        "tr": "Ömür"
+        "en": "Block, fuel feed",
+        "tr": "Blok, yakıt besleme"
       },
       "value": {
-        "en": "one engine for two race weekends (new for 2005): about 1,500 km, up from about 800 km",
-        "tr": "iki yarış hafta sonu için tek motor (2005'te yeni kural): yaklaşık 800 km'den yaklaşık 1.500 km'ye"
+        "en": "cast aluminium block; Magneti Marelli digital injection and ignition; Shell fuel and oil",
+        "tr": "dökme alüminyum blok; Magneti Marelli dijital enjeksiyon ve ateşleme; Shell yakıt ve yağ"
       }
     },
     {
       "label": {
-        "en": "Bank angle",
-        "tr": "Bank açısı"
+        "en": "V10 → V8",
+        "tr": "V10 → V8"
       },
       "value": {
-        "en": "72°, as on the 2004 RS24; Renault's earlier V10s ran a wide angle (111° on the RS21)",
-        "tr": "72°, 2004 RS24'teki gibi; Renault'nun önceki V10'ları geniş açılıydı (RS21'de 111°)"
+        "en": "Tipo 053 (2004): 2,997 cc, 10 cylinders, 865 hp at 18,300 rpm. Tipo 056 (2006): 2,398 cc, 8 cylinders, a block about 100 mm shorter (estimated), 730–796 hp at 19,000–19,500 rpm",
+        "tr": "Tipo 053 (2004): 2.997 cc, 10 silindir, 18.300 d/d'da 865 hp. Tipo 056 (2006): 2.398 cc, 8 silindir, yaklaşık 100 mm kısa blok (tahmin), 19.000–19.500 d/d'da 730–796 hp"
       }
     },
     {
       "label": {
-        "en": "Weight, block material",
-        "tr": "Ağırlık, blok malzemesi"
+        "en": "2006 rules",
+        "tr": "2006 kuralları"
       },
       "value": {
-        "en": "not published",
-        "tr": "açıklanmadı"
+        "en": "2.4 litres, 8 cylinders at 90°, bore at most 98 mm, at least 95 kg; Toro Rosso alone kept a restricted 3.0 V10 for one year",
+        "tr": "2,4 litre, 90° açılı 8 silindir, çap en çok 98 mm, en az 95 kg; yalnız Toro Rosso bir yıl kısıtlanmış 3,0 V10 kullandı"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "none in the 2006 rules found in the sources; the 19,000 rpm limit came in 2007",
+        "tr": "kaynaklarda 2006 kurallarında sınır bulunmadı; 19.000 d/d sınırı 2007'de geldi"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "72° V10 · 3,0 litre · 7 grup",
+      "rest": "90° V8 · 2.398 cc · 7 grup",
       "groups": {
         "airbox": {
           "name": "Hava kutusu",
-          "say": "folyoya sarılı hazne kalkar, emme boruları görünür"
+          "say": "siyah plenum kalkar, trompetler görünür"
         },
         "intake": {
           "name": "Emme",
@@ -108,7 +118,7 @@
         },
         "camcovers": {
           "name": "Eksantrik kapakları",
-          "say": "döküm kapaklar ve bobin şeritleri kalkar"
+          "say": "alüminyum kapaklar kalkar"
         },
         "exhaust": {
           "name": "Egzoz",
@@ -130,19 +140,19 @@
       "labels": {
         "block": {
           "name": "Blok",
-          "does": "silindirleri ve krank milini taşıyan döküm; bankları arasında 72° var, 90°lik bir V10'dan daha dar (malzemesi açıklanmadı)"
+          "does": "dökme alüminyum blok: 90° açılı banklarda dörder, toplam sekiz silindir; V10'unkinden bir silindir aralığı kısa"
         },
         "sump": {
           "name": "Karter tabanı",
-          "does": "karterin altındaki plaka (yağlama düzeni açıklanmadı; temsilî)"
+          "does": "kuru karter: yağ burada toplanmaz, pompalarla tanka çekilir"
         },
         "oilpump": {
           "name": "Yağ pompaları",
-          "does": "kuru karteri boşaltan pompa dizisi (temsilî)"
+          "does": "kuru karterden yağı emen pompa dizisi"
         },
         "oilcap": {
           "name": "Yağ kapağı",
-          "does": "kırmızı kapaklar: yağ ve soğutma suyu buradan konur"
+          "does": "kırmızı kapak; yağ dolumu"
         },
         "head": {
           "name": "Silindir kafası",
@@ -150,7 +160,7 @@
         },
         "camcover": {
           "name": "Eksantrik kapağı",
-          "does": "eksantrik millerinin üstünde düz döküm kapak; iç kenarındaki karbon şerit ateşleme bobinlerini örter"
+          "does": "eksantriklerin ve pnömatik supap yaylarının üstünde çıplak alüminyum kapak (053'ünkiler kırmızıydı)"
         },
         "timing": {
           "name": "Dişli kapağı",
@@ -158,7 +168,7 @@
         },
         "waterpump": {
           "name": "Su pompası",
-          "does": "ön yüzde alçakta iki pompa; soğutma suyunu radyatörlere, hortumlarla kafalara yollar"
+          "does": "iki pompa; soğutma suyunu radyatörlere yollar"
         },
         "mount": {
           "name": "Bağlantı noktası",
@@ -166,7 +176,7 @@
         },
         "trumpet": {
           "name": "Emme borusu",
-          "does": "her silindire bir kısa parlak boru, dar V'nin ortasına doğru eğik; uzunluğu motoru devire göre ayarlar"
+          "does": "her silindire bir parlak boru; uzunluğu devire göre ayarlanır"
         },
         "rail": {
           "name": "Yakıt rayı",
@@ -174,42 +184,34 @@
         },
         "airbox": {
           "name": "Hava kutusu",
-          "does": "dar V'de ısı yansıtıcı folyoya sarılı, düz kapaklı yüksek bir hazne; sürücünün başı üstündeki hava kanalı buna oturur"
+          "does": "banklar arasında, kokpitin üstündeki girişten gelen havayı trompetlere dağıtan açık siyah plenum"
         },
         "primary": {
           "name": "Egzoz borusu",
-          "does": "her silindire bir boru; cilalı çelik, porttan aşağı iner ve demet hâlinde geriye uzanır"
+          "does": "her silindirden bir; eşit uzunlukta, cilalı paslanmaz çelik"
         },
         "collector": {
           "name": "Toplayıcı",
-          "does": "bir bankın beş borusunu bloğun arkasında alçakta tek boruda birleştirir"
+          "does": "bir bankın dört borusunu tek boruda birleştirir"
         },
-        "tailpipe": {
-          "name": "Egzoz çıkışı",
-          "does": "yukarı ve geriye kıvrılan, kafaların üstüne çıkan kuğu boynu; ağzı eğik kesik; araçta gövdenin üstünden çıkar"
+        "periscope": {
+          "name": "Periskop çıkış",
+          "does": "egzozu kaportanın üstünden çıkarır; arkaya ve yukarı açılır"
         },
         "clutch": {
           "name": "Debriyaj",
-          "does": "çok plakalı karbon debriyaj (üreticisi açıklanmadı)"
-        },
-        "pneumatic": {
-          "name": "Pnömatik supap havası",
-          "does": "bir regülatör supapları kapatmak için kafalara basınçlı hava verir: dönemin yaygın uygulaması, bu motor için açıklanmadı"
-        },
-        "coil": {
-          "name": "Ateşleme bobini",
-          "does": "her silindire bir bobin, doğrudan bujinin üstünde, karbon bir şeridin altında"
+          "does": "çok plakalı karbon debriyaj; yaklaşık 10 cm çapında"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Renault ölçü açıklamadı; ölçüler sergilenen Renault V10'larının fotoğraflarından tahmin edilmiştir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Ölçüler tahminidir: model, sitenin Tipo 053'ünden her bankta bir silindir eksiltilerek yapıldı; renkleri Museo Ferrari'deki 2007 Tipo 056 fotoğraflarına göre."
     },
     "en": {
-      "rest": "72° V10 · 3.0 litres · 7 groups",
+      "rest": "90° V8 · 2,398 cc · 7 groups",
       "groups": {
         "airbox": {
           "name": "Airbox",
-          "say": "the foil-wrapped plenum lifts, the trumpets show"
+          "say": "the black plenum lifts, the trumpets show"
         },
         "intake": {
           "name": "Intake",
@@ -217,7 +219,7 @@
         },
         "camcovers": {
           "name": "Cam covers",
-          "say": "the cast covers and coil strips lift off"
+          "say": "the aluminium covers lift off"
         },
         "exhaust": {
           "name": "Exhaust",
@@ -239,19 +241,19 @@
       "labels": {
         "block": {
           "name": "Block",
-          "does": "the casting that carries the cylinders and the crankshaft; its banks are 72° apart, narrower than a 90° V10 (the material was not published)"
+          "does": "the cast aluminium block: eight cylinders, four a bank at 90°, one pitch shorter than the V10's"
         },
         "sump": {
           "name": "Sump plate",
-          "does": "the plate under the crankcase (the lubrication layout was not published; representative)"
+          "does": "dry sump: oil does not collect here, pumps draw it to a tank"
         },
         "oilpump": {
           "name": "Oil pumps",
-          "does": "the row of scavenge pumps that empty the dry sump (representative)"
+          "does": "the stack of scavenge pumps that empty the dry sump"
         },
         "oilcap": {
           "name": "Oil filler",
-          "does": "the red caps: oil and coolant go in here"
+          "does": "the red cap; oil goes in here"
         },
         "head": {
           "name": "Cylinder head",
@@ -259,7 +261,7 @@
         },
         "camcover": {
           "name": "Cam cover",
-          "does": "a flat cast cover over the camshafts; the carbon strip along its inner edge covers the ignition coils"
+          "does": "bare aluminium cover over the camshafts and the pneumatic valve springs (the 053's were red)"
         },
         "timing": {
           "name": "Timing cover",
@@ -267,7 +269,7 @@
         },
         "waterpump": {
           "name": "Water pump",
-          "does": "two pumps low on the front face; they send the coolant to the radiators and, through hoses, to the heads"
+          "does": "two pumps send the coolant to the radiators"
         },
         "mount": {
           "name": "Mounting point",
@@ -275,7 +277,7 @@
         },
         "trumpet": {
           "name": "Intake trumpet",
-          "does": "one short polished trumpet per cylinder, leaning into the narrow vee; its length tunes the engine"
+          "does": "one polished trumpet per cylinder; its length tunes the engine"
         },
         "rail": {
           "name": "Fuel rail",
@@ -283,35 +285,27 @@
         },
         "airbox": {
           "name": "Airbox",
-          "does": "a tall plenum in the narrow vee, wrapped in heat-reflective foil under a flat lid; the airbox duct over the driver's head lands on it"
+          "does": "an open black plenum between the banks that spreads the air from the intake above the cockpit to the trumpets"
         },
         "primary": {
           "name": "Exhaust primary",
-          "does": "one per cylinder; polished steel, dropping from the port and running back in a bundle"
+          "does": "one per cylinder; equal length, polished stainless steel"
         },
         "collector": {
           "name": "Collector",
-          "does": "merges the five primaries of a bank into one pipe, low behind the block"
+          "does": "merges a bank's four primaries into one pipe"
         },
-        "tailpipe": {
-          "name": "Tailpipe",
-          "does": "a swan neck that sweeps up and back to above the heads, its mouth cut at an angle; in the car it exits through the top of the bodywork"
+        "periscope": {
+          "name": "Periscope exit",
+          "does": "takes the exhaust out through the top of the bodywork, opening up and back"
         },
         "clutch": {
           "name": "Clutch",
-          "does": "multi-plate carbon clutch (maker not published)"
-        },
-        "pneumatic": {
-          "name": "Pneumatic valve air",
-          "does": "a regulator feeds compressed air to the heads to close the valves: the era's standard practice, not published for this engine"
-        },
-        "coil": {
-          "name": "Ignition coil",
-          "does": "one coil per cylinder, straight on top of its spark plug, under a carbon strip"
+          "does": "a multi-plate carbon clutch, about 10 cm across"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Renault published no dimensions; they are estimated from photographs of Renault V10s on show."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Dimensions are estimated: the model is the site's Tipo 053 with a cylinder fewer on each bank, coloured after photographs of a 2007 Tipo 056 at the Museo Ferrari."
     }
   }
 }

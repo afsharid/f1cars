@@ -1,16 +1,14 @@
-# Wikimedia Commons file titles for the R25 gallery, Mild Seven livery first ("Team Spirit" livery after:
-# the races where tobacco advertising was banned, and some show cars).
-# Refresh credits with: node scripts/fetch-photos.mjs renault-r25
-Renault R25 front-left 2017 Museo Fernando Alonso.jpg
-Renault R25 rear-right 2017 Museo Fernando Alonso.jpg
-Renault R25 2005 United States GP (19887965).jpg
-Renault R25 (2005) Fernando Alonso.jpg
-Renault R25 (2005) Fernando Alonso pitot probe.jpg
-Renault R25 (52686960766).jpg
-Renault R25 Design Museum, London 2006-08-05.jpg
-R25 (216036683).jpg
-Renault R25 Display Car.JPG
-Renault F1 IAA 2005.jpg
-Renault F1 front IAA 2005.jpg
-Renault F1 back IAA 2005.jpg
-2005 Renault R25 (54834195219).jpg
+# Wikimedia Commons file titles for the 248 F1 gallery, best first. The Turin photograph is titled as an F2004 on
+# Commons, but it shows the 2006 car: number 5, the Martini nose and the 248's front wing.
+# "Ferrari 248 F1 - 001/002" on Commons show an F2007 show car (Alice and the bar code on the nose) and are left out.
+# Refresh credits with: node scripts/fetch-photos.mjs ferrari-248f1, then restore the captions of the Turin and the two
+# United States photographs in photos.json (the Commons captions call the Turin car an F2004 and the others are in Japanese).
+2004 Ferrari F2004 Museo Nazionale dell'Automobile Torino.jpg
+Michael Schumacher - Ferrari 248 F1 - Monaco Grand Prix.jpg
+Michael Schumacher Ferrari 248F1 2006 Brazil.jpg
+Felipe Massa 2006 Canada.jpg
+Felipe Massa 2006 Brazil winner.jpg
+Massa Monza 2006.JPG
+MS Massa France 2006.JPG
+Ferrari duo 2006 United States GP (183781268).jpg
+Michael Schumacher and Felipe Massa 2006 United States GP (183832156).jpg

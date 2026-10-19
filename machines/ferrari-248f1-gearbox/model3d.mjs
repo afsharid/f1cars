@@ -1,10 +1,10 @@
-// Ferrari F2004 gearbox, 3D. Published: longitudinal, 7 forward gears and reverse, semi-automatic with paddle
-// shift. The case is cast titanium, most of it wrapped in a bonded carbon-fibre skin for stiffness (Atlas F1's 2004
-// launch analysis); the titanium shows where the bearings and the bellhousing flange sit. Ratios and the internal
-// layout were not published: the internals follow the usual
-// layout of the period (input shaft over a layshaft, seven pairs, a reverse idler, a selector barrel, a
-// crown-wheel differential) and are drawn as a representative arrangement. Same coordinates as the car:
-// 10 mm units, x forward, the engine's rear face at x = -108, the rear axle at x = -155.
+// Ferrari 248 F1 gearbox, 3D. Published (Wikipedia, en, it, fr, de): longitudinal, 7 forward gears and reverse,
+// semi-automatic and sequential, a limited-slip differential; German Wikipedia adds that it was newly developed
+// and partly carbon fibre, and English Wikipedia that a longer case kept the F2005's 3,050 mm wheelbase behind
+// the shorter V8. Built from this site's F2004 gearbox (cast titanium wrapped in carbon): ratios, materials in
+// detail and the internal layout were not published, so the internals (input shaft over a layshaft, seven
+// pairs, a reverse idler, a selector barrel, a crown-wheel differential) are representative. Same coordinates
+// as the car: 10 mm units, x forward, the engine's rear face at x = -98, the rear axle at x = -155.
 import { X, Y, Z, circle, frame, frameAlong, model, rect, rounded, smoothPath, writeModel } from "../../scripts/lib/model3d.mjs";
 
 const M = model();
@@ -12,7 +12,7 @@ const SIDE = (y = 0) => frame([0, y, 0], Y, X, Z); // outlines in (x, z), thickn
 const ALONG = (y, z) => frame([0, y, z], X, Y, Z); // shafts along x
 
 // ---------- case: left half, a perimeter wall, and a removable right-hand cover ----------
-const CASE = rounded([[-108, 12], [-108, 40], [-150, 40], [-186, 33], [-186, 22], [-150, 20.5]], 2.2, 6);
+const CASE = rounded([[-98, 12], [-98, 40], [-150, 40], [-186, 33], [-186, 22], [-150, 20.5]], 2.2, 6);
 const inset = (poly, d) => {
   const cx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
   const cz = poly.reduce((s, p) => s + p[1], 0) / poly.length;
@@ -33,7 +33,7 @@ for (const [x, z] of coverBolts) M.bolt("cover", [x, 12, z], Y, 0.8, 0.45);
 for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.45);
 
 // ---------- bellhousing flange that bolts to the engine ----------
-const BELL = frame([-108, 0, 0], [-1, 0, 0], Y, Z);
+const BELL = frame([-98, 0, 0], [-1, 0, 0], Y, Z);
 const bell = rounded(rect(-20, 8, 20, 33), 4, 6);
 M.shape("case", "ti", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
 for (const [y, z] of [[-17, 11], [-17, 20], [-17, 30], [17, 11], [17, 20], [17, 30], [-8, 31], [8, 31], [-8, 10], [8, 10]]) M.bolt("case", [-114, y, z], [-1, 0, 0], 1, 0.6);

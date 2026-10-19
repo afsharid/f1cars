@@ -1,4 +1,4 @@
-// Renault R25 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon.
+// Ferrari 248 F1 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR } from "../ferrari-248f1/model.mjs";

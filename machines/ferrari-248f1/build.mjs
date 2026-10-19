@@ -1,6 +1,6 @@
-// Renault R25 (2005), whole car on a display plinth, engine cover off. Built like the F2004's drawing, with
-// the R25's published wheelbase and tracks and the 2005 rules: the front wing 50 mm higher, the rear wing
-// 150 mm further forward, the diffuser at most 125 mm high.
+// Ferrari 248 F1 (2006), whole car on a display plinth, engine cover off. Built like the R25's drawing (the
+// 2005 aero rules, unchanged for 2006: the front wing 50 mm higher, the rear wing 150 mm further forward, the
+// diffuser at most 125 mm high), with the 248's published wheelbase and tracks, a single keel and the 2.4 V8.
 // Units: 1 world unit = 10 mm. x runs forward, y to the viewer's side, z up; the plinth top is z = 0.
 // Assemblies come off on click (live.js); every pose they can reach is proved by `--audit`.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -253,7 +253,7 @@ back.push(
     "polish",
     S(k.slabOf(LABEL, 0, 1, P, 3)) +
       Ln(k.planOutline(k.insetPlan(LABEL, 1.8), 1, P), { tone: "lo" }) +
-      k.faceTextSvg(k.topMatrix([LABEL.x + 10, LABEL.y + LABEL.d - 7], 1, P, "y"), "R25 · 2005", { size: 5, tone: "hi" }) +
+      k.faceTextSvg(k.topMatrix([LABEL.x + 10, LABEL.y + LABEL.d - 7], 1, P, "y"), "248 F1 · 2006", { size: 5, tone: "hi" }) +
       Ln([0, 1, 2].map((row) => k.onTop([[LABEL.x + 16 + row * 3.4, LABEL.y + 7], [LABEL.x + 16 + row * 3.4, LABEL.y + [52, 40, 46][row]]], 1, P)).join(""), { tone: "lo", free: true }) +
       Dots([at([LABEL.x + LABEL.w / 2, LABEL.y + 2.8, 1]), at([LABEL.x + LABEL.w / 2, LABEL.y + LABEL.d - 2.8, 1])], { size: 0.5, tone: "hi" }),
   ),
@@ -290,7 +290,7 @@ const FOOT = sym([
   [21, 50],
   [16, 58],
 ]);
-// The R25's nose stays high to its tip, over a front wing the 2005 rules raised by 50 mm.
+// The 248's nose stays high to its tip, over a front wing the 2005 rules raised by 50 mm.
 const TIP = sym([
   [7, 24],
   [9, 27],
@@ -429,8 +429,6 @@ const noseLatches = Dots([10, 28, 46].map((d) => at(noseSide(CAR.noseRoot + d, 2
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
 loft("chassis", "red", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 5, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
 loft("chassis", "red", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
-// The V-keel: two keel plates under the bulkhead, close together, that carry the lower front wishbones.
-for (const side of [1, -1]) boxAt("chassis", "carbon", [CAR.frontAxle - 24, side > 0 ? CAR.keelY - 3 : -CAR.keelY, CAR.keelZ], [CAR.frontAxle + 15, side > 0 ? CAR.keelY : -CAR.keelY + 3, 20], { name: "chassis.keel", r: 0.6, steps: 2, bevel: 0.3 });
 // Roll hoop and airbox over the tub's rear, an intake facing forward.
 const HOOP_A = sym([
   [16, 64],
@@ -601,7 +599,7 @@ function corner(piece, { x, yc, width, side, host, wishbones, pushTop, rocker, t
     const outer = [x + wb.dx, faceY - side * BR, wb.z];
     ballAt(piece, "steel", outer, BR, { name: `${piece}.balljoint` });
     for (const [bx, bz] of wb.inner) {
-      // A wishbone may mount on its own face of the host (the lower front ones on the V-keel).
+      // A wishbone may mount on its own face of the host.
       const hy = wb.hostY ?? host.y;
       const bracketMin = [bx - 2, side > 0 ? hy : -hy - 3, bz - 2];
       const bracketMax = [bx + 2, side > 0 ? hy + 3 : -hy, bz + 2];
@@ -640,7 +638,7 @@ for (const side of [1, -1]) {
     side,
     host: FRONT_HOST,
     wishbones: [
-      { dx: -1, z: CAR.tyreR - 10, hostY: CAR.keelY, inner: [[CAR.frontAxle - 18, 16], [CAR.frontAxle + 12, 16]] },
+      { dx: -1, z: CAR.tyreR - 10, inner: [[CAR.frontAxle - 18, 24], [CAR.frontAxle + 12, 24]] },
       { dx: 1, z: CAR.tyreR + 10, inner: [[CAR.frontAxle - 16, 46], [CAR.frontAxle + 10, 46]] },
     ],
     pushTop: [CAR.frontAxle + 1.5, 19.7, 54.7],
@@ -689,14 +687,14 @@ boxAt("gearbox", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { name: "gearbox.l
 // Torsion bars and dampers lying on the gearbox top, between the rockers.
 for (const y of [-3.5, 3.5]) turned("gearbox", "steel", G.frameOf([-127, y, 41.6], [-1, 0, 0], [0, 1, 0], [0, 0, 1]), [[0, 1.6], [18, 1.6]], { name: "gearbox.damper" });
 
-// ---------- engine: Tipo 053, simplified outside ----------
+// ---------- engine: Tipo 056 V8, simplified outside ----------
 const ENG = { name: "engine.casting" };
 const CRANK = sym([
   [16, 8],
   [20, 13],
   [20, 30],
 ]);
-prism("engine", "alu", XF, CRANK, CAR.engineRear, CAR.tubRear, { owner: ENG.name, name: "engine.crankcase", extra: Dots([-50, -62, -74, -86, -98].map((x) => at([x, 20, 22])), { size: 0.5, tone: "hi" }) });
+prism("engine", "alu", XF, CRANK, CAR.engineRear, CAR.tubRear, { owner: ENG.name, name: "engine.crankcase", extra: Dots([-50, -62, -74, -86].map((x) => at([x, 20, 22])), { size: 0.5, tone: "hi" }) });
 const bank = (side) =>
   ccw(
     [
@@ -722,16 +720,16 @@ const PLENUM = sym([
 ]);
 for (const side of [1, -1]) {
   prism("engine", "alu", XF, bank(side), CAR.engineRear + 2, CAR.tubRear - 2, { owner: ENG.name, name: "engine.bank" });
-  const coils = [-52, -64, -76, -88, -100].map((x) => at([x, side * 32, 56]));
+  const coils = [-52, -64, -76, -88].map((x) => at([x, side * 32, 56]));
   // The rib runs from the rearmost coil (its end sits on the coil, since the cover's rear edge is hidden) to the front edge.
-  const rib = Ln(k.pathOf([at([-100, side * 32, 56]), at([CAR.tubRear - 3, side * 32, 56])]), { tone: "lo" });
+  const rib = Ln(k.pathOf([at([-88, side * 32, 56]), at([CAR.tubRear - 3, side * 32, 56])]), { tone: "lo" });
   prism("engine", "alu", XF, cover(side), CAR.engineRear + 3, CAR.tubRear - 3, { owner: ENG.name, name: "engine.camcover", inner: rib, extra: Dots(coils, { size: 1.6, tone: "hi" }) + Dots(coils, { size: 0.6, tone: "lo" }) });
 }
 prism("engine", "carbon", XF, PLENUM, CAR.engineRear + 4, CAR.tubRear - 6, { owner: ENG.name, name: "engine.plenum" });
-// Exhaust: five primaries a side, from a flange on each port down and back into a collector, then a periscope tailpipe.
-const CYL = [-52, -64, -76, -88, -100];
-const LEVEL = [10, 14.5, 19, 23.5, 28];
-const COLLECT_X = -108;
+// Exhaust: four primaries a side, from a flange on each port down and back into a collector, then a periscope tailpipe.
+const CYL = [-52, -64, -76, -88];
+const LEVEL = [10, 16, 22, 28];
+const COLLECT_X = CAR.engineRear;
 const RUN_Y = 38;
 const PIPE_R = 1.4;
 for (const side of [1, -1]) {
@@ -902,7 +900,7 @@ const MESH_JSON = JSON.stringify({
     ...sidepodDetails(CAR).parts,
     ...floorDetails(CAR).parts,
   ],
-  // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
+  // The drawing's V8 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
   scale3d: {}, mats: MATS, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
   logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });

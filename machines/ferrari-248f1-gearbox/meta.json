@@ -1,16 +1,16 @@
 {
-  "slug": "ferrari-f2004-gearbox",
+  "slug": "ferrari-248f1-gearbox",
   "kind": "system",
-  "year": 2004,
-  "order": 4,
-  "parent": "ferrari-f2004",
+  "year": 2006,
+  "order": 42,
+  "parent": "ferrari-248f1",
   "title": {
-    "en": "F2004 gearbox",
-    "tr": "F2004 şanzımanı"
+    "en": "248 F1 gearbox",
+    "tr": "248 F1 şanzımanı"
   },
   "summary": {
-    "en": "Seven gears and reverse in a case that also carries the rear suspension and wing. Take the cover off to see the gear cluster; point at any part to see what it does.",
-    "tr": "Arka süspansiyonu ve kanadı da taşıyan bir kutuda yedi ileri ve bir geri vites. Kapağı çıkarıp dişli kümesini görün; ne işe yaradığını görmek için herhangi bir parçanın üstüne gelin."
+    "en": "Seven gears and reverse in a case that also carries the rear suspension and wing, made longer at the front for 2006 so the shorter V8 kept the 3,050 mm wheelbase. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "Arka süspansiyonu ve kanadı da taşıyan bir kutuda yedi ileri ve bir geri vites. Daha kısa V8 3.050 mm dingil mesafesini korusun diye kutu 2006'da önden uzatıldı. Kapağı çıkarıp dişli kümesini görün; ne işe yaradığını görmek için herhangi bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Tip"
       },
       "value": {
-        "en": "Ferrari, longitudinal, semi-automatic",
-        "tr": "Ferrari, boyuna, yarı otomatik"
+        "en": "Ferrari, longitudinal, sequential semi-automatic, limited-slip differential",
+        "tr": "Ferrari, boyuna, sıralı yarı otomatik, kaymayı sınırlayan diferansiyel"
       }
     },
     {
@@ -55,12 +55,22 @@
     },
     {
       "label": {
+        "en": "Length",
+        "tr": "Uzunluk"
+      },
+      "value": {
+        "en": "longer case than the F2005's: the V8 is shorter than the V10, and the wheelbase stayed 3,050 mm",
+        "tr": "F2005'tekinden uzun gövde: V8, V10'dan kısadır ve dingil mesafesi 3.050 mm kaldı"
+      }
+    },
+    {
+      "label": {
         "en": "Internals",
         "tr": "İç düzen"
       },
       "value": {
-        "en": "cast titanium case wrapped in carbon fibre; ratios and internal layout not published (shown representative)",
-        "tr": "karbon fiberle sarılı dökme titanyum gövde; oranlar ve iç düzen açıklanmadı (temsilî gösterilir)"
+        "en": "newly developed, partly carbon fibre (one source); ratios and internal layout not published (shown representative)",
+        "tr": "yeni geliştirildi, kısmen karbon fiber (bir kaynak); oranlar ve iç düzen açıklanmadı (temsilî gösterilir)"
       }
     },
     {
@@ -69,8 +79,8 @@
         "tr": "Arka süspansiyon"
       },
       "value": {
-        "en": "push-rod, twin wishbones, torsion bars, rotary dampers (Ferrari)",
-        "tr": "itme çubuğu, çift salıncak, burulma yayları, döner amortisörler (Ferrari)"
+        "en": "independent, pushrod-operated torsion springs; redesigned around the V8, revised again from the San Marino GP",
+        "tr": "bağımsız, itme çubuğuyla çalışan burulma yayları; V8'e göre yeniden tasarlandı, San Marino GP'den itibaren yeniden değişti"
       }
     }
   ],

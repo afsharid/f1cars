@@ -1,7 +1,8 @@
-// Ferrari F2004 steering wheel, 3D. Its layout follows period photographs of Ferrari's 2004 wheel:
-// a carbon body with two grips, a central display under a row of shift lights, rotary switches and push
-// buttons, gearshift and clutch paddles behind, a quick-release hub. Exact switch functions and positions
-// were never published; they are representative. Units: 10 mm, z up; the driver looks along -x.
+// Ferrari 248 F1 steering wheel, 3D. No drawing or switch map of the 2006 wheel was published: this is a representative
+// Ferrari wheel built from this site's F2004 wheel (a carbon body with two grips, a central display under a row of shift
+// lights, rotary switches and push buttons, gearshift and clutch paddles behind, a quick-release hub). Exact
+// switch functions and positions were never published; they are representative. Units: 10 mm, z up; the
+// driver looks along -x.
 import { X, Y, Z, circle, frame, frameAlong, model, rect, rounded, slot, writeModel } from "../../scripts/lib/model3d.mjs";
 
 const M = model();

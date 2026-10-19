@@ -1,12 +1,12 @@
 {
-  "slug": "ferrari-f2004-steering",
+  "slug": "ferrari-248f1-steering",
   "kind": "system",
-  "year": 2004,
-  "order": 5,
-  "parent": "ferrari-f2004",
+  "year": 2006,
+  "order": 43,
+  "parent": "ferrari-248f1",
   "title": {
-    "en": "F2004 steering wheel",
-    "tr": "F2004 direksiyonu"
+    "en": "248 F1 steering wheel",
+    "tr": "248 F1 direksiyonu"
   },
   "summary": {
     "en": "The driver's whole control panel: a carbon wheel with a display, shift lights, rotary switches and buttons, and gearshift and clutch paddles behind. Turn it, then click a group to take it off.",
@@ -110,7 +110,7 @@
         },
         "tc": {
           "name": "Traction control",
-          "does": "traction control map; traction control was legal in 2004"
+          "does": "traction control map; traction control was still legal in 2006"
         },
         "map": {
           "name": "Engine map",
@@ -186,7 +186,7 @@
         },
         "clutch": {
           "name": "Clutch",
-          "does": "lower paddles: for the start and to avoid stalling; launch control was banned in 2004"
+          "does": "lower paddles: for the start and to avoid stalling; launch control had been banned since 2004"
         },
         "release": {
           "name": "Quick release",
@@ -194,7 +194,7 @@
         }
       },
       "controls": "Controls",
-      "controlsNote": "Hover a control or pick it from the list; it lights up on the model. The layout is representative; the functions are those known on 2004 F1 wheels."
+      "controlsNote": "Hover a control or pick it from the list; it lights up on the model. The layout is representative; the functions are those known on F1 wheels of the period."
     },
     "tr": {
       "rest": "direksiyon · 5 grup",
@@ -231,7 +231,7 @@
         },
         "tc": {
           "name": "Çekiş kontrolü",
-          "does": "çekiş kontrolü haritası; 2004'te çekiş kontrolü serbestti"
+          "does": "çekiş kontrolü haritası; 2006'da çekiş kontrolü hâlâ serbestti"
         },
         "map": {
           "name": "Motor haritası",
@@ -307,7 +307,7 @@
         },
         "clutch": {
           "name": "Debriyaj",
-          "does": "alt kulakçıklar: kalkışta ve durmamak için; 2004'te kalkış kontrolü yasaktı"
+          "does": "alt kulakçıklar: kalkışta ve durmamak için; kalkış kontrolü 2004'ten beri yasaktı"
         },
         "release": {
           "name": "Hızlı söküm",
@@ -315,7 +315,7 @@
         }
       },
       "controls": "Kumandalar",
-      "controlsNote": "Bir kontrolün üstüne gelin ya da listeden seçin; modelde yanar. Yerleşim temsilîdir; işlevler 2004 F1 direksiyonlarında bilinen görevlerdir."
+      "controlsNote": "Bir kontrolün üstüne gelin ya da listeden seçin; modelde yanar. Yerleşim temsilîdir; işlevler dönemin F1 direksiyonlarında bilinen görevlerdir."
     }
   }
 }

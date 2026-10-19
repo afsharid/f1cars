@@ -1,19 +1,18 @@
-// The R25's truth: published sizes, the estimated ones, and how its assemblies come apart.
+// The 248 F1's truth: published sizes, the estimated ones, and how its assemblies come apart.
 // Units: 1 = 10 mm. Sources in sources.md.
 import { prefixStates, springStates, uniformStates, reversalsOf } from "../../kit/kit/audit.mjs";
 
 export const CAR = {
-  // Published: 4,600 mm long, 1,800 mm wide, 950 mm tall (one technical database gives 4,800 mm; the model
-  // uses Wikipedia's 4,600 mm, from the front wing's endplates to the rear wing's).
-  length: 460,
-  width: 180,
-  height: 95,
-  // Published: wheelbase 3,100 mm, tracks 1,450 mm front and 1,400 mm rear.
-  frontAxle: 155,
+  // Published (Wikipedia, it and de): 4,545 mm long, 1,796 mm wide, 959 mm tall.
+  length: 454.5,
+  width: 179.6,
+  height: 95.9,
+  // Published: wheelbase 3,050 mm (kept from the F2005 with a longer gearbox case), tracks 1,470 mm front and 1,405 mm rear.
+  frontAxle: 150,
   rearAxle: -155,
-  frontY: 72.5,
-  rearY: 70,
-  // 13 in rims; 660 mm tyre diameter (period maximum). Rim maker and widths not published: representative.
+  frontY: 73.5,
+  rearY: 70.25,
+  // 13 in BBS rims (de.wikipedia); 660 mm tyre diameter (period maximum). Tyre widths not published: representative.
   tyreR: 33,
   rimR: 17,
   frontW: 32,
@@ -21,18 +20,16 @@ export const CAR = {
   floorZ: 6,
   tubZ: 6,
   tubRear: -40,
-  // The bulkhead runs 15 past the front axle, as on the F2004; then a long, high, conventional nose to the
-  // front wing's leading edge.
-  noseRoot: 170,
-  noseTip: 265.5,
-  // The "V-keel" (fr.wikipedia): two keel plates under the bulkhead, close together, carry the lower front wishbones.
-  keelY: 9,
-  keelZ: 14,
+  // The bulkhead runs 15 past the front axle, as on the F2004; then the nose, high over the raised front wing,
+  // to the wing's leading edge, so the car is 4,545 mm from wing to wing.
+  noseRoot: 165,
+  noseTip: 262,
   podFront: 48,
   podRear: -48,
-  engineRear: -108,
+  // The V8 is about 100 mm shorter than the V10 (estimated); the gearbox case grows forward to meet it.
+  engineRear: -98,
   gearboxHalf: 12,
-  // 2005 rules: the diffuser at most 125 mm above the reference plane (the floor's underside, z = 4).
+  // 2005 rules, unchanged for 2006: the diffuser at most 125 mm above the reference plane (the floor's underside, z = 4).
   diffuserTop: 16.5,
   // 2005 rules: the rear wing 150 mm further forward than in 2004.
   rearWingShift: 15,

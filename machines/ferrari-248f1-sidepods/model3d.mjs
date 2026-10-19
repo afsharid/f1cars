@@ -1,4 +1,4 @@
-// Renault R25 sidepods and barge boards, 3D: undercut pods with radiator cores, chimneys and flip-ups,
+// Ferrari 248 F1 sidepods and barge boards, 3D: undercut pods with radiator cores, chimneys and flip-ups,
 // and the curved barge boards ahead of them.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";

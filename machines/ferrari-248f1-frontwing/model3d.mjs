@@ -1,4 +1,4 @@
-// Renault R25 front wing, 3D: the same parts as on the car (raised 50 mm for 2005, on two short pylons),
+// Ferrari 248 F1 front wing, 3D: the same parts as on the car (raised 50 mm under the 2005 rules, on two short pylons),
 // split into groups that come apart.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";

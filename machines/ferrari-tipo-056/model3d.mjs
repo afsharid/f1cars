@@ -1,9 +1,10 @@
-// Ferrari Tipo 056 V8 (2006), 3D. Published: 2,398 cc, 90° V8 (the 2006 rules' angle), four valves per
-// cylinder. Built from this site's Tipo 053 V10 model (after the Museo Ferrari photographs of that engine),
-// with one cylinder fewer on each bank: eight cylinders on the same 104 mm pitch, so the block is one pitch,
-// about 100 mm, shorter. Every dimension is estimated (about 500 mm long, 550 mm across the heads); bore,
-// stroke and the internal layout were not published. Units: 10 mm, x forward (the front face is x = 0), y
-// across, z up; the crank axis is at z = 12, the sump plate at z = 0.
+// Ferrari Tipo 056 V8 (2006), 3D. Published: 2,398 cc, 90° V8 (the angle the 2006 rules set), 32 valves,
+// bore 98 mm and stroke 39.74 mm (it.wikipedia). Built from this site's Tipo 053 V10 model with one cylinder
+// fewer on each bank, on the same cylinder pitch, so the block is one pitch (about 100 mm) shorter; the black
+// open plenum with its fuel rails and the bare aluminium cam covers follow the Museo Ferrari photographs of a
+// 2007 Tipo 056. Every dimension is estimated (about 500 mm long, 550 mm across the heads); the internal
+// layout was not published. Units: 10 mm, x forward (the front face is x = 0), y across, z up; the crank
+// axis is at z = 12, the sump plate at z = 0.
 import { X, Y, Z, circle, frame, frameAlong, model, rect, rounded, smoothPath, writeModel } from "../../scripts/lib/model3d.mjs";
 
 const M = model();
@@ -36,15 +37,15 @@ for (const side of [1, -1]) {
   M.shape("block", "alu", AXIAL(0), rounded(bankQuad(side, 8, 22, -6.5, 6.5), 1, 3), 1, L - 1, { bevel: 0.4, name: "block.bank", label: "block" });
   // Head: deck to cam carrier, machined, wider than the block.
   M.shape("heads", "alu", AXIAL(0), rounded(bankQuad(side, 22, 31, -7.6, 7.6), 1.2, 4), 0.5, L - 0.5, { bevel: 0.6, name: "heads.head", label: "head" });
-  // Red cam cover over both camshafts, with its bolt rows and two inspection bosses.
-  M.shape("camcovers", "red", AXIAL(0), rounded(bankQuad(side, 31, 34.8, -6.6, 6.6), 1.6, 5), 2.5, L - 2.5, { bevel: 0.8, name: "camcovers.cover", label: "camcover" });
+  // Bare aluminium cam cover (the Museo Ferrari photographs of the 056; the 053 had red ones) over both camshafts, with its bolt rows and two inspection bosses.
+  M.shape("camcovers", "alu", AXIAL(0), rounded(bankQuad(side, 31, 34.8, -6.6, 6.6), 1.6, 5), 2.5, L - 2.5, { bevel: 0.8, name: "camcovers.cover", label: "camcover" });
   for (let x = -5; x > -L + 3; x -= 5) for (const w of [-7.1, 7.1]) {
     const [y, z] = onBank(side, 31.4, w);
     M.bolt("camcovers", [x, y, z], [0, side * S2, S2], 0.75, 0.45);
   }
   for (const x of [-12, -36]) {
     const [y, z] = onBank(side, 34.8, 0);
-    M.cyl("camcovers", "red", frameAlong([x, y, z], [0, side * S2, S2]), 0, 0.8, 2.2, { name: "camcovers.boss", label: "camcover" });
+    M.cyl("camcovers", "alu", frameAlong([x, y, z], [0, side * S2, S2]), 0, 0.8, 2.2, { name: "camcovers.boss", label: "camcover" });
   }
   // Head bolts down the outer face.
   for (let x = -4; x > -L + 2; x -= 10.4) {
@@ -84,11 +85,11 @@ for (const side of [1, -1]) {
   M.cyl("intake", "polish", frameAlong([-2, ry, rz + 3], [-1, 0, 0]), 0, L - 6, 0.9, { name: "intake.rail", label: "rail" });
   for (let i = 0; i < PER_BANK; i++) M.cyl("intake", "black", frameAlong([-6.5 - i * 10.4, ry, rz + 2], Z), -1.2, 0.2, 0.7, { name: "intake.injector", label: "rail" });
 }
-// Airbox: an open-topped carbon tub between the heads (U-section), with front and rear walls.
+// Airbox: an open-topped black plenum between the heads (after the Museo Ferrari photographs of the 056) (U-section), with front and rear walls.
 // Tall, nearly vertical walls as in the photographs; the rim is close to the full width of the heads.
 const U = [[-26.5, 58], [-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60], [26.5, 58], [25.2, 58], [22.2, 42], [8.6, 35], [-8.6, 35], [-22.2, 42], [-25.2, 58]];
-M.shape("airbox", "carbon", AXIAL(-0.5), rounded(U, 0.6, 2), 0, L - 1, { bevel: 0.2, name: "airbox.shell", label: "airbox" });
-for (const x0 of [-0.5, -L + 1.5]) M.shape("airbox", "carbon", AXIAL(x0), rounded([[-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60]], 1, 3), 0, 1, { bevel: 0.2, name: "airbox.end", label: "airbox" });
+M.shape("airbox", "black", AXIAL(-0.5), rounded(U, 0.6, 2), 0, L - 1, { bevel: 0.2, name: "airbox.shell", label: "airbox" });
+for (const x0 of [-0.5, -L + 1.5]) M.shape("airbox", "black", AXIAL(x0), rounded([[-26.5, 60], [-23.5, 41], [-9.5, 33], [9.5, 33], [23.5, 41], [26.5, 60]], 1, 3), 0, 1, { bevel: 0.2, name: "airbox.end", label: "airbox" });
 for (let x = -4; x > -L + 3; x -= 7) for (const side of [1, -1]) {
   M.cyl("airbox", "steel", frameAlong([x, side * 26.4, 57.5], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });
   M.cyl("airbox", "steel", frameAlong([x, side * 24.2, 46], [0, side, 0]), 0, 0.4, 0.55, { name: "airbox.fastener" });

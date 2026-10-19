@@ -5,7 +5,9 @@
 const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
 const r3 = (v) => Math.round(v * 1000) / 1000;
 
-export function mirrors(mat, { y = 31, z = 71, rear = 33.4, front = 44.4, w = 7, h = 3.4, N = 32 } = {}) {
+// `foot` (near side, [x, y, z]) stands the stalk somewhere else, such as on a sidepod's top; it then runs
+// straight up to the housing.
+export function mirrors(mat, { y = 31, z = 71, rear = 33.4, front = 44.4, w = 7, h = 3.4, N = 32, foot: footAt = null } = {}) {
   const parts = [];
   for (const side of [1, -1]) {
     const yc = side * y;
@@ -27,6 +29,12 @@ export function mirrors(mat, { y = 31, z = 71, rear = 33.4, front = 44.4, w = 7,
     }
     parts.push({ kind: "sweep", piece: "chassis", mat, name: "sculpt.mirror", F: XF, caps: ["chrome", mat], stations });
     // Stalk: from the cockpit's shoulder up and out to the housing's underside, a little ahead of its middle.
+    if (footAt) {
+      const [fx, fy, fz] = footAt;
+      const top = [fx, side * fy, z - h * 0.6];
+      parts.push({ kind: "tube", piece: "chassis", mat: "carbon", name: "sculpt.mirrorstalk", points: [[fx, side * fy, fz], [fx, side * fy, (fz + top[2]) / 2], top].map((p) => p.map(r3)), r: 0.65 });
+      continue;
+    }
     const foot = [38.6, side * (y - 3.6), 63.4];
     parts.push({ kind: "tube", piece: "chassis", mat: "carbon", name: "sculpt.mirrorstalk", points: [foot, [38.6, side * (y - 2.8), 66], [38.4, side * (y - 1.6), 68.2], [38.2, side * (y - 0.6), z - h * 0.6]].map((p) => p.map(r3)), r: 0.65 });
   }

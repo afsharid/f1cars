@@ -1,2 +1,2 @@
-- No official drawing or switch map of the 2004 Ferrari wheel was published. The 3D model follows the general layout seen in period photographs: carbon body, two grips, central display under shift lights, rotary switches, push buttons, paddles behind and a quick-release hub.
+- No official drawing or switch map of the 2006 Ferrari wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel built from this site's F2004 wheel: carbon body, two grips, central display under shift lights, rotary switches, push buttons, paddles behind and a quick-release hub.
 - Switch colours, positions and functions are representative, not a copy of the real panel.

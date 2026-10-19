@@ -1,12 +1,12 @@
 {
-  "slug": "renault-r25-rearwing",
+  "slug": "ferrari-248f1-rearwing",
   "kind": "system",
-  "year": 2005,
-  "order": 37,
-  "parent": "renault-r25",
+  "year": 2006,
+  "order": 45,
+  "parent": "ferrari-248f1",
   "title": {
-    "en": "R25 rear wing",
-    "tr": "R25 arka kanadı"
+    "en": "248 F1 rear wing",
+    "tr": "248 F1 arka kanadı"
   },
   "summary": {
     "en": "Two elements between big louvred endplates, a beam wing below and one central pylon on the gearbox, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
@@ -126,7 +126,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler R25'in 2005 Mild Seven renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler 248 F1'in 2006 renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
     },
     "en": {
       "rest": "rear wing · 5 groups",
@@ -179,7 +179,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the R25 in its 2005 Mild Seven livery; real profiles and settings were not published."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the 248 F1 in its 2006 livery; real profiles and settings were not published."
     }
   }
 }
