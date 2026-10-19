@@ -1,0 +1,129 @@
+{
+  "note": "Placements after photographs of the BGP 001 in its 2009 livery (2009 German Grand Prix and Goodwood Festival of Speed 2009 photographs in the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "bridgestone-b",
+      "part": "sculpt.tubnose",
+      "from": [
+        258.9,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 5.6
+    },
+    {
+      "logo": "mig",
+      "part": "sculpt.tubnose",
+      "from": [
+        243.8,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 11
+    },
+    {
+      "logo": "brawn",
+      "part": "sculpt.tubnose",
+      "from": [
+        271.8,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 7
+    },
+    {
+      "logo": "virgin",
+      "part": "sculpt.tubnose",
+      "from": [
+        80,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 8
+    },
+    {
+      "logo": "virgin",
+      "part": "sculpt.tubnose",
+      "from": [
+        64,
+        200,
+        40
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true
+    },
+    {
+      "logo": "brawn",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 40,
+      "both": true
+    },
+    {
+      "logo": "mig",
+      "part": "frontWing.endplate",
+      "from": [
+        250,
+        200,
+        17
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "both": true
+    },
+    {
+      "logo": "bridgestone",
+      "part": "rearWing.endplate",
+      "from": [
+        -184,
+        200,
+        92
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true
+    }
+  ]
+}

@@ -142,11 +142,15 @@ export function makeMaterials(colors: Record<string, string>) {
   // The MP4-23's chrome silver (a metallic paint under lacquer) and its red-orange.
   physical("silver", { color: color("silver"), roughness: 0.22, metalness: 0.85, clearcoat: 1, clearcoatRoughness: 0.03 });
   physical("orange", { color: color("orange"), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
+  // Livery paints of later cars: any colour the model names paint* is lacquered the same way.
+  for (const name of Object.keys(colors).filter((key) => key.startsWith("paint"))) physical(name, { color: color(name), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   const carbon = carbonTexture();
   physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
   physical("rubber", { color: new THREE.Color("#151515"), roughness: 0.92, metalness: 0, sheen: 0.3, sheenRoughness: 0.8 });
   physical("rim", { color: new THREE.Color("#a7adb4"), roughness: 0.22, metalness: 0.85, clearcoat: 0.5, clearcoatRoughness: 0.1 });
+  // A model can paint its wheels (the BGP 001's fluorescent rims): rimPaint replaces the bare metal.
+  if (colors.rimPaint) physical("rim", { color: color("rimPaint"), roughness: 0.4, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.05 });
   // Cast aluminium and magnesium: a fine sand-cast grain in the bump and roughness.
   physical("alu", { color: new THREE.Color("#d7dbe0"), roughness: 0.36, roughnessMap: grain, bumpMap: grain, bumpScale: 0.35, metalness: 1 });
   physical("mag", { color: new THREE.Color("#bcc1c7"), roughness: 0.48, roughnessMap: grain, bumpMap: grain, bumpScale: 0.45, metalness: 0.85 });
@@ -498,6 +502,8 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     const tyre = new THREE.LatheGeometry(ring, 96);
     tyre.applyMatrix4(frameMatrix(part.F));
     group.add(new THREE.Mesh(toCreasedNormals(tyre, THREE.MathUtils.degToRad(40)), matFor(part.piece, part.mat)));
+    // Slick tyres (from 2009) have no grooves.
+    if ((part as { slick?: boolean }).slick) return finish(group);
     // Four circumferential grooves, as on the 2004 grooved tyres.
     const w = part.profile[part.profile.length - 1][0];
     const rMax = Math.max(...part.profile.map((p) => p[1]));

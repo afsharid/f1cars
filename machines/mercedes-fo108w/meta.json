@@ -1,0 +1,327 @@
+{
+  "slug": "mercedes-fo108w",
+  "kind": "engine",
+  "year": 2009,
+  "order": 902,
+  "parent": "brawn-bgp001",
+  "title": {
+    "en": "Mercedes-Benz FO 108W V8",
+    "tr": "Mercedes-Benz FO 108W V8"
+  },
+  "summary": {
+    "en": "The 2.4-litre 90° V8 Mercedes-Benz supplied to Brawn GP for 2009, the engine of the championship-winning BGP 001. The rules capped it at 18,000 rpm. McLaren paired the same engine with Mercedes' KERS that year; Brawn did not, so this one has no motor-generator. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Mercedes-Benz'in 2009 için Brawn GP'ye verdiği, şampiyon BGP 001'in motoru olan 2,4 litre 90° V8. Kurallar onu 18.000 d/d ile sınırladı. McLaren aynı yıl aynı motoru Mercedes'in KERS'iyle kullandı; Brawn kullanmadı, bu yüzden bu motorda motor-jeneratör yok. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V8, mid-mounted, longitudinal, fully stressed",
+        "tr": "atmosferik 90° V8, ortadan, boyuna, taşıyıcı"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,398.7 cc",
+        "tr": "2.398,7 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore",
+        "tr": "Çap"
+      },
+      "value": {
+        "en": "98 mm (stroke not published)",
+        "tr": "98 mm (strok açıklanmadı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "18,000 rpm, set by the 2009 rules (19,000 rpm before)",
+        "tr": "18.000 d/d, 2009 kuralı (önceden 19.000 d/d)"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures: 750 hp at 18,000 rpm; an estimated 755 PS",
+        "tr": "açıklanan değerler: 18.000 d/d'da 750 hp; tahmini 755 PS"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "at least 95 kg (the rules' minimum)",
+        "tr": "en az 95 kg (kuralların alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Engines a season",
+        "tr": "Sezon başına motor"
+      },
+      "value": {
+        "en": "eight per driver for the races (2009 rules)",
+        "tr": "yarışlar için pilot başına sekiz (2009 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "KERS",
+        "tr": "KERS"
+      },
+      "value": {
+        "en": "not fitted on the BGP 001: it needed changes to the car and weighed about 35 kg",
+        "tr": "BGP 001'de yoktu: araçta değişiklik gerektiriyordu ve yaklaşık 35 kg ağırlığındaydı"
+      }
+    },
+    {
+      "label": {
+        "en": "Maker",
+        "tr": "Üretici"
+      },
+      "value": {
+        "en": "Mercedes-Benz HighPerformanceEngines, Brixworth; also used by McLaren and Force India in 2009",
+        "tr": "Mercedes-Benz HighPerformanceEngines, Brixworth; 2009'da McLaren ve Force India da kullandı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V8 · 2,4 litre · 7 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "karbon hazne kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "döküm kapaklar ve bobin şeritleri kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan döküm; bankları 2006–13 kurallarının istediği gibi 90° açıklıkta (malzemesi açıklanmadı)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (yağlama düzeni açıklanmadı; temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompa dizisi (temsilî)"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "kırmızı kapak: yağ buradan konur (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki döküm kapak; iç kenarındaki siyah şerit ateşleme bobinlerini örter"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "ön yüzde alçakta iki pompa; soğutma suyunu radyatörlere, hortumlarla kafalara yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir kısa parlak boru, toplam sekiz; boyu motoru akort eder"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "V'nin üstünde karbon bir kutu; öndeki boynu pilotun başının üstündeki hava kanalına bağlanır (biçimi temsilî)"
+        },
+        "primary": {
+          "name": "Egzoz manifoldu",
+          "does": "her silindire bir boru, bankta dört; demet halinde geriye uzanır"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "bir bankın dört borusunu bloğun arkasında tek boruda birleştirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "yukarı ve geriye kıvrılır; 2009 aracında karoserinin üstünden, difüzörden uzakta çıkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj (üreticisi açıklanmadı)"
+        },
+        "pneumatic": {
+          "name": "Pnömatik supap havası",
+          "does": "bir regülatör, supapları kapatmak için kafalara basınçlı hava verir: dönemin standart uygulaması; bu motor için açıklanmadı"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindire bir bobin, bujinin hemen üstünde, siyah bir şeridin altında"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Mercedes-Benz ölçü açıklamadı; ölçüler tahminidir, görünüm temsilîdir."
+    },
+    "en": {
+      "rest": "90° V8 · 2.4 litres · 7 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the carbon plenum lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the cast covers and coil strips lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the casting that carries the cylinders and the crankshaft; its banks are 90° apart, as the 2006–13 rules required (the material was not published)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (the lubrication layout was not published; representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the row of scavenge pumps that empty the dry sump (representative)"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the red cap: oil goes in here (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts; the black strip along its inner edge covers the ignition coils"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps low on the front face; they send the coolant to the radiators and, through hoses, to the heads"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one short polished trumpet per cylinder, eight in all; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "a carbon box over the vee; its forward neck meets the airbox duct over the driver's head (shape representative)"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder, four a bank, running back in a bundle"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges a bank's four primaries into one pipe behind the block"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "rises up and back; in the 2009 car it leaves through the top of the bodywork, well clear of the diffuser"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "multi-plate carbon clutch (maker not published)"
+        },
+        "pneumatic": {
+          "name": "Pneumatic valve air",
+          "does": "a regulator feeds compressed air to the heads to close the valves: the era's standard practice, not published for this engine"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one coil per cylinder, straight on top of its spark plug, under a black strip"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Mercedes-Benz published no dimensions; they are estimated, and the look is representative."
+    }
+  }
+}

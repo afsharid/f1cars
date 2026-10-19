@@ -1,0 +1,125 @@
+{
+  "slug": "brawn-bgp001-floor",
+  "kind": "system",
+  "year": 2009,
+  "order": 909,
+  "parent": "brawn-bgp001",
+  "title": {
+    "en": "BGP 001 floor and diffuser",
+    "tr": "BGP 001 taban ve difüzör"
+  },
+  "summary": {
+    "en": "The flat, stepped floor, the wooden plank with its titanium skid blocks, and the diffuser, which the 2009 rules moved back and up: from the rear axle line, at most 175 mm high. The BGP 001's second, upper deck sits on the crash structure: see the gearbox page.",
+    "tr": "Düz, basamaklı taban, titanyum kızaklı ahşap tahta ve 2009 kurallarının geriye ve yukarı aldığı difüzör: arka aks hizasından başlar, en çok 175 mm yüksektir. BGP 001'in ikinci, üst katı çarpışma yapısının üstündedir: şanzıman sayfasına bakın."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom",
+        "tr": "basamaklı düz alt yüzey"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Tahta"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap tahta; aşınma yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "from the rear axle line, at most 175 mm high (2009 rules), divided by fences",
+        "tr": "arka aks hizasından başlar, en çok 175 mm yüksek (2009 kuralı); perdelerle bölünür"
+      }
+    },
+    {
+      "label": {
+        "en": "Double diffuser",
+        "tr": "Çift difüzör"
+      },
+      "value": {
+        "en": "a second deck over this one, on the crash structure; ruled legal in April 2009",
+        "tr": "bunun üstünde, çarpışma yapısında ikinci bir kat; Nisan 2009'da kurala uygun bulundu"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2009'dan beri arka aks hizasında başlar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; from 2009 it starts at the rear axle line"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the BGP 001 in its 2009 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

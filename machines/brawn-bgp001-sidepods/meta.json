@@ -1,0 +1,123 @@
+{
+  "slug": "brawn-bgp001-sidepods",
+  "kind": "system",
+  "year": 2009,
+  "order": 908,
+  "parent": "brawn-bgp001",
+  "title": {
+    "en": "BGP 001 sidepods",
+    "tr": "BGP 001 yan kutuları"
+  },
+  "summary": {
+    "en": "The radiators' housings: undercut pods tapering into the coke bottle, and the barge boards that clean the air before it reaches them. The 2009 rules cleared away the chimneys, flip-ups and other small appendages of the years before, so the pods are smooth.",
+    "tr": "Radyatörlerin yuvaları: kola şişesi gibi daralan, altı oyuk yan kutular ve havayı onlara ulaşmadan düzelten yan saptırıcılar. 2009 kuralları önceki yılların bacalarını, kanatçıklarını ve diğer küçük eklentilerini kaldırdı; bu yüzden yan kutular pürüzsüzdür."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "undercut, tapering to the gearbox (coke bottle); smooth, with no chimneys or flip-ups (2009 rules)",
+        "tr": "altı oyuk, şanzımana doğru daralır (kola şişesi); pürüzsüz, baca ya da kanatçık yok (2009 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (layout representative)",
+        "tr": "her yan kutuda radyatör (düzen temsilîdir)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Yan saptırıcılar"
+      },
+      "value": {
+        "en": "curved plates behind the front wheels",
+        "tr": "ön tekerleklerin arkasında kavisli plakalar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the BGP 001 in its 2009 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

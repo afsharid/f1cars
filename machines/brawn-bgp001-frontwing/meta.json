@@ -1,0 +1,201 @@
+{
+  "slug": "brawn-bgp001-frontwing",
+  "kind": "system",
+  "year": 2009,
+  "order": 906,
+  "parent": "brawn-bgp001",
+  "title": {
+    "en": "BGP 001 front wing",
+    "tr": "BGP 001 ön kanadı"
+  },
+  "summary": {
+    "en": "The 2009 rules made the front wing 1,800 mm wide and lower, and let the driver adjust its flap from the cockpit. On the BGP 001 the main plane sweeps down outboard of a neutral middle section, under two flaps and tall endplates standing just outside the front tyres.",
+    "tr": "2009 kuralları ön kanadı 1.800 mm genişliğe çıkarıp alçalttı ve pilotun flabını kokpitten ayarlamasına izin verdi. BGP 001'de ana kanat nötr orta bölümün dışında aşağı kıvrılır; üstünde iki flap, ön lastiklerin hemen dışında uzun uç plakaları durur."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,800 mm over the endplates (2009 rules; 1,400 mm before)",
+        "tr": "uç plakalarının dışından 1.800 mm (2009 kuralı; önceden 1.400 mm)"
+      }
+    },
+    {
+      "label": {
+        "en": "Height",
+        "tr": "Yükseklik"
+      },
+      "value": {
+        "en": "lower than on the 2008 cars (2009 rules)",
+        "tr": "2008 araçlarından daha alçak (2009 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Main plane",
+        "tr": "Ana kanat"
+      },
+      "value": {
+        "en": "a neutral section across the middle, as the rules required, sweeping down outboard",
+        "tr": "kuralların istediği gibi ortada nötr bir bölüm; dışa doğru aşağı kıvrılır"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flaplar"
+      },
+      "value": {
+        "en": "two each side, outboard of the nose; the driver could change the flap's angle from the cockpit (new in 2009)",
+        "tr": "her yanda iki tane, burnun dışında; pilot flap açısını kokpitten değiştirebiliyordu (2009'da yeni)"
+      }
+    },
+    {
+      "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "tall, just outside the front tyres, an inner vane and a footplate",
+        "tr": "uzun, ön lastiklerin hemen dışında; iç kanatçık ve taban plakası"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: sections and angles were not published",
+        "tr": "temsilî: kesitler ve açılar açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "kanadı burna asan iki direk"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana kanat",
+          "does": "ön bastırma kuvvetinin çoğunu üretir; 2009 kurallarının istediği nötr orta bölüm, dışta alçak bir kaşık"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "burnun dışında; açısı ön-arka dengeyi belirler"
+        },
+        "fwflap2": {
+          "name": "Ayarlanabilir flap",
+          "does": "üst flap: 2009'dan itibaren pilot açısını kokpitten değiştirebiliyordu; başka bir aracı izlerken ön tutunmayı korumak için"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarlayıcı",
+          "does": "flabı hareket ettiren mekanizma; direksiyondan ayarlanır"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "1.800 mm'lik kanatta ön lastiğin hemen dışında durur; havayı tekerleğin etrafından çevirir, uç girdabını yönetir"
+        },
+        "footplate": {
+          "name": "Taban plakası",
+          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "kanadı burna asan iki dikmeden biri"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; the neutral middle section the 2009 rules required, then a low spoon outboard"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Adjustable flap",
+          "does": "the upper flap: from 2009 the driver could change its angle from the cockpit, to keep front grip when following another car"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the mechanism that moves the flap; set from the steering wheel"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "stands just outside the front tyre on the 1,800 mm wing; turns the air round the wheel and manages the tip vortex"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of two struts that hang the wing from the nose"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the BGP 001 in its 2009 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

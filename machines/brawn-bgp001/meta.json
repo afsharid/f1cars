@@ -1,0 +1,320 @@
+{
+  "slug": "brawn-bgp001",
+  "kind": "car",
+  "year": 2009,
+  "order": 900,
+  "title": {
+    "en": "Brawn BGP 001",
+    "tr": "Brawn BGP 001"
+  },
+  "summary": {
+    "en": "The 2009 champion. Honda began it as the RA109; the team was sold to Ross Brawn, fitted a Mercedes V8 and won both world titles in its only season, with Jenson Button. It was built to the most sweeping rule change in decades: a front wing 1,800 mm wide, a narrow and tall rear wing, slick tyres, an optional KERS (which Brawn left out) and the controversial double diffuser. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Mercedes-Benz FO 108W V8's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2009 şampiyonu. Honda onu RA109 olarak başlattı; takım Ross Brawn'a satıldı, araca bir Mercedes V8 takıldı ve tek sezonunda Jenson Button ile iki dünya şampiyonluğunu da kazandı. On yılların en kapsamlı kural değişikliğine göre yapıldı: 1.800 mm genişliğinde ön kanat, dar ve yüksek arka kanat, kanalsız (slick) lastikler, isteğe bağlı KERS (Brawn kullanmadı) ve tartışmalı çift difüzör. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca Mercedes-Benz FO 108W V8'in kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Origin",
+        "tr": "Köken"
+      },
+      "value": {
+        "en": "begun by Honda as the RA109 (RA109K); completed and built by Brawn GP after Honda withdrew",
+        "tr": "Honda tarafından RA109 (RA109K) olarak başlandı; Honda çekilince Brawn GP tamamlayıp üretti"
+      }
+    },
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre and honeycomb composite monocoque, about 45 kg; the engine is fully stressed",
+        "tr": "kalıplanmış karbon fiber ve petek kompozit monokok, yaklaşık 45 kg; motor taşıyıcıdır"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Mercedes-Benz FO 108W, 2.4-litre 90° V8, mid-mounted, limited to 18,000 rpm",
+        "tr": "Mercedes-Benz FO 108W, 2,4 litre 90° V8, ortadan motorlu, 18.000 d/d ile sınırlı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures: 750 hp at 18,000 rpm; an estimated 755 PS",
+        "tr": "açıklanan değerler: 18.000 d/d'da 750 hp; tahmini 755 PS"
+      }
+    },
+    {
+      "label": {
+        "en": "KERS",
+        "tr": "KERS"
+      },
+      "value": {
+        "en": "not used: it needed changes to the car, weighed about 35 kg against the 605 kg minimum, and Honda's own system stayed with Honda",
+        "tr": "kullanılmadı: araçta değişiklik gerektiriyordu, 605 kg alt sınırına karşı yaklaşık 35 kg ağırlığındaydı ve Honda'nın sistemi Honda'da kaldı"
+      }
+    },
+    {
+      "label": {
+        "en": "Double diffuser",
+        "tr": "Çift difüzör"
+      },
+      "value": {
+        "en": "a second, shorter deck over the diffuser with a hidden central channel; protested by rival teams, ruled legal by the FIA's Court of Appeal in April 2009",
+        "tr": "difüzörün üstünde gizli bir orta kanallı ikinci, daha kısa bir kat; rakip takımlar itiraz etti, FIA Temyiz Mahkemesi Nisan 2009'da kurala uygun buldu"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "developed by Honda; 7 speeds and reverse, sequential, shifted without a break in drive",
+        "tr": "Honda geliştirdi; 7 ileri ve geri, sıralı, çekiş kesilmeden değişir"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "wishbones and pushrods to torsion springs and rockers, front and rear; titanium and carbon wishbones, Sachs dampers",
+        "tr": "önde ve arkada salıncaklar ve itme çubuklarıyla kollar ve burulma yayları; titanyum ve karbon salıncaklar, Sachs amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "carbon; Brembo (Button's car) and Hitco (Barrichello's)",
+        "tr": "karbon; Brembo (Button'ın aracı) ve Hitco (Barrichello'nunki)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastik ve jantlar"
+      },
+      "value": {
+        "en": "Bridgestone slicks (back from 2009), 270/55 R13 front and 325/45 R13 rear; BBS forged magnesium wheels",
+        "tr": "Bridgestone slick (2009'da geri döndü), önde 270/55 R13, arkada 325/45 R13; BBS dövme magnezyum jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "Mobil",
+        "tr": "Mobil"
+      }
+    },
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Ölçüler"
+      },
+      "value": {
+        "en": "length and height not published (the model's 4,680 mm length is estimated); 1,800 mm wide over the front wing",
+        "tr": "uzunluk ve yükseklik açıklanmadı (modelin 4.680 mm uzunluğu tahmindir); ön kanadın dışından 1.800 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz genişlikleri"
+      },
+      "value": {
+        "en": "3,180 mm; tracks 1,470 mm front, 1,405 mm rear",
+        "tr": "3.180 mm; iz genişliği önde 1.470 mm, arkada 1.405 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "605 kg minimum with driver (2009 rules)",
+        "tr": "pilotla birlikte en az 605 kg (2009 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "2009 rules",
+        "tr": "2009 kuralları"
+      },
+      "value": {
+        "en": "front wing 1,800 mm wide and lower, with a flap the driver could adjust; rear wing 750 mm wide and 950 mm high; diffuser from the rear axle, at most 175 mm high; slick tyres; optional KERS; 18,000 rpm",
+        "tr": "ön kanat 1.800 mm genişliğinde ve daha alçak, pilotun ayarlayabildiği bir flapla; arka kanat 750 mm genişlik ve 950 mm yükseklik; arka akstan başlayan, en çok 175 mm yüksek difüzör; slick lastikler; isteğe bağlı KERS; 18.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "17 races, 8 wins, 5 poles, 15 podiums; 2009 drivers' title (Jenson Button) and constructors' title",
+        "tr": "17 yarış, 8 galibiyet, 5 pole, 15 podyum; 2009 pilotlar (Jenson Button) ve takımlar şampiyonluğu"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "BGP 001 · 2009 · engine cover off",
+      "tr": "BGP 001 · 2009 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2009 Brawn BGP 001 Formula One car in a plain white livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a broad nose that falls to the wide, low 2009 front wing, whose endplates stand just outside the front tyres. Behind the cockpit sit the V8 with its exhaust primaries, the gearbox, the double diffuser and the narrow, tall rear wing. Each wheel hangs on two wishbones and a pushrod. Each system can be taken off the car.",
+      "tr": "Bir sergi kaidesi üstünde, motor kapağı açık, logosuz düz beyaz renkli 2009 Brawn BGP 001 Formula 1 aracının izometrik çizimi. Karbon gövde, geniş ve alçak 2009 ön kanadına inen geniş bir burna uzanır; ön kanadın uç plakaları ön lastiklerin hemen dışındadır. Kokpitin arkasında egzoz borularıyla V8, şanzıman, çift difüzör ve dar, yüksek arka kanat durur. Her tekerlek iki salıncak ve bir itme çubuğuyla asılıdır. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Brawn BGP 001 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes-Benz FO 108W V8's page.",
+      "tr": "Brawn BGP 001 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes-Benz FO 108W V8'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired white, no marks",
+          "tr": "Kaporta, esinlenme beyaz, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The BGP 001 is drawn on its published 3,180 mm wheelbase with tracks of 1,470 mm front and 1,405 mm rear; its length and height were not published, so the 4,680 mm from wing to wing is estimated from photographs. It follows the 2009 rules: a front wing 1,800 mm wide, lower than before; a rear wing 750 mm wide and 950 mm high; a diffuser that starts at the rear axle and stops 175 mm above the floor, with the BGP 001's second deck on the crash structure above it; slick tyres. The engine cover is left off so the V8 shows. The drawing keeps a plain white livery; the 3D model above carries the car's 2009 team and sponsor logos, for historical accuracy.",
+      "tr": "BGP 001, açıklanan 3.180 mm dingil mesafesi ve önde 1.470, arkada 1.405 mm iz genişliğiyle çizildi; uzunluğu ve yüksekliği açıklanmadı, bu yüzden kanattan kanada 4.680 mm fotoğraflardan tahmin edildi. 2009 kurallarına uyar: 1.800 mm genişliğinde, öncekinden alçak bir ön kanat; 750 mm genişlik ve 950 mm yükseklikte bir arka kanat; arka aksta başlayıp tabandan 175 mm yukarıda biten bir difüzör ve onun üstünde, çarpışma yapısında BGP 001'in ikinci katı; slick lastikler. Motor kapağı V8 görünsün diye takılmadı. Çizim düz beyaz renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2009 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "605 kg · Mercedes 2.4 V8 · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide and low for 2009 · a flap the driver could adjust"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, 950 mm high for 2009 · central pylon"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · no chimneys or flip-ups in 2009"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones, pushrod to a rocker and torsion spring"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pushrod to rockers and torsion springs on the gearbox"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Mercedes-Benz FO 108W 90° V8 · 750 hp at 18,000 rpm · no KERS"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 7 speeds · the double diffuser's upper deck comes with it · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "605 kg · Mercedes 2,4 V8 · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2009 için 1.800 mm genişlik, alçak · pilotun ayarlayabildiği flap"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 2009 için 750 mm genişlik, 950 mm yükseklik · orta direk"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · 2009'da baca ya da kanatçık yok"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · salıncaklar, kola ve burulma yayına itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımandaki kollara ve burulma yaylarına itme çubuğu"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Mercedes-Benz FO 108W 90° V8 · 18.000 d/d'da 750 hp · KERS yok"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 7 vites · çift difüzörün üst katı onunla gelir · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}
