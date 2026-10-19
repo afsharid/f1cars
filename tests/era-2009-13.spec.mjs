@@ -36,6 +36,18 @@ const CARS = [
     engineText: { rest: "KERS", label: "kers", says: "about 82 hp" },
     sources: ["Logo of Red bull.svg", "The charging bulls are artwork with no freely licensed copy"],
   },
+  {
+    slug: "mclaren-mp4-27",
+    engine: "mercedes-fo108z",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 9,
+    photos: 9,
+    // Vodafone's red against the chrome silver.
+    paint: (r, g, b) => r > 150 && g < 80 && b < 90,
+    figures: { en: ["no step: the 2012 rules set the nose at most 550 mm high", "McLaren kept it in one smooth slope by lowering the whole chassis", "tailpipes in a set zone, much higher than in 2011"], tr: ["basamaksız", "3.360 mm"] },
+    engineText: { rest: "KERS", label: "tailpipe", says: "on the sidepod's top" },
+    sources: ["Vodafone logo 2017.svg", "the 2012 car carried the earlier, shaded version"],
+  },
 ];
 
 for (const car of CARS) {
@@ -189,4 +201,13 @@ test("RB7: the rear wing's DRS and the steering wheel's DRS and KERS buttons exp
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
   await view.locator('[data-label="kers"]').hover();
   await expect(view.locator("[data-readout3d]")).toContainText("stored under braking");
+});
+
+test("MP4-27: the stepless nose is explained on the car and front-wing pages, in both languages", async ({ page }) => {
+  await page.goto("/en/mclaren-mp4-27/");
+  await expect(page.locator("main")).toContainText("stepped \"platypus\" nose");
+  await page.goto("/tr/mclaren-mp4-27/");
+  await expect(page.locator("main")).toContainText("ornitorenk");
+  await page.goto("/en/mclaren-mp4-27-frontwing/");
+  await expect(page.locator("main")).toContainText("smooth, stepless nose");
 });

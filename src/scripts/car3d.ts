@@ -144,6 +144,8 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("orange", { color: color("orange"), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
   // Livery paints of later cars: any colour the model names paint* is lacquered the same way.
   for (const name of Object.keys(colors).filter((key) => key.startsWith("paint"))) physical(name, { color: color(name), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
+  // Metallic livery paints (the 2012 McLaren's chrome silver): any colour the model names metal* is a lacquered metal.
+  for (const name of Object.keys(colors).filter((key) => key.startsWith("metal"))) physical(name, { color: color(name), roughness: 0.16, metalness: 0.9, clearcoat: 1, clearcoatRoughness: 0.03 });
   const carbon = carbonTexture();
   physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });

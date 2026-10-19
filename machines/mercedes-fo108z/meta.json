@@ -1,0 +1,323 @@
+{
+  "slug": "mercedes-fo108z",
+  "kind": "engine",
+  "year": 2012,
+  "order": 1202,
+  "parent": "mclaren-mp4-27",
+  "title": {
+    "en": "Mercedes-Benz FO 108Z V8",
+    "tr": "Mercedes-Benz FO 108Z V8"
+  },
+  "summary": {
+    "en": "The 2.4-litre 90° V8 Mercedes-Benz built for 2012, with Mercedes' KERS: the engine of the McLaren MP4-27, and the descendant of the FO 108W in the Brawn. The 2012 rules banned blowing the exhaust over the car, so its tailpipes end high, on the sidepods' tops. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Mercedes-Benz'in 2012 için yaptığı, Mercedes KERS'li 2,4 litre 90° V8: McLaren MP4-27'nin motoru ve Brawn'daki FO 108W'nin torunu. 2012 kuralları egzozu araç üstüne üflemeyi yasakladı; bu yüzden egzoz çıkışları yüksekte, yan kutuların üstünde biter. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V8, mid-mounted, longitudinal, fully stressed",
+        "tr": "atmosferik 90° V8, ortadan, boyuna, taşıyıcı"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,398.7 cc",
+        "tr": "2.398,7 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "18,000 rpm",
+        "tr": "18.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figure: 750 hp at 18,000 rpm, plus KERS",
+        "tr": "açıklanan değer: 18.000 d/d'da 750 hp, artı KERS"
+      }
+    },
+    {
+      "label": {
+        "en": "KERS",
+        "tr": "KERS"
+      },
+      "value": {
+        "en": "by Mercedes AMG High Performance Powertrains, like the engine",
+        "tr": "motor gibi Mercedes AMG High Performance Powertrains yapımı"
+      }
+    },
+    {
+      "label": {
+        "en": "Family",
+        "tr": "Aile"
+      },
+      "value": {
+        "en": "FO 108W (2009), X (2010), Y (2011), Z (2012), F (2013): all 2,398.7 cc, all 750 hp at 18,000 rpm by the published table",
+        "tr": "FO 108W (2009), X (2010), Y (2011), Z (2012), F (2013): açıklanan tabloya göre hepsi 2.398,7 cc, hepsi 18.000 d/d'da 750 hp"
+      }
+    },
+    {
+      "label": {
+        "en": "2012 customers",
+        "tr": "2012 müşterileri"
+      },
+      "value": {
+        "en": "McLaren, Mercedes and Force India",
+        "tr": "McLaren, Mercedes ve Force India"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V8 · 2,4 litre · KERS · 8 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "geniş, alçak hazne kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "döküm kapaklar ve bobin şeritleri kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        },
+        "kers": {
+          "name": "KERS",
+          "say": "motor-jeneratör ve kabloları"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan döküm; bankları 2006–13 kurallarının istediği gibi 90° açıklıkta (malzemesi açıklanmadı)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (yağlama düzeni açıklanmadı; temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompa dizisi (temsilî)"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "kırmızı kapak: yağ buradan konur (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki döküm kapak; iç kenarındaki siyah şerit ateşleme bobinlerini örter"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "ön yüzde alçakta iki pompa; soğutma suyunu radyatörlere, hortumlarla kafalara yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir kısa parlak boru, toplam sekiz; boyu motoru akort eder"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "hava kanalının bağlandığı sırtı olan geniş, alçak karbon kutu (biçimi temsilî)"
+        },
+        "primary": {
+          "name": "Egzoz manifoldu",
+          "does": "her silindire bir boru, bankta dört; demet halinde geriye uzanır"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "bir bankın dört borusunu bloğun arkasında tek boruda birleştirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kısa; yukarı ve dışa kıvrılıp yan kutunun üstünde çıkar: 2012 kuralları gazın yüksekte ve difüzörden uzakta çıkmasını istedi"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj (üreticisi açıklanmadı)"
+        },
+        "pneumatic": {
+          "name": "Pnömatik supap havası",
+          "does": "bir regülatör, supapları kapatmak için kafalara basınçlı hava verir: dönemin standart uygulaması; bu motor için açıklanmadı"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindire bir bobin, bujinin hemen üstünde, siyah bir şeridin altında"
+        },
+        "kers": {
+          "name": "KERS motor-jeneratörü",
+          "does": "fren enerjisini bataryaya giden elektriğe çevirir, sonra geri verir: turda yaklaşık 6,7 saniye yaklaşık 82 hp (buradaki konumu temsilî)"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Mercedes-Benz ölçü açıklamadı; ölçüler tahminidir, görünüm temsilîdir."
+    },
+    "en": {
+      "rest": "90° V8 · 2.4 litres · KERS · 8 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the wide, low plenum lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the cast covers and coil strips lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        },
+        "kers": {
+          "name": "KERS",
+          "say": "the motor-generator and its cables"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the casting that carries the cylinders and the crankshaft; its banks are 90° apart, as the 2006–13 rules required (the material was not published)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (the lubrication layout was not published; representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the row of scavenge pumps that empty the dry sump (representative)"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the red cap: oil goes in here (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts; the black strip along its inner edge covers the ignition coils"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps low on the front face; they send the coolant to the radiators and, through hoses, to the heads"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one short polished trumpet per cylinder, eight in all; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "a wide, low carbon box with a ridge where the airbox duct lands (shape representative)"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder, four a bank, running back in a bundle"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges a bank's four primaries into one pipe behind the block"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "short, rising up and out to an exit on the sidepod's top: the 2012 rules wanted the gas high and away from the diffuser"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "multi-plate carbon clutch (maker not published)"
+        },
+        "pneumatic": {
+          "name": "Pneumatic valve air",
+          "does": "a regulator feeds compressed air to the heads to close the valves: the era's standard practice, not published for this engine"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one coil per cylinder, straight on top of its spark plug, under a black strip"
+        },
+        "kers": {
+          "name": "KERS motor-generator",
+          "does": "turns braking energy into electricity for the battery, then gives it back: about 82 hp for some 6.7 s a lap (its position here is representative)"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Mercedes-Benz published no dimensions; they are estimated, and the look is representative."
+    }
+  }
+}

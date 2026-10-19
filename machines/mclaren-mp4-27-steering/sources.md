@@ -1,0 +1,4 @@
+- No official drawing or switch map of the MP4-27 wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [McLaren MP4-27 — Wikipedia](https://en.wikipedia.org/wiki/McLaren_MP4-27): a seven-speed sequential seamless paddle-shift gearbox.
+- [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): DRS may be used in the race only within one second of the car in front, in designated zones, after the first two laps; KERS optional. The buttons' places are representative.
+- [Brawn BGP 001 — Wikipedia (de)](https://de.wikipedia.org/wiki/Brawn_BGP_001): the rules let KERS give up to 60 kW (about 82 PS) for 6.67 seconds a lap.

@@ -1,0 +1,125 @@
+{
+  "slug": "mclaren-mp4-27-floor",
+  "kind": "system",
+  "year": 2012,
+  "order": 1209,
+  "parent": "mclaren-mp4-27",
+  "title": {
+    "en": "MP4-27 floor and diffuser",
+    "tr": "MP4-27 taban ve difüzör"
+  },
+  "summary": {
+    "en": "The stepped floor, the plank and the diffuser, at most 125 mm high with no second deck. In 2012 the exhausts could no longer blow it: the tailpipes had to leave high and away from it, so the diffuser worked on clean air alone.",
+    "tr": "Basamaklı taban, tahta ve ikinci katı olmayan, en çok 125 mm yüksek difüzör. 2012'de egzozlar artık ona üfleyemezdi: çıkışlar yüksekte ve ondan uzakta olmak zorundaydı; difüzör yalnız temiz havayla çalıştı."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom",
+        "tr": "basamaklı düz alt yüzey"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Tahta"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap tahta; aşınma yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "at most 125 mm high, no second deck",
+        "tr": "en çok 125 mm yüksek, ikinci kat yok"
+      }
+    },
+    {
+      "label": {
+        "en": "Blowing",
+        "tr": "Üfleme"
+      },
+      "value": {
+        "en": "banned for 2012: the tailpipes must leave high, away from the diffuser",
+        "tr": "2012'de yasak: egzoz çıkışları yüksekte, difüzörden uzakta olmalı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2012'de artık egzozla üflenmez"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; no longer blown by the exhaust in 2012"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

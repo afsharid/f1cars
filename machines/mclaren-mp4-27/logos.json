@@ -1,0 +1,103 @@
+{
+  "note": "Placements after photographs of the MP4-27 in its 2012 livery (the 2012 Malaysian and Canadian Grands Prix, in the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "vodafone",
+      "part": "sculpt.podN",
+      "from": [
+        -14,
+        200,
+        20
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 44,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "vodafone",
+      "part": "sculpt.podF",
+      "from": [
+        -14,
+        -200,
+        20
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 44,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "vodafone",
+      "part": "sculpt.tubnose",
+      "from": [
+        238,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 15
+    },
+    {
+      "logo": "mobil",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        67
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true,
+      "tint": "#151618"
+    },
+    {
+      "logo": "mercedes",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        59
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "both": true,
+      "tint": "#151618"
+    },
+    {
+      "logo": "akzonobel",
+      "part": "rearWing.endplate",
+      "from": [
+        -184,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#151618"
+    }
+  ]
+}

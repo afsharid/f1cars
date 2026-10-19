@@ -1,0 +1,173 @@
+{
+  "slug": "mclaren-mp4-27-rearwing",
+  "kind": "system",
+  "year": 2012,
+  "order": 1207,
+  "parent": "mclaren-mp4-27",
+  "title": {
+    "en": "MP4-27 rear wing",
+    "tr": "MP4-27 arka kanadı"
+  },
+  "summary": {
+    "en": "750 mm wide and 950 mm high, as the 2009 rules set it, with DRS: in the race the driver may open the flap only within a second of the car ahead, in marked zones, after the first two laps; from the 2012 British Grand Prix not under yellow flags in that sector.",
+    "tr": "2009 kurallarının belirlediği gibi 750 mm genişlik ve 950 mm yükseklik, DRS'li: yarışta pilot flabı yalnız öndeki araca bir saniyeden yakınken, işaretli bölgelerde, ilk iki turdan sonra açabilir; 2012 İngiltere GP'sinden itibaren o sektörde sarı bayrak varken açamaz."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width and height",
+        "tr": "Genişlik ve yükseklik"
+      },
+      "value": {
+        "en": "750 mm wide, 950 mm high (2009 rules)",
+        "tr": "750 mm genişlik, 950 mm yükseklik (2009 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "DRS",
+        "tr": "DRS"
+      },
+      "value": {
+        "en": "an actuator opens the flap; within one second of the car ahead, in designated zones, after the first two laps; free in practice and qualifying, not in the wet (2011 rules)",
+        "tr": "bir aktüatör flabı açar; öndeki araca bir saniyeden yakınken, belirlenmiş bölgelerde, ilk iki turdan sonra; antrenman ve sıralamada serbest, ıslakta yasak (2011 kuralı)"
+      }
+    },
+    {
+      "label": {
+        "en": "F-duct",
+        "tr": "F-kanalı"
+      },
+      "value": {
+        "en": "banned for 2011; DRS works on a similar principle",
+        "tr": "2011'de yasaklandı; DRS benzer bir ilkeyle çalışır"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "central pylon on the gearbox",
+        "tr": "şanzımanın üstünde orta direk"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "arka kanat · 5 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "say": "alt kanat iner"
+        },
+        "pylon": {
+          "name": "Direk",
+          "say": "orta direk ayrılır"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana kanat",
+          "does": "arka bastırma kuvvetinin temeli; 2009'dan beri 750 mm genişliğinde"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "dik açısı bastırma kuvveti ekler; DRS ile yukarı kalkıp sürtünmeyi azaltır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "flap kenarında küçük dik şerit"
+        },
+        "rwendplate": {
+          "name": "Uç plakası",
+          "does": "uçlarda basınçları ayrı tutar; 2009 kanadı 950 mm'ye çıktığı için uzun"
+        },
+        "beam": {
+          "name": "Kiriş kanat",
+          "does": "difüzörün çekişini artıran alçak kanat"
+        },
+        "rwpylon": {
+          "name": "Orta direk",
+          "does": "kanadı şanzımanna bağlar"
+        },
+        "drs": {
+          "name": "DRS aktüatörü",
+          "does": "pilot DRS düğmesine basınca flabı açar, düzlükte sürtünmeyi azaltır; frenlemede yeniden kapanır"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "rear wing · 5 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap lifts off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "say": "the lower wing drops away"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "say": "the central pylon comes away"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the base of the rear downforce; on a wing 750 mm wide from 2009"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "its steep angle adds downforce; with DRS it swings up to cut drag"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the flap's edge"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "keeps the pressures apart at the tips; tall, since the 2009 wing reaches 950 mm"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "does": "the low wing that helps the diffuser pull"
+        },
+        "rwpylon": {
+          "name": "Central pylon",
+          "does": "carries the wing on the gearbox"
+        },
+        "drs": {
+          "name": "DRS actuator",
+          "does": "opens the flap when the driver presses the DRS button, cutting drag on the straight; it closes again under braking"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

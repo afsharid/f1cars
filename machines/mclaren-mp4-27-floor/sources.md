@@ -1,0 +1,5 @@
+- Shapes follow photographs of the MP4-27 in its 2012 livery (the 2012 Malaysian and Canadian Grands Prix; see the car's gallery). Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [Brawn BGP 001 — Wikipedia (de)](https://de.wikipedia.org/wiki/Brawn_BGP_001): the 2009 wing rules, still in force in 2012: front wing 180 cm wide, rear wing 75 cm wide and 95 cm high.
+- [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): the diffuser cut to 125 mm and double diffusers banned (from 2011); the drag reduction system (DRS), usable in the race only within one second of the car in front, in designated zones, after the first two laps.
+- [2012 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2012_Formula_One_World_Championship): DRS disabled under yellow flags in its sector from the 2012 British Grand Prix; the exhausts had to leave high and away from the diffuser, and blowing them over the car was banned.
+- The plank's material and the skid blocks follow the period's rules and are representative; the number of fences is representative.

@@ -1,0 +1,191 @@
+{
+  "slug": "mclaren-mp4-27-frontwing",
+  "kind": "system",
+  "year": 2012,
+  "order": 1206,
+  "parent": "mclaren-mp4-27",
+  "title": {
+    "en": "MP4-27 front wing",
+    "tr": "MP4-27 ön kanadı"
+  },
+  "summary": {
+    "en": "The 2009 rules' front wing, 1,800 mm wide and low, hung on two long pylons under the MP4-27's smooth, stepless nose. Its main plane sweeps down outboard of the neutral middle section, under two flaps and tall endplates standing just outside the front tyres.",
+    "tr": "2009 kurallarının 1.800 mm genişliğindeki alçak ön kanadı; MP4-27'nin pürüzsüz, basamaksız burnunun altına iki uzun direkle asılır. Ana kanat nötr orta bölümün dışında aşağı kıvrılır; üstünde iki flap, ön lastiklerin hemen dışında uzun uç plakaları durur."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,800 mm over the endplates (the 2009 limit, unchanged in 2011)",
+        "tr": "uç plakalarının dışından 1.800 mm (2009 sınırı, 2011'de değişmedi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Main plane",
+        "tr": "Ana kanat"
+      },
+      "value": {
+        "en": "a neutral section across the middle, sweeping down outboard",
+        "tr": "ortada nötr bir bölüm; dışa doğru aşağı kıvrılır"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flaplar"
+      },
+      "value": {
+        "en": "two each side, outboard of the nose",
+        "tr": "her yanda iki tane, burnun dışında"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two long pylons under the smooth nose",
+        "tr": "pürüzsüz burnun altında iki uzun direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: sections and angles were not published",
+        "tr": "temsilî: kesitler ve açılar açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "kanadı burna asan iki direk"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana kanat",
+          "does": "ön bastırma kuvvetinin çoğunu üretir; 2009 kurallarının istediği nötr orta bölüm, dışta alçak bir kaşık"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "burnun dışında; açısı ön-arka dengeyi belirler"
+        },
+        "fwflap2": {
+          "name": "Üst flap",
+          "does": "dışta ve daha dik; açısı garajda ayarlanır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarlayıcı",
+          "does": "flap açısını değiştirmek için kullanılan braket"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "1.800 mm'lik kanatta ön lastiğin hemen dışında durur; havayı tekerleğin etrafından çevirir, uç girdabını yönetir"
+        },
+        "footplate": {
+          "name": "Taban plakası",
+          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "kanadı burna asan iki uzun dikmeden biri"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; the neutral middle section the 2009 rules required, then a low spoon outboard"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Upper flap",
+          "does": "outboard and steeper; its angle is set in the garage"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the bracket used to change the flap angle"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "stands just outside the front tyre on the 1,800 mm wing; turns the air round the wheel and manages the tip vortex"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of two long struts that hang the wing from the nose"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

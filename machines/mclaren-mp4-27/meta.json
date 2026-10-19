@@ -1,0 +1,290 @@
+{
+  "slug": "mclaren-mp4-27",
+  "kind": "car",
+  "year": 2012,
+  "order": 1200,
+  "title": {
+    "en": "McLaren MP4-27",
+    "tr": "McLaren MP4-27"
+  },
+  "summary": {
+    "en": "McLaren's 2012 car, with Jenson Button and Lewis Hamilton: seven wins and eight poles. The year's rules lowered the nose to 550 mm, and most teams, keeping their 2011 chassis heights, gave their cars a stepped \"platypus\" nose. McLaren lowered the whole chassis instead, so the MP4-27's nose falls in one smooth line: it was one of the few cars without a step. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Mercedes-Benz FO 108Z V8's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "McLaren'in Jenson Button ve Lewis Hamilton'lı 2012 aracı: yedi galibiyet ve sekiz pole. O yılın kuralları burnu 550 mm'ye indirdi; 2011 şasi yüksekliklerini koruyan çoğu takım araçlarına basamaklı, \"ornitorenk\" burun yaptı. McLaren ise bütün şasiyi alçalttı; bu yüzden MP4-27'nin burnu tek ve pürüzsüz bir çizgiyle iner: basamaksız birkaç araçtan biriydi. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca Mercedes-Benz FO 108Z V8'in kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarım"
+      },
+      "value": {
+        "en": "Paddy Lowe (technical director), Tim Goss (engineering director), Neil Oatley, John Iley (head of aerodynamics)",
+        "tr": "Paddy Lowe (teknik direktör), Tim Goss (mühendislik direktörü), Neil Oatley, John Iley (aerodinamik şefi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Nose",
+        "tr": "Burun"
+      },
+      "value": {
+        "en": "no step: the 2012 rules set the nose at most 550 mm high (625 mm before); McLaren kept it in one smooth slope by lowering the whole chassis below 625 mm",
+        "tr": "basamaksız: 2012 kuralları burnu en çok 550 mm yükseklikte tuttu (önceden 625 mm); McLaren bütün şasiyi 625 mm'nin altına indirerek tek bir pürüzsüz eğim korudu"
+      }
+    },
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre composite monocoque with front and side impact structures",
+        "tr": "ön ve yan çarpışma yapılı kalıplanmış karbon fiber kompozit monokok"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Mercedes-Benz FO 108Z, 2.4-litre 90° V8, limited to 18,000 rpm, with KERS",
+        "tr": "Mercedes-Benz FO 108Z, 2,4 litre 90° V8, 18.000 d/d ile sınırlı, KERS'li"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figure: 750 hp at 18,000 rpm, plus KERS",
+        "tr": "açıklanan değer: 18.000 d/d'da 750 hp, artı KERS"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhausts",
+        "tr": "Egzozlar"
+      },
+      "value": {
+        "en": "2012 rules: tailpipes in a set zone, much higher than in 2011 and away from the diffuser; blowing exhaust over the car for downforce banned",
+        "tr": "2012 kuralları: egzoz çıkışları belirli bir bölgede, 2011'dekinden çok daha yüksekte ve difüzörden uzakta; aerodinamik için egzoz üfleme yasak"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "McLaren, 7 speeds and reverse, sequential seamless paddle shift; epicyclic differential with a multi-plate limited-slip clutch",
+        "tr": "McLaren, 7 ileri ve geri, sıralı kesintisiz kulakçık; çok diskli kayma sınırlayıcılı episiklik diferansiyel"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones; inboard torsion bars and dampers worked by push rods at the front and pull rods at the rear",
+        "tr": "çift salıncak; önde itme, arkada çekme çubuklarıyla çalışan içeride burulma çubukları ve amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastik ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero (dry) and Cinturato (wet), on Enkei wheels",
+        "tr": "Pirelli P Zero (kuru) ve Cinturato (ıslak), Enkei jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "ExxonMobil fuel, Mobil 1 lubricants",
+        "tr": "ExxonMobil yakıt, Mobil 1 yağlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Ölçüler"
+      },
+      "value": {
+        "en": "not published: the model's 3,360 mm wheelbase and 5,040 mm length are estimated from photographs; 1,800 mm wide over the front wing",
+        "tr": "açıklanmadı: modelin 3.360 mm dingil mesafesi ve 5.040 mm uzunluğu fotoğraflardan tahmindir; ön kanadın dışından 1.800 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "640 kg with driver",
+        "tr": "pilotla 640 kg"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "20 races, 7 wins, 8 poles, 13 podiums",
+        "tr": "20 yarış, 7 galibiyet, 8 pole, 13 podyum"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "MP4-27 · 2012 · engine cover off",
+      "tr": "MP4-27 · 2012 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2012 McLaren MP4-27 Formula One car in a plain silver livery with no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a nose that falls in one smooth line, with no step, to its tip above the wide, low front wing. Behind the cockpit sit the V8 with short tailpipes ending high, the gearbox, the diffuser and the narrow, tall rear wing. Each wheel hangs on two wishbones; a push rod at the front and a pull rod at the rear. Each system can be taken off the car.",
+      "tr": "Bir sergi kaidesi üstünde, motor kapağı açık, logosuz düz gümüş renkli 2012 McLaren MP4-27 Formula 1 aracının izometrik çizimi. Karbon gövde, basamaksız, tek pürüzsüz bir çizgiyle inen ve geniş, alçak ön kanadın üstünde biten bir burna uzanır. Kokpitin arkasında yüksekte biten kısa egzozlarıyla V8, şanzıman, difüzör ve dar, yüksek arka kanat durur. Her tekerlek iki salıncakla asılıdır; önde itme, arkada çekme çubuğu. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "McLaren MP4-27 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes-Benz FO 108Z V8's page.",
+      "tr": "McLaren MP4-27 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes-Benz FO 108Z V8'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired silver and red, no marks",
+          "tr": "Kaporta, esinlenme gümüş ve kırmızı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "McLaren published no size for the MP4-27, so the drawing's 3,360 mm wheelbase and 5,040 mm length are measured on photographs against the wheels. It follows the 2012 rules: a nose at most 550 mm high, which the MP4-27 met in one smooth slope where most cars had a step; tailpipes high and away from the diffuser; the 2009 wings with DRS; a 125 mm diffuser; slick tyres. The engine cover is left off so the V8 shows. The drawing keeps a plain silver and red livery; the 3D model above carries the car's 2012 team and sponsor logos, for historical accuracy.",
+      "tr": "McLaren, MP4-27'nin ölçülerini açıklamadı; bu yüzden çizimin 3.360 mm dingil mesafesi ve 5.040 mm uzunluğu fotoğraflarda tekerleklere göre ölçüldü. 2012 kurallarına uyar: en çok 550 mm yüksek burun (çoğu araçta basamak varken MP4-27 bunu tek pürüzsüz eğimle karşıladı); yüksekte ve difüzörden uzakta egzoz çıkışları; DRS'li 2009 kanatları; 125 mm difüzör; slick lastikler. Motor kapağı V8 görünsün diye takılmadı. Çizim düz gümüş ve kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2012 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "640 kg · Mercedes 2.4 V8 + KERS · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide and low · under the smooth, stepless nose"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, 950 mm high · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · low, without the 2011 U shape · exhausts end on their tops"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones, push rod to a bell crank"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Mercedes-Benz FO 108Z 90° V8 · 750 hp at 18,000 rpm · KERS · high exhaust exits"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 7 speeds, seamless · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "640 kg · Mercedes 2,4 V8 + KERS · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 1.800 mm genişlik, alçak · pürüzsüz, basamaksız burnun altında"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 750 mm genişlik, 950 mm yükseklik · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · alçak, 2011'deki U biçimi yok · egzozlar üstlerinde biter"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · salıncaklar, dirsek koluna itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Mercedes-Benz FO 108Z 90° V8 · 18.000 d/d'da 750 hp · KERS · yüksek egzoz çıkışları"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 7 vites, kesintisiz · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

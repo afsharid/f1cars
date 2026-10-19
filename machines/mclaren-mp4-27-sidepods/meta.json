@@ -1,0 +1,123 @@
+{
+  "slug": "mclaren-mp4-27-sidepods",
+  "kind": "system",
+  "year": 2012,
+  "order": 1208,
+  "parent": "mclaren-mp4-27",
+  "title": {
+    "en": "MP4-27 sidepods",
+    "tr": "MP4-27 yan kutuları"
+  },
+  "summary": {
+    "en": "Low pods that dropped the 2011 car's U shape, tapering into a rear made as narrow as possible. With exhaust blowing banned for 2012, the tailpipes end on the pods' tops, aimed back along them.",
+    "tr": "2011 aracının U biçimini bırakan, olabildiğince dar yapılmış bir arka bölüme daralan alçak yan kutular. 2012'de egzoz üfleme yasaklanınca egzoz çıkışları yan kutuların üstünde, onlar boyunca geriye bakacak biçimde biter."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "low, without the 2011 U shape, tapering to a narrow rear",
+        "tr": "alçak, 2011'deki U biçimi yok, dar bir arkaya daralır"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhausts",
+        "tr": "Egzozlar"
+      },
+      "value": {
+        "en": "the tailpipes end on the pods' tops (2012 rules: high, away from the diffuser)",
+        "tr": "egzoz çıkışları yan kutuların üstünde biter (2012 kuralı: yüksekte, difüzörden uzak)"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (layout representative)",
+        "tr": "her yan kutuda radyatör (düzen temsilîdir)"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}
