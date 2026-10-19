@@ -1,0 +1,323 @@
+{
+  "slug": "renault-rs27",
+  "kind": "engine",
+  "year": 2011,
+  "order": 1102,
+  "parent": "redbull-rb7",
+  "title": {
+    "en": "Renault RS27-2011 V8",
+    "tr": "Renault RS27-2011 V8"
+  },
+  "summary": {
+    "en": "The 2.4-litre 90° V8 Renault supplied to Red Bull for 2011, with a Magneti Marelli KERS: the engine of the champion RB7. Its exhausts ran low along the floor to blow the diffuser. That year teams also mapped their engines to keep gas flowing off the throttle; the FIA banned this mid-season, then lifted the ban. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Renault'nun 2011 için Red Bull'a verdiği, Magneti Marelli KERS'li 2,4 litre 90° V8: şampiyon RB7'nin motoru. Egzozları difüzörü üflemek için tabanın üstünden alçaktan geçerdi. O yıl takımlar motorlarını gaz kesikken de gaz akışını sürdürecek biçimde ayarladı; FIA bunu sezon ortasında yasakladı, sonra yasağı kaldırdı. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "normally aspirated 90° V8, mid-mounted, longitudinal, fully stressed",
+        "tr": "atmosferik 90° V8, ortadan, boyuna, taşıyıcı"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "2,400 cc",
+        "tr": "2.400 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "18,000 rpm",
+        "tr": "18.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures: more than 750 hp at 18,000 rpm; more than 720 ch",
+        "tr": "açıklanan değerler: 18.000 d/d'da 750 hp'nin üstünde; 720 ch'nin üstünde"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "95 kg (the rules' minimum)",
+        "tr": "95 kg (kuralların alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "KERS",
+        "tr": "KERS"
+      },
+      "value": {
+        "en": "by Magneti Marelli; about 82 hp for some 6.7 s a lap; the battery under the fuel cell",
+        "tr": "Magneti Marelli yapımı; turda yaklaşık 6,7 saniye boyunca yaklaşık 82 hp; batarya yakıt deposunun altında"
+      }
+    },
+    {
+      "label": {
+        "en": "Family",
+        "tr": "Aile"
+      },
+      "value": {
+        "en": "the RS27 ran from 2007 to 2013, behind the Red Bull titles of 2010 to 2013",
+        "tr": "RS27 2007'den 2013'e kullanıldı; Red Bull'un 2010-2013 şampiyonluklarının motoru"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "90° V8 · 2,4 litre · KERS · 8 grup",
+      "groups": {
+        "airbox": {
+          "name": "Hava kutusu",
+          "say": "karbon hazne kutusu kalkar, emme boruları görünür"
+        },
+        "intake": {
+          "name": "Emme",
+          "say": "hava kutusu, emme boruları ve yakıt rayları"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "karbon eksantrik kapakları kalkar"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın egzozları ayrılır"
+        },
+        "front": {
+          "name": "Ön kapak",
+          "say": "dişli kapağı ve pompalar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        },
+        "kers": {
+          "name": "KERS",
+          "say": "motor-jeneratör ve kabloları"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "silindirleri ve krank milini taşıyan döküm; bankları 2006–13 kurallarının istediği gibi 90° açıklıkta"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (yağlama düzeni açıklanmadı; temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompa dizisi (temsilî)"
+        },
+        "oilcap": {
+          "name": "Yağ kapağı",
+          "does": "sarı kapak: yağ buradan konur (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "her silindirde dört supap, iki eksantrik mili"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "sergilenen RS27'lerdeki gibi eksantriklerin üstünde karbon kapak; siyah şerit ateşleme bobinlerini örter"
+        },
+        "timing": {
+          "name": "Dişli kapağı",
+          "does": "eksantrikleri krank milinden dişlilerle döndüren düzenin kapağı"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "ön yüzde alçakta iki pompa; soğutma suyunu radyatörlere, hortumlarla kafalara yollar"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "motor şasiye doğrudan cıvatalanır; taşıyıcı parçadır"
+        },
+        "trumpet": {
+          "name": "Emme borusu",
+          "does": "her silindire bir kısa parlak boru, toplam sekiz; boyu motoru akort eder"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "enjektörleri besleyen yakıt hattı"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "sergilenen RS27'lerdeki gibi bankların üstüne taşan büyük, düz üstlü karbon kutu; hava kanalı ona bağlanır"
+        },
+        "primary": {
+          "name": "Egzoz manifoldu",
+          "does": "her silindire bir boru, bankta dört; demet halinde geriye uzanır"
+        },
+        "collector": {
+          "name": "Toplayıcı",
+          "does": "bir bankın dört borusunu bloğun arkasında tek boruda birleştirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "alçaktan geriye, arka lastiğin önündeki tabana uzanır: RB7'de gazı difüzörün yanına üflerdi"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "çok plakalı karbon debriyaj (üreticisi açıklanmadı)"
+        },
+        "pneumatic": {
+          "name": "Pnömatik supap havası",
+          "does": "bir regülatör, supapları kapatmak için kafalara basınçlı hava verir: dönemin standart uygulaması; bu motor için açıklanmadı"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindire bir bobin, bujinin hemen üstünde, siyah bir şeridin altında"
+        },
+        "kers": {
+          "name": "KERS motor-jeneratörü",
+          "does": "fren enerjisini bataryaya giden elektriğe çevirir, sonra geri verir: turda yaklaşık 6,7 saniye yaklaşık 82 hp (buradaki konumu temsilî)"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Renault ölçü açıklamadı; ölçüler tahminidir, görünüm sergilenen RS27 motorlarına dayanır."
+    },
+    "en": {
+      "rest": "90° V8 · 2.4 litres · KERS · 8 groups",
+      "groups": {
+        "airbox": {
+          "name": "Airbox",
+          "say": "the carbon plenum box lifts, the trumpets show"
+        },
+        "intake": {
+          "name": "Intake",
+          "say": "airbox, trumpets and fuel rails"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the carbon cam covers lift off"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' exhausts come away"
+        },
+        "front": {
+          "name": "Front cover",
+          "say": "timing cover and pumps"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        },
+        "kers": {
+          "name": "KERS",
+          "say": "the motor-generator and its cables"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the casting that carries the cylinders and the crankshaft; its banks are 90° apart, as the 2006–13 rules required"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (the lubrication layout was not published; representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "the row of scavenge pumps that empty the dry sump (representative)"
+        },
+        "oilcap": {
+          "name": "Oil filler",
+          "does": "the yellow cap: oil goes in here (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder, two camshafts"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a carbon cover over the camshafts, as on the RS27s on show; the black strip covers the ignition coils"
+        },
+        "timing": {
+          "name": "Timing cover",
+          "does": "covers the gear train that drives the cams from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "two pumps low on the front face; they send the coolant to the radiators and, through hoses, to the heads"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the engine bolts straight to the chassis; it carries load"
+        },
+        "trumpet": {
+          "name": "Intake trumpet",
+          "does": "one short polished trumpet per cylinder, eight in all; its length tunes the engine"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "the fuel line that feeds the injectors"
+        },
+        "airbox": {
+          "name": "Plenum",
+          "does": "a big flat-topped carbon box overhanging the banks, as on the RS27s on show; the airbox duct lands on it"
+        },
+        "primary": {
+          "name": "Exhaust primary",
+          "does": "one per cylinder, four a bank, running back in a bundle"
+        },
+        "collector": {
+          "name": "Collector",
+          "does": "merges a bank's four primaries into one pipe behind the block"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "runs low and back to the floor ahead of the rear tyre: in the RB7 its gas blew the diffuser's flank"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "multi-plate carbon clutch (maker not published)"
+        },
+        "pneumatic": {
+          "name": "Pneumatic valve air",
+          "does": "a regulator feeds compressed air to the heads to close the valves: the era's standard practice, not published for this engine"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one coil per cylinder, straight on top of its spark plug, under a black strip"
+        },
+        "kers": {
+          "name": "KERS motor-generator",
+          "does": "turns braking energy into electricity for the battery, then gives it back: about 82 hp for some 6.7 s a lap (its position here is representative)"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Renault published no dimensions; they are estimated, and the look follows RS27 engines on show."
+    }
+  }
+}

@@ -24,6 +24,18 @@ const CARS = [
     engineText: { rest: "90° V8", label: "tailpipe", says: "through the top of the bodywork" },
     sources: ["Brawn GP logo.svg", "MIG (MIG Investments)"],
   },
+  {
+    slug: "redbull-rb7",
+    engine: "renault-rs27",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 21,
+    photos: 10,
+    // The yellow of the nose and airbox against the dark blue.
+    paint: (r, g, b) => r > 170 && g > 130 && b < 90,
+    figures: { en: ["the gas ran in a pipe along the floor and left level with the rear tyres", "Magneti Marelli, under the fuel cell", "pull rods at the rear"], tr: ["Magneti Marelli", "3.380 mm"] },
+    engineText: { rest: "KERS", label: "kers", says: "about 82 hp" },
+    sources: ["Logo of Red bull.svg", "The charging bulls are artwork with no freely licensed copy"],
+  },
 ];
 
 for (const car of CARS) {
@@ -162,4 +174,19 @@ test("BGP 001 steering wheel: the front flap button explains the 2009 rule", asy
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
   await view.locator('[data-label="wing"]').hover();
   await expect(view.locator("[data-readout3d]")).toContainText("new in 2009");
+});
+
+test("RB7: the rear wing's DRS and the steering wheel's DRS and KERS buttons explain the 2011 rules", async ({ page }) => {
+  await page.goto("/en/redbull-rb7-rearwing/");
+  let view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await view.locator('[data-label="drs"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("DRS button");
+  await page.goto("/en/redbull-rb7-steering/");
+  view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await view.locator('[data-label="kers"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("stored under braking");
 });

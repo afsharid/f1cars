@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 64" width="400" height="64">
+  <!-- "RENAULT" set as plain text for Grid Anatomy (the period wordmark as used on the 2011 car has no freely
+       licensed artwork found); the name and mark are trademarks of Renault. Shown for historical accuracy only. -->
+  <text x="200" y="50" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="54" letter-spacing="6" textLength="388" lengthAdjust="spacingAndGlyphs" fill="#ffffff">RENAULT</text>
+</svg>

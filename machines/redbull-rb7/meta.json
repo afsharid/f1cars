@@ -1,0 +1,310 @@
+{
+  "slug": "redbull-rb7",
+  "kind": "car",
+  "year": 2011,
+  "order": 1100,
+  "title": {
+    "en": "Red Bull RB7",
+    "tr": "Red Bull RB7"
+  },
+  "summary": {
+    "en": "The 2011 champion and one of the most dominant Formula One cars: Sebastian Vettel took 11 of its 12 wins and the car started from pole 18 times in 19 races. Adrian Newey's design sent its exhaust gas low along the floor to blow the diffuser's flanks, packed the cooling into a very narrow rear, and was the first KERS car to win the constructors' title. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Renault RS27 V8's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2011 şampiyonu ve Formula 1'in en baskın araçlarından biri: 12 galibiyetinin 11'ini Sebastian Vettel aldı, araç 19 yarışın 18'inde pole'den başladı. Adrian Newey'nin tasarımı egzoz gazını tabanın üstünden alçaktan geçirip difüzörün yanlarına üfletti, soğutmayı çok dar bir arka bölüme sığdırdı ve takımlar şampiyonluğunu kazanan ilk KERS'li araç oldu. 3B modeli fareyle çevirin, bir sisteme tıklayın, araçtan ayrılsın; motora iki kez tıklayınca Renault RS27 V8'in kendi sayfası açılır. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarım"
+      },
+      "value": {
+        "en": "Adrian Newey (chief technical officer), Rob Marshall (chief designer), Peter Prodromou (chief engineer, aerodynamics)",
+        "tr": "Adrian Newey (teknik direktör), Rob Marshall (baş tasarımcı), Peter Prodromou (aerodinamik baş mühendisi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre and honeycomb composite monocoque, built in-house; the engine is fully stressed",
+        "tr": "şirket içinde yapılan karbon fiber ve petek kompozit monokok; motor taşıyıcıdır"
+      }
+    },
+    {
+      "label": {
+        "en": "Engine",
+        "tr": "Motor"
+      },
+      "value": {
+        "en": "Renault RS27-2011, 2.4-litre 90° V8, limited to 18,000 rpm, with KERS",
+        "tr": "Renault RS27-2011, 2,4 litre 90° V8, 18.000 d/d ile sınırlı, KERS'li"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures: more than 750 hp at 18,000 rpm; more than 720 ch",
+        "tr": "açıklanan değerler: 18.000 d/d'da 750 hp'nin üstünde; 720 ch'nin üstünde"
+      }
+    },
+    {
+      "label": {
+        "en": "KERS",
+        "tr": "KERS"
+      },
+      "value": {
+        "en": "by Magneti Marelli, under the fuel cell; about 30 kg. Red Bull's first: the wheelbase grew a few centimetres to fit it",
+        "tr": "Magneti Marelli yapımı, yakıt deposunun altında; yaklaşık 30 kg. Red Bull'un ilki: sığması için dingil mesafesi birkaç santimetre uzadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhaust-blown diffuser",
+        "tr": "Egzozla üflenen difüzör"
+      },
+      "value": {
+        "en": "the 2011 rules banned blowing straight into the diffuser, so the gas ran in a pipe along the floor and left level with the rear tyres, blowing the diffuser's flanks",
+        "tr": "2011 kuralları gazı doğrudan difüzöre üflemeyi yasakladı; bu yüzden gaz tabanın üstünde bir boruyla ilerleyip arka lastiklerin hizasında çıkar ve difüzörün yanlarına üflerdi"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Red Bull, 7 speeds and reverse, longitudinal, sequential and seamless, hydraulic shift and clutch",
+        "tr": "Red Bull, 7 ileri ve geri, boyuna, sıralı ve kesintisiz, hidrolik vites ve debriyaj"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "carbon double wishbones, aluminium uprights; push rods at the front, pull rods at the rear; Multimatic dampers",
+        "tr": "karbon çift salıncak, alüminyum taşıyıcılar; önde itme, arkada çekme çubukları; Multimatic amortisörler"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "ventilated discs, Brembo calipers",
+        "tr": "havalandırmalı diskler, Brembo kaliperler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastik ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero (Pirelli's first year as sole supplier), OZ 13 in wheels",
+        "tr": "Pirelli P Zero (Pirelli'nin tek tedarikçi olduğu ilk yıl), OZ 13 inç jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "Total",
+        "tr": "Total"
+      }
+    },
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Ölçüler"
+      },
+      "value": {
+        "en": "not published: the model's 3,380 mm wheelbase and 4,870 mm length are estimated from photographs; 1,800 mm wide over the front wing",
+        "tr": "açıklanmadı: modelin 3.380 mm dingil mesafesi ve 4.870 mm uzunluğu fotoğraflardan tahmindir; ön kanadın dışından 1.800 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "640 kg with driver, cameras and ballast (the 2011 minimum, up from 620 kg)",
+        "tr": "pilot, kameralar ve safra ile 640 kg (2011 alt sınırı; önceden 620 kg)"
+      }
+    },
+    {
+      "label": {
+        "en": "2011 rules",
+        "tr": "2011 kuralları"
+      },
+      "value": {
+        "en": "double diffusers banned and the diffuser cut from 175 to 125 mm; the F-duct banned and DRS introduced; KERS optional again; Pirelli tyres",
+        "tr": "çift difüzör yasaklandı ve difüzör 175'ten 125 mm'ye indi; F-kanalı yasaklandı ve DRS geldi; KERS yeniden isteğe bağlı; Pirelli lastikler"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "19 races, 12 wins, 18 poles, 27 podiums, 650 points; 2011 drivers' title (Sebastian Vettel) and constructors' title",
+        "tr": "19 yarış, 12 galibiyet, 18 pole, 27 podyum, 650 puan; 2011 pilotlar (Sebastian Vettel) ve takımlar şampiyonluğu"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "RB7 · 2011 · engine cover off",
+      "tr": "RB7 · 2011 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2011 Red Bull RB7 Formula One car in a plain dark blue livery with a yellow nose tip and no logos, standing on a display plinth with its engine cover off. The carbon monocoque runs forward into a high nose that stays far above the wide, low front wing, which hangs from it on long pylons. Behind the cockpit sit the V8 with exhaust pipes running low along the floor toward the rear tyres, the gearbox, the diffuser and the narrow, tall rear wing. Each wheel hangs on two wishbones; a push rod at the front and a pull rod at the rear. Each system can be taken off the car.",
+      "tr": "Bir sergi kaidesi üstünde, motor kapağı açık, sarı burun uçlu ve logosuz düz koyu mavi renkli 2011 Red Bull RB7 Formula 1 aracının izometrik çizimi. Karbon gövde, geniş ve alçak ön kanadın çok üstünde kalan yüksek bir burna uzanır; kanat bu burna uzun direklerle asılıdır. Kokpitin arkasında, egzoz boruları tabanın üstünden arka lastiklere doğru alçaktan uzanan V8, şanzıman, difüzör ve dar, yüksek arka kanat durur. Her tekerlek iki salıncakla asılıdır; önde itme, arkada çekme çubuğu. Her sistem araçtan ayrılabilir."
+    },
+    "aria": {
+      "en": "Red Bull RB7 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Renault RS27 V8's page.",
+      "tr": "Red Bull RB7 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Renault RS27 V8'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired dark blue and yellow, no marks",
+          "tr": "Kaporta, esinlenme koyu mavi ve sarı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Red Bull published no size for the RB7, so the drawing's 3,380 mm wheelbase and 4,870 mm length are measured on photographs against the wheels. It follows the 2011 rules: the 2009 wings (a front wing 1,800 mm wide, a rear wing 750 mm wide and 950 mm high, now with DRS), a diffuser cut to 125 mm with no second deck, slick tyres. The exhausts run low along the floor to blow the diffuser's flanks, and the rear suspension works through pull rods. The engine cover is left off so the V8 shows. The drawing keeps a plain dark blue and yellow livery; the 3D model above carries the car's 2011 team and sponsor logos, for historical accuracy.",
+      "tr": "Red Bull, RB7'nin ölçülerini açıklamadı; bu yüzden çizimin 3.380 mm dingil mesafesi ve 4.870 mm uzunluğu fotoğraflarda tekerleklere göre ölçüldü. 2011 kurallarına uyar: 2009 kanatları (1.800 mm genişliğinde ön kanat; 750 mm genişlik ve 950 mm yükseklikte, artık DRS'li arka kanat), ikinci katı olmayan, 125 mm'ye indirilmiş difüzör, slick lastikler. Egzozlar difüzörün yanlarına üflemek için tabanın üstünden alçaktan geçer, arka süspansiyon çekme çubuklarıyla çalışır. Motor kapağı V8 görünsün diye takılmadı. Çizim düz koyu mavi ve sarı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2011 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "640 kg · Renault 2.4 V8 + KERS · 7 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide and low · hung from the high nose on long pylons"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, 950 mm high · DRS opens the flap (new in 2011)"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · low, tightly undercut · a very narrow rear"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones, push rod to a rocker"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Engine",
+            "say": "Renault RS27 90° V8 · more than 750 hp at 18,000 rpm · KERS · exhausts blowing the diffuser"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 7 speeds, seamless · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "640 kg · Renault 2,4 V8 + KERS · 7 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 1.800 mm genişlik, alçak · yüksek burna uzun direklerle asılı"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 750 mm genişlik, 950 mm yükseklik · DRS flabı açar (2011'de yeni)"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · alçak, altı derin oyuk · çok dar arka"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · salıncaklar, kola itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Motor",
+            "say": "Renault RS27 90° V8 · 18.000 d/d'da 750 hp'nin üstünde · KERS · difüzöre üfleyen egzozlar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 7 vites, kesintisiz · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

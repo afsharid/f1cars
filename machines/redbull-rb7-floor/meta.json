@@ -1,0 +1,125 @@
+{
+  "slug": "redbull-rb7-floor",
+  "kind": "system",
+  "year": 2011,
+  "order": 1109,
+  "parent": "redbull-rb7",
+  "title": {
+    "en": "RB7 floor and diffuser",
+    "tr": "RB7 taban ve difüzör"
+  },
+  "summary": {
+    "en": "The stepped floor, the plank and the diffuser, cut back to 125 mm in 2011 with no second deck. The RB7's exhausts end on the floor just ahead of it, level with the rear tyres, and their gas blows the diffuser's flanks: the exhaust-blown diffuser.",
+    "tr": "Basamaklı taban, tahta ve 2011'de ikinci katı olmadan 125 mm'ye indirilen difüzör. RB7'nin egzozları onun hemen önünde, arka lastiklerin hizasında tabanın üstünde biter ve gazları difüzörün yanlarına üfler: egzozla üflenen difüzör."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom",
+        "tr": "basamaklı düz alt yüzey"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Tahta"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap tahta; aşınma yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "at most 125 mm high (2011 rules, down from 175 mm); double diffusers banned",
+        "tr": "en çok 125 mm yüksek (2011 kuralı, 175 mm'den indi); çift difüzör yasak"
+      }
+    },
+    {
+      "label": {
+        "en": "Blowing",
+        "tr": "Üfleme"
+      },
+      "value": {
+        "en": "single exhaust-blown diffusers stayed legal in 2011; the FIA banned off-throttle blowing mid-season, then repealed the ban",
+        "tr": "tek egzozla üflenen difüzörler 2011'de yasal kaldı; FIA gaz kesik üflemeyi sezon ortasında yasakladı, sonra yasağı kaldırdı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; RB7'de egzoz gazı yanlarına üfleyip onu sızdırmaz yapardı"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB7'nin 2011 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; on the RB7 the exhaust gas blew its flanks to seal it"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB7 in its 2011 livery; profiles and angles were not published, so they are representative."
+    }
+  }
+}

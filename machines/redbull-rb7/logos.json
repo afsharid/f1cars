@@ -1,0 +1,230 @@
+{
+  "note": "Placements after photographs of the RB7 in its 2011 livery (the 2011 Malaysian Grand Prix and a 2011-livery show car, in the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "redbull",
+      "part": "sculpt.podN",
+      "from": [
+        -16,
+        200,
+        22
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 62
+    },
+    {
+      "logo": "redbull",
+      "part": "sculpt.podF",
+      "from": [
+        -16,
+        -200,
+        22
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 62
+    },
+    {
+      "logo": "infiniti",
+      "part": "sculpt.tubnose",
+      "from": [
+        46,
+        200,
+        42
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 17,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "total",
+      "part": "sculpt.tubnose",
+      "from": [
+        2,
+        200,
+        57
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 16,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "renault",
+      "part": "sculpt.cover",
+      "from": [
+        -84,
+        200,
+        60
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "both": true
+    },
+    {
+      "logo": "pirelli",
+      "part": "sculpt.tubnose",
+      "from": [
+        222,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 10
+    },
+    {
+      "logo": "casio",
+      "part": "sculpt.tubnose",
+      "from": [
+        236,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 10,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pepejeans",
+      "part": "sculpt.tubnose",
+      "from": [
+        248,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "total",
+      "part": "sculpt.tubnose",
+      "from": [
+        258,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "infiniti",
+      "part": "sculpt.tubnose",
+      "from": [
+        274,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 6.5
+    },
+    {
+      "logo": "total",
+      "part": "frontWing.endplate",
+      "from": [
+        256,
+        200,
+        16
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "total",
+      "part": "rearWing.endplate",
+      "from": [
+        -184,
+        200,
+        93
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "infiniti",
+      "part": "rearWing.endplate",
+      "from": [
+        -184,
+        200,
+        85
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "redbull",
+      "part": "rearWing.endplate",
+      "from": [
+        -184,
+        200,
+        70
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true
+    }
+  ]
+}
