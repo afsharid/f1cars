@@ -28,7 +28,7 @@ const H = 700;
 const AZ = 57;
 const EL = 27;
 
-const BASE = { x: -300, y: -118, w: 650, d: 236, r: 10 };
+const BASE = { x: -300, y: -118, w: 670, d: 236, r: 10 };
 const BASE_H = 10;
 const FOOT_H = 7;
 

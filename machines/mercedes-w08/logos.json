@@ -37,7 +37,7 @@
       "logo": "mercedes-star",
       "part": "sculpt.tubnose",
       "from": [
-        298,
+        316.0,
         0,
         200
       ],
@@ -53,7 +53,7 @@
       "logo": "qualcomm",
       "part": "sculpt.tubnose",
       "from": [
-        276,
+        288.0,
         200,
         27
       ],
@@ -70,7 +70,7 @@
       "logo": "pirelli",
       "part": "sculpt.tubnose",
       "from": [
-        262,
+        270.1,
         200,
         33
       ],
@@ -169,7 +169,7 @@
       "logo": "petronas-word",
       "part": "frontWing.flap",
       "from": [
-        279,
+        300.6,
         58,
         200
       ],
@@ -186,7 +186,7 @@
       "logo": "petronas-drop",
       "part": "frontWing.endplate",
       "from": [
-        283,
+        304.6,
         200,
         16
       ],

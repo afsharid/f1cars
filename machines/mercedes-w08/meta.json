@@ -118,8 +118,8 @@
         "tr": "Uzunluk × genişlik × yükseklik"
       },
       "value": {
-        "en": "over 5,000 × 2,000 × 950 mm as published; the drawing is about 5,450 mm from wing to wing",
-        "tr": "açıklandığı gibi 5.000 mm'nin üstü × 2.000 × 950 mm; çizimde kanattan kanada yaklaşık 5.450 mm"
+        "en": "over 5,000 × 2,000 × 950 mm as published; the drawing is about 5,670 mm from wing to wing",
+        "tr": "açıklandığı gibi 5.000 mm'nin üstü × 2.000 × 950 mm; çizimde kanattan kanada yaklaşık 5.670 mm"
       }
     },
     {
@@ -239,8 +239,8 @@
       }
     ],
     "caption": {
-      "en": "The W08 is drawn with the 3,726 mm wheelbase given by the English Wikipedia (the German and French ones give 3,760 mm; Mercedes published neither) and the 2017 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, and a diffuser 175 mm high that starts 175 mm ahead of the rear axle. The tracks and the overhangs are estimated, so the drawing is about 5,450 mm long; Mercedes said only \"over 5,000 mm\". The cockpit is open: the halo came in 2018. The engine cover is left off so the V6 shows: the compressor at the front of the engine, the turbine at the rear, and the shaft between them through the vee. The drawing keeps a plain silver livery; the 3D model above carries the car's 2017 team and sponsor logos, for historical accuracy.",
-      "tr": "W08, İngilizce Wikipedia'nın verdiği 3.726 mm dingil mesafesiyle (Almanca ve Fransızca maddeler 3.760 mm der; Mercedes ikisini de açıklamadı) ve 2017 kurallarının ölçüleriyle çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat ve arka aksın 175 mm önünden başlayan 175 mm yüksekliğinde difüzör. İzler ve çıkıntılar tahminî; bu yüzden çizim yaklaşık 5.450 mm uzunlukta. Mercedes yalnızca \"5.000 mm'nin üstü\" dedi. Kokpit açık: halo 2018'de geldi. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, türbin arkada, aralarındaki mil V'nin içinden geçer. Çizim düz gümüş renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2017 takım ve sponsor logolarını taşır."
+      "en": "The W08 is drawn with the 3,726 mm wheelbase given by the English Wikipedia (the German and French ones give 3,760 mm; Mercedes published neither) and the 2017 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, and a diffuser 175 mm high that starts 175 mm ahead of the rear axle. The tracks are estimated and the overhangs measured on a side photograph (about 1,150 mm ahead of the front axle, within the 1,225 mm the 2021 rules allow), so the drawing is about 5,670 mm long; Mercedes said only \"over 5,000 mm\". The cockpit is open: the halo came in 2018. The engine cover is left off so the V6 shows: the compressor at the front of the engine, the turbine at the rear, and the shaft between them through the vee. The drawing keeps a plain silver livery; the 3D model above carries the car's 2017 team and sponsor logos, for historical accuracy.",
+      "tr": "W08, İngilizce Wikipedia'nın verdiği 3.726 mm dingil mesafesiyle (Almanca ve Fransızca maddeler 3.760 mm der; Mercedes ikisini de açıklamadı) ve 2017 kurallarının ölçüleriyle çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat ve arka aksın 175 mm önünden başlayan 175 mm yüksekliğinde difüzör. İzler tahminî, çıkıntılar bir yan fotoğrafta ölçüldü (ön aksın yaklaşık 1.150 mm önü, 2021 kurallarının izin verdiği 1.225 mm'nin içinde); bu yüzden çizim yaklaşık 5.670 mm uzunlukta. Mercedes yalnızca \"5.000 mm'nin üstü\" dedi. Kokpit açık: halo 2018'de geldi. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, türbin arkada, aralarındaki mil V'nin içinden geçer. Çizim düz gümüş renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2017 takım ve sponsor logolarını taşır."
     },
     "live": {
       "en": {

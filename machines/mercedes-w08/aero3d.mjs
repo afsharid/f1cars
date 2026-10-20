@@ -4,7 +4,7 @@
 // lower and wider than before, with no beam wing below it (banned since 2014) and the drag reduction system (DRS)
 // opening its flap; a diffuser 175 mm high that starts 175 mm ahead of the rear axle; a floor up to 1,600 mm wide.
 // Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip and front wing leading edge at
-// x = 311, rear axle at x = -155.
+// x = 332.6, rear axle at x = -155.
 import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
 import { aerofoil, curve, plate, range } from "./sculpt.mjs";
 

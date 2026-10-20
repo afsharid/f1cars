@@ -25,7 +25,7 @@ export const CAR = {
   // The bulkhead runs 15 past the front axle; its top at most 525 mm above the reference plane (the floor's
   // underside, z = 4) and the nose's tip low, just above the front wing (rules since 2014).
   noseRoot: 232.6,
-  noseTip: 311,
+  noseTip: 332.6,
   bulkTop: 56.5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).

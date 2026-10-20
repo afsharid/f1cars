@@ -196,14 +196,16 @@ export function sculpt(CAR) {
   // rockers mount, then the nose. After photographs of the car: under the 2014 rules it falls steeply from the
   // bulkhead (at most 525 mm above the reference plane) to a wide, low, rounded tip (at most 185 mm), just above
   // the front wing.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [CAR.noseRoot + 26, 18.5], [CAR.noseRoot + 51, 15.5], [CAR.noseRoot + 70, 13], [CAR.noseTip, 10]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [CAR.noseRoot + 31, 17.5], [CAR.noseRoot + 61, 15], [CAR.noseTip, 14.5]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, CAR.bulkTop + 0.5], [CAR.noseRoot, CAR.bulkTop], [CAR.noseRoot + 21, 48], [CAR.noseRoot + 41, 38], [CAR.noseRoot + 61, 28.5], [CAR.noseRoot + 74, 24], [CAR.noseTip, CAR.tipTop]]);
-  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + 46, 2.8], [CAR.noseTip, 2.6]]);
-  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + 46, 0.15], [CAR.noseTip, 0.05]]);
-  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + 46, 4], [CAR.noseTip, 3]]);
+  // The nose's stations are set as fractions of its length (from the bulkhead to the tip).
+  const NL = CAR.noseTip - CAR.noseRoot;
+  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [CAR.noseRoot + NL * 0.333, 18.5], [CAR.noseRoot + NL * 0.654, 15.5], [CAR.noseRoot + NL * 0.897, 13], [CAR.noseTip, 10]]);
+  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [CAR.noseRoot + NL * 0.397, 17.5], [CAR.noseRoot + NL * 0.782, 15], [CAR.noseTip, 14.5]]);
+  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, CAR.bulkTop + 0.5], [CAR.noseRoot, CAR.bulkTop], [CAR.noseRoot + NL * 0.269, 48], [CAR.noseRoot + NL * 0.526, 38], [CAR.noseRoot + NL * 0.782, 28.5], [CAR.noseRoot + NL * 0.949, 24], [CAR.noseTip, CAR.tipTop]]);
+  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + NL * 0.590, 2.8], [CAR.noseTip, 2.6]]);
+  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + NL * 0.590, 0.15], [CAR.noseTip, 0.05]]);
+  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + NL * 0.590, 4], [CAR.noseTip, 3]]);
   // A teal stripe along each upper flank, from the cockpit's side toward the nose, as in photographs of the car.
-  const pin = curve([[-14, 0.45], [60, 0.4], [140, 0.25], [CAR.noseRoot + 26, 0.1], [CAR.noseRoot + 66, 0]]);
+  const pin = curve([[-14, 0.45], [60, 0.4], [140, 0.25], [CAR.noseRoot + NL * 0.333, 0.1], [CAR.noseRoot + NL * 0.846, 0]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
@@ -225,7 +227,7 @@ export function sculpt(CAR) {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
       const zc = (zb(x) + zt(x)) / 2;
       const h = (zt(x) - zb(x)) / 2;
-      if (x >= -14 && x <= CAR.noseRoot + 66) for (const [tag, sign] of [["N", 1], ["F", -1]]) {
+      if (x >= -14 && x <= CAR.noseRoot + NL * 0.846) for (const [tag, sign] of [["N", 1], ["F", -1]]) {
         const y = sideAt(poly, zc + pin(x) * h, sign);
         if (y !== null) edges[tag].push([r3(x), r3(y + sign * 0.15), r3(zc + pin(x) * h)]);
       }
