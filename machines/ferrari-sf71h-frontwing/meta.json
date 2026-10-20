@@ -1,0 +1,191 @@
+{
+  "slug": "ferrari-sf71h-frontwing",
+  "kind": "system",
+  "year": 2018,
+  "order": 1806,
+  "parent": "ferrari-sf71h",
+  "title": {
+    "en": "SF71H front wing",
+    "tr": "SF71H ön kanadı"
+  },
+  "summary": {
+    "en": "1,800 mm wide over the endplates, its outer ends swept back towards the wide front tyres, as the 2017 rules allowed and 2018 kept. It hangs on two short pylons under the SF71H's low nose; its main plane sweeps down outboard of the neutral middle section, under two flaps.",
+    "tr": "Uç plakaları üzerinden 1.800 mm genişlikte; 2017 kurallarının izin verdiği ve 2018'in koruduğu gibi dış uçları geniş ön lastiklere doğru geriye kıvrık. SF71H'nin alçak burnunun altında iki kısa direğe asılıdır; ana düzlemi nötr orta bölümün dışında, iki flabın altında aşağı iner."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,800 mm over the endplates",
+        "tr": "uç plakaları üzerinden 1.800 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Planform",
+        "tr": "Plan biçimi"
+      },
+      "value": {
+        "en": "the outer ends swept back, after photographs (the size of the sweep is representative)",
+        "tr": "dış uçlar geriye kıvrık, fotoğraflara göre (kıvrımın ölçüsü temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flaplar"
+      },
+      "value": {
+        "en": "two each side, outboard of the nose",
+        "tr": "her yanda iki tane, burnun dışında"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two short pylons under the low nose",
+        "tr": "alçak burnun altında iki kısa direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: sections and angles were not published",
+        "tr": "temsilî: kesitler ve açılar açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "kanadı burna asan iki direk"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana kanat",
+          "does": "ön bastırma kuvvetinin çoğunu üretir; ortada nötr bir bölüm, dışta alçak bir kaşık"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "burnun dışında; açısı ön-arka dengeyi belirler"
+        },
+        "fwflap2": {
+          "name": "Üst flap",
+          "does": "dışta ve daha dik; açısı garajda ayarlanır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarlayıcı",
+          "does": "flap açısını değiştirmek için kullanılan braket"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "1.800 mm'lik kanatta ön lastiğin önünde durur; havayı geniş lastiğin etrafından çevirir, uç girdabını yönetir"
+        },
+        "footplate": {
+          "name": "Taban plakası",
+          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "kanadı SF71H'in alçak burnuna asan iki kısa destekten biri"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF71H'nin fotoğraflarına (2018 testleri ve yarışları ile Museo Ferrari'deki araç) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; a neutral middle section, then a low spoon outboard"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Upper flap",
+          "does": "outboard and steeper; its angle is set in the garage"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the bracket used to change the flap angle"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "stands in front of the front tyre on the 1,800 mm wing; turns the air round the wide tyre and manages the tip vortex"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of two short struts that hang the wing from the SF71H's low nose"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the SF71H (the 2018 tests and races, and the car on show at the Museo Ferrari); profiles and angles were not published, so they are representative."
+    }
+  }
+}

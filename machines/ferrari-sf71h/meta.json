@@ -1,0 +1,320 @@
+{
+  "slug": "ferrari-sf71h",
+  "kind": "car",
+  "year": 2018,
+  "order": 1800,
+  "title": {
+    "en": "Ferrari SF71H",
+    "tr": "Ferrari SF71H"
+  },
+  "summary": {
+    "en": "Ferrari's 2018 car, second in the constructors' championship with 6 wins, and one of the first cars with the halo: the titanium hoop over the cockpit that the 2018 rules made compulsory, painted red on the SF71H. It kept the wide 2017 cars' size, 2,000 mm across on wide tyres, with free barge boards and high, narrow sidepod mouths set back behind the side-impact structure; the shark fin and the T-wing of 2017 were banned. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the 062 EVO power unit's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Ferrari'nin 6 galibiyetle takımlar şampiyonasında ikinci olan 2018 aracı ve halo'lu ilk araçlardan biri: 2018 kurallarının zorunlu kıldığı, SF71H'de kırmızıya boyanan, kokpitin üstündeki titanyum çember. 2017'nin geniş araçlarının ölçüsünü korudu: geniş lastikler üstünde 2.000 mm genişlik, serbest bargeboard'lar ve yan çarpma yapısının arkasına çekilmiş yüksek, dar yan kutu ağızları. 2017'nin köpekbalığı yüzgeci ve T-kanadı yasaklandı. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; 062 EVO güç ünitesinin kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre and honeycomb composite structure; side-impact structures of PBO (Zylon)",
+        "tr": "karbon fiber ve petek kompozit yapı; PBO (Zylon) yan çarpma yapıları"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Ferrari 062 EVO: 1.6-litre 90° V6 in cast aluminium, four valves a cylinder, 80 × 53 mm, 15,000 rpm, a single turbocharger, direct injection at up to 500 bar; MGU-K and MGU-H",
+        "tr": "Ferrari 062 EVO: döküm alüminyum 1,6 litre 90° V6, silindir başına dört supap, 80 × 53 mm, 15.000 d/d, tek turbo, en çok 500 bar doğrudan püskürtme; MGU-K ve MGU-H"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "no official figure; estimates differ: over 900 hp (F1Technical), 771 hp plus 160 hp electric (en.wikipedia), 940 CV plus 30 CV (it.wikipedia)",
+        "tr": "resmî değer yok; tahminler farklı: 900 hp'nin üstü (F1Technical), 771 hp artı 160 hp elektrik (en.wikipedia), 940 CV artı 30 CV (it.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Ferrari, 8 speeds and reverse, longitudinal, semi-automatic sequential, electronically controlled with quick shift; a carbon case",
+        "tr": "Ferrari, 8 ileri ve geri, boyuna, yarı otomatik sıralı, hızlı geçişli elektronik kumanda; karbon gövde"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "upper and lower wishbones, pushrods to inboard springs and ZF Sachs dampers",
+        "tr": "üst ve alt salıncaklar, gövde içindeki yaylara ve ZF Sachs amortisörlere itme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "upper and lower wishbones, pull rods to inboard springs and dampers (Ferrari's own page says \"pushrod\" for both, against every other source)",
+        "tr": "üst ve alt salıncaklar, gövde içindeki yaylara ve amortisörlere çekme çubukları (Ferrari'nin kendi sayfası, diğer bütün kaynakların aksine, ikisi için de \"pushrod\" der)"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Brembo ventilated carbon discs front and rear, brake-by-wire at the rear",
+        "tr": "önde ve arkada Brembo havalandırmalı karbon diskler, arkada elektronik fren (brake-by-wire)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305 mm wide at the front and 405 mm at the rear, 670 mm across, on 13 in OZ wheels",
+        "tr": "Pirelli P Zero slikler, önde 305, arkada 405 mm genişlik, 670 mm çap; 13 inç OZ jantlarda"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Shell V-Power fuel, Shell Helix Ultra lubricants; 105 kg of fuel a race",
+        "tr": "Shell V-Power yakıt, Shell Helix Ultra yağ; yarış başına 105 kg yakıt"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "5,668 × 2,000 × 950 mm (it.wikipedia; Ferrari published no size); the drawing is about 5,620 mm long",
+        "tr": "5.668 × 2.000 × 950 mm (it.wikipedia; Ferrari ölçü açıklamadı); çizim yaklaşık 5.620 mm uzunlukta"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "wheelbase 3,621 mm (en.wikipedia) or 3,678 mm (it.wikipedia), longer than the SF70H's; the model uses 3,621 mm; tracks 1,600 mm front and 1,550 mm rear (F1Technical)",
+        "tr": "dingil mesafesi 3.621 mm (en.wikipedia) ya da 3.678 mm (it.wikipedia), SF70H'ninkinden uzun; model 3.621 mm kullanır; izler önde 1.600, arkada 1.550 mm (F1Technical)"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "733 kg with water, oil and driver (the 2018 minimum, 5 kg up for the halo)",
+        "tr": "su, yağ ve sürücüyle 733 kg (2018 alt sınırı, halo için 5 kg arttı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "compulsory from 2018: a titanium hoop over the cockpit, about 7 kg, on two mounts behind the driver and a central pillar in front; tested to loads of 116 kN from above and 93 kN from the side; on the SF71H painted red, and from the Spanish Grand Prix carrying the mirrors",
+        "tr": "2018'den beri zorunlu: kokpitin üstünde yaklaşık 7 kg'lık titanyum bir çember; sürücünün arkasında iki bağlantı ve önde ortada bir dikme; yukarıdan 116 kN, yandan 93 kN yükle test edilir. SF71H'de kırmızıya boyandı, İspanya Grand Prix'sinden itibaren aynaları taşıdı"
+      }
+    },
+    {
+      "label": {
+        "en": "2018 rules",
+        "tr": "2018 kuralları"
+      },
+      "value": {
+        "en": "the 2017 sizes kept: 2,000 mm wide, front wing 1,800 mm, rear wing 950 mm wide and 800 mm high, diffuser 175 mm; the halo added; shark fins and T-wings banned; three engines, turbos and MGU-Hs a driver for the season",
+        "tr": "2017 ölçüleri korundu: 2.000 mm genişlik, 1.800 mm ön kanat, 950 mm genişlik ve 800 mm yükseklikte arka kanat, 175 mm difüzör; halo eklendi; köpekbalığı yüzgeçleri ve T-kanatlar yasaklandı; sürücü başına sezonda üç motor, turbo ve MGU-H"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Mattia Binotto (technical director), Simone Resta (chief designer), Enrico Cardile, David Sanchez; Corrado Iotti for the power unit",
+        "tr": "Mattia Binotto (teknik direktör), Simone Resta (baş tasarımcı), Enrico Cardile, David Sanchez; güç ünitesinde Corrado Iotti"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "21 races, 6 wins (Vettel 5, Räikkönen 1), 6 poles, 24 podiums; second in the 2018 constructors' championship",
+        "tr": "21 yarış, 6 galibiyet (Vettel 5, Räikkönen 1), 6 pole, 24 podyum; 2018 takımlar şampiyonasında ikinci"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "SF71H · 2018 · engine cover off",
+      "tr": "SF71H · 2018 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2018 Ferrari SF71H Formula One car in a plain red livery with no logos, standing on a display plinth with its engine cover off, so the V6 and its turbo show. The car is 2,000 mm wide on wide tyres, and the halo, a titanium hoop on two feet behind the driver and a central pillar in front, arches over the cockpit.",
+      "tr": "2018 Ferrari SF71H Formula 1 aracının izometrik çizimi: logosuz, düz kırmızı renkte, bir sergi kaidesinin üstünde, motor kapağı açık; V6 ve turbosu görünüyor. Araç geniş lastikler üstünde 2.000 mm genişlikte; halo, yani sürücünün arkasındaki iki ayak ve öndeki bir dikme üstünde duran titanyum çember, kokpitin üstünde kavis çizer."
+    },
+    "aria": {
+      "en": "Ferrari SF71H anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the 062 EVO power unit's page.",
+      "tr": "Ferrari SF71H anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, 062 EVO güç ünitesinin sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired red, no marks",
+          "tr": "Kaporta, esinlenme kırmızı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The SF71H is drawn with the English Wikipedia's 3,621 mm wheelbase (the Italian one gives 3,678 mm; Ferrari published none) and F1Technical's tracks, 1,600 mm at the front and 1,550 mm at the rear, to the 2017-18 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, the diffuser 175 mm high. The front overhang, about 1,200 mm, is set from the Italian Wikipedia's 5,668 mm length and the 1,225 mm the 2021 rules allow ahead of the front axle; the rear one is carried over from the W08's drawing, so the drawing is about 5,620 mm long. Over the cockpit stands the halo, compulsory from 2018. The engine cover is left off so the V6 shows; the turbo is drawn with both halves at the rear, a layout Ferrari did not publish. The drawing keeps a plain red livery; the 3D model above carries the car's 2018 sponsor logos, for historical accuracy.",
+      "tr": "SF71H, İngilizce Wikipedia'nın 3.621 mm dingil mesafesiyle (İtalyanca madde 3.678 mm der; Ferrari açıklamadı) ve F1Technical'ın izleriyle (önde 1.600, arkada 1.550 mm), 2017-18 kurallarının ölçülerine göre çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat, 175 mm yüksekliğinde difüzör. Ön çıkıntı, yaklaşık 1.200 mm, İtalyanca Wikipedia'nın 5.668 mm uzunluğuna ve 2021 kurallarının ön aksın önünde izin verdiği 1.225 mm'ye göre kondu; arka çıkıntı W08'in çiziminden alındı. Böylece çizim yaklaşık 5.620 mm uzunlukta. Kokpitin üstünde 2018'den beri zorunlu olan halo durur. V6 görünsün diye motor kapağı açık; turbo, iki yarısı da arkada çizildi; Ferrari bu düzeni açıklamadı. Çizim düz kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2018 sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "733 kg · Ferrari 1.6 V6 turbo hybrid · 8 speeds · halo",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide under the 2017 rules · on short pylons under the low nose"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 950 mm wide and 800 mm high, lower and wider since 2017 · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · high, narrow mouths set back behind the side-impact structure"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pushrod to torsion springs"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "062 EVO · 1.6 V6 · single turbo, drawn at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, quick shift, carbon case · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque and halo · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "733 kg · Ferrari 1,6 V6 turbo hibrit · 8 vites · halo",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2017 kurallarıyla 1.800 mm genişlik · alçak burnun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 950 mm genişlik, 800 mm yükseklik; 2017'den beri daha alçak ve geniş · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · yan çarpma yapısının arkasına çekilmiş yüksek, dar ağızlar"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, burulma yaylarına itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "062 EVO · 1,6 V6 · tek turbo, arkada çizildi · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, hızlı geçiş, karbon gövde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde ve halo · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

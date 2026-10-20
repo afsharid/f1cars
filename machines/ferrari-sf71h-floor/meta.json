@@ -1,0 +1,125 @@
+{
+  "slug": "ferrari-sf71h-floor",
+  "kind": "system",
+  "year": 2018,
+  "order": 1809,
+  "parent": "ferrari-sf71h",
+  "title": {
+    "en": "SF71H floor and diffuser",
+    "tr": "SF71H tabanı ve difüzörü"
+  },
+  "summary": {
+    "en": "The stepped floor, the plank and the diffuser, to the sizes the 2017 rules set and 2018 kept: a floor up to 1,600 mm wide and a diffuser up to 175 mm high that starts 175 mm ahead of the rear axle.",
+    "tr": "2017 kurallarının koyduğu, 2018'in koruduğu ölçülerde basamaklı taban, ahşap plaka ve difüzör: en çok 1.600 mm genişlikte taban ve arka aksın 175 mm önünden başlayan, en çok 175 mm yüksekliğinde difüzör."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom, up to 1,600 mm wide",
+        "tr": "basamaklı düz alt yüzey, en çok 1.600 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Plaka"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap plaka; aşınması yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "at most 175 mm high and 1,050 mm wide, starting 175 mm ahead of the rear axle",
+        "tr": "en çok 175 mm yükseklik ve 1.050 mm genişlik; arka aksın 175 mm önünden başlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhaust",
+        "tr": "Egzoz"
+      },
+      "value": {
+        "en": "one tailpipe and two wastegate pipes on the centre line, angled up: no exhaust blowing of the diffuser",
+        "tr": "ortada yukarı açılı tek egzoz ve iki atık kapı borusu: difüzöre egzoz üflenmez"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2017'den beri daha yüksek (175 mm) ve arka aksın önünden başlar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF71H'nin fotoğraflarına (2018 testleri ve yarışları ile Museo Ferrari'deki araç) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; taller from 2017 (175 mm), and it starts ahead of the rear axle"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the SF71H (the 2018 tests and races, and the car on show at the Museo Ferrari); profiles and angles were not published, so they are representative."
+    }
+  }
+}

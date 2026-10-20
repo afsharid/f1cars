@@ -25,6 +25,18 @@ const CARS = [
     engineText: { rest: "90° V6", label: "compressor", says: "front of the engine" },
     sources: ["EPSON-Logo.svg", "Qualcomm Logo pre-2018.svg"],
   },
+  {
+    slug: "ferrari-sf71h",
+    engine: "ferrari-062evo",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 29,
+    photos: 12,
+    // Ferrari red.
+    paint: (r, g, b) => r > 150 && g < 60 && b < 60,
+    figures: { en: ["tracks 1,600 mm front and 1,550 mm rear (F1Technical)", "3,621 mm (en.wikipedia) or 3,678 mm (it.wikipedia)", "compulsory from 2018: a titanium hoop over the cockpit"], tr: ["2018'den beri zorunlu", "1.600, arkada 1.550 mm"] },
+    engineText: { rest: "90° V6", label: "compressor", says: "Ferrari did not publish where it sits" },
+    sources: ["Ray-Ban logo 2.svg", "UPS Logo Shield 2017.svg"],
+  },
 ];
 
 for (const car of CARS) {
@@ -154,4 +166,12 @@ test("W08: the 2017 barge boards and T-wing explain themselves on their pages", 
   await expect(view.locator("[data-readout3d]")).toContainText("seals the floor's edge");
   await page.goto("/tr/mercedes-w08-rearwing/");
   await expect(page.locator("main")).toContainText("T-kanat");
+});
+
+test("SF71H: the halo and the 2018 bans are explained on the car and rear-wing pages", async ({ page }) => {
+  await page.goto("/en/ferrari-sf71h/");
+  await expect(page.locator(".iso-caption")).toContainText("Over the cockpit stands the halo, compulsory from 2018");
+  await expect(page.locator("main")).toContainText("on the SF71H painted red, and from the Spanish Grand Prix carrying the mirrors");
+  await page.goto("/tr/ferrari-sf71h-rearwing/");
+  await expect(page.locator("main")).toContainText("köpekbalığı yüzgecini ve T-kanadı kaldırdı");
 });

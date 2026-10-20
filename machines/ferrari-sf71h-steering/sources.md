@@ -1,0 +1,3 @@
+- No official drawing or switch map of the SF71H's wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [Ferrari SF71H — Ferrari](https://web.archive.org/web/2019/https://www.ferrari.com/en-EN/formula1/sf71h): an eight-speed semi-automatic sequential gearbox with quick shift.
+- [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): the drag reduction system (DRS) may be used in the race only within one second of the car in front, in designated zones. The buttons' places are representative.

@@ -1,0 +1,358 @@
+{
+  "note": "Placements after photographs of the SF71H in its 2018 livery (the Barcelona tests and the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "shell",
+      "part": "sculpt.podN",
+      "from": [
+        -4,
+        200,
+        33
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.podF",
+      "from": [
+        -4,
+        -200,
+        33
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 24
+    },
+    {
+      "logo": "ups",
+      "part": "sculpt.podN",
+      "from": [
+        -30,
+        200,
+        34
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 11
+    },
+    {
+      "logo": "ups",
+      "part": "sculpt.podF",
+      "from": [
+        -30,
+        -200,
+        34
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 11
+    },
+    {
+      "logo": "rayban",
+      "part": "sculpt.cover",
+      "from": [
+        -80,
+        200,
+        48
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 30,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "hublot",
+      "part": "sculpt.tubnose",
+      "from": [
+        8,
+        200,
+        59
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "lenovo",
+      "part": "sculpt.sidewing",
+      "from": [
+        48.5,
+        200,
+        26
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "prancing-horse",
+      "part": "sculpt.tubnose",
+      "from": [
+        74,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 5,
+      "both": true
+    },
+    {
+      "logo": "kaspersky",
+      "part": "sculpt.tubnose",
+      "from": [
+        275.9,
+        200,
+        30
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mahle",
+      "part": "sculpt.tubnose",
+      "from": [
+        254.3,
+        200,
+        37
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 8,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "swisse",
+      "part": "sculpt.podN",
+      "from": [
+        2,
+        200,
+        11
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "swisse",
+      "part": "sculpt.podF",
+      "from": [
+        2,
+        -200,
+        11
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "skf",
+      "part": "sculpt.podN",
+      "from": [
+        -14,
+        200,
+        11
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 6,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "skf",
+      "part": "sculpt.podF",
+      "from": [
+        -14,
+        -200,
+        11
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 6,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "brembo",
+      "part": "sculpt.podN",
+      "from": [
+        -30,
+        200,
+        11
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "brembo",
+      "part": "sculpt.podF",
+      "from": [
+        -30,
+        -200,
+        11
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "amd",
+      "part": "rearWing.endplate",
+      "from": [
+        -221,
+        200,
+        62
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 16,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.tubnose",
+      "from": [
+        305.5,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 6
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        207.1,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        207.1,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    }
+  ]
+}

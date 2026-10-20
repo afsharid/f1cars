@@ -1,0 +1,437 @@
+{
+  "slug": "ferrari-062evo",
+  "kind": "engine",
+  "year": 2018,
+  "order": 1802,
+  "parent": "ferrari-sf71h",
+  "title": {
+    "en": "Ferrari 062 EVO",
+    "tr": "Ferrari 062 EVO"
+  },
+  "summary": {
+    "en": "The 1.6-litre 90° V6 turbo hybrid power unit of the 2018 Ferrari SF71H, also used by Haas and Sauber that year. Ferrari published its basic figures (cast aluminium, 80 × 53 mm, 15,000 rpm, a single turbocharger, 500 bar injection) but not its layout, so the model shows the compressor and the turbine together at the rear with the MGU-H between them, a common layout of the hybrid rules, under a domed plenum and red cam covers. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "2018 Ferrari SF71H'nin, o yıl Haas ve Sauber'in de kullandığı 1,6 litre 90° V6 turbo hibrit güç ünitesi. Ferrari temel değerlerini açıkladı (döküm alüminyum, 80 × 53 mm, 15.000 d/d, tek turbo, 500 bar püskürtme), düzenini açıklamadı. Bu yüzden model, kompresörü ve türbini, aralarında MGU-H ile birlikte arkada gösterir: hibrit kurallarında yaygın bir düzen. Üstte kubbeli bir plenum ve kırmızı eksantrik kapakları var. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V6 in cast aluminium, four valves a cylinder, a single turbocharger, direct injection at up to 500 bar; mid-mounted, longitudinal",
+        "tr": "döküm alüminyum 90° V6, silindir başına dört supap, tek turbo, en çok 500 bar doğrudan püskürtme; ortadan, boyuna"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "1,600 cc",
+        "tr": "1.600 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore × stroke",
+        "tr": "Çap × strok"
+      },
+      "value": {
+        "en": "80 × 53 mm",
+        "tr": "80 × 53 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "15,000 rpm",
+        "tr": "15.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel flow",
+        "tr": "Yakıt akışı"
+      },
+      "value": {
+        "en": "at most 100 kg/h; 105 kg of fuel a race",
+        "tr": "en çok 100 kg/sa; yarış başına 105 kg yakıt"
+      }
+    },
+    {
+      "label": {
+        "en": "Turbo layout",
+        "tr": "Turbo düzeni"
+      },
+      "value": {
+        "en": "not published by Ferrari: shown with the compressor and turbine together at the rear and the MGU-H between them (representative); the rules require the shaft within 25 mm of the car's centre plane",
+        "tr": "Ferrari açıklamadı: kompresör ve türbin arkada birlikte, MGU-H aralarında gösterildi (temsilî); kurallar milin aracın orta düzleminden en çok 25 mm uzakta olmasını ister"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhaust",
+        "tr": "Egzoz"
+      },
+      "value": {
+        "en": "one tailpipe on the centre line from the turbine, with two wastegate pipes beside it",
+        "tr": "türbinden aracın ortasındaki tek egzoz çıkışı, yanında iki atık kapı borusu"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-K",
+        "tr": "MGU-K"
+      },
+      "value": {
+        "en": "on the crankshaft: at most 120 kW and 50,000 rpm",
+        "tr": "krank milinde: en çok 120 kW ve 50.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-H",
+        "tr": "MGU-H"
+      },
+      "value": {
+        "en": "on the turbo shaft (up to 125,000 rpm); the rules set no limit on its energy",
+        "tr": "turbo milinde (en çok 125.000 d/d); kurallar enerjisine sınır koymaz"
+      }
+    },
+    {
+      "label": {
+        "en": "Energy store",
+        "tr": "Enerji deposu"
+      },
+      "value": {
+        "en": "lithium-ion, 20-25 kg, at most 4 MJ a lap",
+        "tr": "lityum iyon, 20-25 kg, turda en çok 4 MJ"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "no official figure; estimates differ: over 900 hp (F1Technical), 771 hp plus 160 hp electric (en.wikipedia)",
+        "tr": "resmî değer yok; tahminler farklı: 900 hp'nin üstü (F1Technical), 771 hp artı 160 hp elektrik (en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "at least 145 kg (the rules)",
+        "tr": "en az 145 kg (kurallar)"
+      }
+    },
+    {
+      "label": {
+        "en": "Allowance",
+        "tr": "Kullanım hakkı"
+      },
+      "value": {
+        "en": "three engines, turbochargers and MGU-Hs and two MGU-Ks, energy stores and control electronics per driver for 2018",
+        "tr": "2018 için sürücü başına üç motor, turbo ve MGU-H; iki MGU-K, enerji deposu ve kontrol elektroniği"
+      }
+    },
+    {
+      "label": {
+        "en": "Cars",
+        "tr": "Araçlar"
+      },
+      "value": {
+        "en": "Ferrari SF71H (works), Haas VF-18 and Sauber C37 (customers)",
+        "tr": "Ferrari SF71H (fabrika), Haas VF-18 ve Sauber C37 (müşteri)"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "90° V6 turbo hybrid · 1.6 litres · 9 groups",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "the domed plenum lifts"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "compressor and turbine together at the rear, the MGU-H between (representative)"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "the motor-generator on the turbo shaft"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "the motor-generator on the crankshaft"
+        },
+        "es": {
+          "name": "Energy store",
+          "say": "battery and control electronics, under the fuel cell in the car"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' pipes into the turbine, and the single tailpipe"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the red covers and the injector rails lift off"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "cast aluminium, as Ferrari published: it carries the six cylinders and the crankshaft, three a bank, 90° apart"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "scavenge pumps that empty the dry sump (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves per cylinder (24 in all) and the direct injectors"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cover over the camshafts, shown in Ferrari red (representative)"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one per cylinder, on top of each spark plug"
+        },
+        "timing": {
+          "name": "Front cover",
+          "does": "covers the gear train that drives the cams and the MGU-K from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "sends the coolant to the radiators (representative)"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the power unit bolts straight to the chassis and carries load"
+        },
+        "compressor": {
+          "name": "Compressor",
+          "does": "squeezes the intake air; shown at the rear, ahead of the turbine (Ferrari did not publish where it sits)"
+        },
+        "charge": {
+          "name": "Charge-air outlet",
+          "does": "the compressed air leaves for the intercooler (not part of the power unit) and comes back into the plenum"
+        },
+        "turbine": {
+          "name": "Turbine",
+          "does": "driven by the exhaust gas from both banks, behind the block; it turns the compressor through a short shaft"
+        },
+        "shaft": {
+          "name": "Turbo shaft",
+          "does": "a short shaft joins the turbine and the compressor, with the MGU-H on it"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "the motor-generator on the turbo shaft: it turns exhaust energy into electricity and can spin the compressor up so the turbo does not lag (its place here is representative)"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "the domed carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "feeds the injectors, which spray straight into the cylinders (direct injection)"
+        },
+        "primary": {
+          "name": "Exhaust pipe",
+          "does": "three a bank, from the ports back to the turbine"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "lets exhaust gas round the turbine to hold the boost"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the single exit the rules allow, on the car's centre line, angled up at the rear wing"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "the motor-generator geared to the crankshaft: it recovers energy under braking and gives up to 120 kW back"
+        },
+        "es": {
+          "name": "Energy store",
+          "does": "the battery; in the car it sits in the monocoque under the fuel cell, where it is shown here (shape representative)"
+        },
+        "ce": {
+          "name": "Control electronics",
+          "does": "manage the flow of energy between the MGU-K, the MGU-H and the battery (shape and place representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "carbon plates between the crankshaft and the gearbox"
+        },
+        "wgpipe": {
+          "name": "Wastegate pipe",
+          "does": "one a bank: the wastegate's gas leaves through its own small pipe over the tailpipe"
+        }
+      }
+    },
+    "tr": {
+      "rest": "90° V6 turbo hibrit · 1,6 litre · 9 grup",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "kubbeli plenum kalkar"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "kompresör ve türbin arkada birlikte, MGU-H aralarında (temsilî)"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "turbo milindeki motor-jeneratör"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "krank milindeki motor-jeneratör"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "say": "batarya ve kontrol elektroniği; araçta yakıt deposunun altında"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın türbine giden boruları ve tek egzoz çıkışı"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "kırmızı kapaklar ve enjektör rayları kalkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "Ferrari'nin açıkladığı gibi döküm alüminyum: altı silindiri ve krank milini taşır, her bankta üç, 90° açıyla"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompalar (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kapağı",
+          "does": "silindir başına dört supap (toplam 24) ve doğrudan enjektörler"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki kapak, Ferrari kırmızısı gösterildi (temsilî)"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her bujinin üstünde, silindir başına bir tane"
+        },
+        "timing": {
+          "name": "Ön kapak",
+          "does": "eksantrikleri ve MGU-K'yı krank milinden çeviren dişli takımını örter"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "soğutma suyunu radyatörlere gönderir (temsilî)"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "güç ünitesi doğrudan şasiye cıvatalanır ve yük taşır"
+        },
+        "compressor": {
+          "name": "Kompresör",
+          "does": "emme havasını sıkıştırır; burada arkada, türbinin önünde gösterildi (Ferrari yerini açıklamadı)"
+        },
+        "charge": {
+          "name": "Basınçlı hava çıkışı",
+          "does": "sıkıştırılmış hava ara soğutucuya (güç ünitesinin parçası değil) gider ve plenuma geri döner"
+        },
+        "turbine": {
+          "name": "Türbin",
+          "does": "bloğun arkasında, iki bankın egzoz gazıyla döner; kısa bir milden kompresörü çevirir"
+        },
+        "shaft": {
+          "name": "Turbo mili",
+          "does": "türbini ve kompresörü birleştiren, üstünde MGU-H olan kısa mil"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "turbo milindeki motor-jeneratör: egzoz enerjisini elektriğe çevirir, turbo gecikmesin diye kompresörü döndürebilir (buradaki yeri temsilî)"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki kubbeli karbon kutu (biçimi temsilî)"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "yakıtı doğrudan silindirlere püskürten enjektörleri besler"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "bank başına üç tane, egzoz kanallarından türbine"
+        },
+        "wastegate": {
+          "name": "Atık kapı (wastegate)",
+          "does": "basıncı tutmak için egzoz gazının bir kısmını türbinin yanından geçirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuralların izin verdiği tek çıkış; aracın ortasında, arka kanada doğru yukarı açılı"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "krank miline dişliyle bağlı motor-jeneratör: frende enerji toplar, en çok 120 kW geri verir"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "does": "batarya; araçta gövdenin içinde, yakıt deposunun altında durur, burada da orada gösterilir (biçimi temsilî)"
+        },
+        "ce": {
+          "name": "Kontrol elektroniği",
+          "does": "MGU-K, MGU-H ve batarya arasındaki enerji akışını yönetir (biçimi ve yeri temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "krank mili ile şanzıman arasındaki karbon plakalar"
+        },
+        "wgpipe": {
+          "name": "Atık kapı borusu",
+          "does": "her bankta bir tane: atık kapıdan geçen gaz, ana egzozun üstündeki kendi küçük borusundan çıkar"
+        }
+      }
+    }
+  }
+}

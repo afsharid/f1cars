@@ -1,0 +1,157 @@
+{
+  "slug": "ferrari-sf71h-sidepods",
+  "kind": "system",
+  "year": 2018,
+  "order": 1808,
+  "parent": "ferrari-sf71h",
+  "title": {
+    "en": "SF71H sidepods and barge boards",
+    "tr": "SF71H yan kutuları ve bargeboard'ları"
+  },
+  "summary": {
+    "en": "High, narrow sidepod mouths, set back behind the fairing of the side-impact structure, which Ferrari moved outside the pods (made of PBO), so that air could reach the floor under it; the radiators inside cool the power unit, its charge air and the hybrid system. Ahead stand the free barge boards of the 2017-18 rules, which turn the wide front tyres' wake away from the floor.",
+    "tr": "Yan çarpma yapısının kaplamasının arkasına çekilmiş yüksek, dar yan kutu ağızları; Ferrari bu yapıyı (PBO'dan) kutuların dışına aldı, böylece altındaki hava tabana ulaşabildi. İçerideki radyatörler güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutur. Önlerinde 2017-18 kurallarının serbest bargeboard'ları durur; geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Mouths",
+        "tr": "Ağızlar"
+      },
+      "value": {
+        "en": "high and narrow, set back behind the side-impact structure's fairing",
+        "tr": "yüksek ve dar, yan çarpma yapısının kaplamasının arkasına çekilmiş"
+      }
+    },
+    {
+      "label": {
+        "en": "Side-impact structure",
+        "tr": "Yan çarpma yapısı"
+      },
+      "value": {
+        "en": "PBO (Zylon), outside the sidepods; its fairing carries a sponsor's name",
+        "tr": "PBO (Zylon), yan kutuların dışında; kaplaması bir sponsorun adını taşır"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler (sayısı ve düzeni açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "free under the 2017-18 rules; simplified in the model",
+        "tr": "2017-18 kurallarında serbest; modelde sadeleştirildi"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Bargeboard",
+          "does": "ön tekerleğin arkasındaki yarıklı ana plaka: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
+        },
+        "bargevane": {
+          "name": "Dik kanatçık",
+          "does": "plakanın önünde, tabanın üstündeki üç küçük kanatçıktan biri; her biri tabanın kenarını kapatan bir girdap yaratır (temsilî)"
+        },
+        "bargeouter": {
+          "name": "Dış plaka",
+          "does": "ana plaka ile yan kutu arasında, tabanın kenarı boyunca alçak, yarıklı bir plaka"
+        },
+        "sidewing": {
+          "name": "Yan çarpma kaplaması",
+          "does": "Ferrari'nin yan kutunun dışına aldığı yan çarpma yapısını örter; geride kalan ağzın önündedir; buradaki ölçüsü temsilî"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF71H'nin fotoğraflarına (2018 testleri ve yarışları ile Museo Ferrari'deki araç) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "the slotted main board behind the front wheel: it turns the tyre's turbulent wake away from the floor and round the pod"
+        },
+        "bargevane": {
+          "name": "Upright vane",
+          "does": "one of three small vanes on the floor ahead of the board; each makes a vortex that seals the floor's edge (representative)"
+        },
+        "bargeouter": {
+          "name": "Outer board",
+          "does": "a low, slotted board along the floor's edge between the main board and the sidepod"
+        },
+        "sidewing": {
+          "name": "Side-impact fairing",
+          "does": "covers the side-impact structure, which Ferrari moved outside the pod, ahead of the set-back mouth; its size here is representative"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the SF71H (the 2018 tests and races, and the car on show at the Museo Ferrari); profiles and angles were not published, so they are representative."
+    }
+  }
+}
