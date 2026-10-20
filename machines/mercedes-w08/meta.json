@@ -1,0 +1,330 @@
+{
+  "slug": "mercedes-w08",
+  "kind": "car",
+  "year": 2017,
+  "order": 1700,
+  "title": {
+    "en": "Mercedes-AMG F1 W08 EQ Power+",
+    "tr": "Mercedes-AMG F1 W08 EQ Power+"
+  },
+  "summary": {
+    "en": "The 2017 champion: it won 12 of the 20 races and both titles, Lewis Hamilton taking his fourth drivers' crown. It was built to the year's new rules: cars 2,000 mm wide instead of 1,800 mm, tyres a quarter wider, a wider front wing, a lower, wider rear wing, a taller diffuser and much freer barge boards. It had the longest wheelbase of the 2017 grid and no halo; the halo came in 2018. Toto Wolff called it a \"diva\" for how narrow its working window was. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the M08 EQ Power+ power unit's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2017 şampiyonu: 20 yarışın 12'sini ve iki şampiyonluğu da kazandı; Lewis Hamilton dördüncü pilotlar şampiyonluğunu aldı. O yılın yeni kurallarına göre yapıldı: araçlar 1.800 yerine 2.000 mm genişlikte, lastikler dörtte bir daha geniş, ön kanat daha geniş, arka kanat daha alçak ve geniş, difüzör daha yüksek, bargeboard'lar çok daha serbest. 2017 gridinin en uzun dingil mesafesi onundu ve halo'su yoktu; halo 2018'de geldi. Toto Wolff, çalışma aralığı çok dar olduğu için ona \"diva\" dedi. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; M08 EQ Power+ güç ünitesinin kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre and honeycomb composite monocoque",
+        "tr": "kalıplanmış karbon fiber ve petek kompozit monokok"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Mercedes-AMG F1 M08 EQ Power+: 1.6-litre 90° V6, 24 valves, 15,000 rpm limit; one turbo split in two (compressor at the front, turbine at the rear), MGU-K of 120 kW and MGU-H",
+        "tr": "Mercedes-AMG F1 M08 EQ Power+: 1,6 litre 90° V6, 24 supap, 15.000 d/d sınırı; ikiye bölünmüş tek turbo (önde kompresör, arkada türbin), 120 kW MGU-K ve MGU-H"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "no official figure (949 hp is a third-party estimate); Mercedes said the M08 passed 50% thermal efficiency on its test bed",
+        "tr": "resmî değer yok (949 hp bir dış kaynak tahmini); Mercedes, M08'in test tezgâhında %50 ısıl verimi geçtiğini söyledi"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "8 speeds and reverse, carbon-fibre maincase, sequential semi-automatic, hydraulically operated; co-developed with Xtrac",
+        "tr": "8 ileri ve geri vites, karbon fiber ana gövde, sıralı yarı otomatik, hidrolik kumandalı; Xtrac ile birlikte geliştirildi"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones; pushrods to torsion springs and rockers",
+        "tr": "karbon salıncaklar; burulma yaylarına ve kollara itme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones; pull rods to torsion springs and rockers",
+        "tr": "karbon salıncaklar; burulma yaylarına ve kollara çekme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Carbone Industrie carbon discs and pads, Brembo calipers; brake-by-wire at the rear",
+        "tr": "Carbone Industrie karbon disk ve balatalar, Brembo kaliperler; arkada elektronik fren (brake-by-wire)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305 mm wide at the front and 405 mm at the rear, 670 mm across, on 13 in OZ forged magnesium wheels",
+        "tr": "Pirelli P Zero slikler, önde 305 mm, arkada 405 mm genişlik, 670 mm çap; 13 inç OZ dövme magnezyum jantlarda"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Petronas Primax fuel; Petronas Syntium and Tutela lubricants",
+        "tr": "Petronas Primax yakıt; Petronas Syntium ve Tutela yağlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Electronics",
+        "tr": "Elektronik"
+      },
+      "value": {
+        "en": "FIA standard ECU; McLaren Electronic Systems instrumentation",
+        "tr": "FIA standart ECU; McLaren Electronic Systems veri donanımı"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "over 5,000 × 2,000 × 950 mm as published; the drawing is about 5,450 mm from wing to wing",
+        "tr": "açıklandığı gibi 5.000 mm'nin üstü × 2.000 × 950 mm; çizimde kanattan kanada yaklaşık 5.450 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "not published by Mercedes; 3,726 mm (en.wikipedia, after F1.com) or 3,760 mm (de and fr.wikipedia), the longest of 2017; the model uses 3,726 mm; tracks estimated",
+        "tr": "Mercedes açıklamadı; 3.726 mm (en.wikipedia, F1.com'a dayanarak) ya da 3.760 mm (de ve fr.wikipedia), 2017'nin en uzunu; model 3.726 mm kullanır; izler tahminî"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "728 kg with driver (the 2017 minimum); 733 kg as weighed at the 2017 Australian Grand Prix",
+        "tr": "sürücüyle 728 kg (2017 alt sınırı); 2017 Avustralya Grand Prix'sinde tartıldığında 733 kg"
+      }
+    },
+    {
+      "label": {
+        "en": "2017 rules",
+        "tr": "2017 kuralları"
+      },
+      "value": {
+        "en": "cars 2,000 mm wide (from 1,800 mm); tyres 305 mm front and 405 mm rear (from 245 and 325 mm), 670 mm across; front wing 1,800 mm wide; rear wing 950 mm wide and 800 mm high (from 750 and 950 mm); diffuser 175 mm high, starting 175 mm ahead of the rear axle; barge boards freed; minimum weight 728 kg; 105 kg of race fuel",
+        "tr": "araçlar 2.000 mm genişlikte (1.800 mm'den); lastikler önde 305, arkada 405 mm (245 ve 325 mm'den), 670 mm çap; ön kanat 1.800 mm genişlikte; arka kanat 950 mm genişlikte ve 800 mm yükseklikte (750 ve 950 mm'den); difüzör 175 mm yüksek, arka aksın 175 mm önünden başlar; bargeboard'lar serbestleşti; alt sınır 728 kg; yarış yakıtı 105 kg"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "none: the cockpit is open, as on every 2017 car; the halo became compulsory in 2018",
+        "tr": "yok: kokpit, bütün 2017 araçlarında olduğu gibi açık; halo 2018'de zorunlu oldu"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Paddy Lowe, Aldo Costa, Geoff Willis, Mark Ellis, John Owen, Loïc Serra, Russell Cooley, Mike Elliott, Jarrod Murphy; James Allison technical director from March 2017",
+        "tr": "Paddy Lowe, Aldo Costa, Geoff Willis, Mark Ellis, John Owen, Loïc Serra, Russell Cooley, Mike Elliott, Jarrod Murphy; Mart 2017'den teknik direktör James Allison"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "20 races, 12 wins (Hamilton 9, Bottas 3), 15 poles, 668 points; 2017 constructors' title and drivers' title (Lewis Hamilton)",
+        "tr": "20 yarış, 12 galibiyet (Hamilton 9, Bottas 3), 15 pole, 668 puan; 2017 takımlar ve pilotlar şampiyonluğu (Lewis Hamilton)"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "W08 EQ Power+ · 2017 · engine cover off",
+      "tr": "W08 EQ Power+ · 2017 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2017 Mercedes-AMG F1 W08 EQ Power+ Formula One car in a plain silver livery with no logos, standing on a display plinth with its engine cover off, so the V6 and its split turbo show. The car is 2,000 mm wide on wide tyres, with a wide front wing, a low, wide rear wing and an open cockpit with no halo.",
+      "tr": "2017 Mercedes-AMG F1 W08 EQ Power+ Formula 1 aracının izometrik çizimi: logosuz, düz gümüş renkte, bir sergi kaidesinin üstünde, motor kapağı açık; V6 ve bölünmüş turbosu görünüyor. Araç geniş lastikler üstünde 2.000 mm genişlikte; ön kanadı geniş, arka kanadı alçak ve geniş, kokpiti açık, halo'suz."
+    },
+    "aria": {
+      "en": "Mercedes-AMG F1 W08 EQ Power+ anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the M08 EQ Power+ power unit's page.",
+      "tr": "Mercedes-AMG F1 W08 EQ Power+ anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, M08 EQ Power+ güç ünitesinin sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired silver, no marks",
+          "tr": "Kaporta, esinlenme gümüş, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The W08 is drawn with the 3,726 mm wheelbase given by the English Wikipedia (the German and French ones give 3,760 mm; Mercedes published neither) and the 2017 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, and a diffuser 175 mm high that starts 175 mm ahead of the rear axle. The tracks and the overhangs are estimated, so the drawing is about 5,450 mm long; Mercedes said only \"over 5,000 mm\". The cockpit is open: the halo came in 2018. The engine cover is left off so the V6 shows: the compressor at the front of the engine, the turbine at the rear, and the shaft between them through the vee. The drawing keeps a plain silver livery; the 3D model above carries the car's 2017 team and sponsor logos, for historical accuracy.",
+      "tr": "W08, İngilizce Wikipedia'nın verdiği 3.726 mm dingil mesafesiyle (Almanca ve Fransızca maddeler 3.760 mm der; Mercedes ikisini de açıklamadı) ve 2017 kurallarının ölçüleriyle çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat ve arka aksın 175 mm önünden başlayan 175 mm yüksekliğinde difüzör. İzler ve çıkıntılar tahminî; bu yüzden çizim yaklaşık 5.450 mm uzunlukta. Mercedes yalnızca \"5.000 mm'nin üstü\" dedi. Kokpit açık: halo 2018'de geldi. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, türbin arkada, aralarındaki mil V'nin içinden geçer. Çizim düz gümüş renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2017 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "728 kg · Mercedes 1.6 V6 turbo hybrid · 8 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide under the 2017 rules · on short pylons under the low nose"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 950 mm wide and 800 mm high, lower and wider since 2017 · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper over the wide floor"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pushrod to torsion springs"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "M08 EQ Power+ · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, carbon-fibre maincase · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "728 kg · Mercedes 1,6 V6 turbo hibrit · 8 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2017 kurallarıyla 1.800 mm genişlik · alçak burnun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 950 mm genişlik, 800 mm yükseklik; 2017'den beri daha alçak ve geniş · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · geniş tabanın üstünde kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, burulma yaylarına itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "M08 EQ Power+ · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, karbon fiber ana gövde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

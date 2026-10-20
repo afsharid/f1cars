@@ -1,0 +1,147 @@
+{
+  "slug": "mercedes-w08-sidepods",
+  "kind": "system",
+  "year": 2017,
+  "order": 1708,
+  "parent": "mercedes-w08",
+  "title": {
+    "en": "W08 EQ Power+ sidepods and barge boards",
+    "tr": "W08 EQ Power+ yan kutuları ve bargeboard'ları"
+  },
+  "summary": {
+    "en": "Small, undercut pods that taper into a coke-bottle rear, carrying the radiators that cool the power unit, its turbo's charge air and the hybrid system. Ahead of them stand the barge boards the 2017 rules freed: a slotted main board, three upright vanes, a slotted outer board and a small wing over each mouth, which turn the wake of the wide front tyres away from the floor. By the Malaysian Grand Prix the W08's had about 20 separate surfaces.",
+    "tr": "Radyatörleri taşıyan, kola şişesi biçimli bir arkaya daralan küçük, alttan oyuk yan kutular; radyatörler güç ünitesini, turbonun sıkıştırdığı havayı ve hibrit sistemi soğutur. Önlerinde 2017 kurallarının serbest bıraktığı bargeboard'lar durur: yarıklı bir ana plaka, üç dik kanatçık, yarıklı bir dış plaka ve her ağzın üstünde küçük bir kanat; geniş ön lastiklerin iz havasını tabandan uzağa çevirirler. Malezya Grand Prix'sine gelindiğinde W08'inkiler yaklaşık 20 ayrı yüzeyden oluşuyordu."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "small and undercut, tapering to a coke-bottle rear around the gearbox",
+        "tr": "küçük ve alttan oyuk; şanzımanın çevresinde kola şişesi biçiminde daralır"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler (sayısı ve düzeni açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "freed by the 2017 rules, their leading edge brought forward; about 20 surfaces by the Malaysian Grand Prix; simplified in the model",
+        "tr": "2017 kurallarıyla serbestleşti, ön kenarları öne alındı; Malezya Grand Prix'sinde yaklaşık 20 yüzey; modelde sadeleştirildi"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Bargeboard",
+          "does": "ön tekerleğin arkasındaki yarıklı ana plaka: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
+        },
+        "bargevane": {
+          "name": "Dik kanatçık",
+          "does": "plakanın önünde, tabanın üstündeki üç küçük kanatçıktan biri (W08'e Barselona'da eklendi); her biri tabanın kenarını kapatan bir girdap yaratır"
+        },
+        "bargeouter": {
+          "name": "Dış plaka",
+          "does": "ana plaka ile yan kutu arasında, tabanın kenarı boyunca alçak, yarıklı bir plaka"
+        },
+        "boomerang": {
+          "name": "Bumerang",
+          "does": "yan kutunun ağzının üstünde, plakadan çıkan bir destekteki küçük kanat; havayı kutunun üstüne yönlendirir"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W08 EQ Power+'ın fotoğraflarına (sergi araçları ve 2017 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "the slotted main board behind the front wheel: it turns the tyre's turbulent wake away from the floor and round the pod"
+        },
+        "bargevane": {
+          "name": "Upright vane",
+          "does": "one of three small vanes on the floor ahead of the board (the W08 gained them in Barcelona); each makes a vortex that seals the floor's edge"
+        },
+        "bargeouter": {
+          "name": "Outer board",
+          "does": "a low, slotted board along the floor's edge between the main board and the sidepod"
+        },
+        "boomerang": {
+          "name": "Boomerang",
+          "does": "a small wing over the sidepod's mouth, on a strut from the board, that steers the air over the pod"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W08 EQ Power+ (show cars and 2017 races); profiles and angles were not published, so they are representative."
+    }
+  }
+}

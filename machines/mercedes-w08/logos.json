@@ -1,0 +1,266 @@
+{
+  "note": "Placements after photographs of the W08 EQ Power+ in its 2017 livery (show cars and the 2017 races; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "petronas-word",
+      "part": "sculpt.podN",
+      "from": [
+        -15,
+        200,
+        28
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 40,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "petronas-word",
+      "part": "sculpt.podF",
+      "from": [
+        -15,
+        -200,
+        28
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 40,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mercedes-star",
+      "part": "sculpt.tubnose",
+      "from": [
+        298,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 8,
+      "tint": "#2a2c30"
+    },
+    {
+      "logo": "qualcomm",
+      "part": "sculpt.tubnose",
+      "from": [
+        276,
+        200,
+        27
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 13,
+      "both": true,
+      "tint": "#16181b"
+    },
+    {
+      "logo": "pirelli",
+      "part": "sculpt.tubnose",
+      "from": [
+        262,
+        200,
+        33
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 11,
+      "both": true
+    },
+    {
+      "logo": "boss",
+      "part": "sculpt.tubnose",
+      "from": [
+        -4,
+        200,
+        59
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "both": true,
+      "tint": "#16181b"
+    },
+    {
+      "logo": "mercedes-star",
+      "part": "sculpt.cover",
+      "from": [
+        -52,
+        200,
+        72
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "both": true,
+      "tint": "#2a2c30"
+    },
+    {
+      "logo": "amg",
+      "part": "sculpt.cover",
+      "from": [
+        -66,
+        200,
+        64
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true
+    },
+    {
+      "logo": "eq",
+      "part": "sculpt.cover",
+      "from": [
+        -66,
+        200,
+        58
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 6,
+      "both": true
+    },
+    {
+      "logo": "epson",
+      "part": "rearWing.endplate",
+      "from": [
+        -221,
+        200,
+        62
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "petronas-word",
+      "part": "frontWing.flap",
+      "from": [
+        279,
+        58,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#16181b"
+    },
+    {
+      "logo": "petronas-drop",
+      "part": "frontWing.endplate",
+      "from": [
+        283,
+        200,
+        16
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "both": true
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        217.6,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        217.6,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    }
+  ]
+}
