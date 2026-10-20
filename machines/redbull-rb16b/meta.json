@@ -1,0 +1,310 @@
+{
+  "slug": "redbull-rb16b",
+  "kind": "car",
+  "year": 2021,
+  "order": 2100,
+  "title": {
+    "en": "Red Bull Racing RB16B",
+    "tr": "Red Bull Racing RB16B"
+  },
+  "summary": {
+    "en": "The car in which Max Verstappen won the 2021 drivers' title on the last lap of the season, with 11 wins for the team, second in the constructors' championship; the last car of the 2017-21 rules and of Honda's power units. An upgrade of the 2020 RB16, since the chassis was largely frozen for 2021, it kept the era's size, 2,000 mm wide on wide tyres, the halo and the free barge boards, and met the 2021 cuts to the floor, the diffuser fences and the brake ducts. Red Bull ran it at a high rake, its rear sitting much higher than its front. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Honda RA621H's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Max Verstappen'in 2021 pilotlar şampiyonluğunu sezonun son turunda kazandığı, takıma 11 galibiyet getirip takımlar şampiyonasında ikinci olan araç; 2017-21 kurallarının ve Honda güç ünitelerinin son aracı. Şasi 2021 için büyük ölçüde dondurulduğundan 2020 RB16'nın geliştirilmiş hâli; dönemin ölçüsünü (geniş lastikler üstünde 2.000 mm), halo'yu ve serbest bargeboard'ları korudu, 2021'de tabana, difüzör perdelerine ve fren kanallarına getirilen kısıtlamalara uydu. Red Bull onu yüksek rake ile, arkası önünden çok daha yüksekte kullandı. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; Honda RA621H'nin kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre composite monocoque; side-impact structures of PBO (Zylon); largely carried over from the 2020 RB16, as the 2021 rules froze most of the chassis",
+        "tr": "karbon fiber kompozit monokok; PBO (Zylon) yan çarpma yapıları; 2021 kuralları şasinin çoğunu dondurduğu için büyük ölçüde 2020 RB16'dan alındı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Honda RA621H: 1.6-litre 90° V6, 80 mm bore, 15,000 rpm, one turbo split in two (compressor at the front, turbine at the rear), MGU-K of 120 kW and MGU-H",
+        "tr": "Honda RA621H: 1,6 litre 90° V6, 80 mm çap, 15.000 d/d, ikiye bölünmüş tek turbo (önde kompresör, arkada türbin), 120 kW MGU-K ve MGU-H"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Honda; figures quoted elsewhere differ (900 hp on Red Bull's own page, 1,014 hp and 1,040 hp in two Wikipedia tables)",
+        "tr": "Honda açıklamadı; başka yerlerde verilen değerler farklı (Red Bull'un kendi sayfasında 900 hp, iki Wikipedia tablosunda 1.014 hp ve 1.040 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Red Bull Racing, 8 speeds and reverse, longitudinal, sequential, hydraulic shift; its case reshaped for 2021 with development tokens",
+        "tr": "Red Bull Racing, 8 ileri ve geri, boyuna, sıralı, hidrolik vites; gövdesi 2021 için geliştirme jetonlarıyla yeniden biçimlendirildi"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "carbon double wishbones front and rear; the rear redesigned for 2021 (shorter upper arms, the track rod moved ahead of the lower arms); whether push or pull rods work it was not stated in the sources checked: shown with pushrods at the front and pull rods at the rear (representative)",
+        "tr": "önde ve arkada karbon çift salıncak; arka 2021 için yeniden tasarlandı (daha kısa üst kollar, rot alt kolların önüne alındı); itme mi çekme çubuğu mu kullanıldığı bakılan kaynaklarda yazmıyor: önde itme, arkada çekme çubuklu gösterildi (temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Brembo, carbon discs",
+        "tr": "Brembo, karbon diskler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305 mm wide at the front and 405 mm at the rear, on 13 in OZ wheels",
+        "tr": "Pirelli P Zero slikler, önde 305, arkada 405 mm genişlik; 13 inç OZ jantlarda"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Esso Synergy fuel, Mobil 1 lubricants",
+        "tr": "Esso Synergy yakıt, Mobil 1 yağ"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "length not published × 2,000 × 950 mm (de.wikipedia); the drawing is about 5,670 mm long",
+        "tr": "uzunluk açıklanmadı × 2.000 × 950 mm (de.wikipedia); çizim yaklaşık 5.670 mm uzunlukta"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "not published; the model's wheelbase, about 3,650 mm, is measured on a side photograph against the tyres' 670 mm diameter; tracks estimated",
+        "tr": "açıklanmadı; modelin dingil mesafesi, yaklaşık 3.650 mm, bir yan fotoğrafta lastiklerin 670 mm çapına göre ölçüldü; izler tahminî"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "752 kg at least with the driver, without fuel (the 2021 minimum); de.wikipedia gives 749 kg",
+        "tr": "sürücüyle, yakıtsız en az 752 kg (2021 alt sınırı); de.wikipedia 749 kg der"
+      }
+    },
+    {
+      "label": {
+        "en": "2021 rules",
+        "tr": "2021 kuralları"
+      },
+      "value": {
+        "en": "the floor's edge ahead of the rear tyres cut 100 mm inboard into a diagonal; diffuser fences 50 mm and brake-duct winglets 40 mm narrower; most of the chassis frozen, with two development tokens; the 2017 sizes and the 2018 halo kept",
+        "tr": "tabanın arka lastiklerin önündeki kenarı 100 mm içeri, çapraz kesildi; difüzör perdeleri 50 mm, fren kanalı kanatçıkları 40 mm daraldı; şasinin çoğu donduruldu, iki geliştirme jetonu verildi; 2017 ölçüleri ve 2018 halo'su korundu"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, painted dark blue",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki, koyu maviye boyanmış titanyum çember"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Adrian Newey, Pierre Waché (technical director), Rob Marshall, Paul Monaghan, Rob Gray",
+        "tr": "Adrian Newey, Pierre Waché (teknik direktör), Rob Marshall, Paul Monaghan, Rob Gray"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "22 races, 11 wins (Verstappen 10, Pérez 1), 10 poles, 23 podiums, 585.5 points; the 2021 drivers' title (Max Verstappen, 395.5 points); second in the constructors' championship",
+        "tr": "22 yarış, 11 galibiyet (Verstappen 10, Pérez 1), 10 pole, 23 podyum, 585,5 puan; 2021 pilotlar şampiyonluğu (Max Verstappen, 395,5 puan); takımlar şampiyonasında ikinci"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "RB16B · 2021 · engine cover off",
+      "tr": "RB16B · 2021 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2021 Red Bull Racing RB16B Formula One car in a plain dark blue livery with no logos, standing on a display plinth with its engine cover off, so the Honda V6 and its split turbo show. The car is 2,000 mm wide on wide tyres, with a long nose, and the halo arches over the cockpit.",
+      "tr": "2021 Red Bull Racing RB16B Formula 1 aracının izometrik çizimi: logosuz, düz koyu mavi renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Honda V6 ve bölünmüş turbosu görünüyor. Araç geniş lastikler üstünde 2.000 mm genişlikte, burnu uzun; halo kokpitin üstünde kavis çizer."
+    },
+    "aria": {
+      "en": "Red Bull Racing RB16B anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Honda RA621H's page.",
+      "tr": "Red Bull Racing RB16B anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Honda RA621H'nin sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired dark blue, no marks",
+          "tr": "Kaporta, esinlenme koyu mavi, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Red Bull published none of the RB16B's dimensions. The drawing's wheelbase, about 3,650 mm, and its front overhang, about 1,220 mm ahead of the front axle (the 2021 rules allow 1,225 mm), are measured on a side photograph from the 2021 Austrian Grand Prix in the gallery, against the tyres' 670 mm diameter; the tracks are estimated, and the rear overhang is carried over from the W08's drawing, so the drawing is about 5,670 mm long. It follows the 2017-21 sizes: 2,000 mm wide, tyres 305 mm wide at the front and 405 mm at the rear, a front wing 1,800 mm wide, a rear wing 950 mm wide with its top 800 mm above the reference plane, a 175 mm diffuser; the halo stands over the cockpit. The car is drawn level: on track Red Bull ran it at a high rake, the rear much higher than the front. The 3D model shows the 2021 floor, cut in ahead of the rear tyres. The engine cover is left off so the Honda V6 shows, its compressor at the front, its turbine at the rear. The drawing keeps a plain dark blue livery; the 3D model above carries the car's 2021 sponsor logos, for historical accuracy.",
+      "tr": "Red Bull, RB16B'nin hiçbir ölçüsünü açıklamadı. Çizimin dingil mesafesi, yaklaşık 3.650 mm, ve ön çıkıntısı, ön aksın yaklaşık 1.220 mm önü (2021 kuralları 1.225 mm'ye izin verir), galerideki 2021 Avusturya Grand Prix'sinden bir yan fotoğrafta lastiklerin 670 mm çapına göre ölçüldü; izler tahminî, arka çıkıntı W08'in çiziminden alındı. Böylece çizim yaklaşık 5.670 mm uzunlukta. 2017-21 ölçülerine uyar: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat, 175 mm difüzör; kokpitin üstünde halo durur. Araç düz çizildi: pistte Red Bull onu yüksek rake ile, arkası önünden çok daha yüksekte kullandı. 3B model, arka lastiklerin önünde içeri kesilen 2021 tabanını gösterir. Honda V6 görünsün diye motor kapağı açık: kompresör önde, türbin arkada. Çizim düz koyu mavi renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2021 sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "752 kg · Honda 1.6 V6 turbo hybrid · 8 speeds · halo",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,800 mm wide under the 2017 rules · on short pylons under the low nose"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 950 mm wide and 800 mm high, lower and wider since 2017 · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper over the 2021 floor"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pushrod to torsion springs"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "Honda RA621H · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, its case reshaped for 2021 · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque and halo · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "752 kg · Honda 1,6 V6 turbo hibrit · 8 vites · halo",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2017 kurallarıyla 1.800 mm genişlik · alçak burnun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 950 mm genişlik, 800 mm yükseklik; 2017'den beri daha alçak ve geniş · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · 2021 tabanının üstünde kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, burulma yaylarına itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "Honda RA621H · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, gövdesi 2021 için yeniden biçimlendi · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde ve halo · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

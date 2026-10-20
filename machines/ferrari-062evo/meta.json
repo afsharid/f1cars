@@ -9,8 +9,8 @@
     "tr": "Ferrari 062 EVO"
   },
   "summary": {
-    "en": "The 1.6-litre 90° V6 turbo hybrid power unit of the 2018 Ferrari SF71H, also used by Haas and Sauber that year. Ferrari published its basic figures (cast aluminium, 80 × 53 mm, 15,000 rpm, a single turbocharger, 500 bar injection) but not its layout, so the model shows the compressor and the turbine together at the rear with the MGU-H between them, a common layout of the hybrid rules, under a domed plenum and red cam covers. Turn it, click a group to take it off, and point at a part to see what it does.",
-    "tr": "2018 Ferrari SF71H'nin, o yıl Haas ve Sauber'in de kullandığı 1,6 litre 90° V6 turbo hibrit güç ünitesi. Ferrari temel değerlerini açıkladı (döküm alüminyum, 80 × 53 mm, 15.000 d/d, tek turbo, 500 bar püskürtme), düzenini açıklamadı. Bu yüzden model, kompresörü ve türbini, aralarında MGU-H ile birlikte arkada gösterir: hibrit kurallarında yaygın bir düzen. Üstte kubbeli bir plenum ve kırmızı eksantrik kapakları var. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+    "en": "The 1.6-litre 90° V6 turbo hybrid power unit of the 2018 Ferrari SF71H, also used by Haas and Sauber that year. Ferrari published its basic figures (cast aluminium, 80 × 53 mm, 15,000 rpm, a single turbocharger, 500 bar injection) but not its layout, so the model shows the compressor and the turbine together at the rear with the MGU-H between them, a common layout of the hybrid rules, under a flat-topped plenum and red cam covers. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "2018 Ferrari SF71H'nin, o yıl Haas ve Sauber'in de kullandığı 1,6 litre 90° V6 turbo hibrit güç ünitesi. Ferrari temel değerlerini açıkladı (döküm alüminyum, 80 × 53 mm, 15.000 d/d, tek turbo, 500 bar püskürtme), düzenini açıklamadı. Bu yüzden model, kompresörü ve türbini, aralarında MGU-H ile birlikte arkada gösterir: hibrit kurallarında yaygın bir düzen. Üstte düz tepeli bir plenum ve kırmızı eksantrik kapakları var. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -160,7 +160,7 @@
       "groups": {
         "airbox": {
           "name": "Plenum",
-          "say": "the domed plenum lifts"
+          "say": "the flat-topped plenum lifts"
         },
         "turbo": {
           "name": "Turbo",
@@ -254,7 +254,7 @@
         },
         "plenum": {
           "name": "Plenum",
-          "does": "the domed carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
+          "does": "the flat-topped carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
         },
         "rail": {
           "name": "Fuel rail",
@@ -299,7 +299,7 @@
       "groups": {
         "airbox": {
           "name": "Plenum",
-          "say": "kubbeli plenum kalkar"
+          "say": "düz tepeli plenum kalkar"
         },
         "turbo": {
           "name": "Turbo",
@@ -393,7 +393,7 @@
         },
         "plenum": {
           "name": "Plenum",
-          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki kubbeli karbon kutu (biçimi temsilî)"
+          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki düz tepeli karbon kutu (biçimi temsilî)"
         },
         "rail": {
           "name": "Yakıt rayı",

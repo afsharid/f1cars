@@ -19,8 +19,9 @@ import { X, Y, Z, frame, frameAlong, model, rect, rounded, smoothPath } from "./
 //   tail       how far the tailpipe runs back from the turbine (the car's drawing sets its own)
 //   L          block length (default 34); H1 the cylinder head's top along the bank (default 26.5; lower is a
 //              more compact head); plenum "tall", "low" or "round"; shield a material for a heat shield over the
-//              turbine (none by default)
-export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon", plenumMat = "carbon", pipe = "heat3", tail = 12, L: blockL = 34, H1 = 26.5, plenum = "tall", shield = null } = {}) {
+//              turbine (none by default); coil the ignition coils' caps' material; wrap a material for heat
+//              wrap over the exhaust primaries (none by default)
+export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon", plenumMat = "carbon", pipe = "heat3", tail = 12, L: blockL = 34, H1 = 26.5, plenum = "tall", shield = null, coil = "black", wrap = null } = {}) {
   const M = model();
   const CRANK = 10;
   const HALF = Math.PI / 4; // half the 90° vee
@@ -61,7 +62,7 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
     M.shape("camcovers", cover, AXIAL(-F - 1), rounded(bankQuad(side, H1, H1 + 2.5, -6.3, 6.3), 1.4, 5), 0, L - 2, { bevel: 0.6, name: "camcovers.cover", label: "camcover" });
     for (let i = 0; i < 3; i++) {
       const [y, z] = onBank(side, H1 + 2.5, -2.4);
-      M.cyl("camcovers", "black", frameAlong([cylX(side, i), y, z], upBank(side)), 0, 0.8, 1.3, { name: "camcovers.coil", label: "coil" });
+      M.cyl("camcovers", coil, frameAlong([cylX(side, i), y, z], upBank(side)), 0, 0.8, 1.3, { name: "camcovers.coil", label: "coil" });
     }
     for (let x = -F - 4; x > B + 3; x -= 6) for (const w of [-6.8, 6.8]) {
       const [y, z] = onBank(side, H1 + 0.2, w);
@@ -140,7 +141,7 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
         [B + 2, side * (21 + lane * 1.2), 15 + lane * 2.2],
         [turbineAt[0] + 1, side * 8.5, SHAFT_Z - 2 + lane * 1.4],
       ];
-      M.tube(`exhaust${tag}`, pipe, smoothPath(points, 10), 1.9, { name: `exhaust${tag}.primary`, label: "primary" });
+      M.tube(`exhaust${tag}`, wrap ?? pipe, smoothPath(points, 10), wrap ? 2.2 : 1.9, { name: `exhaust${tag}.primary`, label: "primary" });
       M.cyl(`exhaust${tag}`, "polish", frameAlong([x, port[0], port[1]], outward(side)), -0.6, 0.8, 2.3, { name: `exhaust${tag}.flange`, label: "primary" });
     }
     // Wastegate: a valve on each bank's pipes that lets gas round the turbine.

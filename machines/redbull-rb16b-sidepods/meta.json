@@ -1,0 +1,139 @@
+{
+  "slug": "redbull-rb16b-sidepods",
+  "kind": "system",
+  "year": 2021,
+  "order": 2108,
+  "parent": "redbull-rb16b",
+  "title": {
+    "en": "RB16B sidepods and barge boards",
+    "tr": "RB16B yan kutuları ve bargeboard'ları"
+  },
+  "summary": {
+    "en": "Tightly undercut sidepods carrying the radiators that cool the Honda power unit, its charge air and the hybrid system, behind the barge boards of 2021, the last year the rules left them so free: from 2022 the new floor-based rules took them away. They turn the wide front tyres' wake away from the floor.",
+    "tr": "Honda güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutan radyatörleri taşıyan, alttan sıkıca oyulmuş yan kutular; önlerinde 2021'in bargeboard'ları durur. Kurallar onları bu kadar serbest bıraktığı son yıl buydu: 2022'den itibaren tabana dayalı yeni kurallar onları kaldırdı. Geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "tightly undercut, tapering to a coke-bottle rear",
+        "tr": "alttan sıkıca oyulmuş, kola şişesi biçimli bir arkaya daralır"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler (sayısı ve düzeni açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "free under the 2017-21 rules, gone from 2022; simplified in the model",
+        "tr": "2017-21 kurallarında serbest, 2022'de kalktı; modelde sadeleştirildi"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Bargeboard",
+          "does": "ön tekerleğin arkasındaki yarıklı ana plaka: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
+        },
+        "bargevane": {
+          "name": "Dik kanatçık",
+          "does": "plakanın önünde, tabanın üstündeki üç küçük kanatçıktan biri; her biri tabanın kenarını kapatan bir girdap yaratır (temsilî)"
+        },
+        "bargeouter": {
+          "name": "Dış plaka",
+          "does": "ana plaka ile yan kutu arasında, tabanın kenarı boyunca alçak, yarıklı bir plaka"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "the slotted main board behind the front wheel: it turns the tyre's turbulent wake away from the floor and round the pod"
+        },
+        "bargevane": {
+          "name": "Upright vane",
+          "does": "one of three small vanes on the floor ahead of the board; each makes a vortex that seals the floor's edge (representative)"
+        },
+        "bargeouter": {
+          "name": "Outer board",
+          "does": "a low, slotted board along the floor's edge between the main board and the sidepod"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+    }
+  }
+}

@@ -1,0 +1,3 @@
+- No official drawing or switch map of the RB16B's wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [Red Bull Racing RB16B — Wikipedia (de)](https://de.wikipedia.org/wiki/Red_Bull_Racing_RB16B): an eight-speed sequential gearbox shifted with paddles.
+- [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): the drag reduction system (DRS) may be used in the race only within one second of the car in front, in designated zones. The buttons' places are representative.

@@ -5,12 +5,12 @@
 // publish where the turbo's halves, the MGU-H or the intercooler sit: the model shows the compressor and turbine
 // together at the rear with the MGU-H between them, a common layout of the hybrid rules, and says so. Internal sizes
 // and the parts' exact shapes are representative. What sets it apart from the other two power units of 2017-21 on
-// this site: the turbo at the rear (the Mercedes M08 and the Honda RA621H split theirs), red cam covers and a domed
+// this site: the turbo at the rear (the Mercedes M08 and the Honda RA621H split theirs), red cam covers and a flat-topped
 // plenum. Units: 10 mm, x forward (the front face is x = 0), y across, z up.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { buildV6 } from "../../scripts/lib/v6-2017.mjs";
 
-const V6 = buildV6({ turbo: "rear", wastegate: "separate", cover: "paintred", plenumMat: "carbon", plenum: "round", pipe: "heat3" });
+const V6 = buildV6({ turbo: "rear", wastegate: "separate", cover: "paintred", plenumMat: "carbon", plenum: "tall", pipe: "heat3" });
 
 writeModel("ferrari-062evo", {
   parts: V6.parts,

@@ -1,0 +1,335 @@
+{
+  "slug": "redbull-rb16b-gearbox",
+  "kind": "system",
+  "year": 2021,
+  "order": 2103,
+  "parent": "redbull-rb16b",
+  "title": {
+    "en": "RB16B gearbox",
+    "tr": "RB16B şanzımanı"
+  },
+  "summary": {
+    "en": "Red Bull Racing's own eight-speed sequential gearbox with reverse, longitudinal behind the Honda power unit and shifted hydraulically; its case was reshaped for 2021 with the development tokens the rules allowed. It carries the rear wing's pylons and the rear suspension, redesigned for 2021. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "Red Bull Racing'in kendi 8 ileri ve geri vitesli sıralı şanzımanı: Honda güç ünitesinin arkasında boyuna, hidrolikle vites değiştirir; gövdesi 2021 için kuralların izin verdiği geliştirme jetonlarıyla yeniden biçimlendirildi. Arka kanadın direklerini ve 2021 için yeniden tasarlanan arka süspansiyonu taşır. Dişli takımını görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Type",
+        "tr": "Tür"
+      },
+      "value": {
+        "en": "Red Bull Racing, longitudinal, sequential, hydraulic shift and clutch",
+        "tr": "Red Bull Racing, boyuna, sıralı, hidrolik vites ve debriyaj"
+      }
+    },
+    {
+      "label": {
+        "en": "Gears",
+        "tr": "Vitesler"
+      },
+      "value": {
+        "en": "8 forward + reverse",
+        "tr": "8 ileri + geri"
+      }
+    },
+    {
+      "label": {
+        "en": "Case",
+        "tr": "Gövde"
+      },
+      "value": {
+        "en": "reshaped for 2021 with development tokens; its material was not published (shown in carbon)",
+        "tr": "2021 için geliştirme jetonlarıyla yeniden biçimlendirildi; malzemesi açıklanmadı (karbon gösterildi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "redesigned for 2021: shorter upper arms, the track rod moved ahead of the lower arms; push or pull rod not stated (shown with pull rods, representative)",
+        "tr": "2021 için yeniden tasarlandı: daha kısa üst kollar, rot alt kolların önüne alındı; itme mi çekme mi olduğu yazmıyor (çekme çubuklu gösterildi, temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Internals",
+        "tr": "İç düzen"
+      },
+      "value": {
+        "en": "representative: ratios and layout were not published",
+        "tr": "temsilî: oranlar ve düzen açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "8 ileri + geri · 6 grup",
+      "groups": {
+        "cover": {
+          "name": "Yan kapak",
+          "say": "kapak çıkar, dişliler görünür"
+        },
+        "internals": {
+          "name": "Dişli kümesi",
+          "say": "8 çift, geri vites ve vites tamburu"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "say": "taç dişli ve akslar"
+        },
+        "actuator": {
+          "name": "Aktüatör",
+          "say": "hidrolik vites değiştirme"
+        },
+        "crash": {
+          "name": "Çarpışma yapısı",
+          "say": "karbon arka çarpışma kutusu"
+        },
+        "case": {
+          "name": "Gövde",
+          "say": "her şey gövdeden ayrılır"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Gövde",
+          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanat direği buna bağlanır (malzemesi açıklanmadı)"
+        },
+        "cover": {
+          "name": "Yan kapak",
+          "does": "sökülünce dişli kümesi görünür; cıvatalı ve nervürlü"
+        },
+        "bell": {
+          "name": "Çan muhafaza",
+          "does": "motorun arka yüzüne cıvatalanır; içinde debriyaj göbeği"
+        },
+        "input": {
+          "name": "Giriş mili",
+          "does": "debriyajdan gelen dönüşü kutuya alır"
+        },
+        "mainshaft": {
+          "name": "Ana mil",
+          "does": "dişliler bu milin üstünde döner"
+        },
+        "layshaft": {
+          "name": "Ara mil",
+          "does": "ana milin altındaki ikinci mil; dişli çiftlerinin eşi"
+        },
+        "g1": {
+          "name": "1. vites",
+          "does": "en küçük ana mil dişlisi: en yüksek çevrim, kalkış ve yavaş virajlar"
+        },
+        "g2": {
+          "name": "2. vites",
+          "does": "dişli çifti; oranlar takıma özeldi ve açıklanmadı"
+        },
+        "g3": {
+          "name": "3. vites",
+          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+        },
+        "g4": {
+          "name": "4. vites",
+          "does": "dişli çifti"
+        },
+        "g5": {
+          "name": "5. vites",
+          "does": "dişli çifti"
+        },
+        "g6": {
+          "name": "6. vites",
+          "does": "dişli çifti"
+        },
+        "rev": {
+          "name": "Geri vites",
+          "does": "araya giren kırmızı ara dişli dönüş yönünü çevirir"
+        },
+        "barrel": {
+          "name": "Seçici tambur",
+          "does": "döndükçe çatallar kayar ve bir sonraki vitesi takar"
+        },
+        "valves": {
+          "name": "Valf bloğu",
+          "does": "direksiyondaki kulakçıktan gelen komutla yağı aktüatöre yollar"
+        },
+        "actuator": {
+          "name": "Vites aktüatörü",
+          "does": "hidrolik silindir; seçici tamburu döndürür"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "does": "taç dişli; virajda iç ve dış tekerleğin farklı hızda dönmesine izin verir"
+        },
+        "cv": {
+          "name": "Aks ve homokinetik mafsal",
+          "does": "dönüşü arka tekerleklere taşır, süspansiyon hareketine izin verir"
+        },
+        "crash": {
+          "name": "Arka çarpışma yapısı",
+          "does": "arkadan darbede enerjiyi sönümleyen karbon kutu"
+        },
+        "light": {
+          "name": "Stop lambası",
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+        },
+        "rocker": {
+          "name": "Kol",
+          "does": "gövdenin yanında, altta: tekerlek yükseldikçe çekme çubuğu onu çeker, burulma çubuğunu büker ve amortisörü çalıştırır (konumu temsilî)"
+        },
+        "damper": {
+          "name": "Amortisör",
+          "does": "süspansiyonun ne kadar hızlı hareket ettiğini denetler (temsilî)"
+        },
+        "torsion": {
+          "name": "Burulma çubuğu",
+          "does": "arka yay: gövde boyunca uzanan, kolun burduğu çelik çubuk"
+        },
+        "g7": {
+          "name": "7. vites",
+          "does": "dişli çifti"
+        },
+        "g8": {
+          "name": "8. vites",
+          "does": "ana milin en büyük dişlisi: en uzun oran, düzlükler için"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "8 forward + reverse · 6 groups",
+      "groups": {
+        "cover": {
+          "name": "Side cover",
+          "say": "the cover comes off, the gears show"
+        },
+        "internals": {
+          "name": "Gear cluster",
+          "say": "8 pairs, reverse and the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "say": "crown wheel and drive shafts"
+        },
+        "actuator": {
+          "name": "Actuator",
+          "say": "hydraulic gearshift"
+        },
+        "crash": {
+          "name": "Crash structure",
+          "say": "carbon rear crash box"
+        },
+        "case": {
+          "name": "Case",
+          "say": "everything comes off the case"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Case",
+          "does": "carries the oil and gears; the rear suspension and the rear wing's pylon mount on it (material not published)"
+        },
+        "cover": {
+          "name": "Side cover",
+          "does": "comes off to show the gear cluster; bolted and ribbed"
+        },
+        "bell": {
+          "name": "Bellhousing",
+          "does": "bolts to the engine's rear face; the clutch hub sits inside"
+        },
+        "input": {
+          "name": "Input shaft",
+          "does": "takes the drive from the clutch into the box"
+        },
+        "mainshaft": {
+          "name": "Main shaft",
+          "does": "the gears turn on this shaft"
+        },
+        "layshaft": {
+          "name": "Layshaft",
+          "does": "the second shaft below the main shaft, carrying each pair's partner"
+        },
+        "g1": {
+          "name": "1st gear",
+          "does": "smallest main-shaft gear: the highest reduction, for the start and slow corners"
+        },
+        "g2": {
+          "name": "2nd gear",
+          "does": "a gear pair; ratios were the team's own and never published"
+        },
+        "g3": {
+          "name": "3rd gear",
+          "does": "a gear pair; ratios were changed for each circuit"
+        },
+        "g4": {
+          "name": "4th gear",
+          "does": "a gear pair"
+        },
+        "g5": {
+          "name": "5th gear",
+          "does": "a gear pair"
+        },
+        "g6": {
+          "name": "6th gear",
+          "does": "gear pair"
+        },
+        "rev": {
+          "name": "Reverse",
+          "does": "the red idler between the shafts turns the drive the other way"
+        },
+        "barrel": {
+          "name": "Selector barrel",
+          "does": "as it turns, the forks slide and engage the next gear"
+        },
+        "valves": {
+          "name": "Valve block",
+          "does": "sends oil to the actuator when the driver pulls a paddle"
+        },
+        "actuator": {
+          "name": "Shift actuator",
+          "does": "a hydraulic cylinder that turns the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "does": "a crown wheel; lets the inside and outside wheels turn at different speeds in a corner"
+        },
+        "cv": {
+          "name": "Drive shaft and CV joint",
+          "does": "takes the drive to the rear wheels while the suspension moves"
+        },
+        "crash": {
+          "name": "Rear crash structure",
+          "does": "a carbon box that absorbs energy in a rear impact"
+        },
+        "light": {
+          "name": "Rain light",
+          "does": "the red rear light used in rain and low visibility"
+        },
+        "rocker": {
+          "name": "Rocker",
+          "does": "low on the case's side: the pull rod pulls it as the wheel rises, twisting the torsion bar and stroking the damper (position representative)"
+        },
+        "damper": {
+          "name": "Damper",
+          "does": "controls how fast the suspension moves (representative)"
+        },
+        "torsion": {
+          "name": "Torsion bar",
+          "does": "the rear spring: a steel bar along the case that the rocker twists"
+        },
+        "g7": {
+          "name": "7th gear",
+          "does": "gear pair"
+        },
+        "g8": {
+          "name": "8th gear",
+          "does": "the largest gear on the main shaft: the longest ratio, for the straights"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+    }
+  }
+}

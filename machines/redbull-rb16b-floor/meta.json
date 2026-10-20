@@ -1,0 +1,125 @@
+{
+  "slug": "redbull-rb16b-floor",
+  "kind": "system",
+  "year": 2021,
+  "order": 2109,
+  "parent": "redbull-rb16b",
+  "title": {
+    "en": "RB16B floor and diffuser",
+    "tr": "RB16B tabanı ve difüzörü"
+  },
+  "summary": {
+    "en": "The stepped floor, the plank and the diffuser, trimmed by the 2021 rules to take some downforce away: the floor's edge ahead of each rear tyre cut in diagonally, 100 mm inboard at the tyre, and the diffuser's fences 50 mm narrower. Red Bull ran the car at a high rake, its rear high, so the whole floor worked as a larger diffuser; the 2021 cut is said to have cost the low-rake cars more.",
+    "tr": "Basamaklı taban, ahşap plaka ve difüzör; 2021 kuralları bastırma kuvvetinin bir kısmını almak için bunları kırptı: tabanın her arka lastiğin önündeki kenarı çapraz kesildi, lastiğin önünde 100 mm içeri; difüzör perdeleri 50 mm daraldı. Red Bull aracı yüksek rake ile, arkası yüksekte kullandı; böylece bütün taban daha büyük bir difüzör gibi çalıştı. 2021 kesintisinin alçak rake'li araçlara daha çok kaybettirdiği söylenir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom, up to 1,600 mm wide; ahead of each rear tyre its edge cut 100 mm inboard into a diagonal (2021 rules)",
+        "tr": "basamaklı düz alt yüzey, en çok 1.600 mm genişlik; her arka lastiğin önünde kenarı 100 mm içeri çapraz kesildi (2021 kuralları)"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Plaka"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap plaka; aşınması yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "at most 175 mm high, starting 175 mm ahead of the rear axle; its fences 50 mm narrower from 2021",
+        "tr": "en çok 175 mm yükseklik, arka aksın 175 mm önünden başlar; perdeleri 2021'den itibaren 50 mm daha dar"
+      }
+    },
+    {
+      "label": {
+        "en": "Rake",
+        "tr": "Rake"
+      },
+      "value": {
+        "en": "run with the rear much higher than the front (high rake); the model sits level",
+        "tr": "arkası önünden çok daha yüksekte kullanıldı (yüksek rake); model düz durur"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "düz alt yüzey; 2021'de arka lastiğin önündeki kenarı 100 mm içeri çapraz kesildi"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2017'den beri daha yüksek (175 mm) ve arka aksın önünden başlar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; for 2021 its edge ahead of the rear tyre was cut in diagonally, 100 mm inboard"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; taller from 2017 (175 mm), and it starts ahead of the rear axle"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+    }
+  }
+}

@@ -37,6 +37,18 @@ const CARS = [
     engineText: { rest: "90° V6", label: "compressor", says: "Ferrari did not publish where it sits" },
     sources: ["Ray-Ban logo 2.svg", "UPS Logo Shield 2017.svg"],
   },
+  {
+    slug: "redbull-rb16b",
+    engine: "honda-ra621h",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 23,
+    photos: 12,
+    // Red Bull's red against the matt dark blue.
+    paint: (r, g, b) => r > 150 && g < 70 && b < 90,
+    figures: { en: ["the floor's edge ahead of the rear tyres cut 100 mm inboard into a diagonal", "about 3,650 mm, is measured on a side photograph", "the 2021 drivers' title (Max Verstappen, 395.5 points)"], tr: ["yüksek rake", "3.650 mm"] },
+    engineText: { rest: "90° V6", label: "head", says: "narrower valve angle" },
+    sources: ["Tezos logo.svg", "Esso textlogo.svg"],
+  },
 ];
 
 for (const car of CARS) {
@@ -174,4 +186,13 @@ test("SF71H: the halo and the 2018 bans are explained on the car and rear-wing p
   await expect(page.locator("main")).toContainText("on the SF71H painted red, and from the Spanish Grand Prix carrying the mirrors");
   await page.goto("/tr/ferrari-sf71h-rearwing/");
   await expect(page.locator("main")).toContainText("köpekbalığı yüzgecini ve T-kanadı kaldırdı");
+});
+
+test("RB16B: the 2021 floor, rake and barge boards are explained, and Honda is in the notices", async ({ page }) => {
+  await page.goto("/en/redbull-rb16b-floor/");
+  await expect(page.locator("main")).toContainText("its rear high, so the whole floor worked as a larger diffuser");
+  await page.goto("/tr/redbull-rb16b-sidepods/");
+  await expect(page.locator("main")).toContainText("2022'den itibaren tabana dayalı yeni kurallar onları kaldırdı");
+  await page.goto("/en/legal/");
+  await expect(page.locator("main")).toContainText("Honda Motor Co.");
 });

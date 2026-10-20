@@ -1,0 +1,266 @@
+{
+  "note": "Placements after photographs of the RB16B in its 2021 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "redbull",
+      "part": "sculpt.podN",
+      "from": [
+        -22,
+        200,
+        24
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 100
+    },
+    {
+      "logo": "tezos",
+      "part": "sculpt.podN",
+      "from": [
+        45,
+        200,
+        34
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "redbull",
+      "part": "sculpt.podF",
+      "from": [
+        -22,
+        -200,
+        24
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 100
+    },
+    {
+      "logo": "tezos",
+      "part": "sculpt.podF",
+      "from": [
+        45,
+        -200,
+        34
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 7,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "honda",
+      "part": "sculpt.cover",
+      "from": [
+        -76,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 60,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "citrix",
+      "part": "sculpt.cover",
+      "from": [
+        -26,
+        200,
+        62
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 26,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "oracle",
+      "part": "sculpt.tubnose",
+      "from": [
+        26,
+        200,
+        60
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 36,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "esso",
+      "part": "rearWing.endplate",
+      "from": [
+        -221,
+        200,
+        51
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "tezos",
+      "part": "rearWing.endplate",
+      "from": [
+        -221,
+        200,
+        42
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 6,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mobil",
+      "part": "frontWing.endplate",
+      "from": [
+        306,
+        200,
+        14
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "telcel",
+      "part": "frontWing.flap",
+      "from": [
+        292,
+        62,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        210,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        210,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61.5
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61.5
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "honda",
+      "part": "rearWing.flap",
+      "from": [
+        -218,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 56,
+      "tint": "#ffffff"
+    }
+  ]
+}
