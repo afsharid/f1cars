@@ -1,0 +1,125 @@
+{
+  "slug": "mercedes-w05-floor",
+  "kind": "system",
+  "year": 2014,
+  "order": 1409,
+  "parent": "mercedes-w05",
+  "title": {
+    "en": "W05 Hybrid floor and diffuser",
+    "tr": "W05 Hybrid tabanı ve difüzörü"
+  },
+  "summary": {
+    "en": "The stepped floor, the plank and the diffuser, at most 125 mm high. From 2014 the single tailpipe points up at the rear wing, so the exhaust no longer blows the diffuser as it had on the cars of 2010-13.",
+    "tr": "Basamaklı taban, kızak ve en çok 125 mm yüksekliğindeki difüzör. 2014'ten itibaren tek egzoz çıkışı arka kanada doğru yukarı bakar; egzoz artık 2010-13 araçlarındaki gibi difüzöre üflemez."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "stepped flat bottom",
+        "tr": "basamaklı düz alt yüzey"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Tahta"
+      },
+      "value": {
+        "en": "wooden plank under the centre; wear is measured after the race",
+        "tr": "ortada ahşap tahta; aşınma yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Diffuser",
+        "tr": "Difüzör"
+      },
+      "value": {
+        "en": "at most 125 mm high; one deck",
+        "tr": "en çok 125 mm yükseklik; tek kat"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhaust",
+        "tr": "Egzoz"
+      },
+      "value": {
+        "en": "one tailpipe, angled up toward the rear wing (2014 rules): no exhaust blowing of the diffuser",
+        "tr": "arka kanada doğru yukarı bakan tek egzoz çıkışı (2014 kuralları): difüzöre egzoz üflemesi yok"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 3 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "say": "difüzör arkaya çıkar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "aracın altındaki düz yüzey; altındaki hızlı hava bastırma üretir"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır"
+        },
+        "diffuser": {
+          "name": "Difüzör",
+          "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2014'ten itibaren ona egzoz gazı üflenmez"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W05 Hybrid'in fotoğraflarına (sergi araçları, 2014-15) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 3 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "say": "the diffuser comes away rearward"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the flat underside; fast air under it makes downforce"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear"
+        },
+        "diffuser": {
+          "name": "Diffuser",
+          "does": "slows and expands the air from under the floor, making low pressure; from 2014 no exhaust gas blows it"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W05 Hybrid (show cars, 2014-15); profiles and angles were not published, so they are representative."
+    }
+  }
+}

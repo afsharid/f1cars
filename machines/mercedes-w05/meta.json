@@ -1,0 +1,310 @@
+{
+  "slug": "mercedes-w05",
+  "kind": "car",
+  "year": 2014,
+  "order": 1400,
+  "title": {
+    "en": "Mercedes F1 W05 Hybrid",
+    "tr": "Mercedes F1 W05 Hybrid"
+  },
+  "summary": {
+    "en": "The 2014 champion and the first car of the turbo hybrid era: it won 16 of the 19 races and both titles, Lewis Hamilton taking the drivers'. Built to the year's new rules, with a low nose, a narrower front wing, no beam wing and a 1.6-litre V6 whose turbo Mercedes split in two. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the PU106A Hybrid's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "2014 şampiyonu ve turbo hibrit döneminin ilk aracı: 19 yarışın 16'sını ve iki şampiyonluğu da kazandı, pilotlar şampiyonluğu Lewis Hamilton'ın oldu. O yılın yeni kurallarına göre yapıldı: alçak burun, daha dar ön kanat, alt kanatsız arka ve turbosunu Mercedes'in ikiye böldüğü 1,6 litre bir V6. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; PU106A Hybrid'in kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "moulded carbon-fibre and honeycomb composite monocoque",
+        "tr": "kalıplanmış karbon fiber ve petek kompozit monokok"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Mercedes PU106A Hybrid: 1.6-litre 90° V6, single turbo split in two (compressor at the front, turbine at the rear), MGU-K and MGU-H",
+        "tr": "Mercedes PU106A Hybrid: 1,6 litre 90° V6, ikiye bölünmüş tek turbo (önde kompresör, arkada türbin), MGU-K ve MGU-H"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "no official figure; about 840 hp (630 kW) is the most quoted",
+        "tr": "resmî değer yok; en çok anılan yaklaşık 840 hp (630 kW)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Mercedes and Xtrac, 8 speeds and reverse, semi-automatic, sequential, seamless shift",
+        "tr": "Mercedes ve Xtrac, 8 ileri ve geri vites, yarı otomatik, sıralı, kesintisiz geçiş"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones; pushrods to torsion springs and rockers",
+        "tr": "karbon salıncaklar; burulma yaylarına ve kollara itme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "carbon wishbones; pull rods to torsion springs and rockers",
+        "tr": "karbon salıncaklar; burulma yaylarına ve kollara çekme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Carbone Industrie carbon discs and pads, Brembo calipers; brake-by-wire at the rear",
+        "tr": "Carbone Industrie karbon disk ve balatalar, Brembo kaliperler; arkada elektronik kumandalı fren"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks (Cinturato in the wet) on 13 in Advanti forged magnesium wheels",
+        "tr": "Pirelli P Zero kaygan lastikler (ıslakta Cinturato), 13 inç Advanti dövme magnezyum jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Petronas Primax fuel; Petronas Syntium and Tutela lubricants",
+        "tr": "Petronas Primax yakıt; Petronas Syntium ve Tutela yağlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "4,800 × 1,800 × 950 mm as published; measured on a photograph of the car from above, about 5,250 mm from wing to wing",
+        "tr": "açıklanan değer 4.800 × 1.800 × 950 mm; aracın yukarıdan çekilmiş bir fotoğrafında ölçülen kanattan kanada uzunluk yaklaşık 5.250 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz genişlikleri"
+      },
+      "value": {
+        "en": "not published; measured on a photograph of the car from above: a wheelbase of about 3,520 mm",
+        "tr": "açıklanmadı; aracın yukarıdan çekilmiş bir fotoğrafında ölçülen dingil mesafesi yaklaşık 3.520 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "691 kg with driver and camera, without fuel (the 2014 minimum)",
+        "tr": "pilot ve kamerayla, yakıtsız 691 kg (2014 alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "2014 rules",
+        "tr": "2014 kuralları"
+      },
+      "value": {
+        "en": "1.6-litre turbo V6 hybrid power units; front wing 1,650 mm wide (from 1,800 mm); no beam wing; nose tip at most 185 mm high; one tailpipe, angled up; eight fixed gear ratios a season",
+        "tr": "1,6 litre turbo V6 hibrit güç üniteleri; ön kanat 1.650 mm genişlik (1.800 mm'den); arka alt kanat yok; burun ucu en çok 185 mm yükseklikte; yukarı bakan tek egzoz çıkışı; sezon boyunca sabit sekiz vites oranı"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Bob Bell, Aldo Costa, Geoff Willis, Loïc Serra, Russell Cooley, John Owen, Mike Elliott, Jarrod Murphy",
+        "tr": "Bob Bell, Aldo Costa, Geoff Willis, Loïc Serra, Russell Cooley, John Owen, Mike Elliott, Jarrod Murphy"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuçlar"
+      },
+      "value": {
+        "en": "19 races, 16 wins (Hamilton 11, Rosberg 5), 18 poles, 701 points; 2014 constructors' title and drivers' title (Lewis Hamilton)",
+        "tr": "19 yarış, 16 galibiyet (Hamilton 11, Rosberg 5), 18 pole, 701 puan; 2014 takımlar ve pilotlar şampiyonluğu (Lewis Hamilton)"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "W05 Hybrid · 2014 · engine cover off",
+      "tr": "W05 Hybrid · 2014 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2014 Mercedes F1 W05 Hybrid Formula One car in a plain silver livery with no logos, standing on a display plinth with its engine cover off, so the V6 and its split turbo show: the compressor at the front of the engine, the turbine at the rear and the motor-generator on the shaft between them.",
+      "tr": "2014 Mercedes F1 W05 Hybrid Formula 1 aracının izometrik çizimi: logosuz, düz gümüş renkte, bir sergi kaidesinin üstünde, motor kapağı açık; V6 ve bölünmüş turbosu görünüyor: motorun önünde kompresör, arkasında türbin ve aralarındaki milde motor-jeneratör."
+    },
+    "aria": {
+      "en": "Mercedes F1 W05 Hybrid anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes PU106A Hybrid's page.",
+      "tr": "Mercedes F1 W05 Hybrid anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes PU106A Hybrid'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired silver, no marks",
+          "tr": "Kaporta, esinlenme gümüş, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "The W05 Hybrid is drawn to the proportions measured on a photograph of the car from above (Paris, 2014, in the gallery): a wheelbase of about 3,520 mm, with the front wing about 930 mm ahead of the front axle and the rear wing about 800 mm behind the rear one, so about 5,250 mm from wing to wing; the one published length, 4,800 mm, is shorter. Mercedes published no wheelbase or tracks. The car is 1,800 mm wide and 950 mm tall, as published. It follows the 2014 rules: the front wing 1,650 mm wide, the nose falling to a tip at most 185 mm high, no beam wing under the rear wing, and one tailpipe on the centre line. The engine cover is left off so the V6 shows: the compressor sits at the front of the engine, against the tub, the turbine at the rear, and the shaft between them carries the MGU-H through the vee. The drawing keeps a plain silver livery; the 3D model above carries the car's 2014 team and sponsor logos, for historical accuracy.",
+      "tr": "W05 Hybrid, aracın yukarıdan çekilmiş bir fotoğrafında (Paris, 2014; galeride) ölçülen oranlarla çizildi: yaklaşık 3.520 mm dingil mesafesi; ön kanat ön aksın yaklaşık 930 mm önünde, arka kanat arka aksın yaklaşık 800 mm arkasında; böylece kanattan kanada yaklaşık 5.250 mm. Açıklanan tek uzunluk olan 4.800 mm bundan kısadır. Mercedes dingil mesafesini ve iz genişliklerini açıklamadı. Araç, açıklandığı gibi 1.800 mm genişlikte ve 950 mm yükseklikte. Çizim 2014 kurallarına uyar: ön kanat 1.650 mm genişlikte, burun en çok 185 mm yükseklikteki bir uca iner, arka kanadın altında alt kanat yok, aracın ortasında tek egzoz çıkışı var. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, gövdeye dayalı; türbin arkada; aralarındaki mil V'nin içinden MGU-H'yi taşır. Çizim düz gümüş renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2014 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "691 kg · Mercedes 1.6 V6 turbo hybrid · 8 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,650 mm wide under the 2014 rules · on short pylons under the low nose"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, no beam wing below it · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pushrod to torsion springs"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "PU106A Hybrid · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, seamless shift · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "691 kg · Mercedes 1,6 V6 turbo hibrit · 8 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2014 kurallarıyla 1.650 mm genişlik · alçak burnun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 750 mm genişlik, altında alt kanat yok · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, burulma yaylarına itme çubuğu"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "PU106A Hybrid · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, kesintisiz geçiş · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

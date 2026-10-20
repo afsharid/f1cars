@@ -1,0 +1,3 @@
+- No official drawing or switch map of the W05 Hybrid's wheel was published, and no freely licensed close-up of it was found. The 3D model is a representative wheel of the period (a carbon body, two grips, a display under shift lights, rotary switches, push buttons, gearshift and clutch paddles), not a copy of the real panel.
+- [Mercedes F1 W05 Hybrid — Wikipedia](https://en.wikipedia.org/wiki/Mercedes_F1_W05_Hybrid): an eight-speed semi-automatic gearbox with reverse.
+- [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): the drag reduction system (DRS) may be used in the race only within one second of the car in front, in designated zones. The buttons' places are representative.

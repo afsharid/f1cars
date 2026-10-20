@@ -1,0 +1,191 @@
+{
+  "slug": "mercedes-w05-frontwing",
+  "kind": "system",
+  "year": 2014,
+  "order": 1406,
+  "parent": "mercedes-w05",
+  "title": {
+    "en": "W05 Hybrid front wing",
+    "tr": "W05 Hybrid ön kanadı"
+  },
+  "summary": {
+    "en": "The 2014 rules cut the front wing from 1,800 to 1,650 mm wide, so its endplates now stand in front of the tyres rather than outside them. It hangs on two short pylons under the W05's low nose; its main plane sweeps down outboard of the neutral middle section, under two flaps.",
+    "tr": "2014 kuralları ön kanadı 1.800 mm'den 1.650 mm genişliğe indirdi; uç plakaları artık lastiklerin dışında değil önünde durur. W05'in alçak burnunun altına iki kısa direkle asılır; ana kanat nötr orta bölümün dışında aşağı kıvrılır, üstünde iki flap durur."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,650 mm over the endplates (2014 rules, cut from 1,800 mm)",
+        "tr": "uç plakalarının dışından 1.650 mm (2014 kuralları, 1.800 mm'den indirildi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Main plane",
+        "tr": "Ana kanat"
+      },
+      "value": {
+        "en": "a neutral section across the middle, sweeping down outboard",
+        "tr": "ortada nötr bir bölüm; dışa doğru aşağı kıvrılır"
+      }
+    },
+    {
+      "label": {
+        "en": "Flaps",
+        "tr": "Flaplar"
+      },
+      "value": {
+        "en": "two each side, outboard of the nose",
+        "tr": "her yanda iki tane, burnun dışında"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two short pylons under the low nose",
+        "tr": "alçak burnun altında iki kısa direk"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: sections and angles were not published",
+        "tr": "temsilî: kesitler ve açılar açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flap'ler",
+          "say": "flap'ler ve ayar braketleri kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "kanadı burna asan iki direk"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana kanat",
+          "does": "ön bastırma kuvvetinin çoğunu üretir; ortada nötr bir bölüm, dışta alçak bir kaşık"
+        },
+        "fwflap": {
+          "name": "Alt flap",
+          "does": "burnun dışında; açısı ön-arka dengeyi belirler"
+        },
+        "fwflap2": {
+          "name": "Üst flap",
+          "does": "dışta ve daha dik; açısı garajda ayarlanır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "arka kenarda küçük dik şerit; az sürtünmeyle bastırmayı artırır"
+        },
+        "adjuster": {
+          "name": "Flap ayarlayıcı",
+          "does": "flap açısını değiştirmek için kullanılan braket"
+        },
+        "endplate": {
+          "name": "Uç plakası",
+          "does": "1.650 mm'lik kanatta ön lastiğin önünde durur; havayı tekerleğin etrafından çevirir, uç girdabını yönetir"
+        },
+        "footplate": {
+          "name": "Taban plakası",
+          "does": "uç plakasının tabanındaki plaka; 1.650 mm sınırının içinde kalmak için içe döner"
+        },
+        "vane": {
+          "name": "İç kanatçık",
+          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "kanadı W05'in alçak burnuna asan iki kısa destekten biri"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W05 Hybrid'in fotoğraflarına (sergi araçları, 2014-15) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flaps and adjusters lift off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away sideways"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that hang it from the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "makes most of the front downforce; a neutral middle section, then a low spoon outboard"
+        },
+        "fwflap": {
+          "name": "Lower flap",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap2": {
+          "name": "Upper flap",
+          "does": "outboard and steeper; its angle is set in the garage"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "adjuster": {
+          "name": "Flap adjuster",
+          "does": "the bracket used to change the flap angle"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "stands in front of the front tyre on the 1,650 mm wing; turns the air round the wheel and manages the tip vortex"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,650 mm limit"
+        },
+        "vane": {
+          "name": "Inner vane",
+          "does": "lines the air up with the wheel inside the endplate"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of two short struts that hang the wing from the W05's low nose"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W05 Hybrid (show cars, 2014-15); profiles and angles were not published, so they are representative."
+    }
+  }
+}

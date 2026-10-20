@@ -1,0 +1,123 @@
+{
+  "slug": "mercedes-w05-sidepods",
+  "kind": "system",
+  "year": 2014,
+  "order": 1408,
+  "parent": "mercedes-w05",
+  "title": {
+    "en": "W05 Hybrid sidepods",
+    "tr": "W05 Hybrid yan kutuları"
+  },
+  "summary": {
+    "en": "Undercut pods that taper into a coke-bottle rear, carrying the radiators that cool the power unit, its turbo's charge air and the hybrid system. Their Petronas teal sides carry the team's name.",
+    "tr": "Altı oyuk, arkada kola şişesi gibi daralan yan kutular; güç ünitesini, turbonun basınçlı havasını ve hibrit sistemi soğutan radyatörleri taşır. Petronas turkuazı yanlarında takımın adı yazar."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Pods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "undercut, tapering to a coke-bottle rear around the gearbox",
+        "tr": "altı oyuk, şanzımanın çevresinde kola şişesi gibi daralır"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod (number and layout not published; representative)",
+        "tr": "her yan kutuda radyatörler (sayısı ve düzeni açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Yan saptırıcılar"
+      },
+      "value": {
+        "en": "carbon plates behind the front wheels",
+        "tr": "ön tekerleklerin arkasında karbon plakalar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 4 grup",
+      "groups": {
+        "pods": {
+          "name": "Bölmeler",
+          "say": "yan bölmeler açılır"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "bölmeler açılır, radyatörler çıkar"
+        },
+        "bargeboards": {
+          "name": "Barge board'lar",
+          "say": "kavisli plakalar öne açılır"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan bölme",
+          "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W05 Hybrid'in fotoğraflarına (sergi araçları, 2014-15) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 4 groups",
+      "groups": {
+        "pods": {
+          "name": "Pods",
+          "say": "the pods come away"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the pods open, the radiators come out"
+        },
+        "bargeboards": {
+          "name": "Barge boards",
+          "say": "the curved boards come forward"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes apart"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; the undercut feeds air to the diffuser"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water and oil"
+        },
+        "bargeboard": {
+          "name": "Barge board",
+          "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W05 Hybrid (show cars, 2014-15); profiles and angles were not published, so they are representative."
+    }
+  }
+}

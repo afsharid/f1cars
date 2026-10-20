@@ -1,0 +1,215 @@
+{
+  "note": "Placements after photographs of the W05 Hybrid in its 2014 livery (show cars in Paris 2014, Essen 2014, Malaysia 2015 and Geneva 2015; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "petronas-word",
+      "part": "sculpt.podN",
+      "from": [
+        -15,
+        200,
+        22
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 40,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "petronas-word",
+      "part": "sculpt.podF",
+      "from": [
+        -15,
+        -200,
+        22
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 40,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "blackberry",
+      "part": "sculpt.tubnose",
+      "from": [
+        66,
+        200,
+        44
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "both": true
+    },
+    {
+      "logo": "mercedes-star",
+      "part": "sculpt.tubnose",
+      "from": [
+        243,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 9,
+      "tint": "#2a2c30"
+    },
+    {
+      "logo": "mercedes-star",
+      "part": "sculpt.cover",
+      "from": [
+        -52,
+        200,
+        72
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "both": true,
+      "tint": "#2a2c30"
+    },
+    {
+      "logo": "amg",
+      "part": "sculpt.cover",
+      "from": [
+        -64,
+        200,
+        63
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true
+    },
+    {
+      "logo": "swissquote",
+      "part": "rearWing.endplate",
+      "from": [
+        -221,
+        200,
+        62
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#16181b"
+    },
+    {
+      "logo": "petronas-word",
+      "part": "rearWing.flap",
+      "from": [
+        -224,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 48,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "petronas-drop",
+      "part": "frontWing.endplate",
+      "from": [
+        266,
+        200,
+        16
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "both": true
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        197,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        197,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    }
+  ]
+}
