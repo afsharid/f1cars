@@ -1,0 +1,157 @@
+{
+  "slug": "williams-fw36-rearwing",
+  "kind": "system",
+  "year": 2014,
+  "order": 1417,
+  "parent": "williams-fw36",
+  "title": {
+    "en": "FW36 rear wing",
+    "tr": "FW36 arka kanadı"
+  },
+  "summary": {
+    "en": "750 mm wide, on two pylons either side of the tailpipe, and alone: the 2014 rules banned the beam wing that had sat below it. The drag reduction system (DRS) opens the flap on the straights, within a second of the car ahead in the race.",
+    "tr": "750 mm genişlikte, egzoz çıkışının iki yanındaki iki direk üstünde ve tek başına: 2014 kuralları altındaki alt kanadı yasakladı. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar; yarışta öndeki araca bir saniyeden yakınken."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width and height",
+        "tr": "Genişlik ve yükseklik"
+      },
+      "value": {
+        "en": "750 mm wide; no beam wing (banned from 2014)",
+        "tr": "750 mm genişlik; alt kanat yok (2014'ten itibaren yasak)"
+      }
+    },
+    {
+      "label": {
+        "en": "DRS",
+        "tr": "DRS"
+      },
+      "value": {
+        "en": "an actuator opens the flap; in the race only within one second of the car ahead, in designated zones",
+        "tr": "bir eyleyici flabı açar; yarışta yalnız öndeki araca bir saniyeden yakınken, belirlenmiş bölgelerde"
+      }
+    },
+    {
+      "label": {
+        "en": "Pylons",
+        "tr": "Direkler"
+      },
+      "value": {
+        "en": "two, either side of the tailpipe (their form representative)",
+        "tr": "iki tane, egzoz çıkışının iki yanında (biçimleri temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two pylons on the gearbox",
+        "tr": "şanzımanın üstünde iki direk"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "arka kanat · 4 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap kalkar"
+        },
+        "endplates": {
+          "name": "Uç plakaları",
+          "say": "uç plakaları yanlara açılır"
+        },
+        "pylon": {
+          "name": "Direk",
+          "say": "orta direk ayrılır"
+        },
+        "main": {
+          "name": "Ana yüzey",
+          "say": "her şey ana yüzeyden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana kanat",
+          "does": "arka bastırma kuvvetinin temeli; 750 mm genişliğinde bir kanatta"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "dik açısı bastırma kuvveti ekler; DRS ile yukarı kalkıp sürtünmeyi azaltır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "flap kenarında küçük dik şerit"
+        },
+        "rwendplate": {
+          "name": "Uç plakası",
+          "does": "kanadın uçlarında basınçları ayrı tutar; üst arka köşede panjurlar"
+        },
+        "rwpylon": {
+          "name": "Direk",
+          "does": "şanzımandan ana kanada çıkan, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+        },
+        "drs": {
+          "name": "DRS aktüatörü",
+          "does": "pilot DRS düğmesine basınca flabı açar, düzlükte sürtünmeyi azaltır; frenlemede yeniden kapanır"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW36'nın fotoğraflarına (2014 yarışları ve sergi araçları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "rear wing · 4 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap lifts off"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates come away"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "say": "the central pylon comes away"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the base of the rear downforce, on a wing 750 mm wide"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "its steep angle adds downforce; with DRS it swings up to cut drag"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the flap's edge"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "keeps the pressures apart at the wing's tips; louvres near the top rear"
+        },
+        "rwpylon": {
+          "name": "Pylon",
+          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+        },
+        "drs": {
+          "name": "DRS actuator",
+          "does": "opens the flap when the driver presses the DRS button, cutting drag on the straight; it closes again under braking"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the FW36 (2014 races and show cars); profiles and angles were not published, so they are representative."
+    }
+  }
+}

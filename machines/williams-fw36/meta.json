@@ -1,0 +1,303 @@
+{
+  "slug": "williams-fw36",
+  "kind": "car",
+  "year": 2014,
+  "order": 1410,
+  "uses": [
+    "mercedes-pu106a"
+  ],
+  "title": {
+    "en": "Williams FW36",
+    "tr": "Williams FW36"
+  },
+  "summary": {
+    "en": "Williams's car for the first turbo hybrid season, and its first with a Mercedes power unit: third in the 2014 constructors' championship, with a pole and nine podiums for Felipe Massa and Valtteri Bottas. It brought the Martini stripes back to Formula One, and its long, thin nose tip earned it the nickname \"anteater\". Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Mercedes PU106A Hybrid's page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Williams'ın ilk turbo hibrit sezonu için yaptığı ve Mercedes güç ünitesi kullanan ilk aracı: 2014 takımlar şampiyonasında üçüncü; Felipe Massa ve Valtteri Bottas ile bir pole ve dokuz podyum. Martini çizgilerini Formula 1'e geri getirdi; uzun, ince burun ucu ona \"karıncayiyen\" lakabını kazandırdı. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; Mercedes PU106A Hybrid'in sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-epoxy and honeycomb composite monocoque",
+        "tr": "karbon-epoksi ve petek kompozit monokok"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Mercedes PU106A Hybrid (customer): 1.6-litre 90° V6, single turbo split in two (compressor at the front, turbine at the rear), MGU-K and MGU-H; the first Mercedes power unit in a Williams, and its first turbo car since the FW11B of 1988",
+        "tr": "Mercedes PU106A Hybrid (müşteri): 1,6 litre 90° V6, ikiye bölünmüş tek turbo (önde kompresör, arkada türbin), MGU-K ve MGU-H; bir Williams'taki ilk Mercedes güç ünitesi ve 1988'deki FW11B'den beri ilk turbolu Williams"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Williams, 8 speeds and reverse, seamless sequential semi-automatic, electro-hydraulic shift",
+        "tr": "Williams, 8 ileri ve geri vites, kesintisiz sıralı yarı otomatik, elektro-hidrolik geçiş"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones; pushrods to the springs; anti-roll bar",
+        "tr": "çift salıncak; yaylara itme çubukları; viraj denge çubuğu"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones; pull rods to the springs; anti-roll bar",
+        "tr": "çift salıncak; yaylara çekme çubukları; viraj denge çubuğu"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres",
+        "tr": "Lastikler"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks (Cinturato in the wet) on 13 in wheels",
+        "tr": "Pirelli P Zero kaygan lastikler (ıslakta Cinturato), 13 inç jantlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "Petronas",
+        "tr": "Petronas"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "not published; measured on a side photograph, about 5,240 mm from wing to wing; 1,800 mm wide at most under the rules",
+        "tr": "açıklanmadı; bir yan fotoğrafta ölçülen kanattan kanada uzunluk yaklaşık 5.240 mm; kurallara göre en çok 1.800 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz genişlikleri"
+      },
+      "value": {
+        "en": "not published; measured on a side photograph: a wheelbase of about 3,430 mm",
+        "tr": "açıklanmadı; bir yan fotoğrafta ölçülen dingil mesafesi yaklaşık 3.430 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "691 kg with driver (the 2014 minimum)",
+        "tr": "pilotla 691 kg (2014 alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "2014 rules",
+        "tr": "2014 kuralları"
+      },
+      "value": {
+        "en": "1.6-litre turbo V6 hybrid power units; front wing 1,650 mm wide (from 1,800 mm); no beam wing; nose tip at most 185 mm high; one tailpipe, angled up; eight fixed gear ratios a season",
+        "tr": "1,6 litre turbo V6 hibrit güç üniteleri; ön kanat 1.650 mm genişlik (1.800 mm'den); arka alt kanat yok; burun ucu en çok 185 mm yükseklikte; yukarı bakan tek egzoz çıkışı; sezon boyunca sabit sekiz vites oranı"
+      }
+    },
+    {
+      "label": {
+        "en": "Livery",
+        "tr": "Renk düzeni"
+      },
+      "value": {
+        "en": "Martini Racing: white with dark blue, light blue and red stripes, the first Martini livery on a Formula One car since the Lotus 80 of 1979; a plainer livery at Abu Dhabi, where the drinks brand could not be shown",
+        "tr": "Martini Racing: beyaz üstüne koyu mavi, açık mavi ve kırmızı çizgiler; 1979'daki Lotus 80'den beri bir Formula 1 aracında ilk Martini renk düzeni; içki markasının gösterilemediği Abu Dabi'de daha sade bir düzen"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Pat Symonds (chief technical officer), Ed Wood (chief designer), Clive Cooper, Christopher Brawn, Mark Loasby, Richard Ashford, Jakob Andreasen, Jason Somerville, David Wheater",
+        "tr": "Pat Symonds (teknik direktör), Ed Wood (baş tasarımcı), Clive Cooper, Christopher Brawn, Mark Loasby, Richard Ashford, Jakob Andreasen, Jason Somerville, David Wheater"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuçlar"
+      },
+      "value": {
+        "en": "19 races, no wins, 1 pole (Felipe Massa, Austria), 9 podiums, 2 fastest laps, 320 points; 3rd in the 2014 constructors' championship",
+        "tr": "19 yarış, galibiyet yok, 1 pole (Felipe Massa, Avusturya), 9 podyum, 2 en hızlı tur, 320 puan; 2014 takımlar şampiyonasında 3."
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "FW36 · 2014 · engine cover off",
+      "tr": "FW36 · 2014 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2014 Williams FW36 Formula One car in a plain white livery with no logos, standing on a display plinth with its engine cover off, so the Mercedes V6 and its split turbo show: the compressor at the front of the engine, the turbine at the rear and the motor-generator on the shaft between them.",
+      "tr": "2014 Williams FW36 Formula 1 aracının izometrik çizimi: logosuz, düz beyaz renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Mercedes V6 ve bölünmüş turbosu görünüyor: motorun önünde kompresör, arkasında türbin ve aralarındaki milde motor-jeneratör."
+    },
+    "aria": {
+      "en": "Williams FW36 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes PU106A Hybrid's page.",
+      "tr": "Williams FW36 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes PU106A Hybrid'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired white, no marks",
+          "tr": "Kaporta, esinlenme beyaz, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Williams published no length, wheelbase or tracks, so the FW36 is drawn to the proportions measured on a side photograph of the car, scaled by its tyres: a wheelbase of about 3,430 mm, the front wing about 1,310 mm ahead of the front axle at the end of the long nose, and the rear wing about 500 mm behind the rear axle, so about 5,240 mm from wing to wing. It follows the 2014 rules: the front wing 1,650 mm wide, the nose falling to a thin tip at most 185 mm high, no beam wing, and one tailpipe on the centre line. The engine cover is left off so the Mercedes V6 shows, with the compressor at the front of the engine, the turbine at the rear and the MGU-H on the shaft between them, as in the W05. The drawing keeps a plain white livery; the 3D model above carries the car's 2014 Martini livery and logos, for historical accuracy.",
+      "tr": "Williams uzunluk, dingil mesafesi ve iz genişliklerini açıklamadı; FW36, aracın bir yan fotoğrafında lastiklerine göre ölçeklenerek ölçülen oranlarla çizildi: yaklaşık 3.430 mm dingil mesafesi; ön kanat, uzun burnun ucunda, ön aksın yaklaşık 1.310 mm önünde; arka kanat arka aksın yaklaşık 500 mm arkasında; böylece kanattan kanada yaklaşık 5.240 mm. Çizim 2014 kurallarına uyar: ön kanat 1.650 mm genişlikte, burun en çok 185 mm yükseklikteki ince bir uca iner, arka alt kanat yok, aracın ortasında tek egzoz çıkışı var. Mercedes V6 görünsün diye motor kapağı açık: W05'te olduğu gibi kompresör motorun önünde, türbin arkasında, MGU-H aralarındaki milde. Çizim düz beyaz renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2014 Martini renk düzenini ve logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "691 kg · Mercedes 1.6 V6 turbo hybrid · 8 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,650 mm wide under the 2014 rules · on short pylons under the long, thin nose tip"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, no beam wing below it · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · double wishbones, pushrods to the springs"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "PU106A Hybrid (customer) · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, seamless shift · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "691 kg · Mercedes 1,6 V6 turbo hibrit · 8 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2014 kurallarıyla 1.650 mm genişlik · uzun, ince burun ucunun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 750 mm genişlik, altında alt kanat yok · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · çift salıncak, yaylara itme çubukları"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "PU106A Hybrid (müşteri) · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, kesintisiz geçiş · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

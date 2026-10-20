@@ -1,0 +1,167 @@
+{
+  "note": "Placements after photographs of the FW36 in its 2014 Martini livery (the 2014 British Grand Prix, a June 2014 show car and the 2014 São Paulo motor show; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "martini",
+      "part": "sculpt.cover",
+      "from": [
+        -72,
+        200,
+        68
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true
+    },
+    {
+      "logo": "martini",
+      "part": "rearWing.main",
+      "from": [
+        -186,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 36
+    },
+    {
+      "logo": "experian",
+      "part": "sculpt.tubnose",
+      "from": [
+        70,
+        200,
+        44
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true,
+      "tint": "#1b2a4a"
+    },
+    {
+      "logo": "oris",
+      "part": "sculpt.tubnose",
+      "from": [
+        262,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 12,
+      "tint": "#0d2b5e"
+    },
+    {
+      "logo": "randstad",
+      "part": "sculpt.airbox",
+      "from": [
+        -32,
+        200,
+        84
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "both": true,
+      "tint": "#16181b"
+    },
+    {
+      "logo": "genworth",
+      "part": "rearWing.endplate",
+      "from": [
+        -191,
+        200,
+        74
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        188,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        188,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    }
+  ]
+}

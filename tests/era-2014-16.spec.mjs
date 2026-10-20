@@ -143,3 +143,48 @@ test("sources page lists the W05's logos with their licences", async ({ page }) 
   await expect(main).toContainText("Petronas Logo.svg");
   await expect(main).toContainText("Logo-Swissquote.svg");
 });
+
+// The Williams FW36: the same Mercedes power unit as a customer, the Martini livery.
+test("FW36: the drawing renders, a click takes the rear wing off; the engine's second click opens the shared PU106A page", async ({ page }) => {
+  await page.goto("/en/williams-fw36/");
+  const stage = page.locator(".f-stage");
+  await expect(stage.locator("svg.f-back")).toBeVisible();
+  expect(await stage.locator(".it").count()).toBeGreaterThan(150);
+  await stage.scrollIntoViewIfNeeded();
+  await page.locator('.f-part[data-group="rearWing"]').click();
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 4000 });
+  await page.keyboard.press("Escape");
+  await expect(stage).toHaveAttribute("data-open", "0", { timeout: 4000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(stage).toHaveAttribute("data-open", /^[12]$/, { timeout: 6000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(page).toHaveURL(/\/en\/mercedes-pu106a\/$/);
+});
+
+test("FW36 3D: white with the Martini stripes, its 2014 logos, the PU106A in its links", async ({ page }) => {
+  await page.goto("/en/williams-fw36/?view=60,22");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-cutaway", "/en/mercedes-pu106a/");
+  const canvas = view.locator("canvas");
+  expect(await countPixels(canvas, "r > 200 && g > 200 && b > 200")).toBeGreaterThan(20);
+  expect(await countPixels(canvas, "r > 150 && g < 80 && b < 80")).toBeGreaterThan(0);
+  await expect(view).toHaveAttribute("data-logos", "14", { timeout: 30000 });
+  await expect(page.locator('main a[href="/en/mercedes-pu106a/"]').first()).toBeVisible();
+  for (const slug of ["williams-fw36-gearbox", "williams-fw36-steering", "williams-fw36-frontwing", "williams-fw36-rearwing", "williams-fw36-sidepods", "williams-fw36-floor"]) await expect(page.locator(`main a[href="/en/${slug}/"]`).first()).toBeVisible();
+});
+
+test("FW36: the measured proportions, the record and the Martini livery are on the page", async ({ page }) => {
+  await page.goto("/en/williams-fw36/");
+  const main = page.locator("main");
+  await expect(main).toContainText("measured on a side photograph: a wheelbase of about 3,430 mm");
+  await expect(main).toContainText("1 pole (Felipe Massa, Austria), 9 podiums");
+  await expect(main).toContainText("the first Martini livery on a Formula One car since the Lotus 80 of 1979");
+  await page.goto("/tr/williams-fw36/");
+  await expect(page.locator("main")).toContainText("3.430 mm");
+  await page.goto("/en/williams-fw36-gearbox/");
+  await expect(page.locator("main")).toContainText("8 forward + reverse");
+  await page.goto("/en/sources/");
+  await expect(page.locator("main")).toContainText("Genworth logo.svg");
+});

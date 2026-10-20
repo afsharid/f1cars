@@ -17,7 +17,8 @@ const index = all.findIndex((item) => item.slug === slug);
 const m = all[index];
 const fig = fragment(slug, lang);
 const parent = m.parent ? all.find((item) => item.slug === m.parent) : undefined;
-const children = all.filter((item) => item.parent === m.slug);
+// A car may also name machines it shares with another car (`uses`: a customer engine, such as the FW36's Mercedes PU106A).
+const children = all.filter((item) => item.parent === m.slug || ((m as any).uses ?? []).includes(item.slug));
 const engine = children.find((item) => item.kind === "engine");
 const sources = Object.entries(import.meta.glob("../../../machines/*/sources.md", { eager: true })).find(([file]) => file.includes(`/machines/${slug}/`))?.[1] as { Content: any } | undefined;
 const Sources = sources?.Content;

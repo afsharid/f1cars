@@ -69,7 +69,8 @@ for (const car of CARS) {
     await page.goto(`/tr/${car.slug}/`);
     const stage = page.locator(".f-stage");
     await page.locator('.f-part[data-group="engine"]').click();
-    await expect(stage).toHaveAttribute("data-open", "1", { timeout: 6000 });
+    // The rear wing comes off first, then the engine: one or two pieces are out.
+    await expect(stage).toHaveAttribute("data-open", /^[12]$/, { timeout: 6000 });
     await page.locator('.f-part[data-group="engine"]').click();
     await expect(page).toHaveURL(new RegExp(`/tr/${car.engine}/$`));
   });

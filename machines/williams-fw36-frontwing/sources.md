@@ -1,0 +1,2 @@
+- Shapes follow photographs of the FW36 (the 2014 British Grand Prix, 2014 show cars and later demonstrations; see the car's gallery). Aerofoil sections, angles and exact dimensions were not published; they are representative.
+- [2014 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship): the 2014 rules: front wing at most 1,650 mm wide (cut from 1,800 mm); beam wing banned; nose tip at most 185 mm above the reference plane; one exhaust tailpipe, angled upward toward the rear wing.
