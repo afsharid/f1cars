@@ -188,3 +188,65 @@ test("FW36: the measured proportions, the record and the Martini livery are on t
   await page.goto("/en/sources/");
   await expect(page.locator("main")).toContainText("Genworth logo.svg");
 });
+
+// The Ferrari SF16-H and its 061: 2016, separate wastegate pipes, push rods at the front again.
+test("SF16-H: the drawing renders, a click takes the front wing off; the engine's second click opens the 061 page", async ({ page }) => {
+  await page.goto("/tr/ferrari-sf16h/");
+  const stage = page.locator(".f-stage");
+  await expect(stage.locator("svg.f-back")).toBeVisible();
+  expect(await stage.locator(".it").count()).toBeGreaterThan(150);
+  await stage.scrollIntoViewIfNeeded();
+  await page.locator('.f-part[data-group="frontWing"]').click();
+  await expect(stage).toHaveAttribute("data-open", "1", { timeout: 4000 });
+  await page.keyboard.press("Escape");
+  await expect(stage).toHaveAttribute("data-open", "0", { timeout: 4000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(stage).toHaveAttribute("data-open", /^[12]$/, { timeout: 6000 });
+  await page.locator('.f-part[data-group="engine"]').click();
+  await expect(page).toHaveURL(/\/tr\/ferrari-061\/$/);
+});
+
+test("SF16-H 3D: Ferrari red with white, its 2016 logos, a part comes off", async ({ page }) => {
+  await page.goto("/en/ferrari-sf16h/?view=60,22");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-cutaway", "/en/ferrari-061/");
+  const canvas = view.locator("canvas");
+  expect(await countPixels(canvas, "r > 120 && r > g * 2.2 && r > b * 2.2")).toBeGreaterThan(20);
+  await expect(view).toHaveAttribute("data-logos", "23", { timeout: 30000 });
+  await view.locator('[data-group3d="rearWing"]').click();
+  await expect(view).toHaveAttribute("data-open", "1", { timeout: 5000 });
+  await page.keyboard.press("Escape");
+  await expect(view).toHaveAttribute("data-open", "0", { timeout: 5000 });
+});
+
+test("SF16-H: measured proportions, the 2016 rules, the suspension change and the record are on the page", async ({ page }) => {
+  await page.goto("/en/ferrari-sf16h/");
+  const main = page.locator("main");
+  await expect(main).toContainText("measured on a side photograph: a wheelbase of about 3,350 mm");
+  await expect(main).toContainText("pushrods, after four seasons of pull rods");
+  await expect(main).toContainText("the wastegate's gas through its own tailpipes");
+  await expect(main).toContainText("21 races, no wins, no poles, 11 podiums");
+  await page.goto("/tr/ferrari-sf16h/");
+  await expect(page.locator("main")).toContainText("3.350 mm");
+  for (const slug of ["ferrari-061", "ferrari-sf16h-gearbox", "ferrari-sf16h-steering", "ferrari-sf16h-frontwing", "ferrari-sf16h-rearwing", "ferrari-sf16h-sidepods", "ferrari-sf16h-floor"]) await expect(page.locator(`main a[href="/tr/${slug}/"]`).first()).toBeVisible();
+});
+
+test("Ferrari 061: the turbo behind the block, its wastegate pipes, the layout marked representative", async ({ page }) => {
+  await page.goto("/en/ferrari-061/");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  const turbo = await page.evaluate(async () => {
+    const parts = (await (await fetch("/models/ferrari-061.mesh.json")).json()).parts;
+    const x = (name) => parts.find((p) => p.name === name).F.o[0];
+    return { compressor: x("turbo.compressor"), turbine: x("turbo.turbine"), block: Math.min(...parts.filter((p) => p.name === "block.crankcase").map((p) => p.F.o[0])), wg: parts.filter((p) => /wgpipe$/.test(p.name)).length };
+  });
+  expect(turbo.turbine).toBeLessThan(-36);
+  expect(turbo.compressor).toBeLessThan(turbo.turbine);
+  expect(turbo.wg).toBe(2);
+  await expect(page.locator("main")).toContainText("not published; drawn conventionally");
+  await view.locator('[data-group3d="turbo"]').click();
+  await expect(view).toHaveAttribute("data-open", /[1-9]/, { timeout: 6000 });
+});

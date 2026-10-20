@@ -1,0 +1,290 @@
+{
+  "slug": "ferrari-sf16h",
+  "kind": "car",
+  "year": 2016,
+  "order": 1600,
+  "title": {
+    "en": "Ferrari SF16-H",
+    "tr": "Ferrari SF16-H"
+  },
+  "summary": {
+    "en": "Ferrari's car for 2016, the third season of the turbo hybrid rules: third in the constructors' championship, with eleven podiums for Sebastian Vettel and Kimi Räikkönen but no win. Its front suspension went from pull rods to pushrods after four years, and from 2016 the wastegate's gas left through its own pipes beside the tailpipe. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Ferrari 061 power unit's page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Ferrari'nin turbo hibrit kurallarının üçüncü sezonu olan 2016 için yaptığı araç: takımlar şampiyonasında üçüncü; Sebastian Vettel ve Kimi Räikkönen ile on bir podyum, ama galibiyet yok. Ön süspansiyonu dört yıldan sonra çekme çubuklarından itme çubuklarına geçti; 2016'dan itibaren atık kapısının gazı egzoz çıkışının yanındaki kendi borularından çıktı. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; Ferrari 061 güç ünitesinin sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre and honeycomb composite structure",
+        "tr": "karbon fiber ve petek kompozit yapı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Ferrari 061: 1.6-litre 90° V6, direct injection, one turbocharger, MGU-K and MGU-H, limited to 15,000 rpm",
+        "tr": "Ferrari 061: 1,6 litre 90° V6, doğrudan enjeksiyon, tek turbo, MGU-K ve MGU-H, 15.000 d/d sınırı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "published figures differ: 900 hp in one specification, about 600 bhp in another (the latter probably the engine alone)",
+        "tr": "açıklanan değerler farklı: bir teknik tabloda 900 hp, bir başkasında yaklaşık 600 bhp (ikincisi büyük olasılıkla yalnız motor)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Ferrari, 8 speeds and reverse, sequential",
+        "tr": "Ferrari, 8 ileri ve geri vites, sıralı"
+      }
+    },
+    {
+      "label": {
+        "en": "Front suspension",
+        "tr": "Ön süspansiyon"
+      },
+      "value": {
+        "en": "pushrods, after four seasons of pull rods",
+        "tr": "itme çubukları; dört sezon çekme çubuklarından sonra"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "pull rods",
+        "tr": "çekme çubukları"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "Shell V-Power",
+        "tr": "Shell V-Power"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "not published; measured on a side photograph, about 5,360 mm from wing to wing; 1,800 mm wide at most under the rules",
+        "tr": "açıklanmadı; bir yan fotoğrafta ölçülen kanattan kanada uzunluk yaklaşık 5.360 mm; kurallara göre en çok 1.800 mm genişlik"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve iz genişlikleri"
+      },
+      "value": {
+        "en": "not published; measured on a side photograph: a wheelbase of about 3,350 mm",
+        "tr": "açıklanmadı; bir yan fotoğrafta ölçülen dingil mesafesi yaklaşık 3.350 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "702 kg with driver (the minimum since 2015); 2 kg more after the British Grand Prix, when the turbocharger's casing rules changed",
+        "tr": "pilotla 702 kg (2015'ten beri alt sınır); turbo gövdesi kuralı değiştiğinde, İngiltere Grand Prix'sinden sonra 2 kg daha"
+      }
+    },
+    {
+      "label": {
+        "en": "2016 rules",
+        "tr": "2016 kuralları"
+      },
+      "value": {
+        "en": "the wastegate's gas through its own tailpipes beside the main one; three dry tyre compounds a weekend, with the new ultrasoft; the turbo hybrid power units of 2014",
+        "tr": "atık kapısının gazı ana çıkışın yanındaki kendi borularından; hafta sonu başına üç kuru lastik hamuru, yeni ultra yumuşakla birlikte; 2014'ün turbo hibrit güç üniteleri"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "James Allison (technical director), Simone Resta (chief designer), Dirk de Beer (chief aerodynamicist); Mattia Binotto (power unit director), Lorenzo Sassi (power unit chief designer)",
+        "tr": "James Allison (teknik direktör), Simone Resta (baş tasarımcı), Dirk de Beer (baş aerodinamikçi); Mattia Binotto (güç ünitesi direktörü), Lorenzo Sassi (güç ünitesi baş tasarımcısı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sonuçlar"
+      },
+      "value": {
+        "en": "21 races, no wins, no poles, 11 podiums, 4 fastest laps, 398 points; 3rd in the 2016 constructors' championship",
+        "tr": "21 yarış, galibiyet ve pole yok, 11 podyum, 4 en hızlı tur, 398 puan; 2016 takımlar şampiyonasında 3."
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "SF16-H · 2016 · engine cover off",
+      "tr": "SF16-H · 2016 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2016 Ferrari SF16-H Formula One car in a plain red livery with no logos, standing on a display plinth with its engine cover off, so the V6 shows, with its turbocharger behind the block: the turbine, the motor-generator and the compressor on one shaft, and the wastegate pipes beside the tailpipe.",
+      "tr": "2016 Ferrari SF16-H Formula 1 aracının izometrik çizimi: logosuz, düz kırmızı renkte, bir sergi kaidesinin üstünde, motor kapağı açık; V6 ve bloğun arkasındaki turbosu görünüyor: tek milde türbin, motor-jeneratör ve kompresör; egzoz çıkışının yanında atık kapısı boruları."
+    },
+    "aria": {
+      "en": "Ferrari SF16-H anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Ferrari 061's page.",
+      "tr": "Ferrari SF16-H anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Ferrari 061'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired red, no marks",
+          "tr": "Kaporta, esinlenme kırmızı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Ferrari published no length, wheelbase or tracks, so the SF16-H is drawn to the proportions measured on a side photograph of the car, scaled by its tyres: a wheelbase of about 3,350 mm, the front wing about 1,510 mm ahead of the front axle and the rear wing about 500 mm behind the rear axle. It follows the turbo hybrid rules: the front wing 1,650 mm wide, a thin nose tip at most 185 mm high, no beam wing, one tailpipe on the centre line and, from 2016, the wastegate's own pipes beside it. The engine cover is left off so the V6 shows; Ferrari did not publish where the 061's turbocharger sits, so it is drawn in a conventional place, behind the block over the bell housing, with the MGU-H between the turbine and the compressor. The drawing keeps a plain red livery; the 3D model above carries the car's 2016 team and sponsor logos, for historical accuracy.",
+      "tr": "Ferrari uzunluk, dingil mesafesi ve iz genişliklerini açıklamadı; SF16-H, aracın bir yan fotoğrafında lastiklerine göre ölçeklenerek ölçülen oranlarla çizildi: yaklaşık 3.350 mm dingil mesafesi; ön kanat ön aksın yaklaşık 1.510 mm önünde, arka kanat arka aksın yaklaşık 500 mm arkasında. Çizim turbo hibrit kurallarına uyar: ön kanat 1.650 mm genişlikte, en çok 185 mm yükseklikte ince bir burun ucu, arka alt kanat yok, aracın ortasında tek egzoz çıkışı ve 2016'dan itibaren yanında atık kapısının kendi boruları. V6 görünsün diye motor kapağı açık; Ferrari, 061'in turbosunun nerede durduğunu açıklamadı, bu yüzden alışılmış bir yere çizildi: bloğun arkasında, kavrama gövdesinin üstünde, MGU-H türbin ile kompresör arasında. Çizim düz kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2016 takım ve sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "702 kg · Ferrari 1.6 V6 turbo hybrid · 8 speeds",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · 1,650 mm wide under the 2014 rules · on short pylons under the long, thin nose tip"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · 750 mm wide, no beam wing below it · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · radiator inlets · coke-bottle taper"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · wishbones, pushrods (pull rods until 2015)"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones, pull rod down to a rocker low on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "Ferrari 061 · 1.6 V6 · turbo behind the block, wastegate pipes beside the tailpipe · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, seamless shift · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "702 kg · Ferrari 1,6 V6 turbo hibrit · 8 vites",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · 2014 kurallarıyla 1.650 mm genişlik · uzun, ince burun ucunun altında kısa direklerde"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · 750 mm genişlik, altında alt kanat yok · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · radyatör girişleri · kola şişesi daralması"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · salıncaklar, itme çubukları (2015'e dek çekme çubukları)"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · salıncaklar, şanzımanın altındaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "Ferrari 061 · 1,6 V6 · turbo bloğun arkasında, atık kapısı boruları egzoz çıkışının yanında · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, kesintisiz geçiş · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

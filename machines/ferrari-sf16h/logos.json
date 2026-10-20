@@ -1,0 +1,261 @@
+{
+  "note": "Placements after photographs of the SF16-H in its 2016 livery (the 2016 British, Monaco, Austrian and Bahrain Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "shell",
+      "part": "sculpt.podN",
+      "from": [
+        -8,
+        200,
+        30
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.podF",
+      "from": [
+        -8,
+        -200,
+        30
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 20
+    },
+    {
+      "logo": "ups",
+      "part": "sculpt.podN",
+      "from": [
+        -38,
+        200,
+        30
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9
+    },
+    {
+      "logo": "ups",
+      "part": "sculpt.podF",
+      "from": [
+        -38,
+        -200,
+        30
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 9
+    },
+    {
+      "logo": "santander",
+      "part": "sculpt.tubnose",
+      "from": [
+        78,
+        200,
+        48
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 26,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "prancing-horse",
+      "part": "sculpt.tubnose",
+      "from": [
+        46,
+        200,
+        52
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 5,
+      "both": true
+    },
+    {
+      "logo": "kaspersky",
+      "part": "sculpt.tubnose",
+      "from": [
+        278,
+        200,
+        21
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "hublot",
+      "part": "sculpt.tubnose",
+      "from": [
+        8,
+        200,
+        59
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 13,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "rayban",
+      "part": "sculpt.cover",
+      "from": [
+        -82,
+        200,
+        46
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "santander",
+      "part": "frontWing.endplate",
+      "from": [
+        307,
+        200,
+        16
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true
+    },
+    {
+      "logo": "santander",
+      "part": "rearWing.flap",
+      "from": [
+        -190,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 40
+    },
+    {
+      "logo": "mahle",
+      "part": "rearWing.endplate",
+      "from": [
+        -194,
+        200,
+        58
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        180,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        180,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        61
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        61
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f2c400"
+    }
+  ]
+}

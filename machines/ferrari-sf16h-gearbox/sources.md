@@ -1,0 +1,3 @@
+- [Ferrari SF16-H — Wikipedia](https://en.wikipedia.org/wiki/Ferrari_SF16-H): Ferrari's eight-speed sequential gearbox and reverse; pull-rod rear suspension.
+- [2014 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship): eight forward ratios, nominated before the first race and fixed for the season.
+- The casing material, the ratios and the internal layout were not published. The 3D model shows a representative arrangement: input shaft over a layshaft, eight pairs, a reverse idler, a selector barrel and a crown-wheel differential. The low rockers, torsion bars and dampers are placed where a pull rod would work them; their real positions were not published.

@@ -38,7 +38,8 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
   // Three cylinders a bank (80 mm bore, about 106 mm apart: estimated); the far bank offset by a big-end's width.
   const cylX = (side, i) => -F - 6.5 - i * 10.6 - (side > 0 ? 0 : 1.6);
   // The turbo shaft's axis.
-  const SHAFT_Z = 27;
+  // The turbo shaft's axis: in the vee for a split turbo; higher behind the engine, over the gearbox, for a rear one.
+  const SHAFT_Z = split ? 27 : 38;
 
   // ---------- crankcase and sump ----------
   const CASE = rounded([[-13, 2], [13, 2], [14.5, 6], [14.5, 12], [10, 17], [-10, 17], [-14.5, 12], [-14.5, 6]], 1.5, 4);
@@ -74,12 +75,12 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
   // ---------- turbocharger and MGU-H ----------
   // Compressor: a volute with its inlet facing up and forward to the airbox duct. Turbine: a smaller volute fed by
   // both banks' exhausts. The MGU-H rides on the shaft between them.
-  const compressorAt = split ? [-5, 0, SHAFT_Z] : [B - 12, 0, SHAFT_Z];
-  const turbineAt = split ? [B - 6, 0, SHAFT_Z] : [B - 3, 0, SHAFT_Z];
+  const compressorAt = split ? [-5, 0, SHAFT_Z] : [B - 23, 0, SHAFT_Z];
+  const turbineAt = split ? [B - 6, 0, SHAFT_Z] : [B - 4, 0, SHAFT_Z];
   const CF = frameAlong(compressorAt, X);
   M.lathe("turbo", "alu", CF, [[-3.6, 0], [-3.6, 8.2], [-2, 9.4], [2, 9.4], [3.2, 7.6], [3.6, 5.4], [3.6, 0]], { name: "turbo.compressor", label: "compressor" });
   M.torus("turbo", "alu", CF, 0, 9.4, 1.2, { name: "turbo.volute", label: "compressor" });
-  M.ring("turbo", "polish", frameAlong([compressorAt[0] + (split ? 3.6 : 3.6), 0, SHAFT_Z], X), [[5.4, 0], [5.6, 2], [6.4, 3.6]], { name: "turbo.eye", label: "compressor", segments: 40 });
+  M.ring("turbo", "polish", split ? frameAlong([compressorAt[0] + 3.6, 0, SHAFT_Z], X) : frameAlong([compressorAt[0] - 3.6, 0, SHAFT_Z], [-1, 0, 0]), [[5.4, 0], [5.6, 2], [6.4, 3.6]], { name: "turbo.eye", label: "compressor", segments: 40 });
   // Charge air out of the volute's top, to the intercooler (not part of the power unit) and back into the plenum.
   const outlet = [compressorAt[0], 0, SHAFT_Z + 9.4];
   M.tube("turbo", "alu", smoothPath([outlet, [compressorAt[0], 4, SHAFT_Z + 13], [compressorAt[0] - 2, 12, SHAFT_Z + 14]], 8), 2.6, { name: "turbo.charge", label: "charge" });
@@ -87,11 +88,11 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
   M.lathe("turbo", "heat4", TF, [[-3, 0], [-3, 5], [-2, 7.2], [2, 7.2], [3, 5.6], [3, 0]], { name: "turbo.turbine", label: "turbine" });
   M.torus("turbo", "heat5", TF, 0, 7.2, 1.3, { name: "turbo.housing", label: "turbine" });
   // The shaft and the MGU-H: through the vee (split) or short, between the halves (rear).
-  const shaftFront = split ? compressorAt[0] - 3.6 : compressorAt[0] + 3.6;
-  const shaftBack = split ? turbineAt[0] + 3 : turbineAt[0] - 3;
+  const shaftFront = split ? compressorAt[0] - 3.6 : turbineAt[0] - 3;
+  const shaftBack = split ? turbineAt[0] + 3 : compressorAt[0] + 3.6;
   const SF = frameAlong([shaftFront, 0, SHAFT_Z], [-1, 0, 0]);
   M.cyl("turbo", "steel", SF, 0, Math.abs(shaftFront - shaftBack), 1.1, { name: "turbo.shaft", label: "shaft" });
-  const hMid = split ? -F - L / 2 : (compressorAt[0] + turbineAt[0]) / 2;
+  const hMid = split ? -F - L / 2 : (compressorAt[0] + 3.6 + turbineAt[0] - 3) / 2;
   const HF = frameAlong([hMid + 6, 0, SHAFT_Z], [-1, 0, 0]);
   M.lathe("mguh", "alu", HF, [[0, 0], [0, 3.6], [0.8, 4.4], [11.2, 4.4], [12, 3.6], [12, 0]], { name: "mguh.motor", label: "mguh" });
   for (const s of [2.5, 5, 7.5, 10]) M.torus("mguh", "alu", HF, s, 4.45, 0.25, { name: "mguh.fin" });
@@ -134,13 +135,17 @@ export function buildV6({ turbo = "split", wastegate = "merged", cover = "carbon
     M.cyl(`exhaust${tag}`, "black", frameAlong([wg[0], wg[1], wg[2] + 2.4], Z), 0, 1.6, 1.2, { name: `exhaust${tag}.actuator`, label: "wastegate" });
     if (wastegate === "separate") {
       // From 2016, each wastegate's gas leaves through its own small pipe beside the tailpipe.
-      M.tube(`exhaust${tag}`, "heat5", smoothPath([[wg[0], wg[1], wg[2] - 2.4], [wg[0] - 4, side * 7, SHAFT_Z - 3], [turbineAt[0] - tail * 0.6, side * 4.6, SHAFT_Z + 2], [turbineAt[0] - tail - 2, side * 4.6, SHAFT_Z + 6]], 10), 1.1, { name: `exhaust${tag}.wgpipe`, label: "wgpipe" });
+      M.tube(`exhaust${tag}`, "heat5", smoothPath([[wg[0], wg[1], wg[2] - 2.4], [wg[0] - 4, side * 7, SHAFT_Z - 3], [turbineAt[0] - tail * 0.6, side * (split ? 4.6 : 6.4), SHAFT_Z + 2], [turbineAt[0] - tail - 2, side * (split ? 4.6 : 6.4), SHAFT_Z + 6]], 10), 1.1, { name: `exhaust${tag}.wgpipe`, label: "wgpipe" });
     } else {
       M.tube(`exhaust${tag}`, "heat5", smoothPath([[wg[0], wg[1], wg[2] - 2.4], [wg[0] - 3, side * 8, SHAFT_Z - 4], [turbineAt[0] - 6, side * 2.5, SHAFT_Z - 2]], 10), 1.1, { name: `exhaust${tag}.wgpipe`, label: "wastegate" });
     }
   }
   // The single tailpipe from the turbine's outlet, back and up (2014 rules: one exit, on the car's centre line).
-  const tailPts = smoothPath([[turbineAt[0] - 3, 0, SHAFT_Z - 1], [turbineAt[0] - 5.5, 0, SHAFT_Z - 1.5], [turbineAt[0] - tail * 0.6, 0, SHAFT_Z + 1], [turbineAt[0] - tail, 0, SHAFT_Z + 4]], 10);
+  // A rear turbo has the MGU-H and the compressor behind the turbine, so its tailpipe leaves the turbine's top and runs
+  // back over them.
+  const tailPts = split
+    ? smoothPath([[turbineAt[0] - 3, 0, SHAFT_Z - 1], [turbineAt[0] - 5.5, 0, SHAFT_Z - 1.5], [turbineAt[0] - tail * 0.6, 0, SHAFT_Z + 1], [turbineAt[0] - tail, 0, SHAFT_Z + 4]], 10)
+    : smoothPath([[turbineAt[0], 0, SHAFT_Z + 7], [turbineAt[0] - 1, 0, SHAFT_Z + 11], [compressorAt[0] + 2, 0, SHAFT_Z + 13], [compressorAt[0] - 8, 0, SHAFT_Z + 13]], 10);
   M.tube("tail", pipe, tailPts, 3.4, { name: "tail.tailpipe", label: "tailpipe" });
   const end = tailPts[tailPts.length - 1];
   const back = tailPts[tailPts.length - 3];

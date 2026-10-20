@@ -1,0 +1,321 @@
+{
+  "slug": "ferrari-sf16h-steering",
+  "kind": "system",
+  "year": 2016,
+  "order": 1604,
+  "parent": "ferrari-sf16h",
+  "title": {
+    "en": "SF16-H steering wheel",
+    "tr": "SF16-H direksiyonu"
+  },
+  "summary": {
+    "en": "The driver's control panel: a carbon wheel with a display under a row of shift lights, rotary switches, push buttons by the thumbs (among them DRS, which opens the rear wing's flap, and an ERS button for the hybrid system), and the eight-speed gearbox's paddles behind. Turn it, then click a group to take it off; point at a control to see what it does.",
+    "tr": "Pilotun kumanda paneli: vites ışıklarının altında bir ekranı, döner anahtarları, başparmakların yanında düğmeleri (aralarında arka kanadın flabını açan DRS ve hibrit sistem için bir ERS düğmesi) ve arkasında 8 vitesli şanzımanın kulakçıkları olan karbon bir direksiyon. Çevirin, bir gruba tıklayıp ayırın; ne işe yaradığını görmek için bir kumandanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Body",
+        "tr": "Gövde"
+      },
+      "value": {
+        "en": "carbon fibre, nearly square, two suede-covered grips",
+        "tr": "karbon fiber, kareye yakın, süet kaplı iki tutamak"
+      }
+    },
+    {
+      "label": {
+        "en": "Display",
+        "tr": "Ekran"
+      },
+      "value": {
+        "en": "central LCD under a row of shift lights",
+        "tr": "vites ışıklarının altında ortada LCD"
+      }
+    },
+    {
+      "label": {
+        "en": "Controls",
+        "tr": "Kumandalar"
+      },
+      "value": {
+        "en": "rotary switches and push buttons for settings, pit limiter, radio, drink, DRS and the hybrid system (ERS)",
+        "tr": "ayarlar, pit hız sınırlayıcı, telsiz, içecek, DRS ve hibrit sistem (ERS) için döner anahtarlar ve düğmeler"
+      }
+    },
+    {
+      "label": {
+        "en": "Paddles",
+        "tr": "Kulakçıklar"
+      },
+      "value": {
+        "en": "gearshift paddles behind the upper grips, clutch paddles below",
+        "tr": "üst tutamakların arkasında vites, altta debriyaj kulakçıkları"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "quick-release hub with an electrical connector",
+        "tr": "elektrik bağlantılı hızlı çıkarma göbeği"
+      }
+    },
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "representative: the SF16-H wheel's switch functions and positions were not published",
+        "tr": "temsilî: SF16-H direksiyonunun düğme işlevleri ve yerleri açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "steering wheel · 5 groups",
+      "groups": {
+        "display": {
+          "name": "Display",
+          "say": "LCD and shift lights · green, red, blue as revs rise"
+        },
+        "controls": {
+          "name": "Switches",
+          "say": "rotary switches and push buttons"
+        },
+        "paddles": {
+          "name": "Paddles",
+          "say": "gearshift paddles above, clutch paddles below"
+        },
+        "hub": {
+          "name": "Hub",
+          "say": "quick-release hub and connector"
+        },
+        "body": {
+          "name": "Body",
+          "say": "carbon body and grips · everything else comes off"
+        }
+      },
+      "labels": {
+        "display": {
+          "name": "Display",
+          "does": "gear, lap time, delta to the last lap, revs and water temperature; pages change with a rotary"
+        },
+        "shift": {
+          "name": "Shift lights",
+          "does": "light green, red, then blue as the revs rise; shift on blue"
+        },
+        "tc": {
+          "name": "Brake balance",
+          "does": "moves the braking effort between front and rear axles (representative)"
+        },
+        "map": {
+          "name": "Engine map",
+          "does": "ignition and fuel map: qualifying, race, save"
+        },
+        "diff": {
+          "name": "Differential",
+          "does": "differential locking on corner entry"
+        },
+        "ebrake": {
+          "name": "Engine braking",
+          "does": "how much the engine brakes the rear wheels off the throttle"
+        },
+        "mix": {
+          "name": "Fuel mixture",
+          "does": "rich or lean mixture; saves fuel and engine temperature"
+        },
+        "page": {
+          "name": "Display page",
+          "does": "chooses which page the display shows"
+        },
+        "menu": {
+          "name": "Menu",
+          "does": "scrolls the settings menu; the chosen value is stored with OK"
+        },
+        "pit": {
+          "name": "Pit limiter",
+          "does": "holds the car to the pit-lane speed limit"
+        },
+        "neutral": {
+          "name": "Neutral",
+          "does": "goes straight to neutral (in the pits, after a spin)"
+        },
+        "radio": {
+          "name": "Radio",
+          "does": "push to talk to the team"
+        },
+        "ok": {
+          "name": "OK",
+          "does": "confirms the setting chosen in the menu"
+        },
+        "reverse": {
+          "name": "Reverse",
+          "does": "selects reverse; only at very low speed"
+        },
+        "drink": {
+          "name": "Drink",
+          "does": "pumps drink through a tube into the helmet"
+        },
+        "minus": {
+          "name": "Adjust −",
+          "does": "one step down on the chosen setting"
+        },
+        "plus": {
+          "name": "Adjust +",
+          "does": "one step up on the chosen setting"
+        },
+        "up": {
+          "name": "Upshift",
+          "does": "right paddle: one gear up (semi-automatic, quick shift)"
+        },
+        "down": {
+          "name": "Downshift",
+          "does": "left paddle: one gear down"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "lower paddles: for the start and to avoid stalling; launch control was banned from 2004"
+        },
+        "release": {
+          "name": "Quick release",
+          "does": "the blue collar: pull it and the wheel comes off the hub"
+        },
+        "drs": {
+          "name": "DRS",
+          "does": "opens the rear wing's flap to cut drag on the straight; in the race only within a second of the car ahead, in the marked zones"
+        },
+        "kers": {
+          "name": "ERS",
+          "does": "the hybrid system: chooses how the stored electrical energy is deployed through the MGU-K (representative)"
+        }
+      },
+      "controls": "Controls",
+      "controlsNote": "Hover a control or pick it from the list; it lights up on the model. Ferrari published no drawing or switch map of the SF16-H's wheel; functions and positions are representative."
+    },
+    "tr": {
+      "rest": "direksiyon · 5 grup",
+      "groups": {
+        "display": {
+          "name": "Ekran",
+          "say": "LCD ve vites ışıkları · devir yükseldikçe yeşil, kırmızı, mavi"
+        },
+        "controls": {
+          "name": "Anahtarlar",
+          "say": "döner anahtarlar ve butonlar"
+        },
+        "paddles": {
+          "name": "Kulakçıklar",
+          "say": "üstte vites, altta debriyaj kulakçıkları"
+        },
+        "hub": {
+          "name": "Göbek",
+          "say": "hızlı söküm göbeği ve konnektör"
+        },
+        "body": {
+          "name": "Gövde",
+          "say": "karbon gövde ve tutacaklar · diğer her şey ayrılır"
+        }
+      },
+      "labels": {
+        "display": {
+          "name": "Ekran",
+          "does": "vites, tur süresi, önceki tura göre fark, devir ve su sıcaklığı; sayfaları döner düğmeyle değişir"
+        },
+        "shift": {
+          "name": "Vites ışıkları",
+          "does": "devir yükseldikçe yeşil, kırmızı, mavi yanar; mavide vites büyütülür"
+        },
+        "tc": {
+          "name": "Fren dengesi",
+          "does": "fren kuvvetini ön ve arka aks arasında kaydırır (temsilî)"
+        },
+        "map": {
+          "name": "Motor haritası",
+          "does": "ateşleme ve yakıt haritası: sıralama, yarış, tasarruf"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "does": "viraj girişinde diferansiyel kilidi"
+        },
+        "ebrake": {
+          "name": "Motor freni",
+          "does": "gaz kesilince arka tekerleklere binen motor freni"
+        },
+        "mix": {
+          "name": "Yakıt karışımı",
+          "does": "zengin ya da fakir karışım; yakıt ve motor sıcaklığını korur"
+        },
+        "page": {
+          "name": "Ekran sayfası",
+          "does": "ekranda gösterilecek bilgi sayfasını seçer"
+        },
+        "menu": {
+          "name": "Menü",
+          "does": "ayar menüsünde gezinir; seçilen değer onay ile kaydedilir"
+        },
+        "pit": {
+          "name": "Pit limiti",
+          "does": "pit yolunda hızı yasal sınıra kilitler"
+        },
+        "neutral": {
+          "name": "Boş vites",
+          "does": "doğrudan boşa alır (dönüşte ve pitte)"
+        },
+        "radio": {
+          "name": "Telsiz",
+          "does": "basılı tutulunca takımla konuşma"
+        },
+        "ok": {
+          "name": "Onay",
+          "does": "menüde seçilen ayarı onaylar"
+        },
+        "reverse": {
+          "name": "Geri vites",
+          "does": "geri vitese geçer; yalnız çok düşük hızda çalışır"
+        },
+        "drink": {
+          "name": "İçecek",
+          "does": "kasktaki hortumdan içecek pompası"
+        },
+        "minus": {
+          "name": "Ayar −",
+          "does": "seçili ayarı bir adım azaltır"
+        },
+        "plus": {
+          "name": "Ayar +",
+          "does": "seçili ayarı bir adım artırır"
+        },
+        "up": {
+          "name": "Vites büyüt",
+          "does": "sağ kulakçık: bir üst vites (yarı otomatik, hızlı geçiş)"
+        },
+        "down": {
+          "name": "Vites küçült",
+          "does": "sol kulakçık: bir alt vites"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "alt kulakçıklar: kalkışta ve durmamak için; 2004'ten beri kalkış kontrolü yasaktı"
+        },
+        "release": {
+          "name": "Hızlı söküm",
+          "does": "mavi bilezik: çekince direksiyon göbekten çıkar"
+        },
+        "drs": {
+          "name": "DRS",
+          "does": "düzlükte sürtünmeyi azaltmak için arka kanadın flabını açar; yarışta yalnız öndeki araca bir saniyeden yakınken, işaretli bölgelerde"
+        },
+        "kers": {
+          "name": "ERS",
+          "does": "hibrit sistem: depolanan elektrik enerjisinin MGU-K üzerinden nasıl kullanılacağını seçer (temsilî)"
+        }
+      },
+      "controls": "Kumandalar",
+      "controlsNote": "Bir kumandanın üstüne gelin ya da listeden seçin; modelde yanar. Ferrari, SF16-H direksiyonunun çizimini ya da düğme haritasını yayımlamadı; işlevler ve yerler temsilîdir."
+    }
+  }
+}
