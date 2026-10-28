@@ -1,0 +1,3 @@
+- Shapes follow photographs of the F1-75 in 2022 (the Austrian Grand Prix; see the car's gallery); exact dimensions were not published, so they are representative.
+- [Ferrari F1-75 — Wikipedia (it)](https://it.wikipedia.org/wiki/Ferrari_F1-75), citing [Motorsport.com's analysis by Franco Nugnes and Giorgio Piola](https://it.motorsport.com/f1/news/ferrari-f1-75-muso-innovativo-e-doppia-zona-coca-cola/8252594/): tall, narrow inlets with a scooped channel beneath them, and tops hollowed out to carry air to the rear; where the barge boards stood, deflectors feeding the floor's Venturi channels.
+- [2022 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship): the barge boards eliminated for 2022.

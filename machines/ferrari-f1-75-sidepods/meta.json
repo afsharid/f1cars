@@ -1,0 +1,127 @@
+{
+  "slug": "ferrari-f1-75-sidepods",
+  "kind": "system",
+  "year": 2022,
+  "order": 2206,
+  "parent": "ferrari-f1-75",
+  "title": {
+    "en": "F1-75 sidepods",
+    "tr": "F1-75 yan kutuları"
+  },
+  "summary": {
+    "en": "The \"bathtub\": the F1-75's answer to the 2022 rules, which took the barge boards away and left the sidepods as the main free surface. Tall, narrow inlets set high above the floor, a deep undercut beneath them feeding the floor's edge, wide shoulders, and tops scooped into a channel between an outer lip and the engine cover, to carry air back over the diffuser. The Red Bull RB19 took the opposite road: a downwash ramp sloping down to the floor. Inside, the radiators that cool the 066/7, its charge air and the hybrid system.",
+    "tr": "\"Küvet\": F1-75'in, bargeboard'ları kaldırıp yan kutuları başlıca serbest yüzey olarak bırakan 2022 kurallarına cevabı. Tabanın epey üstünde uzun, dar girişler; altlarında taban kenarını besleyen derin bir alt kesik; geniş omuzlar; ve havayı difüzörün üstünden geriye taşımak için dış dudakla motor kapağı arasında oluk gibi oyulmuş üstler. Red Bull RB19 tam tersi yolu tuttu: tabana doğru alçalan bir aşağı akış rampası. İçeride 066/7'yi, basınçlı havasını ve hibrit sistemini soğutan radyatörler."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Inlets",
+        "tr": "Girişler"
+      },
+      "value": {
+        "en": "tall and narrow, set high above the floor (it.wikipedia, after Piola)",
+        "tr": "uzun ve dar, tabanın epey üstünde (it.wikipedia, Piola'ya göre)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tops",
+        "tr": "Üstler"
+      },
+      "value": {
+        "en": "scooped into a channel along the pod, the \"bathtub\", between an outer lip and the engine cover",
+        "tr": "kutu boyunca oluk gibi oyulmuş, \"küvet\", dış dudakla motor kapağı arasında"
+      }
+    },
+    {
+      "label": {
+        "en": "Undercut",
+        "tr": "Alt kesik"
+      },
+      "value": {
+        "en": "deep, feeding air to the floor's edge and the tunnels' inlets",
+        "tr": "derin; havayı taban kenarına ve tünel girişlerine besler"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod, louvres along the engine cover (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar (sayı ve düzen açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "none: gone under the 2022 rules; the floor's fences do their work",
+        "tr": "yok: 2022 kurallarıyla kalktı; işlerini tabanın perdeleri yapar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 3 grup",
+      "groups": {
+        "pods": {
+          "name": "Yan kutular",
+          "say": "kutular yana çıkar, radyatörler görünür"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "kutular çıkar, sonra radyatör petekleri"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan kutu",
+          "does": "radyatörleri barındırır; üstü \"küvet\" oluğu gibi oyulmuş, alt kesiği tabanı besler"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "suyu, yağı ve basınçlı havayı soğutan kanatçıklı petek"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler F1-75'in fotoğraflarına (2022 yarışları) ve 2022 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 3 groups",
+      "groups": {
+        "pods": {
+          "name": "Sidepods",
+          "say": "the pods come off sideways, showing the radiators"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "pods off, then the radiator cores"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes away"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; its top is scooped into the \"bathtub\" channel and its undercut feeds the floor"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water, oil and the charge air"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the F1-75 (the 2022 races) and the 2022 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

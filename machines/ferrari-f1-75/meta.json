@@ -1,0 +1,330 @@
+{
+  "slug": "ferrari-f1-75",
+  "kind": "car",
+  "year": 2022,
+  "order": 2200,
+  "title": {
+    "en": "Ferrari F1-75",
+    "tr": "Ferrari F1-75"
+  },
+  "summary": {
+    "en": "Ferrari's car for the first year of the ground-effect rules, named for the company's 75th anniversary: 4 wins, 12 poles and 554 points, second among the constructors in 2022. The new rules put the downforce back under the car, in two Venturi tunnels in the floor, took the barge boards away, simplified the front wing and joined it to the nose, put the cars on 18-inch wheels with covers, and brought the beam wing back. The F1-75 answered them with its \"bathtub\" sidepods, their tops scooped into a channel, and with the fastest engine of the spring, the 066/7, which then failed twice while leading and was turned down. Like most of the new cars it bounced on the straights: porpoising. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the 066/7's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Ferrari'nin yer etkisi kurallarının ilk yılındaki aracı; adını şirketin 75. yılından aldı: 2022'de 4 galibiyet, 12 pole ve 554 puan, takımlar şampiyonasında ikincilik. Yeni kurallar bastırma kuvvetini aracın altına, tabandaki iki Venturi tüneline geri taşıdı; bargeboard'ları kaldırdı, ön kanadı sadeleştirip buruna bağladı, araçları kapaklı 18 inç jantlara bindirdi ve beam kanadı geri getirdi. F1-75 bunlara üstü oluk gibi oyulmuş \"küvet\" yan kutularıyla ve baharın en hızlı motoru 066/7 ile karşılık verdi; motor sonra iki kez öndeyken bozuldu ve kısıldı. Yeni araçların çoğu gibi düzlüklerde zıpladı: porpoising. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; 066/7'nin kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre composite monocoque; side-impact structures of PBO (Zylon)",
+        "tr": "karbon fiber kompozit monokok; PBO (Zylon) yan çarpma yapıları"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Ferrari 066/7: 1.6-litre 90° V6, 80 mm bore, 15,000 rpm, one turbocharger with the MGU-H on its shaft (Ferrari alone kept both halves together), MGU-K of 120 kW; E10 fuel; frozen under the 2022 rules until 2025",
+        "tr": "Ferrari 066/7: 1,6 litre 90° V6, 80 mm çap, 15.000 d/d, milinde MGU-H olan tek turbo (iki yarısını bir arada tutan tek üretici Ferrari), 120 kW MGU-K; E10 yakıt; 2022 kurallarıyla 2025'e kadar dondurulmuş"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Ferrari",
+        "tr": "Ferrari açıklamadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Ferrari, 8 speeds and reverse, longitudinal, sequential, semi-automatic",
+        "tr": "Ferrari, 8 ileri ve geri, boyuna, sıralı, yarı otomatik"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "double wishbones front and rear; pushrods at the front, pull rods at the rear (en, it and de.wikipedia)",
+        "tr": "önde ve arkada çift salıncak; önde itme, arkada çekme çubukları (en, it ve de.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Brembo, carbon discs",
+        "tr": "Brembo, karbon diskler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305/720-18 at the front and 405/720-18 at the rear, on 18 in BBS magnesium wheels under the covers the 2022 rules require",
+        "tr": "Pirelli P Zero slikler, önde 305/720-18, arkada 405/720-18; 2022 kurallarının zorunlu kıldığı kapakların altında 18 inç BBS magnezyum jantlarda"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Shell, E10 (at least 10% advanced sustainable ethanol under the 2022 rules)",
+        "tr": "Shell, E10 (2022 kurallarıyla en az %10 ileri sürdürülebilir etanol)"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "not published × 2,000 (the rules' limit) × not published; the drawing is about 5,480 mm long",
+        "tr": "açıklanmadı × 2.000 (kuralların sınırı) × açıklanmadı; çizim yaklaşık 5.480 mm uzunlukta"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "not published; the model uses the 3,600 mm the rules allow at most, and a front overhang of about 1,200 mm measured as a ratio on a side photograph; tracks estimated",
+        "tr": "açıklanmadı; model kuralların izin verdiği en çok 3.600 mm'yi ve bir yan fotoğrafta oran olarak ölçülen yaklaşık 1.200 mm ön çıkıntıyı kullanır; izler tahminî"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "798 kg at least without fuel (the 2022 minimum, raised before the season); de.wikipedia gives 795 kg",
+        "tr": "yakıtsız en az 798 kg (sezondan önce yükseltilen 2022 alt sınırı); de.wikipedia 795 kg der"
+      }
+    },
+    {
+      "label": {
+        "en": "2022 rules",
+        "tr": "2022 kuralları"
+      },
+      "value": {
+        "en": "ground effect back: the floor's underside shaped into two Venturi tunnels; barge boards gone; the front wing of up to four elements, 2,000 mm wide, joined to the nose; the rear wing with rolled tips and a beam wing below; 18 in wheels with covers and over-wheel winglets; a wheelbase of at most 3,600 mm",
+        "tr": "yer etkisi geri geldi: tabanın altı iki Venturi tüneli biçiminde; bargeboard'lar kalktı; en çok dört elemanlı, 2.000 mm genişlikte, buruna bağlı ön kanat; uçları kıvrık, altında beam kanadı olan arka kanat; kapaklı ve üst kanatçıklı 18 inç jantlar; en çok 3.600 mm dingil mesafesi"
+      }
+    },
+    {
+      "label": {
+        "en": "Porpoising",
+        "tr": "Porpoising"
+      },
+      "value": {
+        "en": "the floor's suction builds, the car sinks, the flow under it stalls, the car rises, and it bounces along the straight; the F1-75 suffered it badly, and from the Belgian Grand Prix the FIA's technical directive TD039 measured the oscillation and limited the floor's flexing",
+        "tr": "tabanın emişi artar, araç çöker, altındaki akış kopar, araç yükselir ve düzlük boyunca zıplar; F1-75 bundan çok çekti, Belçika Grand Prix'sinden itibaren FIA'nın TD039 teknik direktifi salınımı ölçtü ve tabanın esnemesini sınırladı"
+      }
+    },
+    {
+      "label": {
+        "en": "Sidepods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "the \"bathtub\": tall, narrow inlets, a deep undercut, and tops scooped into a channel between an outer lip and the engine cover (it.wikipedia, after Piola); the Red Bull RB19's downwash ramps took the opposite road",
+        "tr": "\"küvet\": uzun, dar girişler, derin bir alt kesik ve dış dudakla motor kapağı arasında oluk gibi oyulmuş üstler (it.wikipedia, Piola'ya göre); Red Bull RB19'un aşağı akış rampaları tam tersi yolu tuttu"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, painted black",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki, siyaha boyanmış titanyum çember"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Enrico Cardile (chassis), David Sanchez (vehicle concept), Fabio Montecchi, Tiziano Battistini, Marco Adurno, Diego Tondi, Rory Byrne (consultant), Enrico Gualtieri (engine); it and de.wikipedia also name Loïc Bigois and Diego Ioverno",
+        "tr": "Enrico Cardile (şasi), David Sanchez (araç konsepti), Fabio Montecchi, Tiziano Battistini, Marco Adurno, Diego Tondi, Rory Byrne (danışman), Enrico Gualtieri (motor); it ve de.wikipedia Loïc Bigois ile Diego Ioverno'yu da sayar"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "22 races, 4 wins (Leclerc in Bahrain, Australia and Austria, Sainz in Britain), 12 poles, 20 podiums, 5 fastest laps, 554 points; second in the constructors' championship; revealed on 17 February 2022",
+        "tr": "22 yarış, 4 galibiyet (Leclerc Bahreyn, Avustralya ve Avusturya'da, Sainz Britanya'da), 12 pole, 20 podyum, 5 en hızlı tur, 554 puan; takımlar şampiyonasında ikinci; 17 Şubat 2022'de tanıtıldı"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "F1-75 · 2022 · engine cover off",
+      "tr": "F1-75 · 2022 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2022 Ferrari F1-75 Formula One car in a plain red livery with no logos, standing on a display plinth with its engine cover off, so the Ferrari V6 and its rear-mounted turbo show. The car stands on big 18-inch wheels under flat covers, with winglets over the front tyres; its four-element front wing is joined to the slim nose, a beam wing sits under the rear wing, and the halo arches over the cockpit.",
+      "tr": "2022 Ferrari F1-75 Formula 1 aracının izometrik çizimi: logosuz, düz kırmızı renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Ferrari V6 ve arkadaki turbosu görünüyor. Araç düz kapaklı büyük 18 inç jantlar üstünde, ön lastiklerin üstünde kanatçıklar var; dört elemanlı ön kanat ince buruna bağlı, arka kanadın altında beam kanat, kokpitin üstünde halo."
+    },
+    "aria": {
+      "en": "Ferrari F1-75 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Ferrari 066/7's page.",
+      "tr": "Ferrari F1-75 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Ferrari 066/7'nin sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired red, no marks",
+          "tr": "Kaporta, esinlenme kırmızı, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Ferrari published none of the F1-75's dimensions. The drawing takes the 2022 rules' limits: a wheelbase of 3,600 mm, the car 2,000 mm wide; its front overhang, about 1,200 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph from the 2022 Austrian Grand Prix in the gallery; the rear wing's endplates end 680 mm behind the rear axle, so the drawing is about 5,480 mm long. The tracks are estimated. The wheels are the 18-inch wheels of 2022 under 720 mm tyres, each behind the cover the rules require, the fronts under their winglets; the four-element front wing reaches 2,000 mm and is joined to the nose; the rear wing's tips roll into endplates that reach no higher than its main plane, with the two-element beam wing below; behind the rear axle the floor's two tunnels rise to the diffuser's exit (the rules allow 310 mm; the drawing stops its ramps at 220 mm, under the gearbox). The tunnels themselves run under the floor, out of sight here: the floor's own page shows them from below, with their full exit. There are no barge boards. The engine cover is left off so the 066/7 shows, with its turbo at the rear. The drawing keeps a plain red livery; the 3D model above carries the car's 2022 sponsor logos, for historical accuracy.",
+      "tr": "Ferrari, F1-75'in hiçbir ölçüsünü açıklamadı. Çizim 2022 kurallarının sınırlarını alır: 3.600 mm dingil mesafesi, 2.000 mm genişlik; ön çıkıntısı, ön kanadın hücum kenarına kadar yaklaşık 1.200 mm, galerideki 2022 Avusturya Grand Prix'sinden bir yan fotoğrafta dingil mesafesine oranla ölçüldü; arka kanadın yan plakaları arka aksın 680 mm arkasında biter, böylece çizim yaklaşık 5.480 mm uzunlukta. İzler tahminî. Jantlar 2022'nin 18 inç jantları, 720 mm lastiklerin altında, her biri kuralların istediği kapağın arkasında, öndekiler kanatçıklarının altında; dört elemanlı ön kanat 2.000 mm'ye ulaşır ve buruna bağlıdır; arka kanadın uçları, ana düzlemden yukarı çıkmayan yan plakalara kıvrılır, altında iki elemanlı beam kanat; arka aksın arkasında tabanın iki tüneli difüzör çıkışına yükselir (kurallar 310 mm'ye izin verir; çizim rampalarını şanzımanın altında, 220 mm'de keser). Tünellerin kendisi tabanın altında, burada görünmez: tabanın kendi sayfası onları alttan, tam çıkışlarıyla gösterir. Bargeboard yok. 066/7 görünsün diye motor kapağı açık: turbosu arkada. Çizim düz kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2022 sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "798 kg · Ferrari 1.6 V6 turbo hybrid · 8 speeds · ground effect",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · four elements, 2,000 mm wide, joined to the nose (2022 rules)"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · tips rolled into the endplates, a beam wing below, its top 910 mm up · DRS opens the flap"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · the \"bathtub\": tall inlets, a deep undercut, scooped tops"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pushrod to torsion springs · winglets over the tyres"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones high over the diffuser, pull rod down to a rocker on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "Ferrari 066/7 · 1.6 V6 · turbo and MGU-H at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, the tailpipe and the beam wing's pylons on it · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque, halo and the tunnelled floor · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "798 kg · Ferrari 1,6 V6 turbo hibrit · 8 vites · yer etkisi",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · dört eleman, 2.000 mm genişlik, buruna bağlı (2022 kuralları)"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · uçları yan plakalara kıvrık, altında beam kanat, üstü 910 mm yukarıda · DRS flabı açar"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · \"küvet\": uzun girişler, derin alt kesik, oyuk üstler"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, burulma yaylarına itme çubuğu · lastiklerin üstünde kanatçıklar"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola inen çekme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "Ferrari 066/7 · 1,6 V6 · turbo ve MGU-H arkada · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde, halo ve tünelli taban · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

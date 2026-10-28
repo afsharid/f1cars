@@ -1,0 +1,417 @@
+{
+  "slug": "ferrari-066-7",
+  "kind": "engine",
+  "year": 2022,
+  "order": 2202,
+  "parent": "ferrari-f1-75",
+  "title": {
+    "en": "Ferrari 066/7",
+    "tr": "Ferrari 066/7"
+  },
+  "summary": {
+    "en": "The power unit of the 2022 F1-75, the first of what the Italian press called the \"Superfast\" family: a 1.6-litre 90° V6 turbo hybrid built for the 2022 rules' E10 fuel and then frozen, by those rules, until the end of 2025. It was the fastest engine of early 2022 and the least reliable: Leclerc's failed while leading in Spain and in Baku, and from the Belgian Grand Prix Ferrari ran it turned down. Ferrari published no layout; the trade press notes that Ferrari alone kept the compressor and turbine together, so the model shows them at the rear of the vee with the MGU-H between. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "2022 F1-75'in güç ünitesi, İtalyan basınının \"Superfast\" dediği ailenin ilki: 2022 kurallarının E10 yakıtı için yapılmış, sonra yine o kurallarla 2025 sonuna kadar dondurulmuş 1,6 litrelik 90° V6 turbo hibrit. 2022 başının en hızlı ve en az güvenilir motoruydu: Leclerc'inki İspanya'da ve Bakü'de öndeyken bozuldu; Belçika Grand Prix'sinden itibaren Ferrari onu kısılmış kullandı. Ferrari yerleşimini açıklamadı; teknik basın kompresörle türbini bir arada tutan tek üreticinin Ferrari olduğunu yazar, bu yüzden model ikisini V'nin arkasında, aralarında MGU-H ile gösterir. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V6, single turbocharger, direct injection; mid-mounted, longitudinal",
+        "tr": "90° V6, tek turbo, doğrudan püskürtme; ortadan, boyuna"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "1,600 cc",
+        "tr": "1.600 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore",
+        "tr": "Çap"
+      },
+      "value": {
+        "en": "80 mm (the rules); the stroke, 53 mm by the arithmetic, was not published",
+        "tr": "80 mm (kurallar); strok açıklanmadı, hesapla 53 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "15,000 rpm; the MGU-H at most 125,000 rpm",
+        "tr": "15.000 d/d; MGU-H en çok 125.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "E10: at least 10% advanced sustainable ethanol (2022 rules); at most 100 kg/h; Shell",
+        "tr": "E10: en az %10 ileri sürdürülebilir etanol (2022 kuralları); en çok 100 kg/sa; Shell"
+      }
+    },
+    {
+      "label": {
+        "en": "Turbo",
+        "tr": "Turbo"
+      },
+      "value": {
+        "en": "one compressor and one turbine on a shaft with the MGU-H (the rules); Ferrari kept them together rather than splitting them, and published no layout: shown at the rear of the vee (representative)",
+        "tr": "bir kompresör ve bir türbin, aynı milde MGU-H ile (kurallar); Ferrari ikisini bölmeyip bir arada tuttu, yerleşimini açıklamadı: V'nin arkasında gösterildi (temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-K",
+        "tr": "MGU-K"
+      },
+      "value": {
+        "en": "on the crankshaft: at most 120 kW",
+        "tr": "krank milinde: en çok 120 kW"
+      }
+    },
+    {
+      "label": {
+        "en": "Freeze",
+        "tr": "Dondurma"
+      },
+      "value": {
+        "en": "specification frozen under the 2022 rules until the end of 2025; only reliability changes allowed",
+        "tr": "2022 kurallarıyla 2025 sonuna kadar dondurulmuş özellikler; yalnız güvenilirlik değişikliklerine izin var"
+      }
+    },
+    {
+      "label": {
+        "en": "2022 season",
+        "tr": "2022 sezonu"
+      },
+      "value": {
+        "en": "failures while leading at the Spanish and Azerbaijan Grands Prix; the engines turned down from the Belgian Grand Prix",
+        "tr": "İspanya ve Azerbaycan Grand Prix'lerinde öndeyken arızalar; Belçika Grand Prix'sinden itibaren motorlar kısıldı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Ferrari",
+        "tr": "Ferrari açıklamadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "at least 150 kg (the rules)",
+        "tr": "en az 150 kg (kurallar)"
+      }
+    },
+    {
+      "label": {
+        "en": "Also in",
+        "tr": "Ayrıca"
+      },
+      "value": {
+        "en": "the Haas VF-22 and the Alfa Romeo C42",
+        "tr": "Haas VF-22 ve Alfa Romeo C42'de"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "90° V6 turbo hybrid · 1.6 litres · 9 groups",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "the flat-lidded carbon plenum lifts: the turbo shaft shows at the rear of the vee"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "compressor and turbine together at the rear, the MGU-H between them"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "the motor-generator on the turbo shaft"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "the motor-generator on the crankshaft"
+        },
+        "es": {
+          "name": "Energy store",
+          "say": "battery and control electronics, under the fuel cell in the car"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' pipes into the turbine, and the single tailpipe"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the red cam covers, coils and injector rails lift off"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "cast aluminium, carrying the six cylinders, three a bank, 90° apart (length not published: representative)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "scavenge pumps that empty the dry sump (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves a cylinder; its design was frozen with the rest of the unit from 2022 to 2025"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts (representative)"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one per cylinder, on the red cam covers"
+        },
+        "timing": {
+          "name": "Front cover",
+          "does": "covers the gear train that drives the cams and the MGU-K from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "sends the coolant to the radiators (representative)"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the power unit bolts straight to the chassis and carries load"
+        },
+        "compressor": {
+          "name": "Compressor",
+          "does": "at the rear of the vee, ahead of the turbine: Ferrari alone kept the turbo's halves together (its place not published: representative)"
+        },
+        "charge": {
+          "name": "Charge-air outlet",
+          "does": "the compressed air leaves for the intercooler (not part of the power unit) and comes back into the plenum"
+        },
+        "turbine": {
+          "name": "Turbine",
+          "does": "driven by the exhaust gas from both banks, behind the block; it turns the compressor through the short shaft"
+        },
+        "shaft": {
+          "name": "Turbo shaft",
+          "does": "a short shaft joins the turbine and the compressor, with the MGU-H on it (the rules: one compressor, one turbine, one shaft)"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "the motor-generator on the turbo shaft, at the rear of the vee: it turns exhaust energy into electricity and can spin the compressor up so the turbo does not lag; at most 125,000 rpm"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "the wide, flat-lidded carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "feeds the injectors, which spray E10 fuel straight into the cylinders (direct injection, at up to 500 bar)"
+        },
+        "primary": {
+          "name": "Exhaust pipe",
+          "does": "three a bank, from the ports back to the turbine, heat-tinted"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "lets exhaust gas round the turbine to hold the boost"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the single exit the rules allow, on the car's centre line, 550 to 565 mm behind the rear axle on the car"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "the motor-generator geared to the crankshaft: it recovers energy under braking and gives up to 120 kW back"
+        },
+        "es": {
+          "name": "Energy store",
+          "does": "the battery; in the car it sits in the monocoque under the fuel cell, where it is shown here (shape representative)"
+        },
+        "ce": {
+          "name": "Control electronics",
+          "does": "manage the flow of energy between the MGU-K, the MGU-H and the battery (shape and place representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "carbon plates between the crankshaft and the gearbox"
+        },
+        "wgpipe": {
+          "name": "Wastegate pipe",
+          "does": "one a bank: the wastegate's gas leaves through its own small pipe over the tailpipe"
+        }
+      }
+    },
+    "tr": {
+      "rest": "90° V6 turbo hibrit · 1,6 litre · 9 grup",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "düz kapaklı karbon plenum kalkar: V'nin arkasında turbo mili görünür"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "kompresör ve türbin arkada bir arada, aralarında MGU-H"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "turbo milindeki motor-jeneratör"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "krank milindeki motor-jeneratör"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "say": "batarya ve kontrol elektroniği; araçta yakıt deposunun altında"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın türbine giden boruları ve tek egzoz çıkışı"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "kırmızı eksantrik kapakları, bobinler ve enjektör rayları kalkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "alüminyum döküm; altı silindiri taşır, her bankta üç, 90° açıyla (uzunluğu açıklanmadı: temsilî)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompalar (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "silindir başına dört supap; tasarımı ünitenin geri kalanıyla 2022'den 2025'e dondurulmuş"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki döküm kapak (temsilî)"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindirde bir tane, kırmızı eksantrik kapaklarının üstünde"
+        },
+        "timing": {
+          "name": "Ön kapak",
+          "does": "eksantrikleri ve MGU-K'yı krank milinden çeviren dişli takımını örter"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "soğutma suyunu radyatörlere gönderir (temsilî)"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "güç ünitesi doğrudan şasiye cıvatalanır ve yük taşır"
+        },
+        "compressor": {
+          "name": "Kompresör",
+          "does": "V'nin arkasında, türbinin önünde: turbonun iki yarısını bir arada tutan tek üretici Ferrari (yeri açıklanmadı: temsilî)"
+        },
+        "charge": {
+          "name": "Basınçlı hava çıkışı",
+          "does": "sıkıştırılmış hava ara soğutucuya (güç ünitesinin parçası değil) gider ve plenuma geri döner"
+        },
+        "turbine": {
+          "name": "Türbin",
+          "does": "bloğun arkasında, iki bankın egzoz gazıyla döner; kısa milden kompresörü çevirir"
+        },
+        "shaft": {
+          "name": "Turbo mili",
+          "does": "türbini ve kompresörü birleştiren, üstünde MGU-H olan kısa mil (kurallar: bir kompresör, bir türbin, bir mil)"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "turbo milindeki, V'nin arkasındaki motor-jeneratör: egzoz enerjisini elektriğe çevirir, turbo gecikmesin diye kompresörü döndürebilir; en çok 125.000 d/d"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki geniş, düz kapaklı karbon kutu (biçimi temsilî)"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "E10 yakıtı doğrudan silindirlere püskürten enjektörleri besler (doğrudan püskürtme, en çok 500 bar)"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her bankta üç tane, portlardan türbine; ısıyla renk almış"
+        },
+        "wastegate": {
+          "name": "Atık kapı (wastegate)",
+          "does": "basıncı tutmak için egzoz gazının bir kısmını türbinin yanından geçirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuralların izin verdiği tek çıkış; aracın ortasında, araçta arka aksın 550-565 mm arkasında"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "krank miline dişliyle bağlı motor-jeneratör: frende enerji toplar, en çok 120 kW geri verir"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "does": "batarya; araçta gövdenin içinde, yakıt deposunun altında durur, burada da orada gösterilir (biçimi temsilî)"
+        },
+        "ce": {
+          "name": "Kontrol elektroniği",
+          "does": "MGU-K, MGU-H ve batarya arasındaki enerji akışını yönetir (biçimi ve yeri temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "krank mili ile şanzıman arasındaki karbon plakalar"
+        },
+        "wgpipe": {
+          "name": "Atık kapı borusu",
+          "does": "her bankta bir tane: atık kapıdan geçen gaz, ana egzozun üstündeki kendi küçük borusundan çıkar"
+        }
+      }
+    }
+  }
+}

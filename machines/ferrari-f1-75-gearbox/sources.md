@@ -1,0 +1,3 @@
+- [Ferrari F1-75 — Wikipedia (it)](https://it.wikipedia.org/wiki/Ferrari_F1-75): a longitudinal Ferrari eight-speed gearbox with reverse, semi-automatic sequential with electronic control; pull-rod rear suspension. [(en)](https://en.wikipedia.org/wiki/Ferrari_F1-75): 8 forward and 1 reverse; double wishbones with pull rods at the rear.
+- [2022 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship): the gearbox and the fuel system standardised through 2024.
+- Not published: the case's material, the ratios and the internal layout; the model's are representative.
