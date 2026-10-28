@@ -211,12 +211,14 @@ function podSection2022({ inner, yo, zb, zt, yu, zu, tubD = 0, tubIn, tubOut, N 
     out.push([yo - rw + rw * Math.cos(t) ** (2 / 2.6), zm + rh * Math.sin(t) ** (2 / 2.6)]);
   }
   // The top: the lip, then the channel (collapsed onto the top line where tubD is 0), then in to the tub's wall.
-  const lipIn = tubOut ?? yo - rw - 2;
-  const chIn = tubIn ?? inner + 6;
+  // The channel's points are spaced as fractions of its width, so the section stays simple however narrow the pod.
+  const lipIn = Math.max(inner + 3, tubOut ?? yo - rw - 2);
+  const chIn = Math.max(inner + 1, Math.min(tubIn ?? inner + 6, lipIn - 1));
+  const w = lipIn - chIn;
   out.push([lipIn + 1.5, zt], [lipIn, zt]);
   const depth = Math.max(0, tubD);
-  out.push([lipIn - 1.2, zt - depth * 0.7], [lipIn - 2.5, zt - depth], [(lipIn + chIn) / 2, zt - depth * 1.05], [chIn + 2.5, zt - depth], [chIn + 1.2, zt - depth * 0.6], [chIn, zt - depth * 0.2]);
-  out.push([chIn - 2, zt + 0.3], [inner, zt + 0.8]);
+  out.push([lipIn - 0.12 * w, zt - depth * 0.7], [lipIn - 0.25 * w, zt - depth], [(lipIn + chIn) / 2, zt - depth * 1.05], [chIn + 0.25 * w, zt - depth], [chIn + 0.12 * w, zt - depth * 0.6], [chIn, zt - depth * 0.2]);
+  out.push([Math.max(inner + 0.5, chIn - 2), zt + 0.3], [inner, zt + 0.8]);
   // The inner wall, down to the floor.
   const wall = N - out.length;
   for (let i = 1; i <= wall; i++) out.push([inner, zt + 0.8 + (zb - zt - 0.8) * (i / (wall + 1))]);
@@ -280,14 +282,8 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // Red, its spine darkening to black along the fin (photographs of the car).
-    paint: "paintblack",
-    stations: range(X0, -40, 2.5).map((x) => {
-      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
-      const level = ct(x) - (x < -70 ? 10 : 3);
-      const banded = paintBands(poly, ([, z]) => z, [level], ([, z]) => z > level && x < -60, 8);
-      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
-    }),
+    // Red all over (the car's black spine is left to the photographs: a band cut at varying points would twist the sweep).
+    stations: range(X0, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
   });
   // Cooling louvres along the cover's lower flanks, behind the cockpit (photographs of the car): eight slots a side.
   for (const side of [1, -1]) for (let i = 0; i < 8; i++) {
@@ -300,24 +296,21 @@ export function sculpt(CAR) {
   // Sidepods, the F1-75's "bathtub": a tall, high-set inlet with a deep undercut beneath it, wide shoulders, and a
   // top scooped into a channel between an outer lip and the engine cover, after photographs of the car (it.wikipedia,
   // citing Piola's analysis). The inlet's lower lip sits well above the floor, the undercut feeding the floor's edge.
-  const yo = curve([[-100, 40], [-84, 46], [-60, 56], [-36, 66], [-10, 71], [16, 72.5], [36, 71.5], [CAR.podFront, 70]]);
+  const yo = curve([[-100, 50], [-84, 53], [-60, 58], [-36, 66], [-10, 71], [16, 72.5], [36, 71.5], [CAR.podFront, 70]]);
   const pt = curve([[-100, 22], [-80, 30], [-56, 40], [-30, 48], [-6, 52], [16, 52.5], [36, 51], [CAR.podFront, 49.5]]);
   const yu = curve([[-100, 42.5], [-70, 44], [-40, 46], [0, 47.5], [30, 48], [CAR.podFront, 48.5]]);
   const zu = curve([[-100, 8], [-70, 10], [-40, 14], [-10, 18], [20, 21], [CAR.podFront, 23]]);
   const tubD = curve([[-80, 0], [-62, 2], [-40, 4.5], [-10, 5], [16, 4], [34, 1.2], [40, 0]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
+    // Red all over (the black floor edge is the floor's own edge wing). No livery band: a band whose cut lands on
+    // a different point from one station to the next twists the sweep.
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection2022({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x), yu: yu(x), zu: zu(x), tubD: tubD(x), tubIn: 50, tubOut: yo(x) - (yo(x) - 42) * 0.22 - 3 });
-      // Red, with the floor's edge black below the undercut (photographs of the car).
-      const level = CAR.floorZ + 1.5;
-      const banded = paintBands(poly, ([, z]) => z, [level], ([y, z]) => y > 43 && z < level, 4);
-      poly = banded.poly;
-      let paint = banded.paint;
-      if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
-      return { s: r3(x), poly: roundPoly(poly), paint };
+      if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
+      return { s: r3(x), poly: roundPoly(poly) };
     });
-    parts.push({ kind: "sweep", piece, mat: "paintred", name: `sculpt.${piece}`, F: XF, caps: ["paintred", "void"], paint: "paintblack", stations });
+    parts.push({ kind: "sweep", piece, mat: "paintred", name: `sculpt.${piece}`, F: XF, caps: ["paintred", "void"], stations });
   }
 
   // The wings, floor and tunnels are in aero3d.mjs. No barge boards: the 2022 rules took them away.

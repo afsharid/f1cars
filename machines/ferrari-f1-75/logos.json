@@ -1,25 +1,386 @@
 {
   "note": "Placements after photographs of the F1-75 in its 2022 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
   "placements": [
-    { "logo": "shell", "part": "sculpt.podN", "from": [22, 200, 36], "dir": [0, -1, 0], "width": 14, "both": true, "tint": "#f5c400" },
-    { "logo": "ceva", "part": "sculpt.podN", "from": [2, 200, 36], "dir": [0, -1, 0], "width": 20, "both": true, "tint": "#ffffff" },
-    { "logo": "rayban", "part": "sculpt.podN", "from": [-24, 200, 32], "dir": [0, -1, 0], "width": 24, "both": true, "tint": "#ffffff" },
-    { "logo": "santander", "part": "sculpt.cover", "from": [-78, 200, 58], "dir": [0, -1, 0], "width": 36, "both": true, "tint": "#ffffff" },
-    { "logo": "richardmille", "part": "sculpt.tubnose", "from": [24, 200, 50], "dir": [0, -1, 0], "width": 24, "both": true, "tint": "#ffffff" },
-    { "logo": "aws", "part": "sculpt.tubnose", "from": [50, 200, 46], "dir": [0, -1, 0], "width": 8, "both": true, "tint": "#ffffff" },
-    { "logo": "santander", "part": "sculpt.tubnose", "from": [250, 200, 32], "dir": [0, -1, 0], "width": 18, "both": true, "tint": "#ffffff" },
-    { "logo": "palantir", "part": "sculpt.tubnose", "from": [266, 200, 25], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#ffffff" },
-    { "logo": "mahle", "part": "sculpt.tubnose", "from": [282, 200, 21], "dir": [0, -1, 0], "width": 10, "both": true, "tint": "#ffffff" },
-    { "logo": "shell", "part": "sculpt.tubnose", "from": [296, 200, 18], "dir": [0, -1, 0], "width": 7, "both": true, "tint": "#f5c400" },
-    { "logo": "santander", "part": "frontWing.flap2", "from": [292, 58, 200], "dir": [0, 0, -1], "width": 24, "both": true, "tint": "#ffffff" },
-    { "logo": "aws", "part": "frontWing.endplate", "from": [283, 200, 17], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
-    { "logo": "shell", "part": "rearWing.endplate", "from": [-206, 200, 56], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
-    { "logo": "brembo", "part": "chassis.floor", "from": [20, 200, 7.2], "dir": [0, -1, 0], "width": 9, "both": true, "tint": "#ffffff" },
-    { "logo": "skf", "part": "chassis.floor", "from": [36, 200, 7.2], "dir": [0, -1, 0], "width": 7, "both": true, "tint": "#ffffff" },
-    { "logo": "vistajet", "part": "chassis.floor", "from": [54, 200, 7.2], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#ffffff" },
-    { "logo": "pirelli", "part": "frontN.tyre", "from": [205, 200, 66], "dir": [0, -1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "frontF.tyre", "from": [205, -200, 66], "dir": [0, 1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "rearN.tyre", "from": [-155, 200, 66], "dir": [0, -1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "rearF.tyre", "from": [-155, -200, 66], "dir": [0, 1, 0], "width": 15, "tint": "#e2373c" }
+    {
+      "logo": "shell",
+      "part": "sculpt.podN",
+      "from": [
+        22,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f5c400"
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.podF",
+      "from": [
+        22,
+        -200,
+        36
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#f5c400"
+    },
+    {
+      "logo": "ceva",
+      "part": "sculpt.podN",
+      "from": [
+        2,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "ceva",
+      "part": "sculpt.podF",
+      "from": [
+        2,
+        -200,
+        36
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 20,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "rayban",
+      "part": "sculpt.podN",
+      "from": [
+        -24,
+        200,
+        32
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "rayban",
+      "part": "sculpt.podF",
+      "from": [
+        -24,
+        -200,
+        32
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 24,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "santander",
+      "part": "sculpt.cover",
+      "from": [
+        -78,
+        200,
+        58
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 36,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "richardmille",
+      "part": "sculpt.tubnose",
+      "from": [
+        24,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 24,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "aws",
+      "part": "sculpt.tubnose",
+      "from": [
+        50,
+        200,
+        46
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 8,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "santander",
+      "part": "sculpt.tubnose",
+      "from": [
+        250,
+        200,
+        32
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 18,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "palantir",
+      "part": "sculpt.tubnose",
+      "from": [
+        266,
+        200,
+        25
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 11,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mahle",
+      "part": "sculpt.tubnose",
+      "from": [
+        282,
+        200,
+        21
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "shell",
+      "part": "sculpt.tubnose",
+      "from": [
+        296,
+        200,
+        18
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "both": true,
+      "tint": "#f5c400"
+    },
+    {
+      "logo": "santander",
+      "part": "frontWing.flap2",
+      "from": [
+        283,
+        58,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 24,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "aws",
+      "part": "frontWing.endplate",
+      "from": [
+        283,
+        200,
+        17
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "shell",
+      "part": "rearWing.endplate",
+      "from": [
+        -206,
+        200,
+        56
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "brembo",
+      "part": "chassis.floor",
+      "from": [
+        20,
+        200,
+        7.2
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "skf",
+      "part": "chassis.floor",
+      "from": [
+        36,
+        200,
+        7.2
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "vistajet",
+      "part": "chassis.floor",
+      "from": [
+        54,
+        200,
+        7.2
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 11,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        205,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        205,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    }
   ]
 }

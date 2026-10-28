@@ -339,7 +339,7 @@ test("home showcase: the cars carry their logos too", async ({ page }) => {
   await page.goto("/en/");
   const show = page.locator("[data-showcase]");
   await show.scrollIntoViewIfNeeded();
-  await expect(show).toHaveAttribute("data-logos", "291", { timeout: 30000 });
+  await expect(show).toHaveAttribute("data-logos", "327", { timeout: 30000 });
 });
 
 test("R25: the drawing renders, a click takes the front wing off, Esc puts it back", async ({ page }) => {
