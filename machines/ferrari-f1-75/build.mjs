@@ -623,7 +623,7 @@ function wheel(piece, x, yc, width, side) {
   const rimRing = G.circleOf(F, w + 0.2, Rr - 1.4, P) + G.circleOf(F, w + 0.2, 6.2, P);
   discAt(piece, "rim", F, w - 0.4, w + 0.2, Rr, { name: `${piece}.rim`, owner: id, extra: side > 0 ? Ln(rimRing, { tone: "lo" }) : "" });
   // In the 3D view the rim gets a spoked face, so the cover is its own thin disc over it (the nut shows through).
-  if (CAR.wheelCovers) mesh({ kind: "lathe", piece, mat: "rim", name: `${piece}.cover`, F: frameData(F), profile: [[w + 0.3, Rr - 0.3], [w + 0.9, Rr - 0.3]] });
+  if (CAR.wheelCovers) mesh({ kind: "lathe", piece, mat: "pad", name: `${piece}.cover`, F: frameData(F), profile: [[w + 0.3, Rr - 0.3], [w + 0.9, Rr - 0.3]] });
   discAt(piece, "polish", F, w + 0.2, w + 2.4, 4.2, { name: `${piece}.nut`, extra: side > 0 ? Dots(G.dotsOf(F, w + 2.4, 2.6, 6, P, { all: true }), { size: 0.45, tone: "hi" }) : "" });
   // Carbon brake disc between the hub and the wheel.
   discAt(piece, "brake", F, -3, 0, 13, { name: `${piece}.brake`, extra: Ln(G.arcOf(F, -1.5, 13, P), { tone: "lo" }) });
