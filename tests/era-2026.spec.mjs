@@ -18,7 +18,7 @@ const CARS = [
     slug: "mercedes-w17",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 35,
+    logos: 36,
     photos: 12,
     // The Petronas green line and the silver nose on the black car: count the silver.
     paint: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.abs(r - b) < 25 && r < 235,
@@ -42,7 +42,7 @@ const CARS = [
     slug: "audi-r26",
     engine: "audi-afr26",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 31,
+    logos: 32,
     photos: 12,
     // Audi Red on the sidepods.
     paint: (r, g, b) => r > 160 && g < 80 && b < 70,
