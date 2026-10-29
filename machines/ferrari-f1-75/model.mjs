@@ -57,11 +57,11 @@ export const CAR = {
   // The diffuser's exit: the central channel over the gearbox, and the two tunnel exits outboard of it.
   diffuserTop: 20,
   tunnelTop: 31,
-  // 2022 rules (appendix 1): the front wing's profiles reach 900 mm from the centre line and its endplates 1,000 mm;
+  // 2022 rules (appendix 1): the front wing's profiles reach 900 mm from the centre line and its endplates 975 mm;
   // it may begin 1,350 mm ahead of the front axle at the centre, 975 mm at its ends. The rear wing's profiles reach
   // 480 mm from the centre line, its tips 615 mm, their top 910 mm above the reference plane; the beam wing below
   // them between 325 and 500 mm up; the DRS flap hinges 670 mm up.
-  frontSpan: 99,
+  frontSpan: 97.5,
   frontSweep: 20,
   rearSpan: 48,
   rearTip: 61.5,

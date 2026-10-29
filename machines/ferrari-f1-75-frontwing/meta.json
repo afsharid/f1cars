@@ -9,8 +9,8 @@
     "tr": "F1-75 ön kanadı"
   },
   "summary": {
-    "en": "The simplified front wing of the 2022 rules: up to four elements, 2,000 mm wide, their tips rolled into endplates that carry one diveplane, and the whole joined to the nose rather than hung from it. The rules took away the stacks of flaps and vanes of 2017-21 so that the wing sheds a cleaner wake for the car behind. The F1-75's nose sits on the second element, its main plane dipping under it into a spoon.",
-    "tr": "2022 kurallarının sadeleştirilmiş ön kanadı: en çok dört eleman, 2.000 mm genişlik, uçları tek bir dalış kanatçığı taşıyan yan plakalara kıvrık, bütünü burundan sarkmak yerine buruna bağlı. Kurallar 2017-21'in flap ve kanatçık yığınlarını kaldırdı; böylece kanat arkadaki araç için daha temiz bir iz bırakır. F1-75'in burnu ikinci elemanın üstüne oturur; ana düzlem onun altında kaşık gibi çukurlaşır."
+    "en": "The simplified front wing of the 2022 rules: up to four elements, 1,950 mm wide, their tips rolled into endplates that carry one diveplane, and the whole joined to the nose rather than hung from it. The rules took away the stacks of flaps and vanes of 2017-21 so that the wing sheds a cleaner wake for the car behind. The F1-75's nose sits on the second element, its main plane dipping under it into a spoon.",
+    "tr": "2022 kurallarının sadeleştirilmiş ön kanadı: en çok dört eleman, 1.950 mm genişlik, uçları tek bir dalış kanatçığı taşıyan yan plakalara kıvrık, bütünü burundan sarkmak yerine buruna bağlı. Kurallar 2017-21'in flap ve kanatçık yığınlarını kaldırdı; böylece kanat arkadaki araç için daha temiz bir iz bırakır. F1-75'in burnu ikinci elemanın üstüne oturur; ana düzlem onun altında kaşık gibi çukurlaşır."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Genişlik"
       },
       "value": {
-        "en": "2,000 mm over the endplates; the profiles reach 900 mm from the centre line, the endplates 1,000 mm (2022 rules, appendix 1)",
-        "tr": "yan plakalar üzerinden 2.000 mm; profiller merkez çizgisinden 900 mm'ye, yan plakalar 1.000 mm'ye ulaşır (2022 kuralları, ek 1)"
+        "en": "1,950 mm over the endplates; the profiles reach 900 mm from the centre line, the endplates 975 mm (2022 rules, appendix 1)",
+        "tr": "yan plakalar üzerinden 1.950 mm; profiller merkez çizgisinden 900 mm'ye, yan plakalar 975 mm'ye ulaşır (2022 kuralları, ek 1)"
       }
     },
     {
@@ -98,7 +98,7 @@
         },
         "endplate": {
           "name": "Yan plaka",
-          "does": "ön lastiğin önünde, 2.000 mm sınırında durur; 2022 kuralları onu elemanların uçlarıyla birleştirir, böylece uç girdabı zayıflar ve iz temizlenir"
+          "does": "ön lastiğin önünde, 975 mm sınırında durur; 2022 kuralları onu elemanların uçlarıyla birleştirir, böylece uç girdabı zayıflar ve iz temizlenir"
         },
         "tip": {
           "name": "Kıvrık uç",
@@ -163,7 +163,7 @@
         },
         "endplate": {
           "name": "Endplate",
-          "does": "stands in front of the front tyre at the 2,000 mm limit; the 2022 rules merge it with the elements' tips so the tip vortex is weaker and the wake cleaner"
+          "does": "stands in front of the front tyre at the 975 mm limit; the 2022 rules merge it with the elements' tips so the tip vortex is weaker and the wake cleaner"
         },
         "tip": {
           "name": "Rolled tip",

@@ -1,7 +1,7 @@
 // The RB19's aerodynamic parts in detail, for the car's 3D view and each part's own page. Shapes follow
 // photographs of the car; exact profiles and settings were never published. The 2022 rules set their size (FIA 2022
 // Technical Regulations, appendix 1): a front wing of up to four elements whose profiles reach 900 mm from the centre
-// line and whose endplates 1,000 mm, joined to the nose; a rear wing whose profiles reach 480 mm from the centre line
+// line and whose endplates 975 mm, joined to the nose; a rear wing whose profiles reach 480 mm from the centre line
 // and whose tips roll down into the endplates 615 mm out, their top 910 mm above the reference plane, with the drag
 // reduction system (DRS) opening the flap and a two-element beam wing below between 325 and 500 mm up; a floor
 // whose underside is two Venturi tunnels, from an inlet behind the front wheels, past a throat ahead of the rear

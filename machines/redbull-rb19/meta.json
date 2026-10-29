@@ -272,7 +272,7 @@
         "groups": {
           "frontWing": {
             "name": "Front wing",
-            "say": "front wing · four elements, 2,000 mm wide, joined to the nose (2022 rules)"
+            "say": "front wing · four elements, 1,950 mm wide, joined to the nose (2022 rules)"
           },
           "rearWing": {
             "name": "Rear wing",
@@ -313,7 +313,7 @@
         "groups": {
           "frontWing": {
             "name": "Ön kanat",
-            "say": "ön kanat · dört eleman, 2.000 mm genişlik, buruna bağlı (2022 kuralları)"
+            "say": "ön kanat · dört eleman, 1.950 mm genişlik, buruna bağlı (2022 kuralları)"
           },
           "rearWing": {
             "name": "Arka kanat",

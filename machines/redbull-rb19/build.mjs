@@ -1,7 +1,7 @@
 // Red Bull Racing RB19 (2023), whole car on a display plinth, engine cover off. Built from the F1-75's drawing (2022)
 // and the 2023 ground-effect rules: a wheelbase of 3,600 mm (the rules' maximum; Red Bull published none of its
-// dimensions), the car 2,000 mm wide on 18 in wheels under 720 mm tyres with their covers, a four-element front wing
-// joined to the nose, a rear wing with rolled tips and a beam wing, a floor whose underside is two Venturi tunnels,
+// dimensions), the car 2,000 mm wide on 18 in wheels under 720 mm tyres with their covers, a four-element front wing, 1,950 mm
+// wide, joined to the nose, a rear wing with rolled tips and a beam wing, a floor whose underside is two Venturi tunnels,
 // no barge boards, and the halo. The 1.6 V6 turbo hybrid power unit (Honda RBPTH001) splits its turbo between the
 // front and the rear of the engine; pull rods at the front and pushrods at the rear (en and ja.wikipedia).
 // Units: 1 world unit = 10 mm. x runs forward, y to the viewer's side, z up; the plinth top is z = 0.
@@ -860,7 +860,7 @@ turned("gearbox", "heat5", G.frameAlong([CAR.tailX, 0, CAR.tailZ], [-1, 0, 0]), 
 // ---------- wings ----------
 // Front wing (2022 rules): four elements between two endplates, the main plane running under the nose, which sits
 // on the second element; outboard the elements lift into a spoon. Profiles reach 900 mm from the centre line, the
-// endplates 1,000 mm (appendix 1). Drawn unswept; the 3D view sweeps the tips back.
+// endplates 975 mm, so the wing is 1,950 mm wide (appendix 1). Drawn unswept; the 3D view sweeps the tips back.
 const T0 = CAR.noseTip + 7;
 const FW_IN = 90;
 const SPAN_F = CAR.frontSpan;
@@ -912,7 +912,7 @@ for (const side of [1, -1]) {
   // Endplate (2022 rules): a plate curving up from a footplate to a top edge that falls toward the nose, its lower
   // rear corner carrying a small diveplane turned out.
   prism("frontWing", "paintblack", YF, [[T0 - 0.5, 7], [T0 - 51, 7], [T0 - 51, 22], [T0 - 36, 26], [T0 - 14, 20], [T0 - 2, 12]], side > 0 ? SPAN_F - 1.2 : -SPAN_F, side > 0 ? SPAN_F : -SPAN_F + 1.2, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([T0 - d, -SPAN_F + 1.25, 21 - (45 - d) * 0.2])), { size: 0.45, tone: "hi" }) });
-  // Footplate: a flat plate along the endplate's foot, turned inboard (the 1,000 mm limit is at the endplate's outer face).
+  // Footplate: a flat plate along the endplate's foot, turned inboard (the 975 mm limit is at the endplate's outer face).
   boxAt("frontWing", "carbon2", [T0 - 50, side > 0 ? SPAN_F - 4 : -SPAN_F, 6], [T0 - 1, side > 0 ? SPAN_F : -SPAN_F + 4, 7], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
   // The diveplane on the outer face.
   boxAt("frontWing", "paintblack", [T0 - 46, side > 0 ? SPAN_F : -SPAN_F - 3, 17.5], [T0 - 32, side > 0 ? SPAN_F + 3 : -SPAN_F, 18.3], { name: "frontWing.diveplane", r: 0.8, steps: 2, bevel: 0.2 });

@@ -212,7 +212,7 @@ test("F1-75: the tunnels, porpoising and the bathtub sidepods are explained on i
   await page.goto("/tr/ferrari-f1-75-sidepods/");
   await expect(page.locator("main")).toContainText("Küvet");
   await page.goto("/en/ferrari-f1-75-frontwing/");
-  await expect(page.locator("main")).toContainText("up to four elements, 2,000 mm wide");
+  await expect(page.locator("main")).toContainText("up to four elements, 1,950 mm wide");
   await page.goto("/en/ferrari-f1-75-rearwing/");
   await expect(page.locator("main")).toContainText("the beam wing is back after eight years");
   await page.goto("/en/ferrari-f1-75/");

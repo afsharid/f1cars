@@ -128,8 +128,8 @@
         "tr": "2022 kuralları"
       },
       "value": {
-        "en": "ground effect back: the floor's underside shaped into two Venturi tunnels; barge boards gone; the front wing of up to four elements, 2,000 mm wide, joined to the nose; the rear wing with rolled tips and a beam wing below; 18 in wheels with covers and over-wheel winglets; a wheelbase of at most 3,600 mm",
-        "tr": "yer etkisi geri geldi: tabanın altı iki Venturi tüneli biçiminde; bargeboard'lar kalktı; en çok dört elemanlı, 2.000 mm genişlikte, buruna bağlı ön kanat; uçları kıvrık, altında beam kanadı olan arka kanat; kapaklı ve üst kanatçıklı 18 inç jantlar; en çok 3.600 mm dingil mesafesi"
+        "en": "ground effect back: the floor's underside shaped into two Venturi tunnels; barge boards gone; the front wing of up to four elements, 1,950 mm wide, joined to the nose; the rear wing with rolled tips and a beam wing below; 18 in wheels with covers and over-wheel winglets; a wheelbase of at most 3,600 mm",
+        "tr": "yer etkisi geri geldi: tabanın altı iki Venturi tüneli biçiminde; bargeboard'lar kalktı; en çok dört elemanlı, 1.950 mm genişlikte, buruna bağlı ön kanat; uçları kıvrık, altında beam kanadı olan arka kanat; kapaklı ve üst kanatçıklı 18 inç jantlar; en çok 3.600 mm dingil mesafesi"
       }
     },
     {
@@ -138,8 +138,8 @@
         "tr": "Porpoising"
       },
       "value": {
-        "en": "the floor's suction builds, the car sinks, the flow under it stalls, the car rises, and it bounces along the straight; the F1-75 suffered it badly, and from the Belgian Grand Prix the FIA's technical directive TD039 measured the oscillation and limited the floor's flexing",
-        "tr": "tabanın emişi artar, araç çöker, altındaki akış kopar, araç yükselir ve düzlük boyunca zıplar; F1-75 bundan çok çekti, Belçika Grand Prix'sinden itibaren FIA'nın TD039 teknik direktifi salınımı ölçtü ve tabanın esnemesini sınırladı"
+        "en": "the floor's suction builds, the car sinks, the flow under it stalls, the car rises, and it bounces along the straight; the F1-75 suffered it badly, and from the Belgian Grand Prix the FIA's technical directive TD039 limited the floor's and plank's flexing (en.wikipedia)",
+        "tr": "tabanın emişi artar, araç çöker, altındaki akış kopar, araç yükselir ve düzlük boyunca zıplar; F1-75 bundan çok çekti, Belçika Grand Prix'sinden itibaren FIA'nın TD039 teknik direktifi tabanın ve plakanın esnemesini sınırladı (en.wikipedia)"
       }
     },
     {
@@ -239,8 +239,8 @@
       }
     ],
     "caption": {
-      "en": "Ferrari published none of the F1-75's dimensions. The drawing takes the 2022 rules' limits: a wheelbase of 3,600 mm, the car 2,000 mm wide; its front overhang, about 1,200 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph from the 2022 Austrian Grand Prix in the gallery; the rear wing's endplates end 680 mm behind the rear axle, so the drawing is about 5,480 mm long. The tracks are estimated. The wheels are the 18-inch wheels of 2022 under 720 mm tyres, each behind the cover the rules require, the fronts under their winglets; the four-element front wing reaches 2,000 mm and is joined to the nose; the rear wing's tips roll into endplates that reach no higher than its main plane, with the two-element beam wing below; behind the rear axle the floor's two tunnels rise to the diffuser's exit (the rules allow 310 mm; the drawing stops its ramps at 220 mm, under the gearbox). The tunnels themselves run under the floor, out of sight here: the floor's own page shows them from below, with their full exit. There are no barge boards. The engine cover is left off so the 066/7 shows, with its turbo at the rear. The drawing keeps a plain red livery; the 3D model above carries the car's 2022 sponsor logos, for historical accuracy.",
-      "tr": "Ferrari, F1-75'in hiçbir ölçüsünü açıklamadı. Çizim 2022 kurallarının sınırlarını alır: 3.600 mm dingil mesafesi, 2.000 mm genişlik; ön çıkıntısı, ön kanadın hücum kenarına kadar yaklaşık 1.200 mm, galerideki 2022 Avusturya Grand Prix'sinden bir yan fotoğrafta dingil mesafesine oranla ölçüldü; arka kanadın yan plakaları arka aksın 680 mm arkasında biter, böylece çizim yaklaşık 5.480 mm uzunlukta. İzler tahminî. Jantlar 2022'nin 18 inç jantları, 720 mm lastiklerin altında, her biri kuralların istediği kapağın arkasında, öndekiler kanatçıklarının altında; dört elemanlı ön kanat 2.000 mm'ye ulaşır ve buruna bağlıdır; arka kanadın uçları, ana düzlemden yukarı çıkmayan yan plakalara kıvrılır, altında iki elemanlı beam kanat; arka aksın arkasında tabanın iki tüneli difüzör çıkışına yükselir (kurallar 310 mm'ye izin verir; çizim rampalarını şanzımanın altında, 220 mm'de keser). Tünellerin kendisi tabanın altında, burada görünmez: tabanın kendi sayfası onları alttan, tam çıkışlarıyla gösterir. Bargeboard yok. 066/7 görünsün diye motor kapağı açık: turbosu arkada. Çizim düz kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2022 sponsor logolarını taşır."
+      "en": "Ferrari published none of the F1-75's dimensions. The drawing takes the 2022 rules' limits: a wheelbase of 3,600 mm, the car 2,000 mm wide; its front overhang, about 1,200 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph from the 2022 Austrian Grand Prix in the gallery; the rear wing's endplates end 680 mm behind the rear axle, so the drawing is about 5,480 mm long. The tracks are estimated. The wheels are the 18-inch wheels of 2022 under 720 mm tyres, each behind the cover the rules require, the fronts under their winglets; the four-element front wing reaches 1,950 mm and is joined to the nose; the rear wing's tips roll into endplates that reach no higher than its main plane, with the two-element beam wing below; behind the rear axle the floor's two tunnels rise to the diffuser's exit (the rules allow 310 mm; the drawing stops its ramps at 220 mm, under the gearbox). The tunnels themselves run under the floor, out of sight here: the floor's own page shows them from below, with their full exit. There are no barge boards. The engine cover is left off so the 066/7 shows, with its turbo at the rear. The drawing keeps a plain red livery; the 3D model above carries the car's 2022 sponsor logos, for historical accuracy.",
+      "tr": "Ferrari, F1-75'in hiçbir ölçüsünü açıklamadı. Çizim 2022 kurallarının sınırlarını alır: 3.600 mm dingil mesafesi, 2.000 mm genişlik; ön çıkıntısı, ön kanadın hücum kenarına kadar yaklaşık 1.200 mm, galerideki 2022 Avusturya Grand Prix'sinden bir yan fotoğrafta dingil mesafesine oranla ölçüldü; arka kanadın yan plakaları arka aksın 680 mm arkasında biter, böylece çizim yaklaşık 5.480 mm uzunlukta. İzler tahminî. Jantlar 2022'nin 18 inç jantları, 720 mm lastiklerin altında, her biri kuralların istediği kapağın arkasında, öndekiler kanatçıklarının altında; dört elemanlı ön kanat 1.950 mm'ye ulaşır ve buruna bağlıdır; arka kanadın uçları, ana düzlemden yukarı çıkmayan yan plakalara kıvrılır, altında iki elemanlı beam kanat; arka aksın arkasında tabanın iki tüneli difüzör çıkışına yükselir (kurallar 310 mm'ye izin verir; çizim rampalarını şanzımanın altında, 220 mm'de keser). Tünellerin kendisi tabanın altında, burada görünmez: tabanın kendi sayfası onları alttan, tam çıkışlarıyla gösterir. Bargeboard yok. 066/7 görünsün diye motor kapağı açık: turbosu arkada. Çizim düz kırmızı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2022 sponsor logolarını taşır."
     },
     "live": {
       "en": {
@@ -252,7 +252,7 @@
         "groups": {
           "frontWing": {
             "name": "Front wing",
-            "say": "front wing · four elements, 2,000 mm wide, joined to the nose (2022 rules)"
+            "say": "front wing · four elements, 1,950 mm wide, joined to the nose (2022 rules)"
           },
           "rearWing": {
             "name": "Rear wing",
@@ -293,7 +293,7 @@
         "groups": {
           "frontWing": {
             "name": "Ön kanat",
-            "say": "ön kanat · dört eleman, 2.000 mm genişlik, buruna bağlı (2022 kuralları)"
+            "say": "ön kanat · dört eleman, 1.950 mm genişlik, buruna bağlı (2022 kuralları)"
           },
           "rearWing": {
             "name": "Arka kanat",

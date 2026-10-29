@@ -176,7 +176,7 @@
         },
         "rocker": {
           "name": "Kol",
-          "does": "gövdenin üstünde: tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır (konumu temsilî)"
+          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır; aracın kolları gövdenin üstündeydi, model kolunu gövdenin yanında alçakta tutar (konumu temsilî)"
         },
         "damper": {
           "name": "Amortisör",
@@ -309,7 +309,7 @@
         },
         "rocker": {
           "name": "Rocker",
-          "does": "on the case's top: the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper (position representative)"
+          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; the car's rockers sat on the case's top, the model keeps its rocker low on the side (position representative)"
         },
         "damper": {
           "name": "Damper",

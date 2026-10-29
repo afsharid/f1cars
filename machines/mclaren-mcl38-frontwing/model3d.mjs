@@ -1,4 +1,4 @@
-// McLaren MCL38 front wing, 3D: the same parts as on the car (the four-element, 2,000 mm wing of the 2022 rules,
+// McLaren MCL38 front wing, 3D: the same parts as on the car (the four-element, 1,950 mm wing of the 2022 rules,
 // joined to the nose), split into groups that come apart.
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
