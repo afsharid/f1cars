@@ -14,8 +14,8 @@ for (const lang of ["tr", "en"]) {
   test(`${lang}: home lists the cars only`, async ({ page }) => {
     await page.goto(`/${lang}/`);
     const rows = page.locator(".row a");
-    await expect(rows).toHaveCount(18);
-    expect(await rows.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual([`/${lang}/ferrari-f2004/`, `/${lang}/williams-fw26/`, `/${lang}/renault-r25/`, `/${lang}/ferrari-248f1/`, `/${lang}/ferrari-f2007/`, `/${lang}/mclaren-mp4-23/`, `/${lang}/brawn-bgp001/`, `/${lang}/redbull-rb7/`, `/${lang}/mclaren-mp4-27/`, `/${lang}/mercedes-w05/`, `/${lang}/williams-fw36/`, `/${lang}/ferrari-sf16h/`, `/${lang}/mercedes-w08/`, `/${lang}/ferrari-sf71h/`, `/${lang}/redbull-rb16b/`, `/${lang}/ferrari-f1-75/`, `/${lang}/redbull-rb19/`, `/${lang}/mclaren-mcl38/`]);
+    await expect(rows).toHaveCount(21);
+    expect(await rows.evaluateAll((links) => links.map((a) => a.getAttribute("href")))).toEqual([`/${lang}/ferrari-f2004/`, `/${lang}/williams-fw26/`, `/${lang}/renault-r25/`, `/${lang}/ferrari-248f1/`, `/${lang}/ferrari-f2007/`, `/${lang}/mclaren-mp4-23/`, `/${lang}/brawn-bgp001/`, `/${lang}/redbull-rb7/`, `/${lang}/mclaren-mp4-27/`, `/${lang}/mercedes-w05/`, `/${lang}/williams-fw36/`, `/${lang}/ferrari-sf16h/`, `/${lang}/mercedes-w08/`, `/${lang}/ferrari-sf71h/`, `/${lang}/redbull-rb16b/`, `/${lang}/ferrari-f1-75/`, `/${lang}/redbull-rb19/`, `/${lang}/mclaren-mcl38/`, `/${lang}/mercedes-w17/`, `/${lang}/mclaren-mcl40/`, `/${lang}/audi-r26/`]);
     await expect(page.locator("html")).toHaveAttribute("lang", lang);
   });
 
@@ -256,10 +256,10 @@ test("FW26 gallery: credited photographs", async ({ page }) => {
   await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText("CC BY 2.0");
 });
 
-test("home showcase: whole cars only, in historical order: the two 2004 cars, the R25, the 248 F1, the F2007, the MP4-23, then the 2009-13, 2014-16, 2017-21 and 2022-25 cars", async ({ page }) => {
+test("home showcase: whole cars only, in historical order: the two 2004 cars, the R25, the 248 F1, the F2007, the MP4-23, then the 2009-13, 2014-16, 2017-21, 2022-25 and 2026 cars", async ({ page }) => {
   await page.goto("/en/");
   const items = JSON.parse(await page.locator("[data-showcase] [data-items]").textContent());
-  expect(items.map((item) => item.id)).toEqual(["ferrari-f2004", "williams-fw26", "renault-r25", "ferrari-248f1", "ferrari-f2007", "mclaren-mp4-23", "brawn-bgp001", "redbull-rb7", "mclaren-mp4-27", "mercedes-w05", "williams-fw36", "ferrari-sf16h", "mercedes-w08", "ferrari-sf71h", "redbull-rb16b", "ferrari-f1-75", "redbull-rb19", "mclaren-mcl38"]);
+  expect(items.map((item) => item.id)).toEqual(["ferrari-f2004", "williams-fw26", "renault-r25", "ferrari-248f1", "ferrari-f2007", "mclaren-mp4-23", "brawn-bgp001", "redbull-rb7", "mclaren-mp4-27", "mercedes-w05", "williams-fw36", "ferrari-sf16h", "mercedes-w08", "ferrari-sf71h", "redbull-rb16b", "ferrari-f1-75", "redbull-rb19", "mclaren-mcl38", "mercedes-w17", "mclaren-mcl40", "audi-r26"]);
 });
 
 for (const [car, parts] of [["ferrari-f2004", ["ferrari-tipo-053", "ferrari-f2004-gearbox", "ferrari-f2004-steering", "ferrari-f2004-frontwing", "ferrari-f2004-rearwing", "ferrari-f2004-sidepods", "ferrari-f2004-floor"]], ["williams-fw26", ["bmw-p84", "williams-fw26-gearbox", "williams-fw26-steering", "williams-fw26-frontwing", "williams-fw26-rearwing", "williams-fw26-sidepods", "williams-fw26-floor"]], ["renault-r25", ["renault-rs25", "renault-r25-gearbox", "renault-r25-steering", "renault-r25-frontwing", "renault-r25-rearwing", "renault-r25-sidepods", "renault-r25-floor"]], ["ferrari-248f1", ["ferrari-tipo-056", "ferrari-248f1-gearbox", "ferrari-248f1-steering", "ferrari-248f1-frontwing", "ferrari-248f1-rearwing", "ferrari-248f1-sidepods", "ferrari-248f1-floor"]], ["ferrari-f2007", ["ferrari-tipo-056-2007", "ferrari-f2007-gearbox", "ferrari-f2007-steering", "ferrari-f2007-frontwing", "ferrari-f2007-rearwing", "ferrari-f2007-sidepods", "ferrari-f2007-floor"]], ["mclaren-mp4-23", ["mercedes-fo108v", "mclaren-mp4-23-gearbox", "mclaren-mp4-23-steering", "mclaren-mp4-23-frontwing", "mclaren-mp4-23-rearwing", "mclaren-mp4-23-sidepods", "mclaren-mp4-23-floor"]]]) {

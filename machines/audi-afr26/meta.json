@@ -1,0 +1,431 @@
+{
+  "slug": "audi-afr26",
+  "kind": "engine",
+  "year": 2026,
+  "order": 2702,
+  "parent": "audi-r26",
+  "title": {
+    "en": "Audi AFR 26 Hybrid",
+    "tr": "Audi AFR 26 Hybrid"
+  },
+  "summary": {
+    "en": "Audi's first Formula One power unit, designed and built by Audi Formula Racing GmbH at Neuburg an der Donau for the R26, Audi's first car: the 1.6-litre 90° V6 turbo hybrid of the 2026 rules, with no MGU-H on the turbo shaft, an MGU-K of 350 kW on the crankshaft, almost as much power as the V6 itself, and a lithium-ion store of at least 35 kg, on bp's advanced sustainable fuel limited by energy rather than mass and Castrol's oils; built with the TFSI direct-injection know-how of Audi's road cars, Audi says. Audi publishes its specification but not its layout; its launch images show a conventional unit, so the model puts the compressor and turbine together behind the engine and says it is representative. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "Audi'nin ilk Formula 1 güç ünitesi; Audi Formula Racing GmbH tarafından Neuburg an der Donau'da, Audi'nin ilk aracı R26 için tasarlanıp yapıldı: 2026 kurallarının 1,6 litrelik 90° V6 turbo hibriti; turbo milinde MGU-H yok, krank milinde V6'nın kendisine yakın güçte 350 kW'lık bir MGU-K ve en az 35 kg'lık lityum iyon depo; kütleyle değil enerjiyle sınırlanan bp'nin ileri sürdürülebilir yakıtı ve Castrol'ün yağlarıyla; Audi'ye göre yol araçlarının TFSI doğrudan püskürtme bilgisiyle yapıldı. Audi özelliklerini yayımlar, yerleşimini değil; tanıtım görüntüleri alışılmış bir ünite gösterir, bu yüzden model kompresörle türbini motorun arkasında birlikte koyar ve temsilî olduğunu söyler. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V6, four valves a cylinder, a single turbine and compressor, direct injection at 350 bar; mid-mounted, longitudinal (Audi)",
+        "tr": "90° V6, silindir başına dört supap, tek türbin ve kompresör, 350 bar doğrudan püskürtme; ortadan, boyuna (Audi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "1,600 cc (Audi)",
+        "tr": "1.600 cc (Audi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore and stroke",
+        "tr": "Çap ve strok"
+      },
+      "value": {
+        "en": "80 × 53 mm (Audi); the bore and the 101 mm bore spacing are the rules' (art. C5.4)",
+        "tr": "80 × 53 mm (Audi); çap ve 101 mm silindir aralığı kuralların (md. C5.4)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "not on Audi's sheet; the rules cap the ICE at 15,000 rpm in effect through the fuel energy flow (art. C5.2.4) and the turbo at 150,000 rpm (Mercedes' figure for the same rules)",
+        "tr": "Audi'nin föyünde yok; kurallar motoru yakıt enerji akışıyla fiilen 15.000 d/d'de (md. C5.2.4), turboyu 150.000 d/d'de sınırlar (aynı kurallar için Mercedes'in rakamı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "bp Ultimate advanced sustainable fuel, 100% sustainable (the rules allow no fossil fuel, art. C16), made for the team and watched by bp's trackside laboratory; the flow limited by energy, 3,000 MJ/h at most (Audi)",
+        "tr": "bp Ultimate ileri sürdürülebilir yakıt, %100 sürdürülebilir (kurallar fosil yakıta izin vermez, md. C16), takım için yapılır ve bp'nin pist laboratuvarınca izlenir; akış enerjiyle sınırlı, en çok 3.000 MJ/sa (Audi)"
+      }
+    },
+    {
+      "label": {
+        "en": "Compression ratio",
+        "tr": "Sıkıştırma oranı"
+      },
+      "value": {
+        "en": "16:1 (en.wikipedia), the rules' maximum (art. C5.4.3)",
+        "tr": "16:1 (en.wikipedia), kuralların üst sınırı (md. C5.4.3)"
+      }
+    },
+    {
+      "label": {
+        "en": "Turbo",
+        "tr": "Turbo"
+      },
+      "value": {
+        "en": "a single turbine and compressor on one shaft (Audi; art. C5.3), no motor-generator on it; where the two sit is not published: the model shows them together at the rear, as Audi's launch images suggest, representative",
+        "tr": "tek milde tek türbin ve kompresör (Audi; md. C5.3), üstünde motor-jeneratör yok; ikisinin yeri açıklanmadı: model Audi'nin tanıtım görüntülerinin düşündürdüğü gibi ikisini arkada birlikte gösterir, temsilî"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-H",
+        "tr": "MGU-H"
+      },
+      "value": {
+        "en": "none: the 2026 rules removed it (en.wikipedia; art. C5.2.1)",
+        "tr": "yok: 2026 kuralları kaldırdı (en.wikipedia; md. C5.2.1)"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-K",
+        "tr": "MGU-K"
+      },
+      "value": {
+        "en": "350 kW (470 hp) at most, 60,000 rpm (Audi); 500 Nm at the crankshaft, up to 8.5 MJ recovered a lap plus 0.5 MJ (art. C5.2.10-11), its propulsion falling with speed above 290 km/h (art. C5.2.8)",
+        "tr": "en çok 350 kW (470 bg), 60.000 d/d (Audi); krank milinde 500 Nm, turda 8,5 MJ artı 0,5 MJ toplama (md. C5.2.10-11), verebildiği 290 km/sa üstünde hızla azalır (md. C5.2.8)"
+      }
+    },
+    {
+      "label": {
+        "en": "Energy store",
+        "tr": "Enerji deposu"
+      },
+      "value": {
+        "en": "lithium-ion, at least 35 kg, 4 MJ deployed at most (Audi; the state of charge may swing at most 4 MJ, art. C5.2.9); its control electronics in the same enclosure (art. C5.17)",
+        "tr": "lityum iyon, en az 35 kg, en çok 4 MJ verir (Audi; şarj durumu en çok 4 MJ salınabilir, md. C5.2.9); kontrol elektroniği aynı muhafazada (md. C5.17)"
+      }
+    },
+    {
+      "label": {
+        "en": "Electronics",
+        "tr": "Elektronik"
+      },
+      "value": {
+        "en": "the FIA's standard ECU and homologated electrics on the car (Audi); a Motion Applied TAG-700 unit (en.wikipedia)",
+        "tr": "araçta FIA'nın standart ECU'su ve onaylı elektriği (Audi); Motion Applied TAG-700 ünitesi (en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published; Audi's launch release gives the electric motor up to 350 kW, almost as much as the approximately 400 kW V6, a little over 1,000 hp together",
+        "tr": "açıklanmadı; Audi'nin tanıtım bülteni elektrik motorunu 350 kW'a kadar, yaklaşık 400 kW'lık V6'ya yakın gösterir; birlikte 1.000 beygirin biraz üstü"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "at least 185 kg (the rules, art. C5.5.2), the engine itself at least 130 kg, the MGU-K at least 16 kg; Audi gives no figure",
+        "tr": "en az 185 kg (kurallar, md. C5.5.2), motorun kendisi en az 130 kg, MGU-K en az 16 kg; Audi rakam vermez"
+      }
+    },
+    {
+      "label": {
+        "en": "Maker",
+        "tr": "Yapımcı"
+      },
+      "value": {
+        "en": "Audi Formula Racing GmbH, Neuburg an der Donau, under Stefan Dreyer, in close cooperation with Hinwil; the first Hinwil car without a Ferrari engine since 2009 (Audi, en.wikipedia)",
+        "tr": "Audi Formula Racing GmbH, Neuburg an der Donau, Stefan Dreyer yönetiminde, Hinwil'le yakın iş birliğiyle; 2009'dan beri Ferrari motorsuz ilk Hinwil aracı (Audi, en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Also in",
+        "tr": "Başka araçlar"
+      },
+      "value": {
+        "en": "no other car: exclusive to the works team in 2026 (en.wikipedia)",
+        "tr": "başka araç yok: 2026'da yalnız fabrika takımında (en.wikipedia)"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "90° V6 turbo hybrid · 1.6 litres · 350 kW MGU-K, no MGU-H · 8 groups",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "the tall carbon plenum lifts: nothing rides in the vee"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "compressor and turbine together behind the engine, on one short shaft (representative)"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "the 350 kW motor-generator on the crankshaft, nearly three times its 2025 power"
+        },
+        "es": {
+          "name": "Energy store",
+          "say": "battery and control electronics, under the fuel cell in the car; at least 35 kg now"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' pipes into the turbine, and the single tailpipe"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the carbon cam covers, coils and injector rails lift off"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "cast aluminium, carrying the six cylinders, three a bank, 90° apart, 101 mm between them (the rules; length not published: representative)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "scavenge pumps that empty the dry sump (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves a cylinder, 24 in all (Mercedes); the geometric compression ratio at most 16 since 2026"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts (representative)"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one per cylinder, on the carbon cam covers"
+        },
+        "timing": {
+          "name": "Front cover",
+          "does": "covers the gear train that drives the cams and the MGU-K from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "sends the coolant to the radiators (representative)"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the power unit bolts straight to the chassis and carries load"
+        },
+        "compressor": {
+          "name": "Compressor",
+          "does": "drawn behind the engine next to the turbine, as Audi's launch images suggest; where Audi really put it is not published (representative)"
+        },
+        "charge": {
+          "name": "Charge-air outlet",
+          "does": "the compressed air leaves for the intercooler (not part of the power unit) and comes back into the plenum"
+        },
+        "turbine": {
+          "name": "Turbine",
+          "does": "driven by the exhaust gas from both banks, behind the block; it turns the compressor beside it on a short shaft"
+        },
+        "shaft": {
+          "name": "Turbo shaft",
+          "does": "the short shaft between the turbine and the compressor; since 2026 nothing rides on it, where the MGU-H sat from 2014 to 2025"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "the tall carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "feeds the injectors, which spray bp's sustainable fuel straight into the cylinders (direct injection at 350 bar, Audi's TFSI know-how)"
+        },
+        "primary": {
+          "name": "Exhaust pipe",
+          "does": "three a bank, from the ports back to the turbine, heat-tinted"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "lets exhaust gas round the turbine to hold the boost; with no MGU-H to brake the turbo it works harder than before"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the single exit the rules allow, on the car's centre line, 390 to 400 mm behind the rear axle on the car (art. C3.9.2)"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "the motor-generator geared to the crankshaft: 350 kW at most, nearly as much as the engine, at up to 60,000 rpm; it recovers energy under braking and gives it back on the straights, less and less above 290 km/h (Audi; art. C5.2.8)"
+        },
+        "es": {
+          "name": "Energy store",
+          "does": "the lithium-ion battery, at least 35 kg, deploying up to 4 MJ; in the car it sits in the monocoque under the fuel cell, where it is shown here (shape representative)"
+        },
+        "ce": {
+          "name": "Control electronics",
+          "does": "manage the flow of energy between the MGU-K and the battery, inside the store's enclosure since 2026 (shape and place representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "carbon plates between the crankshaft and the gearbox"
+        },
+        "wgpipe": {
+          "name": "Wastegate pipe",
+          "does": "one a bank: the wastegate's gas leaves through its own small pipe over the tailpipe"
+        }
+      }
+    },
+    "tr": {
+      "rest": "90° V6 turbo hibrit · 1,6 litre · 350 kW MGU-K, MGU-H yok · 8 grup",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "yüksek karbon plenum kalkar: V'nin içinde hiçbir şey yok"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "kompresör ve türbin motorun arkasında birlikte, tek kısa milde (temsilî)"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "krank milindeki 350 kW'lık motor-jeneratör, 2025'tekinin neredeyse üç katı"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "say": "batarya ve kontrol elektroniği, araçta yakıt hücresinin altında; artık en az 35 kg"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın boruları türbine, ve tek egzoz çıkışı"
+        },
+        "camcovers": {
+          "name": "Kam kapakları",
+          "say": "karbon kam kapakları, bobinler ve enjektör rayları kalkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "döküm alüminyum; altı silindiri taşır, bankta üçer, 90° arayla, aralarında 101 mm (kurallar; uzunluk açıklanmadı: temsilî)"
+        },
+        "sump": {
+          "name": "Karter plakası",
+          "does": "krank muhafazasının altındaki plaka (temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan süpürme pompaları (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kapağı",
+          "does": "silindir başına dört supap, toplam 24 (Mercedes); geometrik sıkıştırma oranı 2026'dan beri en çok 16"
+        },
+        "camcover": {
+          "name": "Kam kapağı",
+          "does": "kam millerinin üstünde döküm bir kapak (temsilî)"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "silindir başına bir tane, karbon kam kapaklarının üstünde"
+        },
+        "timing": {
+          "name": "Ön kapak",
+          "does": "kamları ve MGU-K'yi krank milinden süren dişli takımını örter"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "soğutma sıvısını radyatörlere gönderir (temsilî)"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "güç ünitesi doğrudan şasiye cıvatalanır ve yük taşır"
+        },
+        "compressor": {
+          "name": "Kompresör",
+          "does": "Audi'nin tanıtım görüntülerinin düşündürdüğü gibi motorun arkasında türbinin yanında çizildi; Audi'nin onu gerçekte nereye koyduğu açıklanmadı (temsilî)"
+        },
+        "charge": {
+          "name": "Basınçlı hava çıkışı",
+          "does": "sıkıştırılmış hava ara soğutucuya gider (güç ünitesinin parçası değil) ve plenuma döner"
+        },
+        "turbine": {
+          "name": "Türbin",
+          "does": "iki bankın egzoz gazıyla döner, bloğun arkasında; kısa bir milde yanındaki kompresörü çevirir"
+        },
+        "shaft": {
+          "name": "Turbo mili",
+          "does": "türbinle kompresör arasındaki kısa mil; 2014-2025 arasında MGU-H'nin oturduğu yerde 2026'dan beri hiçbir şey yok"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "V'nin üstünde, sıkıştırılmış havayı silindirlere veren yüksek karbon kutu (biçim temsilî)"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "bp'nin sürdürülebilir yakıtını doğrudan silindirlere püskürten enjektörleri besler (350 bar doğrudan püskürtme, Audi'nin TFSI bilgisi)"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "bankta üçer, kapılardan geriye türbine, ısıyla renk almış"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "egzoz gazını türbinin yanından geçirip basıncı tutar; turboyu frenleyecek MGU-H olmayınca eskisinden çok çalışır"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuralların izin verdiği tek çıkış, aracın orta çizgisinde, araçta arka aksın 390-400 mm arkasında (md. C3.9.2)"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "krank miline dişliyle bağlı motor-jeneratör: en çok 350 kW, motora yakın, en çok 60.000 d/d; frenlemede enerji toplar ve düzlüklerde geri verir, 290 km/sa üstünde gitgide azalarak (Audi; md. C5.2.8)"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "does": "en az 35 kg'lık, en çok 4 MJ veren lityum iyon batarya; araçta monokokta yakıt hücresinin altında durur, burada orada gösterildi (biçim temsilî)"
+        },
+        "ce": {
+          "name": "Kontrol elektroniği",
+          "does": "MGU-K ile batarya arasındaki enerji akışını yönetir, 2026'dan beri deponun muhafazasının içinde (biçim ve yer temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "krank mili ile şanzıman arasında karbon plakalar"
+        },
+        "wgpipe": {
+          "name": "Wastegate borusu",
+          "does": "bankta bir tane: wastegate'in gazı egzoz çıkışının üstünden kendi küçük borusuyla çıkar"
+        }
+      }
+    }
+  }
+}

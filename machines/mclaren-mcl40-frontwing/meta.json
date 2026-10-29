@@ -1,0 +1,203 @@
+{
+  "slug": "mclaren-mcl40-frontwing",
+  "kind": "system",
+  "year": 2026,
+  "order": 2603,
+  "parent": "mclaren-mcl40",
+  "title": {
+    "en": "MCL40 front wing",
+    "tr": "MCL40 ön kanadı"
+  },
+  "summary": {
+    "en": "The front wing of the 2026 rules on the champions' car, in papaya with OKX across its flap: up to three elements, 1,800 mm wide between endplates whose footplates reach the full width, the broad nose standing over the main plane on two pylons, and a flap that moves. On the straights the FIA's standard electronics turn it into Straight Mode with the rear wing, flattening it to shed drag and keep the car balanced; into the corners both come back to Corner Mode. Behind it, pushrod front suspension for the first time since the MCL60: the pull rods of the MCL38 and MCL39 are gone.",
+    "tr": "Şampiyonların aracının 2026 kurallarının ön kanadı, papaya renginde, flabında OKX: en çok üç eleman, taban plakaları tam genişliğe uzanan yan plakalar arasında 1.800 mm genişlik, ana düzlemin üstünde iki direk üstünde duran geniş burun ve hareket eden bir flap. Düzlüklerde FIA'nın standart elektroniği onu arka kanatla birlikte Düz Modu'na çevirir, sürüklemeyi atmak ve aracı dengede tutmak için düzleştirir; viraja girerken ikisi de Viraj Modu'na döner. Arkasında MCL60'tan beri ilk kez itme çubuklu ön süspansiyon: MCL38 ve MCL39'un çekme çubukları gitti."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "1,800 mm: the profiles reach 675 mm from the centre line, the endplates 680 mm, their footplates 900 mm (appendix C2 §22-24); the 2022-25 wing was 1,950 mm",
+        "tr": "1.800 mm: profiller orta çizgiden 675 mm'ye, yan plakalar 680 mm'ye, taban plakaları 900 mm'ye uzanır (ek C2 §22-24); 2022-25 kanadı 1.950 mm'ydi"
+      }
+    },
+    {
+      "label": {
+        "en": "Elements",
+        "tr": "Elemanlar"
+      },
+      "value": {
+        "en": "up to three (art. C3.10.1), with a Gurney of up to 10 mm on the last; the main plane runs under the nose",
+        "tr": "en çok üç (md. C3.10.1), sonuncusunda en çok 10 mm Gurney; ana düzlem burnun altından geçer"
+      }
+    },
+    {
+      "label": {
+        "en": "Active aerodynamics",
+        "tr": "Aktif aerodinamik"
+      },
+      "value": {
+        "en": "the flap turns about an axis near its leading edge, driven only by the FIA's standard electronics, into Straight Mode on the straights and back into Corner Mode; adjustment by hand with a tool when the car stands (art. C3.10.10)",
+        "tr": "flap hücum kenarına yakın bir eksende, yalnız FIA'nın standart elektroniğiyle döner; düzlüklerde Düz Modu'na, sonra Viraj Modu'na geri; araç dururken elle, aletle ayar (md. C3.10.10)"
+      }
+    },
+    {
+      "label": {
+        "en": "Position",
+        "tr": "Konum"
+      },
+      "value": {
+        "en": "its leading edge up to 1,250 mm ahead of the front axle; the nose on two pylons 50-150 mm from the centre line (art. C3.10.7), its tip at least 200 mm wide 25 mm back (§34.7)",
+        "tr": "hücum kenarı ön aksın en çok 1.250 mm önünde; burun orta çizgiden 50-150 mm'deki iki direk üstünde (md. C3.10.7), ucu 25 mm geride en az 200 mm geniş (§34.7)"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: McLaren published no profiles or settings; the car's front wing was renewed with the Miami package",
+        "tr": "temsilî: McLaren profil ya da ayar yayımlamadı; aracın ön kanadı Miami paketiyle yenilendi"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the flap and the second element lift off the main plane"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates with their footplates, diveplanes and strakes"
+        },
+        "pylons": {
+          "name": "Pylons",
+          "say": "the two pylons that carry the nose, and the flap's actuators"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "the first element, the full width under the nose, dipping in the middle (representative)"
+        },
+        "fwflap": {
+          "name": "Second element",
+          "does": "the middle element, fixed to the main plane"
+        },
+        "fwflap2": {
+          "name": "Flap",
+          "does": "the third element: it turns for Straight Mode and Corner Mode on the FIA's electronics (art. C3.10.10)"
+        },
+        "gurney": {
+          "name": "Gurney flap",
+          "does": "a lip of up to 10 mm on the flap's trailing edge (art. C3.10.1)"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "a plate 680 mm from the centre line whose top edge falls toward the nose (appendix C2 §23)"
+        },
+        "tip": {
+          "name": "Tip",
+          "does": "where the elements' ends roll into the endplate"
+        },
+        "footplate": {
+          "name": "Footplates",
+          "does": "the outer footplate reaches the wing's full 900 mm, the inner one 750 mm (§24-25)"
+        },
+        "diveplane": {
+          "name": "Diveplane",
+          "does": "one small vane on each endplate's outer face (§26)"
+        },
+        "strake": {
+          "name": "Strake",
+          "does": "a small vertical vane under the wing, 450-555 mm out (§27)"
+        },
+        "pylon": {
+          "name": "Pylon",
+          "does": "one of the two that carry the nose over the main plane, 50-150 mm from the centre line (art. C3.10.7)"
+        },
+        "adjuster": {
+          "name": "Flap actuator",
+          "does": "the fairing of the mechanism that turns the flap between Corner Mode and Straight Mode (form representative)"
+        }
+      }
+    },
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flaplar",
+          "say": "flap ve ikinci eleman ana düzlemden kalkar"
+        },
+        "endplates": {
+          "name": "Yan plakalar",
+          "say": "yan plakalar, taban plakaları, dalış kanatları ve bıçaklarıyla"
+        },
+        "pylons": {
+          "name": "Direkler",
+          "say": "burnu taşıyan iki direk ve flabın eyleyicileri"
+        },
+        "main": {
+          "name": "Ana düzlem",
+          "say": "her şey ana düzlemden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana düzlem",
+          "does": "ilk eleman, burnun altında tam genişlikte, ortada çukur (temsilî)"
+        },
+        "fwflap": {
+          "name": "İkinci eleman",
+          "does": "orta eleman, ana düzleme sabit"
+        },
+        "fwflap2": {
+          "name": "Flap",
+          "does": "üçüncü eleman: FIA'nın elektroniğiyle Düz Modu ve Viraj Modu için döner (md. C3.10.10)"
+        },
+        "gurney": {
+          "name": "Gurney flabı",
+          "does": "flabın firar kenarında en çok 10 mm'lik bir dudak (md. C3.10.1)"
+        },
+        "endplate": {
+          "name": "Yan plaka",
+          "does": "orta çizgiden 680 mm'de, üst kenarı buruna doğru alçalan plaka (ek C2 §23)"
+        },
+        "tip": {
+          "name": "Uç",
+          "does": "elemanların uçlarının yan plakaya kıvrıldığı yer"
+        },
+        "footplate": {
+          "name": "Taban plakaları",
+          "does": "dıştaki kanadın tam 900 mm'sine, içteki 750 mm'ye uzanır (§24-25)"
+        },
+        "diveplane": {
+          "name": "Dalış kanadı",
+          "does": "her yan plakanın dış yüzünde küçük bir kanatçık (§26)"
+        },
+        "strake": {
+          "name": "Kanat bıçağı",
+          "does": "kanadın altında, 450-555 mm'de küçük dikey bir kanatçık (§27)"
+        },
+        "pylon": {
+          "name": "Direk",
+          "does": "burnu ana düzlemin üstünde taşıyan iki direkten biri, orta çizgiden 50-150 mm'de (md. C3.10.7)"
+        },
+        "adjuster": {
+          "name": "Flap eyleyicisi",
+          "does": "flabı Viraj Modu ile Düz Modu arasında döndüren mekanizmanın kaportası (biçim temsilî)"
+        }
+      }
+    }
+  }
+}

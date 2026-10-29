@@ -302,7 +302,7 @@ for (const side of [1, -1]) prism("chassis", "carbon", YF, TUNNEL, side > 0 ? 17
 
 // The floor boards (2026 rules, art. C3.5.5): a vertical plate along each floor edge ahead of the sidepods, from
 // 675 to 1,300 mm behind the front axle, 90 to 325 mm up (appendix C2 §34.6), turning the front wheels' wake out.
-for (const side of [1, -1]) prism("chassis", "carbon", YF, [[CAR.frontAxle - 67.5, FLOOR_Z], [CAR.frontAxle - 130, FLOOR_Z], [CAR.frontAxle - 130, 16], [CAR.frontAxle - 105, 32.5], [CAR.frontAxle - 67.5, 32.5]], side > 0 ? 59.5 : -60.5, side > 0 ? 60.5 : -59.5, { name: "chassis.board" });
+for (const side of [1, -1]) prism("chassis", "carbon2", YF, [[CAR.frontAxle - 67.5, FLOOR_Z], [CAR.frontAxle - 130, FLOOR_Z], [CAR.frontAxle - 130, 16], [CAR.frontAxle - 105, 32.5], [CAR.frontAxle - 67.5, 32.5]], side > 0 ? 59.5 : -60.5, side > 0 ? 60.5 : -59.5, { name: "chassis.board" });
 
 // Monocoque, cockpit section, then the footwell and the raised nose.
 const COCKPIT = sym([

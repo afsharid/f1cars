@@ -1,0 +1,93 @@
+{
+  "slug": "audi-r26",
+  "kind": "car",
+  "year": 2026,
+  "order": 2700,
+  "title": {
+    "en": "Audi R26",
+    "tr": "Audi R26"
+  },
+  "summary": {
+    "en": "Audi's first Formula One car, and the first built at Hinwil without a Ferrari engine since the BMW Sauber of 2009: the works team formed from Sauber, with a power unit, the AFR 26 Hybrid, designed and built by Audi Formula Racing in Neuburg an der Donau, bp's sustainable fuel and Castrol's oils. Fired up on 19 December 2025, run for the first time at Barcelona on 9 January 2026 and unveiled in Berlin on 20 January, in Titanium at the front and Audi Red and black at the rear; Nico Hülkenberg and Gabriel Bortoleto drive it. Bortoleto scored on the team's debut in Australia; as of the United States Grand Prix, round 18 of 23, the R26 has 23 points, eighth in the constructors' standings, with no podium yet. Pushrods at both ends with Öhlins dampers. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the AFR 26's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Audi'nin ilk Formula 1 aracı ve 2009'un BMW Sauber'inden beri Hinwil'de Ferrari motorsuz yapılan ilk araç: Sauber'den kurulan fabrika takımı; güç ünitesi AFR 26 Hybrid'i Audi Formula Racing Neuburg an der Donau'da tasarlayıp yaptı, bp'nin sürdürülebilir yakıtı ve Castrol'ün yağlarıyla. 19 Aralık 2025'te ilk kez çalıştırıldı, 9 Ocak 2026'da Barcelona'da ilk kez sürüldü, 20 Ocak'ta Berlin'de tanıtıldı; önde Titanyum, arkada Audi Kırmızısı ve siyah; Nico Hülkenberg ile Gabriel Bortoleto sürüyor. Bortoleto takımın ilk yarışı Avustralya'da puan aldı; 23 yarışın 18'incisi ABD Grand Prix'si itibarıyla R26'nın 23 puanı var, takımlar sıralamasında sekizinci, henüz podyumu yok. İki uçta da Öhlins amortisörlü itme çubukları. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; AFR 26'nın kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    { "label": { "en": "Chassis", "tr": "Şasi" }, "value": { "en": "moulded carbon-fibre composite survival cell with the ATL fuel bladder; the 2026 rules' intrusion-protected monocoque and impact structures, roll hoop and halo; a Sabelt six-point harness (Audi's specification)", "tr": "ATL yakıt hücresini içeren kalıplanmış karbon fiber kompozit yaşam hücresi; 2026 kurallarının delinmeye karşı korumalı monokoku ve çarpma yapıları, devrilme çemberi ve halo; Sabelt altı noktalı kemer (Audi'nin teknik föyü)" } },
+    { "label": { "en": "Power unit", "tr": "Güç ünitesi" }, "value": { "en": "Audi AFR 26 Hybrid, built by Audi Formula Racing GmbH at Neuburg: 1,600 cc 90° V6, 80 × 53 mm, four valves a cylinder, a single turbine and compressor (drawn together at the rear: representative), direct injection at 350 bar, fuel at up to 3,000 MJ/h; an MGU-K of 350 kW and 60,000 rpm, a lithium-ion store of at least 35 kg deploying up to 4 MJ; no MGU-H; exclusive to the works team", "tr": "Audi AFR 26 Hybrid, Audi Formula Racing GmbH tarafından Neuburg'da yapıldı: 1.600 cc 90° V6, 80 × 53 mm, silindir başına dört supap, tek türbin ve kompresör (arkada birlikte çizildi: temsilî), 350 bar doğrudan püskürtme, en çok 3.000 MJ/sa yakıt; 350 kW ve 60.000 d/d'lik MGU-K, en çok 4 MJ veren en az 35 kg'lık lityum iyon depo; MGU-H yok; yalnız fabrika takımında" } },
+    { "label": { "en": "Power", "tr": "Güç" }, "value": { "en": "not published; Audi's launch release puts the electric motor at up to 350 kW, almost as much as the approximately 400 kW of the V6, a little over 1,000 hp together", "tr": "açıklanmadı; Audi'nin tanıtım bülteni elektrik motorunu 350 kW'a kadar, V6'nın yaklaşık 400 kW'ına yakın gösterir; birlikte 1.000 beygirin biraz üstü" } },
+    { "label": { "en": "Transmission", "tr": "Şanzıman" }, "value": { "en": "Audi's own, 8 speeds and reverse in a cassette, sequential, semi-automatic, a carbon-fibre main case; a carbon composite clutch (Audi's specification; de.wikipedia names ZF's electro-hydraulic carbon multi-plate clutch)", "tr": "Audi'nin kendi, kasette 8 ileri ve geri, sıralı, yarı otomatik, karbon fiber ana gövde; karbon kompozit debriyaj (Audi'nin teknik föyü; de.wikipedia ZF'nin elektro-hidrolik karbon çok plakalı debriyajını sayar)" } },
+    { "label": { "en": "Suspension", "tr": "Süspansiyon" }, "value": { "en": "carbon-fibre double wishbones; pushrod-activated inboard torsion springs, rockers and Öhlins dampers at both ends (Audi's specification)", "tr": "karbon fiber çift salıncaklar; iki uçta da itme çubuğuyla çalışan içerideki burulma yayları, kollar ve Öhlins amortisörler (Audi'nin teknik föyü)" } },
+    { "label": { "en": "Brakes", "tr": "Frenler" }, "value": { "en": "Brembo carbon self-ventilating discs, Brembo monobloc calipers in nickel-plated aluminium and a Brembo tandem master cylinder, rear brake-by-wire", "tr": "Brembo karbon kendinden havalandırmalı diskler, nikel kaplı alüminyumdan Brembo monoblok kaliperler ve Brembo tandem ana silindir, arkada kablolu fren" } },
+    { "label": { "en": "Tyres and wheels", "tr": "Lastikler ve jantlar" }, "value": { "en": "Pirelli P Zero on 18 in APP Tech magnesium wheels; 280 mm wide at the front and 375 mm at the rear (de.wikipedia); an annular disc on each rim's outer face as the rules require, the spokes showing inside it", "tr": "18 inç APP Tech magnezyum jantlarda Pirelli P Zero; önde 280 mm, arkada 375 mm genişlik (de.wikipedia); kuralların istediği gibi her jantın dış yüzünde halka bir disk, içinde jant kolları görünür" } },
+    { "label": { "en": "Fuel and oil", "tr": "Yakıt ve yağ" }, "value": { "en": "bp Ultimate advanced sustainable fuel, made for the team by bp, which runs a fluid laboratory at every race; Castrol EDGE oil for the V6 and Castrol ON fluids for the hybrid system's electrics", "tr": "bp'nin takım için yaptığı bp Ultimate ileri sürdürülebilir yakıt; bp her yarışta bir sıvı laboratuvarı işletir; V6 için Castrol EDGE yağ, hibrit sistemin elektriği için Castrol ON sıvılar" } },
+    { "label": { "en": "Length × width × height", "tr": "Uzunluk × genişlik × yükseklik" }, "value": { "en": "5,440 × 1,900 × 980 mm (Audi's specification); the drawing is about 5,400 mm long over the wings", "tr": "5.440 × 1.900 × 980 mm (Audi'nin teknik föyü); çizim kanatlar üzerinden yaklaşık 5.400 mm uzunlukta" } },
+    { "label": { "en": "Wheelbase and tracks", "tr": "Dingil mesafesi ve izler" }, "value": { "en": "at most 3,400 mm (Audi's specification; the rules' maximum); tracks not published, estimated", "tr": "en çok 3.400 mm (Audi'nin teknik föyü; kuralların üst sınırı); izler açıklanmadı, tahminî" } },
+    { "label": { "en": "Weight", "tr": "Ağırlık" }, "value": { "en": "770 kg (Audi's specification); the rules ask at least 724 kg plus the tyres' nominal mass, 726 kg in qualifying (art. C4.1)", "tr": "770 kg (Audi'nin teknik föyü); kurallar en az 724 kg artı lastiklerin nominal kütlesini, sıralamada 726 kg'ı ister (md. C4.1)" } },
+    { "label": { "en": "2026 rules", "tr": "2026 kuralları" }, "value": { "en": "a 3,400 mm wheelbase and 1,900 mm width, 30 kg less, narrower tyres, a flatter floor with about 15% less downforce, a three-element front wing 1,800 mm wide, a three-element rear wing without a beam wing; active aerodynamics in Corner Mode and Straight Mode in place of DRS, Overtake Mode's extra energy within a second of the car ahead; the MGU-H gone, the MGU-K at 350 kW, fuel limited by energy and fully sustainable; three new engine makers, Audi, Ford with Red Bull and Honda for Aston Martin, and a new team, Cadillac (en.wikipedia)", "tr": "3.400 mm dingil mesafesi ve 1.900 mm genişlik, 30 kg daha hafif, daha dar lastikler, yaklaşık %15 az yere basma kuvvetli daha düz bir taban, 1.800 mm genişlikte üç elemanlı ön kanat, beam kanatsız üç elemanlı arka kanat; DRS yerine Viraj Modu ve Düz Modu'yla aktif aerodinamik, öndeki araca bir saniye içindeyken Geçiş Modu'nun fazladan enerjisi; MGU-H gitti, MGU-K 350 kW, yakıt enerjiyle sınırlı ve tamamen sürdürülebilir; üç yeni motor üreticisi, Audi, Red Bull'la Ford ve Aston Martin için Honda, ve yeni bir takım, Cadillac (en.wikipedia)" } },
+    { "label": { "en": "The team", "tr": "Takım" }, "value": { "en": "Audi bought Sauber for 2026 after announcing the project in 2022; the chassis is designed and built at Hinwil, the power unit at Neuburg, with a technology centre at Bicester; Mattia Binotto heads the project, Jonathan Wheatley is team principal; Revolut is the title partner, Visit Qatar, bp and Castrol principal partners (en.wikipedia, Audi)", "tr": "Audi projeyi 2022'de açıkladıktan sonra Sauber'i 2026 için satın aldı; şasi Hinwil'de, güç ünitesi Neuburg'da tasarlanıp yapılır, Bicester'da bir teknoloji merkezi var; projeyi Mattia Binotto yönetiyor, takım patronu Jonathan Wheatley; Revolut isim sponsoru, Visit Qatar, bp ve Castrol ana ortaklar (en.wikipedia, Audi)" } },
+    { "label": { "en": "Livery", "tr": "Boyama" }, "value": { "en": "two-part: the front in Titanium, a metallic grey that refers to Audi's motorsport past, the rear in the new Audi Red and black; a new typeface and identity made for the team (Audi's launch release, de.wikipedia)", "tr": "iki parçalı: ön Audi'nin motor sporu geçmişine gönderme yapan metalik gri Titanyum, arka yeni Audi Kırmızısı ve siyah; takım için yapılmış yeni bir yazı tipi ve kimlik (Audi'nin tanıtım bülteni, de.wikipedia)" } },
+    { "label": { "en": "Halo", "tr": "Halo" }, "value": { "en": "compulsory since 2018: the titanium hoop over the cockpit, in Titanium grey", "tr": "2018'den beri zorunlu: kokpitin üstündeki titanyum çember, Titanyum grisi" } },
+    { "label": { "en": "Designers", "tr": "Tasarımcılar" }, "value": { "en": "Mattia Binotto (head of the F1 project), James Key (technical director), Stefano Sordo (performance), Andrea Ferrarelli (vehicle performance), Eric Gandelin (chief designer, chassis), Stefano Sangiorgi (powertrain integration), Iain Bomphray (research and development), Alessandro Cinelli (head of aerodynamics), Tony Salter (chief aerodynamicist), Stefan Dreyer (power unit) (en.wikipedia)", "tr": "Mattia Binotto (F1 projesinin başı), James Key (teknik direktör), Stefano Sordo (performans), Andrea Ferrarelli (araç performansı), Eric Gandelin (baş tasarımcı, şasi), Stefano Sangiorgi (güç aktarma entegrasyonu), Iain Bomphray (araştırma ve geliştirme), Alessandro Cinelli (aerodinamik başı), Tony Salter (baş aerodinamikçi), Stefan Dreyer (güç ünitesi) (en.wikipedia)" } },
+    { "label": { "en": "Record", "tr": "Sicil" }, "value": { "en": "as of the United States Grand Prix (round 18 of 23): no win, pole or podium; 23 points, eighth in the constructors' standings; Hülkenberg 13 points, Bortoleto 10; Bortoleto ninth on the team's debut in Australia, where Hülkenberg could not start, and out of the Chinese Grand Prix before the start with a car problem; fire-up 19 December 2025, shakedown 9 January 2026 at Barcelona, launch 20 January 2026 at the Kraftwerk in Berlin", "tr": "ABD Grand Prix'si itibarıyla (23 yarışın 18'incisi): galibiyet, pole ya da podyum yok; 23 puan, takımlar sıralamasında sekizinci; Hülkenberg 13 puan, Bortoleto 10; Bortoleto takımın ilk yarışı Avustralya'da dokuzuncu, Hülkenberg orada start alamadı; Çin Grand Prix'sinde Bortoleto bir araç sorunuyla start öncesi yarış dışı; ilk çalıştırma 19 Aralık 2025, ilk sürüş 9 Ocak 2026 Barcelona'da, tanıtım 20 Ocak 2026 Berlin'de Kraftwerk'te" } }
+  ],
+  "figure": {
+    "fig": { "en": "Fig 1", "tr": "Şekil 1" },
+    "title": { "en": "R26 · 2026 · engine cover off", "tr": "R26 · 2026 · motor kapağı açık" },
+    "hint": { "en": "Click a system to take it off · Esc to rebuild", "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla" },
+    "hintTouch": { "en": "Tap a system to take it off", "tr": "Ayırmak için bir sisteme dokun" },
+    "label": {
+      "en": "Isometric drawing of a 2026 Audi R26 Formula One car in a plain titanium grey livery with no logos, standing on a display plinth with its engine cover off, so the Audi V6 and its turbo show. The car stands on 18-inch wheels whose spokes show inside an annular disc, with a small lip over each front tyre; its three-element front wing carries the broad nose on two pylons, a brace runs between the rear wing's endplates where the beam wing used to be, and the halo arches over the cockpit. Each system comes off on a click.",
+      "tr": "2026 Audi R26 Formula 1 aracının izometrik çizimi: logosuz, düz titanyum grisi renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Audi V6 ve turbosu görünüyor. Araç, halka bir diskin içinde jant kolları görünen 18 inç jantlar üstünde, her ön lastiğin üstünde küçük bir dudak var; üç elemanlı ön kanadı geniş burnu iki direk üstünde taşıyor, arka kanadın yan plakaları arasında eskiden beam kanadın olduğu yerde bir destek uzanıyor, kokpitin üstünde halo kemeri var. Her sistem tıklamayla ayrılır."
+    },
+    "aria": {
+      "en": "Audi R26 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Audi AFR 26 Hybrid's page.",
+      "tr": "Audi R26 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Audi AFR 26 Hybrid'in sayfasını açar."
+    },
+    "keys": [
+      { "mark": "red", "label": { "en": "Bodywork, inspired titanium, no marks", "tr": "Kaporta, esinlenme titanyum, işaretsiz" } },
+      { "mark": "raised", "label": { "en": "Carbon monocoque and floor", "tr": "Karbon gövde ve taban" } },
+      { "mark": "lit", "label": { "en": "Selected system", "tr": "Seçili sistem" } },
+      { "mark": "flat", "label": { "en": "Exhaust, heat-tinted", "tr": "Egzoz, ısıyla renk almış" } }
+    ],
+    "caption": {
+      "en": "Audi published the R26's size and weight: 5,440 mm long, 1,900 mm wide, 980 mm tall, 770 kg, a wheelbase of at most 3,400 mm. The drawing takes the rules' limits for what the team did not publish: the front wing 1,800 mm wide and its leading edge 1,250 mm ahead of the front axle, the rear wing's endplates ending 750 mm behind the rear one, the tailpipe's exit 390-400 mm behind it; the tracks are estimated. The 3D model above carries the car's 2026 sponsor logos and its two-part livery, Titanium at the front and Audi Red at the rear; the drawing's livery is a plain titanium grey inspired by the car, with no team or sponsor marks. The engine cover is off so the AFR 26 Hybrid shows, its compressor and turbine drawn together behind the engine: where Audi put them is not published.",
+      "tr": "Audi R26'nın boyutlarını ve ağırlığını açıkladı: 5.440 mm uzun, 1.900 mm geniş, 980 mm yüksek, 770 kg, en çok 3.400 mm dingil mesafesi. Çizim, takımın açıklamadıkları için kuralların sınırlarını alır: 1.800 mm genişlikte ön kanat, hücum kenarı ön aksın 1.250 mm önünde, arka kanadın yan plakaları arka aksın 750 mm arkasında biter, egzoz çıkışı onun 390-400 mm arkasında; izler tahminî. Yukarıdaki 3B model aracın 2026 sponsor logolarını ve iki parçalı boyamasını taşır, önde Titanyum, arkada Audi Kırmızısı; çizimin boyaması araçtan esinlenmiş düz bir titanyum grisidir, takım ya da sponsor işareti yoktur. Motor kapağı açık, AFR 26 Hybrid görünsün diye; kompresörü ve türbini motorun arkasında birlikte çizildi: Audi'nin onları nereye koyduğu açıklanmadı."
+    },
+    "live": {
+      "en": {
+        "rest": "770 kg · Audi 1.6 V6 turbo hybrid, 350 kW MGU-K · 8 speeds · active aero",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": { "name": "Front wing", "say": "front wing · three elements, 1,800 mm wide, the nose on two pylons over it · its flap moves for Straight Mode" },
+          "rearWing": { "name": "Rear wing", "say": "rear wing · three elements, the flap drops on the straights · a brace below, where the beam wing was" },
+          "bodywork": { "name": "Sidepods", "say": "sidepods · tall inlets over the undercut, long flat tops with the cooling louvres, red from the shoulders back" },
+          "front": { "name": "Front suspension", "say": "front suspension · carbon wishbones, pushrod up into the bulkhead to torsion springs and Öhlins dampers" },
+          "rear": { "name": "Rear suspension", "say": "rear suspension · wishbones high over the diffuser, pushrod up to a rocker on the gearbox" },
+          "engine": { "name": "Power unit", "say": "Audi AFR 26 Hybrid · 1.6 V6 · 350 kW MGU-K, no MGU-H · built at Neuburg · rear wing off first" },
+          "gearbox": { "name": "Gearbox", "say": "gearbox · Audi's own, 8 speeds in a cassette, the tailpipe and the wing's pylons on it · wing off first" },
+          "chassis": { "name": "Chassis", "say": "monocoque, halo and the flatter floor of 2026 · everything else comes off it" }
+        }
+      },
+      "tr": {
+        "rest": "770 kg · Audi 1,6 V6 turbo hibrit, 350 kW MGU-K · 8 vites · aktif aero",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": { "name": "Ön kanat", "say": "ön kanat · üç eleman, 1.800 mm genişlik, burun iki direk üstünde · flabı Düz Modu için hareket eder" },
+          "rearWing": { "name": "Arka kanat", "say": "arka kanat · üç eleman, flap düzlüklerde iner · altında beam kanadın yerinde bir destek" },
+          "bodywork": { "name": "Yan kutular", "say": "yan kutular · alt kesiğin üstünde yüksek girişler, soğutma panjurlu uzun düz üstler, omuzlardan geriye kırmızı" },
+          "front": { "name": "Ön süspansiyon", "say": "ön süspansiyon · karbon salıncaklar, bölmeye burulma yaylarına ve Öhlins amortisörlere çıkan itme çubuğu" },
+          "rear": { "name": "Arka süspansiyon", "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola çıkan itme çubuğu" },
+          "engine": { "name": "Güç ünitesi", "say": "Audi AFR 26 Hybrid · 1,6 V6 · 350 kW MGU-K, MGU-H yok · Neuburg'da yapıldı · önce arka kanat çıkar" },
+          "gearbox": { "name": "Şanzıman", "say": "şanzıman · Audi'nin kendi, kasette 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar" },
+          "chassis": { "name": "Şasi", "say": "gövde, halo ve 2026'nın daha düz tabanı · her şey ondan ayrılır" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+- Representative: Audi published no drawing or switch map of the R26's wheel beyond a customised carbon-fibre wheel ([Audi R26: Technical Specifications](https://contenthub.audif1.com/en/audi-r26-technical-specifications-88)). Overtake Mode and Boost Mode after [2026 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship).

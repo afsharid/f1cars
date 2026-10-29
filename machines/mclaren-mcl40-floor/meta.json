@@ -1,0 +1,155 @@
+{
+  "slug": "mclaren-mcl40-floor",
+  "kind": "system",
+  "year": 2026,
+  "order": 2609,
+  "parent": "mclaren-mcl40",
+  "title": {
+    "en": "MCL40 floor",
+    "tr": "MCL40 tabanı"
+  },
+  "summary": {
+    "en": "The floor of the 2026 rules, which cut the ground effect of 2022-25 back to tame porpoising and shrink the cars: the underside is flatter, a wide central channel that may rise only to 165 mm at its exit 300 mm behind the rear axle, with shallower tunnels outboard of it rising to 250 mm; the fences stand at the throat ahead of the rear axle, a raised foot runs along each edge, and a vertical board stands at the floor's edge ahead of each sidepod. The plank under the channel still polices the ride height. About 15% less downforce than before, the FIA said; about two seconds a lap.",
+    "tr": "2022-25'in yer etkisini porpoising'i dizginlemek ve araçları küçültmek için geri çeken 2026 kurallarının tabanı: alt yüz daha düz; arka aksın 300 mm arkasındaki çıkışında en çok 165 mm'ye yükselebilen geniş bir orta kanal, dışında 250 mm'ye yükselen daha sığ tüneller; çitler arka aksın önündeki boğazda durur, her kenar boyunca yükseltilmiş bir ayak uzanır ve her yan kutunun önünde taban kenarında dikey bir levha durur. Kanalın altındaki plank yine yerden yüksekliği denetler. FIA'ya göre öncekinden yaklaşık %15 az yere basma kuvveti; turda yaklaşık iki saniye."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "from 350 mm behind the front axle to 300 mm behind the rear one, 390 mm out at the reference plane and 770 mm at 50 mm up, 850 mm at the foot beside the sidepods (appendix C2 §4, §34.1)",
+        "tr": "ön aksın 350 mm arkasından arka aksın 300 mm arkasına, referans düzleminde 390 mm, 50 mm yukarıda 770 mm, yan kutuların yanındaki ayakta 850 mm dışarıda (ek C2 §4, §34.1)"
+      }
+    },
+    {
+      "label": {
+        "en": "Channel and tunnels",
+        "tr": "Kanal ve tüneller"
+      },
+      "value": {
+        "en": "the central channel, 345 mm either side of the centre line, may rise from 50 mm to 165 mm at the exit; the floor outboard of it to 250 mm (§4.10, §4.20); the 2022-25 tunnels rose to 310 mm",
+        "tr": "orta çizginin iki yanında 345 mm'lik orta kanal 50 mm'den çıkışta 165 mm'ye yükselebilir; dışındaki taban 250 mm'ye (§4.10, §4.20); 2022-25 tünelleri 310 mm'ye çıkıyordu"
+      }
+    },
+    {
+      "label": {
+        "en": "Fences",
+        "tr": "Çitler"
+      },
+      "value": {
+        "en": "at the throat, between 315 mm ahead of and 135 mm behind the rear axle, 170-310 mm out, up to 225 mm tall (§33.3); the 2022-25 fences stood at the inlets",
+        "tr": "boğazda, arka aksın 315 mm önü ile 135 mm arkası arasında, 170-310 mm dışarıda, en çok 225 mm yüksek (§33.3); 2022-25 çitleri girişlerde duruyordu"
+      }
+    },
+    {
+      "label": {
+        "en": "Boards",
+        "tr": "Levhalar"
+      },
+      "value": {
+        "en": "a vertical board along each floor edge ahead of the sidepods, 675-1,300 mm behind the front axle, 90-325 mm up (art. C3.5.5, §34.6)",
+        "tr": "yan kutuların önünde her taban kenarı boyunca dikey bir levha, ön aksın 675-1.300 mm arkasında, 90-325 mm yukarıda (md. C3.5.5, §34.6)"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Plank"
+      },
+      "value": {
+        "en": "under the channel, with titanium skids (art. C3.6)",
+        "tr": "kanalın altında, titanyum kızaklarla (md. C3.6)"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "floor · 4 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank and its skids come off the channel"
+        },
+        "diffuser": {
+          "name": "Diffuser strakes",
+          "say": "the strakes at the exit"
+        },
+        "fences": {
+          "name": "Fences and foot",
+          "say": "the throat's fences and the raised edges"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor",
+          "does": "the floor's body: a wide central channel and shallow outer tunnels under it, the deck over it, its edges raised (shapes representative, the rules' limits)"
+        },
+        "plank": {
+          "name": "Plank",
+          "does": "the wooden-composite plank under the channel; its titanium skids wear if the car runs too low"
+        },
+        "fence": {
+          "name": "Fence",
+          "does": "one of the three curved vanes a side at the throat, ahead of the rear axle, that turn the air into the tunnels (§33.3)"
+        },
+        "edgewing": {
+          "name": "Floor foot",
+          "does": "the raised edge along each side of the floor, 50 mm up, 850 mm out beside the sidepods (§34.1)"
+        },
+        "diffuser": {
+          "name": "Diffuser strake",
+          "does": "a vertical strake at the exit, at the channel's side and the tunnel's outer wall"
+        }
+      }
+    },
+    "tr": {
+      "rest": "taban · 4 grup",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "plank ve kızakları kanaldan ayrılır"
+        },
+        "diffuser": {
+          "name": "Difüzör bıçakları",
+          "say": "çıkıştaki bıçaklar"
+        },
+        "fences": {
+          "name": "Çitler ve ayak",
+          "say": "boğazın çitleri ve yükseltilmiş kenarlar"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban",
+          "does": "tabanın gövdesi: altında geniş bir orta kanal ve sığ dış tüneller, üstünde güverte, kenarları yükseltilmiş (biçimler temsilî, kuralların sınırları)"
+        },
+        "plank": {
+          "name": "Plank",
+          "does": "kanalın altındaki ahşap kompozit plank; araç çok alçak giderse titanyum kızakları aşınır"
+        },
+        "fence": {
+          "name": "Çit",
+          "does": "boğazda, arka aksın önünde, havayı tünellere çeviren her yandaki üç kavisli kanatçıktan biri (§33.3)"
+        },
+        "edgewing": {
+          "name": "Taban ayağı",
+          "does": "tabanın her yanı boyunca yükseltilmiş kenar, 50 mm yukarıda, yan kutuların yanında 850 mm dışarıda (§34.1)"
+        },
+        "diffuser": {
+          "name": "Difüzör bıçağı",
+          "does": "çıkışta, kanalın yanında ve tünelin dış duvarında dikey bir bıçak"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "slug": "mclaren-mcl40-rearwing",
+  "kind": "system",
+  "year": 2026,
+  "order": 2604,
+  "parent": "mclaren-mcl40",
+  "title": {
+    "en": "MCL40 rear wing",
+    "tr": "MCL40 arka kanadı"
+  },
+  "summary": {
+    "en": "The rear wing of the 2026 rules on the champions' car, in papaya with OKX across the flap and Dropbox on the endplates: up to three elements between endplates that reach from 250 mm up to the wing's top at 880 mm, notched at their top rear corners, and no beam wing below, only a slim brace between the endplates' feet. DRS is gone, and with it the \"mini-DRS\" rows of 2024: on the straights the FIA's electronics drop the flap into Straight Mode in under 400 ms, with the front wing's flap, and lift it back into Corner Mode; overtaking help comes from Overtake Mode's extra electrical energy instead.",
+    "tr": "Şampiyonların aracının 2026 kurallarının arka kanadı, papaya renginde, flapta OKX, yan plakalarda Dropbox: 250 mm'den kanadın 880 mm'deki tepesine uzanan, arka üst köşeleri çentikli yan plakalar arasında en çok üç eleman; altta beam kanat yok, yalnız yan plakaların ayakları arasında ince bir destek. DRS gitti, onunla 2024'ün \"mini-DRS\" tartışmaları da: düzlüklerde FIA'nın elektroniği flabı 400 ms'den kısa sürede ön kanadın flabıyla birlikte Düz Modu'na indirir ve Viraj Modu'na geri kaldırır; geçiş yardımı artık Geçiş Modu'nun fazladan elektrik enerjisinden gelir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Boyut"
+      },
+      "value": {
+        "en": "profiles and endplates 575 mm from the centre line, so 1,150 mm wide; the top 880 mm above the reference plane; 165-630 mm behind the rear axle, the endplates to 750 mm (appendix C2 §30-31)",
+        "tr": "profiller ve yan plakalar orta çizgiden 575 mm'de, yani 1.150 mm genişlik; tepe referans düzleminin 880 mm üstünde; arka aksın 165-630 mm arkasında, yan plakalar 750 mm'ye kadar (ek C2 §30-31)"
+      }
+    },
+    {
+      "label": {
+        "en": "Elements",
+        "tr": "Elemanlar"
+      },
+      "value": {
+        "en": "up to three, with a Gurney of up to 10 mm on the last (art. C3.11.1); the flap is everything behind the first element inboard of 530 mm",
+        "tr": "en çok üç, sonuncusunda en çok 10 mm Gurney (md. C3.11.1); flap, ilk elemanın arkasında 530 mm'nin içinde kalan her şeydir"
+      }
+    },
+    {
+      "label": {
+        "en": "Straight Mode",
+        "tr": "Düz Modu"
+      },
+      "value": {
+        "en": "the flap turns about an axis along the car's width, on one actuator and the FIA's standard electronics only, between two fixed positions, Corner Mode and Straight Mode, in under 400 ms (art. C3.11.6); switched off at Monaco",
+        "tr": "flap, aracın genişliği boyunca bir eksende, tek eyleyici ve yalnız FIA'nın standart elektroniğiyle, Viraj Modu ve Düz Modu adlı iki sabit konum arasında 400 ms'den kısa sürede döner (md. C3.11.6); Monako'da kapalı"
+      }
+    },
+    {
+      "label": {
+        "en": "Beam wing",
+        "tr": "Beam kanat"
+      },
+      "value": {
+        "en": "none since 2026; a brace between the endplates 310-350 mm up, 375-625 mm behind the rear axle (§33.14)",
+        "tr": "2026'dan beri yok; yan plakalar arasında 310-350 mm yükseklikte, arka aksın 375-625 mm arkasında bir destek (§33.14)"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Bağlantı"
+      },
+      "value": {
+        "en": "two pylons from the gearbox either side of the tailpipe (representative)",
+        "tr": "şanzımandan egzozun iki yanında iki direk (temsilî)"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "rear wing · 5 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap drops as it does on the straights"
+        },
+        "brace": {
+          "name": "Brace",
+          "say": "the brace between the endplates"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the notched endplates"
+        },
+        "pylon": {
+          "name": "Pylons",
+          "say": "the two pylons"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the first element, 1,150 mm wide, its top 880 mm up (representative profile)"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "the second element, the one that drops for Straight Mode on the FIA's electronics (art. C3.11.6)"
+        },
+        "rwflap2": {
+          "name": "Third element",
+          "does": "the small third element the 2026 rules allow, moving with the flap"
+        },
+        "gurney": {
+          "name": "Gurney flap",
+          "does": "a lip of up to 10 mm on the last element's trailing edge (art. C3.11.1)"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "from 250 mm up to the wing's top, swept back below to clear the tyre, a notch at its top rear corner (appendix C2 §31, §33.20)"
+        },
+        "brace": {
+          "name": "Brace",
+          "does": "the slim stay between the endplates' feet, 310-350 mm up, where the beam wing was until 2025 (§33.14)"
+        },
+        "drs": {
+          "name": "Straight Mode actuator",
+          "does": "the single actuator in its fairing on the centre line that drops the flap in under 400 ms and lifts it back (art. C3.11.6; form representative)"
+        },
+        "rwpylon": {
+          "name": "Pylon",
+          "does": "one of the two that carry the wing from the gearbox, either side of the tailpipe (representative)"
+        }
+      }
+    },
+    "tr": {
+      "rest": "arka kanat · 5 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap düzlüklerdeki gibi iner"
+        },
+        "brace": {
+          "name": "Destek",
+          "say": "yan plakalar arasındaki destek"
+        },
+        "endplates": {
+          "name": "Yan plakalar",
+          "say": "çentikli yan plakalar"
+        },
+        "pylon": {
+          "name": "Direkler",
+          "say": "iki direk"
+        },
+        "main": {
+          "name": "Ana düzlem",
+          "say": "her şey ana düzlemden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana düzlem",
+          "does": "ilk eleman, 1.150 mm geniş, tepesi 880 mm'de (temsilî profil)"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "ikinci eleman, FIA'nın elektroniğiyle Düz Modu için inen (md. C3.11.6)"
+        },
+        "rwflap2": {
+          "name": "Üçüncü eleman",
+          "does": "2026 kurallarının izin verdiği küçük üçüncü eleman, flapla birlikte hareket eder"
+        },
+        "gurney": {
+          "name": "Gurney flabı",
+          "does": "son elemanın firar kenarında en çok 10 mm'lik dudak (md. C3.11.1)"
+        },
+        "rwendplate": {
+          "name": "Yan plaka",
+          "does": "250 mm'den kanadın tepesine, lastiği geçmek için altta geriye süpürülmüş, arka üst köşesinde çentik (ek C2 §31, §33.20)"
+        },
+        "brace": {
+          "name": "Destek",
+          "does": "yan plakaların ayakları arasında, 310-350 mm yükseklikteki ince destek; 2025'e kadar beam kanadın yerinde (§33.14)"
+        },
+        "drs": {
+          "name": "Düz Modu eyleyicisi",
+          "does": "orta çizgideki kaportasında, flabı 400 ms'den kısa sürede indirip geri kaldıran tek eyleyici (md. C3.11.6; biçim temsilî)"
+        },
+        "rwpylon": {
+          "name": "Direk",
+          "does": "kanadı şanzımandan taşıyan, egzozun iki yanındaki iki direkten biri (temsilî)"
+        }
+      }
+    }
+  }
+}

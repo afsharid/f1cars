@@ -1,0 +1,33 @@
+{
+  "note": "Placements after photographs of the MCL40 in its 2026 livery (the Austrian, Chinese and Australian Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    { "logo": "okx", "part": "sculpt.podN", "from": [-2, 200, 30], "dir": [0, -1, 0], "width": 26, "tint": "#ffffff" },
+    { "logo": "okx", "part": "sculpt.podF", "from": [-2, -200, 30], "dir": [0, 1, 0], "width": 26, "tint": "#ffffff" },
+    { "logo": "mastercard", "part": "sculpt.podN", "from": [20, 200, 24], "dir": [0, -1, 0], "width": 9 },
+    { "logo": "mastercard", "part": "sculpt.podF", "from": [20, -200, 24], "dir": [0, 1, 0], "width": 9 },
+    { "logo": "avolta", "part": "sculpt.podN", "from": [28, 200, 38], "dir": [0, -1, 0], "width": 16, "tint": "#ffffff" },
+    { "logo": "avolta", "part": "sculpt.podF", "from": [28, -200, 38], "dir": [0, 1, 0], "width": 16, "tint": "#ffffff" },
+    { "logo": "gemini", "part": "sculpt.cover", "from": [-60, 200, 60], "dir": [0, -1, 0], "width": 30, "both": true, "tint": "#ffffff" },
+    { "logo": "delltech", "part": "sculpt.cover", "from": [-118, 200, 42], "dir": [0, -1, 0], "width": 14, "both": true, "tint": "#ffffff" },
+    { "logo": "cisco", "part": "sculpt.tubnose", "from": [4, 200, 52], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
+    { "logo": "richardmille", "part": "sculpt.tubnose", "from": [44, 200, 48], "dir": [0, -1, 0], "width": 22, "both": true, "tint": "#ffffff" },
+    { "logo": "dpworld", "part": "sculpt.tubnose", "from": [50, 200, 36], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
+    { "logo": "okta", "part": "sculpt.tubnose", "from": [-2, 200, 60], "dir": [0, -1, 0], "width": 7, "both": true, "tint": "#ffffff" },
+    { "logo": "ecolab", "part": "sculpt.tubnose", "from": [86, 200, 42], "dir": [0, -1, 0], "width": 9, "both": true, "tint": "#ffffff" },
+    { "logo": "android", "part": "sculpt.tubnose", "from": [238, 200, 25], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
+    { "logo": "dewalt", "part": "sculpt.tubnose", "from": [262, 200, 19], "dir": [0, -1, 0], "width": 9, "both": true, "tint": "#ffffff" },
+    { "logo": "deloitte", "part": "sculpt.tubnose", "from": [284, 200, 16.5], "dir": [0, -1, 0], "width": 10, "both": true, "tint": "#ffffff" },
+    { "logo": "google", "part": "sculpt.tubnose", "from": [296, 0, 200], "dir": [0, 0, -1], "width": 9, "tint": "#ffffff" },
+    { "logo": "intel", "part": "chassis.board", "from": [92, 200, 20], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
+    { "logo": "workday", "part": "frontWing.endplate", "from": [280, 200, 18], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
+    { "logo": "arrow", "part": "frontWing.endplate", "from": [278, 200, 11], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#ffffff" },
+    { "logo": "okx", "part": "frontWing.flap2", "from": [288, 40, 200], "dir": [0, 0, -1], "width": 20, "both": true, "tint": "#ffffff" },
+    { "logo": "dropbox", "part": "rearWing.endplate", "from": [-204, 200, 56], "dir": [0, -1, 0], "width": 18, "both": true, "tint": "#ffffff" },
+    { "logo": "okx", "part": "rearWing.flap", "from": [-194, 0, 200], "dir": [0, 0, -1], "width": 56, "tint": "#ffffff" },
+    { "logo": "mastercard", "part": "rearWing.endplate", "from": [-214, 200, 40], "dir": [0, -1, 0], "width": 7, "both": true },
+    { "logo": "pirelli", "part": "frontN.tyre", "from": [185, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#f4d21d" },
+    { "logo": "pirelli", "part": "frontF.tyre", "from": [185, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#f4d21d" },
+    { "logo": "pirelli", "part": "rearN.tyre", "from": [-155, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#f4d21d" },
+    { "logo": "pirelli", "part": "rearF.tyre", "from": [-155, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#f4d21d" }
+  ]
+}

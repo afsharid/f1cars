@@ -1,0 +1,25 @@
+{
+  "note": "Placements after photographs of the R26 in its 2026 livery (the Austrian and Chinese Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    { "logo": "revolut", "part": "sculpt.podN", "from": [-6, 200, 30], "dir": [0, -1, 0], "width": 34, "tint": "#101214" },
+    { "logo": "revolut", "part": "sculpt.podF", "from": [-6, -200, 30], "dir": [0, 1, 0], "width": 34, "tint": "#101214" },
+    { "logo": "ninjaone", "part": "chassis.board", "from": [90, 200, 20], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
+    { "logo": "audi", "part": "sculpt.cover", "from": [-56, 200, 64], "dir": [0, -1, 0], "width": 18, "both": true, "tint": "#e3261d" },
+    { "logo": "bp", "part": "sculpt.cover", "from": [-110, 200, 46], "dir": [0, -1, 0], "width": 12, "both": true },
+    { "logo": "castrol", "part": "sculpt.tubnose", "from": [22, 200, 46], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#101214" },
+    { "logo": "hyatt", "part": "sculpt.tubnose", "from": [52, 200, 50], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#101214" },
+    { "logo": "gillette", "part": "sculpt.tubnose", "from": [0, 200, 60], "dir": [0, -1, 0], "width": 8, "both": true, "tint": "#101214" },
+    { "logo": "revolut", "part": "sculpt.tubnose", "from": [84, 200, 42], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#101214" },
+    { "logo": "elevenlabs", "part": "sculpt.tubnose", "from": [240, 200, 24], "dir": [0, -1, 0], "width": 14, "both": true, "tint": "#101214" },
+    { "logo": "aleph", "part": "sculpt.tubnose", "from": [268, 200, 19], "dir": [0, -1, 0], "width": 8, "both": true, "tint": "#101214" },
+    { "logo": "audi", "part": "sculpt.tubnose", "from": [294, 0, 200], "dir": [0, 0, -1], "width": 9, "tint": "#e3261d" },
+    { "logo": "revolut", "part": "frontWing.flap2", "from": [288, 40, 200], "dir": [0, 0, -1], "width": 20, "both": true, "tint": "#ffffff" },
+    { "logo": "audi", "part": "rearWing.flap", "from": [-194, 0, 200], "dir": [0, 0, -1], "width": 40, "tint": "#e3261d" },
+    { "logo": "audi", "part": "rearWing.endplate", "from": [-206, 200, 54], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#e3261d" },
+    { "logo": "castrol", "part": "rearWing.endplate", "from": [-214, 200, 40], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#ffffff" },
+    { "logo": "pirelli", "part": "frontN.tyre", "from": [185, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "frontF.tyre", "from": [185, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "rearN.tyre", "from": [-155, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "rearF.tyre", "from": [-155, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#e2373c" }
+  ]
+}

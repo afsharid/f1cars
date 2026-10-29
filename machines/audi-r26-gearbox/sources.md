@@ -1,0 +1,3 @@
+- [Audi R26: Technical Specifications — Audi Revolut F1 Team Content Hub](https://contenthub.audif1.com/en/audi-r26-technical-specifications-88): a carbon-fibre main case with a cassette containing eight forward speeds and one reverse, sequential, semi-automatic, a carbon composite clutch; pushrod-activated inboard torsion springs, rockers and Öhlins dampers at the rear.
+- [Audi R26 — Wikipedia](https://en.wikipedia.org/wiki/Audi_R26) and [(de)](https://de.wikipedia.org/wiki/Audi_R26): an in-house eight-speed gearbox with a limited-slip differential and a ZF electro-hydraulic carbon multi-plate clutch.
+- Not published: the ratios and the internal layout; the model's internals are representative.

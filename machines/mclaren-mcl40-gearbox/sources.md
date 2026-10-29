@@ -1,0 +1,3 @@
+- [What is the technical specification of our 2026 Formula 1 car? — McLaren Racing](https://www.mclaren.com/racing/formula-1/2026/what-is-the-technical-specification-of-our-2026-formula-1/): a carbon-fibre composite gearbox casing with a longitudinally mounted cluster, eight forward and one reverse, electro-hydraulically operated seamless shift, a limited-slip epicyclic differential and an electro-hydraulic carbon multi-plate clutch; pushrods working inboard torsion bars, springs and dampers at the rear.
+- [McLaren MCL40 — Wikipedia](https://en.wikipedia.org/wiki/McLaren_MCL40): Norris' gearbox failure in Canada.
+- Not published: the ratios and the internal layout; the model's internals are representative.

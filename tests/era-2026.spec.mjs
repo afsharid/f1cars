@@ -26,6 +26,30 @@ const CARS = [
     engineText: { rest: "350 kW MGU-K, no MGU-H", label: "mguk", says: "nearly three times 2025's 120 kW" },
     sources: ["CrowdStrike logo.svg", "INEOS logo.svg"],
   },
+  {
+    slug: "mclaren-mcl40",
+    engine: "mercedes-m17",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 44,
+    photos: 12,
+    // Papaya orange.
+    paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,
+    figures: { en: ["2 wins and 3 poles (Norris in Hungary and the Netherlands, pole in Spain too)", "772 kg with the driver, without fuel, 44-46% on the front axle", "the pull-rod front of 2024-25 given up", "at least 55% of the body painted"], tr: ["355 puan", "Geçiş Modu", "11.480.000 dolara"] },
+    engineText: { rest: "350 kW MGU-K, no MGU-H", label: "shaft", says: "nothing rides on it" },
+    sources: ["Mastercard 2019 logo.svg", "Google Gemini logo 2025.svg"],
+  },
+  {
+    slug: "audi-r26",
+    engine: "audi-afr26",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 31,
+    photos: 12,
+    // Audi Red on the sidepods.
+    paint: (r, g, b) => r > 160 && g < 80 && b < 70,
+    figures: { en: ["Audi's first Formula One car", "5,440 × 1,900 × 980 mm", "770 kg (Audi's specification)", "built by Audi Formula Racing GmbH at Neuburg"], tr: ["23 puan", "Neuburg an der Donau", "Titanyum"] },
+    engineText: { rest: "350 kW MGU-K, no MGU-H", label: "compressor", says: "drawn behind the engine next to the turbine" },
+    sources: ["Audi-Logo 2016.svg", "Revolut logo.svg"],
+  },
 ];
 
 for (const car of CARS) {
@@ -164,4 +188,17 @@ test("W17: the 2026 rules' active wings, the flatter floor and the M17 without a
   await expect(page.locator("main")).toContainText("the MGU-H gone from the turbo shaft");
   await page.goto("/en/mercedes-w17/");
   await expect(page.locator(".iso-caption")).toContainText("whether the M17 keeps that layout is not published");
+});
+
+test("MCL40 and R26: the customer M17, Audi's first unit and the legal page's Audi line, in both languages", async ({ page }) => {
+  await page.goto("/en/mercedes-m17/");
+  await expect(page.locator("main")).toContainText("the customer McLaren MCL40 (on this site)");
+  await page.goto("/tr/mclaren-mcl40-frontwing/");
+  await expect(page.locator("main")).toContainText("MCL38 ve MCL39'un çekme çubukları gitti");
+  await page.goto("/en/audi-afr26/");
+  await expect(page.locator("main")).toContainText("Audi's first Formula One power unit");
+  await page.goto("/tr/audi-r26-sidepods/");
+  await expect(page.locator("main")).toContainText("omuzlardan geriye Audi Kırmızısı");
+  await page.goto("/en/legal/");
+  await expect(page.locator("main")).toContainText("Audi AG");
 });

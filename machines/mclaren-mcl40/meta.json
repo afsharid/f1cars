@@ -1,0 +1,94 @@
+{
+  "slug": "mclaren-mcl40",
+  "kind": "car",
+  "year": 2026,
+  "order": 2600,
+  "title": {
+    "en": "McLaren MCL40",
+    "tr": "McLaren MCL40"
+  },
+  "summary": {
+    "en": "The champions' car for the new rules, driven by the reigning world champion with the number 1 and by Oscar Piastri, in papaya and anthracite with a dark green airbox for Allwyn. McLaren came into 2026 with the title but a customer engine: the same Mercedes M17 that powers the dominant W17. The season started badly, both cars failing to start in China, and turned with the \"entirely new MCL40\" that came to Miami; by the United States Grand Prix, round 18 of 23, the car had 2 wins and 3 poles (Norris in Hungary and at Zandvoort), 7 podiums and 355 points, fourth in the constructors' standings. Pushrods at both ends, the pull-rod front of the MCL38 and MCL39 gone. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the M17's page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Şampiyonların yeni kurallar için aracı; 1 numarayla son dünya şampiyonu ve Oscar Piastri sürüyor; papaya ve antrasit, Allwyn için koyu yeşil hava kutusu. McLaren 2026'ya unvanla ama müşteri motoruyla girdi: hükmeden W17'yi süren aynı Mercedes M17. Sezon kötü başladı, Çin'de iki araç da start alamadı; Miami'ye gelen \"tamamen yeni MCL40\" ile döndü; 23 yarışın 18'incisi ABD Grand Prix'si itibarıyla aracın 2 galibiyeti ve 3 pole'ü (Norris Macaristan'da ve Zandvoort'ta), 7 podyumu ve 355 puanı var, takımlar sıralamasında dördüncü. İki uçta da itme çubukları; MCL38 ve MCL39'un ön çekme çubukları gitti. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; M17'nin sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    { "label": { "en": "Chassis", "tr": "Şasi" }, "value": { "en": "carbon-fibre composite monocoque holding the driver controls and the fuel cell; the 2026 rules' two-stage front impact structure, side impact structures and halo (McLaren's specification)", "tr": "sürücü kumandalarını ve yakıt hücresini barındıran karbon fiber kompozit monokok; 2026 kurallarının iki kademeli ön çarpma yapısı, yan çarpma yapıları ve halo (McLaren'ın teknik föyü)" } },
+    { "label": { "en": "Power unit", "tr": "Güç ünitesi" }, "value": { "en": "Mercedes-AMG F1 M17 E Performance, a customer unit: 1.6-litre 90° V6, 24 valves, one turbocharger at up to 150,000 rpm, an MGU-K of 350 kW and 60,000 rpm recovering up to 9 MJ a lap, a lithium-ion store of at least 35 kg, no MGU-H; at least 185 kg; fuel at up to 3,000 MJ/h (McLaren's specification)", "tr": "Mercedes-AMG F1 M17 E Performance, müşteri ünitesi: 1,6 litre 90° V6, 24 supap, en çok 150.000 d/d'lik tek turbo, turda 9 MJ'a kadar toplayan 350 kW ve 60.000 d/d'lik MGU-K, en az 35 kg'lık lityum iyon depo, MGU-H yok; en az 185 kg; en çok 3.000 MJ/sa yakıt (McLaren'ın teknik föyü)" } },
+    { "label": { "en": "Power", "tr": "Güç" }, "value": { "en": "not published; under the 2026 rules about 400 kW from the engine and up to 350 kW from the MGU-K (en.wikipedia; Audi's launch release)", "tr": "açıklanmadı; 2026 kurallarında motordan yaklaşık 400 kW, MGU-K'den 350 kW'a kadar (en.wikipedia; Audi'nin tanıtım bülteni)" } },
+    { "label": { "en": "Transmission", "tr": "Şanzıman" }, "value": { "en": "McLaren, 8 speeds and reverse, longitudinal, electro-hydraulic seamless shift, a carbon-fibre case; a limited-slip epicyclic differential and a carbon multi-plate clutch", "tr": "McLaren, 8 ileri ve geri, boyuna, elektro-hidrolik kesintisiz vites, karbon fiber gövde; sınırlı kaymalı episiklik diferansiyel ve karbon çok plakalı debriyaj" } },
+    { "label": { "en": "Suspension", "tr": "Süspansiyon" }, "value": { "en": "carbon-fibre and titanium legs; pushrods at the front and the rear working inboard torsion bars, springs and dampers (McLaren's specification); the pull-rod front of 2024-25 given up", "tr": "karbon fiber ve titanyum kollar; önde ve arkada içerideki burulma çubuklarını, yayları ve amortisörleri çalıştıran itme çubukları (McLaren'ın teknik föyü); 2024-25'in ön çekme çubuğundan vazgeçildi" } },
+    { "label": { "en": "Brakes", "tr": "Frenler" }, "value": { "en": "AP Racing calipers, carbon-carbon ventilated discs and pads, rear brake-by-wire", "tr": "AP Racing kaliperler, karbon-karbon havalandırmalı diskler ve balatalar, arkada kablolu fren" } },
+    { "label": { "en": "Tyres and wheels", "tr": "Lastikler ve jantlar" }, "value": { "en": "Pirelli P Zero, five slick compounds in the pool, on 18 in Enkei magnesium wheels; 280 mm wide at the front and 375 mm at the rear (de.wikipedia); an annular disc on each rim's outer face as the rules require, the spokes showing inside it", "tr": "Pirelli P Zero, havuzda beş slik karışım, 18 inç Enkei magnezyum jantlarda; önde 280 mm, arkada 375 mm genişlik (de.wikipedia); kuralların istediği gibi her jantın dış yüzünde halka bir disk, içinde jant kolları görünür" } },
+    { "label": { "en": "Fuel and oil", "tr": "Yakıt ve yağ" }, "value": { "en": "Petronas fuel, Motul lubricants (en.wikipedia); the 2026 rules allow no fossil fuel", "tr": "Petronas yakıt, Motul yağlar (en.wikipedia); 2026 kuralları fosil yakıta izin vermez" } },
+    { "label": { "en": "Length × width × height", "tr": "Uzunluk × genişlik × yükseklik" }, "value": { "en": "not published × 1,900 × 950 mm (de.wikipedia); the drawing is about 5,400 mm long over the wings", "tr": "açıklanmadı × 1.900 × 950 mm (de.wikipedia); çizim kanatlar üzerinden yaklaşık 5.400 mm uzunlukta" } },
+    { "label": { "en": "Wheelbase and tracks", "tr": "Dingil mesafesi ve izler" }, "value": { "en": "3,400 mm, the 2026 rules' maximum (de.wikipedia); tracks not published, estimated", "tr": "3.400 mm, 2026 kurallarının üst sınırı (de.wikipedia); izler açıklanmadı, tahminî" } },
+    { "label": { "en": "Weight", "tr": "Ağırlık" }, "value": { "en": "772 kg with the driver, without fuel, 44-46% on the front axle (McLaren's specification); the rules ask at least 724 kg plus the tyres' nominal mass (art. C4.1)", "tr": "sürücüyle, yakıtsız 772 kg, %44-46'sı ön aksta (McLaren'ın teknik föyü); kurallar en az 724 kg artı lastiklerin nominal kütlesini ister (md. C4.1)" } },
+    { "label": { "en": "2026 rules", "tr": "2026 kuralları" }, "value": { "en": "a 3,400 mm wheelbase and 1,900 mm width, 30 kg less, narrower tyres, a flatter floor with about 15% less downforce, a three-element front wing 1,800 mm wide, a three-element rear wing without a beam wing; active aerodynamics in Corner Mode and Straight Mode in place of DRS, Overtake Mode's extra energy within a second of the car ahead; the MGU-H gone, the MGU-K at 350 kW, fuel limited by energy and fully sustainable; at least 55% of the body painted, which put more papaya on the engine cover and front wing (en.wikipedia)", "tr": "3.400 mm dingil mesafesi ve 1.900 mm genişlik, 30 kg daha hafif, daha dar lastikler, yaklaşık %15 az yere basma kuvvetli daha düz bir taban, 1.800 mm genişlikte üç elemanlı ön kanat, beam kanatsız üç elemanlı arka kanat; DRS yerine Viraj Modu ve Düz Modu'yla aktif aerodinamik, öndeki araca bir saniye içindeyken Geçiş Modu'nun fazladan enerjisi; MGU-H gitti, MGU-K 350 kW, yakıt enerjiyle sınırlı ve tamamen sürdürülebilir; gövdenin en az %55'i boyalı, bu da motor kapağına ve ön kanada daha çok papaya getirdi (en.wikipedia)" } },
+    { "label": { "en": "Design", "tr": "Tasarım" }, "value": { "en": "work began in 2024; Rob Marshall named packaging the radiators and electrical boxes in the smaller car as the hardest problem, and said the team would first learn how the 2026 cars work before chasing performance; the livery is vinyl wrap, as on every McLaren since the MCL35 (en.wikipedia)", "tr": "çalışma 2024'te başladı; Rob Marshall küçülen araçta radyatörleri ve elektronik kutularını yerleştirmeyi en zor sorun olarak gösterdi ve takımın performans kovalamadan önce 2026 araçlarının nasıl çalıştığını öğreneceğini söyledi; boyama MCL35'ten beri her McLaren'daki gibi vinil kaplama (en.wikipedia)" } },
+    { "label": { "en": "Special liveries", "tr": "Özel boyamalar" }, "value": { "en": "a black-and-silver geometric livery at the Barcelona private test; metallic papaya and anthracite with the numbers 0001 and 1000 at Monaco and Barcelona for McLaren's 1,000th Grand Prix; an M2B-inspired livery with Google Gemini at Silverstone; an \"enhanced\" OKX livery at Monza and in Spain; fans' artwork with Velo for Mexico City (en.wikipedia)", "tr": "Barcelona özel testinde siyah-gümüş geometrik boyama; McLaren'ın 1.000'inci Grand Prix'si için Monako ve Barcelona'da 0001 ve 1000 numaralı metalik papaya ve antrasit; Silverstone'da Google Gemini ile M2B'den esinlenen boyama; Monza'da ve İspanya'da \"güçlendirilmiş\" OKX boyaması; Mexico City için Velo ile taraftar çizimleri (en.wikipedia)" } },
+    { "label": { "en": "Auction", "tr": "Açık artırma" }, "value": { "en": "McLaren sold the rights to an MCL40 through RM Sotheby's before the season, for 11,480,000 US dollars; the buyer picks a driver's chassis and gets it running in 2028 (de.wikipedia, en.wikipedia)", "tr": "McLaren sezondan önce bir MCL40'ın haklarını RM Sotheby's aracılığıyla 11.480.000 dolara sattı; alıcı bir sürücünün şasisini seçer ve 2028'de çalışır hâlde alır (de.wikipedia, en.wikipedia)" } },
+    { "label": { "en": "Halo", "tr": "Halo" }, "value": { "en": "compulsory since 2018: the titanium hoop over the cockpit, in papaya", "tr": "2018'den beri zorunlu: kokpitin üstündeki titanyum çember, papaya renginde" } },
+    { "label": { "en": "Designers", "tr": "Tasarımcılar" }, "value": { "en": "Rob Marshall (chief designer); Andrea Stella team principal (en.wikipedia)", "tr": "Rob Marshall (baş tasarımcı); takım patronu Andrea Stella (en.wikipedia)" } },
+    { "label": { "en": "Record", "tr": "Sicil" }, "value": { "en": "as of the United States Grand Prix (round 18 of 23): 2 wins and 3 poles (Norris in Hungary and the Netherlands, pole in Spain too), 7 podiums, 2 fastest laps, a sprint pole and win in Miami; 355 points, fourth in the constructors' standings; Norris sixth with 211 points, Piastri seventh with 144; Piastri crashed on the way to the grid in Australia and neither car started in China, the team's first double non-start since 2005", "tr": "ABD Grand Prix'si itibarıyla (23 yarışın 18'incisi): 2 galibiyet ve 3 pole (Norris Macaristan ve Hollanda'da, İspanya'da da pole), 7 podyum, 2 en hızlı tur, Miami'de sprint pole'ü ve galibiyeti; 355 puan, takımlar sıralamasında dördüncü; Norris 211 puanla altıncı, Piastri 144 ile yedinci; Piastri Avustralya'da grid'e giderken kaza yaptı, Çin'de iki araç da start alamadı, takımın 2005'ten beri ilk çift start alamayışı" } }
+  ],
+  "figure": {
+    "fig": { "en": "Fig 1", "tr": "Şekil 1" },
+    "title": { "en": "MCL40 · 2026 · engine cover off", "tr": "MCL40 · 2026 · motor kapağı açık" },
+    "hint": { "en": "Click a system to take it off · Esc to rebuild", "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla" },
+    "hintTouch": { "en": "Tap a system to take it off", "tr": "Ayırmak için bir sisteme dokun" },
+    "label": {
+      "en": "Isometric drawing of a 2026 McLaren MCL40 Formula One car in a plain papaya orange livery with no logos, standing on a display plinth with its engine cover off, so the Mercedes V6 and its split turbo show. The car stands on 18-inch wheels whose spokes show inside an annular disc, with a small lip over each front tyre; its three-element front wing carries the broad nose on two pylons, a brace runs between the rear wing's endplates where the beam wing used to be, and the halo arches over the cockpit. Each system comes off on a click.",
+      "tr": "2026 McLaren MCL40 Formula 1 aracının izometrik çizimi: logosuz, düz papaya turuncusu renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Mercedes V6 ve bölünmüş turbosu görünüyor. Araç, halka bir diskin içinde jant kolları görünen 18 inç jantlar üstünde, her ön lastiğin üstünde küçük bir dudak var; üç elemanlı ön kanadı geniş burnu iki direk üstünde taşıyor, arka kanadın yan plakaları arasında eskiden beam kanadın olduğu yerde bir destek uzanıyor, kokpitin üstünde halo kemeri var. Her sistem tıklamayla ayrılır."
+    },
+    "aria": {
+      "en": "McLaren MCL40 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes M17's page.",
+      "tr": "McLaren MCL40 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes M17'nin sayfasını açar."
+    },
+    "keys": [
+      { "mark": "red", "label": { "en": "Bodywork, inspired papaya, no marks", "tr": "Kaporta, esinlenme papaya, işaretsiz" } },
+      { "mark": "raised", "label": { "en": "Carbon monocoque and floor", "tr": "Karbon gövde ve taban" } },
+      { "mark": "lit", "label": { "en": "Selected system", "tr": "Seçili sistem" } },
+      { "mark": "flat", "label": { "en": "Exhaust, heat-tinted", "tr": "Egzoz, ısıyla renk almış" } }
+    ],
+    "caption": {
+      "en": "McLaren published the MCL40's weight, 772 kg, but not its size; de.wikipedia gives 1,900 mm wide, 950 mm tall and a 3,400 mm wheelbase, the 2026 rules' maximum. The drawing takes the rules' limits for the rest: the front wing 1,800 mm wide and its leading edge 1,250 mm ahead of the front axle, the rear wing's endplates ending 750 mm behind the rear one, the tailpipe's exit 390-400 mm behind it; the tracks are estimated. The 3D model above carries the car's 2026 sponsor logos, the anthracite engine cover and the green airbox; the drawing's livery is a plain papaya inspired by the car, with no team or sponsor marks. The engine cover is off so the customer M17 shows, drawn split, the compressor at the front of the engine, as Mercedes' units were until 2025: whether the M17 keeps that layout is not published.",
+      "tr": "McLaren MCL40'ın ağırlığını, 772 kg, açıkladı ama boyutlarını değil; de.wikipedia 1.900 mm genişlik, 950 mm yükseklik ve 2026 kurallarının üst sınırı 3.400 mm dingil mesafesi verir. Çizim gerisi için kuralların sınırlarını alır: 1.800 mm genişlikte ön kanat, hücum kenarı ön aksın 1.250 mm önünde, arka kanadın yan plakaları arka aksın 750 mm arkasında biter, egzoz çıkışı onun 390-400 mm arkasında; izler tahminî. Yukarıdaki 3B model aracın 2026 sponsor logolarını, antrasit motor kapağını ve yeşil hava kutusunu taşır; çizimin boyaması araçtan esinlenmiş düz bir papayadır, takım ya da sponsor işareti yoktur. Motor kapağı açık, müşteri M17 görünsün diye; Mercedes'in 2025'e kadarki üniteleri gibi bölünmüş, kompresör motorun önünde çizildi: M17'nin bu düzeni koruyup korumadığı açıklanmadı."
+    },
+    "live": {
+      "en": {
+        "rest": "772 kg · Mercedes 1.6 V6 turbo hybrid, 350 kW MGU-K · 8 speeds · active aero",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": { "name": "Front wing", "say": "front wing · three elements, 1,800 mm wide, the nose on two pylons over it · its flap moves for Straight Mode" },
+          "rearWing": { "name": "Rear wing", "say": "rear wing · three elements, the flap drops on the straights · a brace below, where the beam wing was" },
+          "bodywork": { "name": "Sidepods", "say": "sidepods · downwash ramps with a shallow channel along their tops, the last of the waterslide" },
+          "front": { "name": "Front suspension", "say": "front suspension · carbon and titanium legs, pushrod up into the bulkhead: the pull rod of 2024-25 is gone" },
+          "rear": { "name": "Rear suspension", "say": "rear suspension · wishbones high over the diffuser, pushrod up to a rocker on the gearbox" },
+          "engine": { "name": "Power unit", "say": "Mercedes M17, a customer unit · 1.6 V6 · 350 kW MGU-K, no MGU-H · rear wing off first" },
+          "gearbox": { "name": "Gearbox", "say": "gearbox · McLaren's own, 8 speeds, the tailpipe and the wing's pylons on it · wing off first" },
+          "chassis": { "name": "Chassis", "say": "monocoque, halo and the flatter floor of 2026 · everything else comes off it" }
+        }
+      },
+      "tr": {
+        "rest": "772 kg · Mercedes 1,6 V6 turbo hibrit, 350 kW MGU-K · 8 vites · aktif aero",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": { "name": "Ön kanat", "say": "ön kanat · üç eleman, 1.800 mm genişlik, burun iki direk üstünde · flabı Düz Modu için hareket eder" },
+          "rearWing": { "name": "Arka kanat", "say": "arka kanat · üç eleman, flap düzlüklerde iner · altında beam kanadın yerinde bir destek" },
+          "bodywork": { "name": "Yan kutular", "say": "yan kutular · üstlerinde sığ bir oluk olan aşağı akış rampaları, su kaydırağının son hâli" },
+          "front": { "name": "Ön süspansiyon", "say": "ön süspansiyon · karbon ve titanyum kollar, bölmeye çıkan itme çubuğu: 2024-25'in çekme çubuğu gitti" },
+          "rear": { "name": "Arka süspansiyon", "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola çıkan itme çubuğu" },
+          "engine": { "name": "Güç ünitesi", "say": "Mercedes M17, müşteri ünitesi · 1,6 V6 · 350 kW MGU-K, MGU-H yok · önce arka kanat çıkar" },
+          "gearbox": { "name": "Şanzıman", "say": "şanzıman · McLaren'ın kendi, 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar" },
+          "chassis": { "name": "Şasi", "say": "gövde, halo ve 2026'nın daha düz tabanı · her şey ondan ayrılır" }
+        }
+      }
+    }
+  }
+}
