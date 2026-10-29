@@ -139,7 +139,7 @@ for (const car of CARS) {
     await expect(gallery.locator("[data-slide]").first().locator(".credit")).toContainText(/CC BY/);
   });
 
-  test(`${car.engine}: a 2026 V6 turbo hybrid without an MGU-H, a group comes off, a part explains itself`, async ({ page }) => {
+  test(`${car.slug} → ${car.engine}: a 2026 V6 turbo hybrid without an MGU-H, a group comes off, a part explains itself`, async ({ page }) => {
     await page.goto(`/en/${car.engine}/`);
     const view = page.locator("[data-car3d]");
     await view.scrollIntoViewIfNeeded();
