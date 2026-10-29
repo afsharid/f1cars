@@ -31,8 +31,8 @@ const CARS = [
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
     logos: 41,
     photos: 12,
-    // The yellow of the bull on the nose, against the matt dark blue.
-    paint: (r, g, b) => r > 180 && g > 140 && b < 90,
+    // The matt dark blue (the yellow nose tip is too small to count on a phone).
+    paint: (r, g, b) => b > r + 10 && b > g && r < 70 && b > 45 && b < 120,
     figures: { en: ["21 wins (Verstappen 19, Pérez 2)", "the floor edges raised 15 mm and the diffuser throat 10 mm", "pull rods at the front, pushrods at the rear", "built by Honda Racing Corporation under the Red Bull Powertrains name"], tr: ["22 yarışta 21 galibiyet", "aşağı akış", "çekme, arkada itme çubukları"] },
     engineText: { rest: "90° V6", label: "block", says: "modified for E10" },
     sources: ["Bybit Logo.svg", "Square Cash app logo.svg"],
