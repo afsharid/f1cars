@@ -1,0 +1,3 @@
+- [McLaren's MCL38 technical specification](https://www.mclaren.com/racing/formula-1/2024/mclaren-mcl38-technical-specification/): a longitudinal gear cluster, eight forward and one reverse, electro-hydraulic seamless shift, a carbon-fibre composite casing, a limited-slip friction clutch and an epicyclic differential; push-rod rear suspension. [McLaren MCL38 — Wikipedia](https://en.wikipedia.org/wiki/McLaren_MCL38): the same, and the push-rod rear.
+- [2022 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship): the gearbox and the fuel system standardised through 2024.
+- Not published: the ratios and the internal layout; the model's are representative.

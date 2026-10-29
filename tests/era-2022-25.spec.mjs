@@ -29,13 +29,25 @@ const CARS = [
     slug: "redbull-rb19",
     engine: "honda-rbpth001",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 0,
+    logos: 41,
     photos: 12,
     // The yellow of the bull on the nose, against the matt dark blue.
     paint: (r, g, b) => r > 180 && g > 140 && b < 90,
     figures: { en: ["21 wins (Verstappen 19, Pérez 2)", "the floor edges raised 15 mm and the diffuser throat 10 mm", "pull rods at the front, pushrods at the rear", "built by Honda Racing Corporation under the Red Bull Powertrains name"], tr: ["22 yarışta 21 galibiyet", "aşağı akış", "çekme, arkada itme çubukları"] },
     engineText: { rest: "90° V6", label: "block", says: "modified for E10" },
     sources: ["Bybit Logo.svg", "Square Cash app logo.svg"],
+  },
+  {
+    slug: "mclaren-mcl38",
+    engine: "mercedes-m15",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 35,
+    photos: 12,
+    // Papaya orange.
+    paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,
+    figures: { en: ["6 wins (Norris in Miami, Zandvoort, Singapore and Abu Dhabi, Piastri in Hungary and Baku)", "the deep \"waterslide\" channel along its top", "pull rods at the front, pushrods at the rear", "798 kg at least without fuel"], tr: ["666 puan", "su kaydırağı", "önde çekme, arkada itme çubukları"] },
+    engineText: { rest: "90° V6", label: "shield", says: "wraps the turbine's top" },
+    sources: ["OKX logo.svg", "Google Chrome icon (February 2022).svg"],
   },
 ];
 
@@ -157,6 +169,17 @@ for (const car of CARS) {
     for (const text of car.sources) await expect(page.locator("main")).toContainText(text);
   });
 }
+
+test("MCL38: the waterslide sidepods, the mini-DRS and the customer M15 are explained, in both languages", async ({ page }) => {
+  await page.goto("/en/mclaren-mcl38-sidepods/");
+  await expect(page.locator("main")).toContainText("brought to the MCL60 at Singapore 2023");
+  await page.goto("/tr/mclaren-mcl38-rearwing/");
+  await expect(page.locator("main")).toContainText("mini-DRS");
+  await page.goto("/en/mercedes-m15/");
+  await expect(page.locator("main")).toContainText("the first customer engine to do so since Brawn's in 2009");
+  await page.goto("/en/mclaren-mcl38/");
+  await expect(page.locator(".iso-caption")).toContainText("the 3D model above carries the car's 2024 sponsor logos and the anthracite engine cover");
+});
 
 test("RB19: the downwash sidepods, the 2023 floor and the Honda RBPT unit are explained, in both languages", async ({ page }) => {
   await page.goto("/en/redbull-rb19-sidepods/");

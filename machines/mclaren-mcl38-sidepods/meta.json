@@ -1,0 +1,127 @@
+{
+  "slug": "mclaren-mcl38-sidepods",
+  "kind": "system",
+  "year": 2024,
+  "order": 2406,
+  "parent": "mclaren-mcl38",
+  "title": {
+    "en": "MCL38 sidepods",
+    "tr": "MCL38 yan kutuları"
+  },
+  "summary": {
+    "en": "Downwash sidepods with a twist: along each top runs the deep \"waterslide\" channel between the outer lip and the engine cover, a concept Aston Martin began and McLaren adopted on the MCL60 at Singapore 2023, then kept for 2024, to steer air down to the beam wing and the diffuser through a deeper undercut. The car launched with a new inlet, got another at Monza, and Haas copied it. Inside, the radiators that cool the Mercedes power unit, its charge air and the hybrid system.",
+    "tr": "Bir farkla aşağı akış yan kutuları: her üstte dış dudakla motor kapağı arasında derin \"su kaydırağı\" oluğu uzanır; Aston Martin'in başlattığı, McLaren'ın MCL60'ta 2023 Singapur'da benimseyip 2024'te koruduğu bir fikir; havayı daha derin bir alt kesikten beam kanada ve difüzöre yönlendirir. Araç yeni bir girişle tanıtıldı, Monza'da bir yenisini aldı, Haas onu kopyaladı. İçeride Mercedes güç ünitesini, basınçlı havasını ve hibrit sistemini soğutan radyatörler."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Inlets",
+        "tr": "Girişler"
+      },
+      "value": {
+        "en": "small and high over a deep undercut; a new inlet at the launch, another at the Italian Grand Prix (en.wikipedia)",
+        "tr": "derin bir alt kesiğin üstünde küçük ve yüksek; tanıtımda yeni giriş, İtalya Grand Prix'sinde bir yenisi (en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tops",
+        "tr": "Üstler"
+      },
+      "value": {
+        "en": "downwash ramps with the deep \"waterslide\" channel along them, from the MCL60's Singapore 2023 upgrade",
+        "tr": "üstlerinde derin \"su kaydırağı\" oluğu olan aşağı akış rampaları; MCL60'ın 2023 Singapur paketinden"
+      }
+    },
+    {
+      "label": {
+        "en": "Undercut",
+        "tr": "Alt kesik"
+      },
+      "value": {
+        "en": "deeper than before, feeding air to the floor's edge, the beam wing and the diffuser",
+        "tr": "öncekinden derin; havayı taban kenarına, beam kanada ve difüzöre besler"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod, louvres along the engine cover (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar (sayı ve düzen açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "none: gone under the 2022 rules; the floor's fences do their work",
+        "tr": "yok: 2022 kurallarıyla kalktı; işlerini tabanın perdeleri yapar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 3 grup",
+      "groups": {
+        "pods": {
+          "name": "Yan kutular",
+          "say": "kutular yana çıkar, radyatörler görünür"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "kutular çıkar, sonra radyatör petekleri"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan kutu",
+          "does": "radyatörleri barındırır; üstü, boyunca uzanan derin \"su kaydırağı\" oluğuyla alçalır, alt kesiği tabanı besler"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "suyu, yağı ve basınçlı havayı soğutan kanatçıklı petek"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 3 groups",
+      "groups": {
+        "pods": {
+          "name": "Sidepods",
+          "say": "the pods come off sideways, showing the radiators"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "pods off, then the radiator cores"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes away"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; its top ramps down with the deep \"waterslide\" channel along it and its undercut feeds the floor"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water, oil and the charge air"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

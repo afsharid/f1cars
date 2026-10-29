@@ -1,0 +1,189 @@
+{
+  "slug": "mclaren-mcl38-frontwing",
+  "kind": "system",
+  "year": 2024,
+  "order": 2403,
+  "parent": "mclaren-mcl38",
+  "title": {
+    "en": "MCL38 front wing",
+    "tr": "MCL38 ön kanadı"
+  },
+  "summary": {
+    "en": "The simplified front wing of the 2022 rules on the 2024 champion, in papaya: up to four elements, 2,000 mm wide, their tips rolled into endplates that carry one diveplane, the whole joined to the nose. A new front wing led the Miami upgrade that cured the car's weakness in slow corners. Behind it, pull-rod front suspension: the rods reach down from the uprights to rockers low on the chassis.",
+    "tr": "2022 kurallarının sadeleştirilmiş ön kanadı 2024 şampiyonunda, papaya renkte: en çok dört eleman, 2.000 mm genişlik, uçları tek bir dalış kanatçığı taşıyan yan plakalara kıvrık, bütünü buruna bağlı. Aracın yavaş virajlardaki zayıflığını gideren Miami paketinin başında yeni bir ön kanat vardı. Arkasında çekme çubuklu ön süspansiyon: çubuklar dikmelerden şasinin alçağındaki kollara iner."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Width",
+        "tr": "Genişlik"
+      },
+      "value": {
+        "en": "2,000 mm over the endplates; the profiles reach 900 mm from the centre line, the endplates 1,000 mm (2022 rules, appendix 1)",
+        "tr": "yan plakalar üzerinden 2.000 mm; profiller merkez çizgisinden 900 mm'ye, yan plakalar 1.000 mm'ye ulaşır (2022 kuralları, ek 1)"
+      }
+    },
+    {
+      "label": {
+        "en": "Elements",
+        "tr": "Elemanlar"
+      },
+      "value": {
+        "en": "at most four, the first two running under the nose; one diveplane a side; a new wing from the Miami Grand Prix",
+        "tr": "en çok dört, ilk ikisi burnun altından geçer; her yanda bir dalış kanatçığı; Miami Grand Prix'sinden itibaren yeni kanat"
+      }
+    },
+    {
+      "label": {
+        "en": "Position",
+        "tr": "Konum"
+      },
+      "value": {
+        "en": "its leading edge about 1,290 mm ahead of the front axle (the ratio to the wheelbase measured on a side photograph; the rules allow 1,350 mm at the centre)",
+        "tr": "hücum kenarı ön aksın yaklaşık 1.290 mm önünde (bir yan fotoğrafta dingil mesafesine oranla ölçüldü; kurallar ortada 1.350 mm'ye izin verir)"
+      }
+    },
+    {
+      "label": {
+        "en": "Profiles",
+        "tr": "Profiller"
+      },
+      "value": {
+        "en": "representative: sections and angles were not published",
+        "tr": "temsilî: kesitler ve açılar açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "ön kanat · 4 grup",
+      "groups": {
+        "flaps": {
+          "name": "Flaplar",
+          "say": "üç flap ana düzlemden kalkar"
+        },
+        "endplates": {
+          "name": "Yan plakalar",
+          "say": "yan plakalar ve uçlar yana çıkar"
+        },
+        "joint": {
+          "name": "Burun bağlantısı",
+          "say": "kanadı buruna bağlayan bloklar"
+        },
+        "main": {
+          "name": "Ana düzlem",
+          "say": "her şey ana düzlemden ayrılır"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Ana düzlem",
+          "does": "burnun altından tam genişlikte geçer, kaşık gibi çukurlaşır; ön bastırma kuvvetinin çoğunu yapar"
+        },
+        "fwflap": {
+          "name": "İkinci eleman",
+          "does": "o da burnun altından geçer; 2022 kurallarının istediği gibi burun ona bağlıdır"
+        },
+        "fwflap2": {
+          "name": "Üçüncü eleman",
+          "does": "burnun dışında; açısı ön-arka dengesini belirler"
+        },
+        "fwflap3": {
+          "name": "Dördüncü eleman",
+          "does": "kuralların izin verdiği dördün sonuncusu, en diki; garajda ayarlanır"
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "firar kenarındaki küçük dik şerit; az sürüklemeyle bastırma kuvveti ekler"
+        },
+        "endplate": {
+          "name": "Yan plaka",
+          "does": "ön lastiğin önünde, 2.000 mm sınırında durur; 2022 kuralları onu elemanların uçlarıyla birleştirir, böylece uç girdabı zayıflar ve iz temizlenir"
+        },
+        "tip": {
+          "name": "Kıvrık uç",
+          "does": "elemanların yan plakaya kıvrıldığı yer: 2022 kuralları burada tek sürekli yüzey ister"
+        },
+        "footplate": {
+          "name": "Taban plakası",
+          "does": "yan plakanın ayağı boyunca, içe dönük plaka"
+        },
+        "diveplane": {
+          "name": "Dalış kanatçığı",
+          "does": "2022 kurallarının yan plakanın dış yüzünde izin verdiği tek küçük kanatçık"
+        },
+        "joint": {
+          "name": "Burun bağlantısı",
+          "does": "ikinci elemanla burnun altı arasındaki iki bloktan biri: kanat burnun parçasıdır, direklerle ondan sarkmaz"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "front wing · 4 groups",
+      "groups": {
+        "flaps": {
+          "name": "Flaps",
+          "say": "the three flaps lift off the main plane"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the endplates and tips come off sideways"
+        },
+        "joint": {
+          "name": "Nose joint",
+          "say": "the blocks that join the wing to the nose"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "fwmain": {
+          "name": "Main plane",
+          "does": "runs the full width under the nose, dipping into a spoon; makes most of the front downforce"
+        },
+        "fwflap": {
+          "name": "Second element",
+          "does": "runs under the nose too; the nose is joined to it, as the 2022 rules require"
+        },
+        "fwflap2": {
+          "name": "Third element",
+          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+        },
+        "fwflap3": {
+          "name": "Fourth element",
+          "does": "the last of the four the rules allow, steepest; set in the garage"
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the trailing edge; adds downforce for little drag"
+        },
+        "endplate": {
+          "name": "Endplate",
+          "does": "stands in front of the front tyre at the 2,000 mm limit; the 2022 rules merge it with the elements' tips so the tip vortex is weaker and the wake cleaner"
+        },
+        "tip": {
+          "name": "Rolled tip",
+          "does": "where the elements curl into the endplate: the 2022 rules want one continuous surface here"
+        },
+        "footplate": {
+          "name": "Footplate",
+          "does": "the plate along the endplate's foot, turned inboard"
+        },
+        "diveplane": {
+          "name": "Diveplane",
+          "does": "the one small vane the 2022 rules allow on the endplate's outer face"
+        },
+        "joint": {
+          "name": "Nose joint",
+          "does": "one of two blocks between the second element and the nose's underside: the wing is part of the nose, not hung from it on pylons"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

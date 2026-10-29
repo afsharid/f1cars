@@ -1,0 +1,340 @@
+{
+  "slug": "mclaren-mcl38",
+  "kind": "car",
+  "year": 2024,
+  "order": 2400,
+  "title": {
+    "en": "McLaren MCL38",
+    "tr": "McLaren MCL38"
+  },
+  "summary": {
+    "en": "The car that ended Red Bull's run: constructors' champion in 2024, McLaren's first title since 1998 and the first for a customer engine since Brawn in 2009, with 6 wins (Norris 4, Piastri 2), 8 poles and 666 points. Launched as a careful step from the MCL60, it became \"almost a B-spec car\" with the Miami upgrade (front wing, floor, sidepod inlets, engine cover) and won that weekend. Its sidepods carry the deep \"waterslide\" channel along their tops; its rear wing's flexing flap, the \"mini-DRS\" of Baku, passed every test and was changed anyway. Pull rods at the front, pushrods at the rear; Mercedes' M15 behind the driver. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the M15's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Red Bull'un dizisini bitiren araç: 2024 takımlar şampiyonu, McLaren'ın 1998'den beri ilk, bir müşteri motorunun 2009'daki Brawn'dan beri ilk şampiyonluğu; 6 galibiyet (Norris 4, Piastri 2), 8 pole ve 666 puan. MCL60'tan dikkatli bir adım olarak tanıtıldı; Miami paketiyle (ön kanat, taban, yan kutu girişleri, motor kapağı) \"neredeyse B-spec bir araç\" oldu ve o hafta sonu kazandı. Yan kutularının üstünde derin \"su kaydırağı\" oluğu uzanır; arka kanadının esneyen flabı, Bakü'nün \"mini-DRS\"i, her testi geçti ve yine de değiştirildi. Önde çekme, arkada itme çubukları; sürücünün arkasında Mercedes'in M15'i. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; M15'in kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre composite monocoque; side-impact structures of PBO (Zylon)",
+        "tr": "karbon fiber kompozit monokok; PBO (Zylon) yan çarpma yapıları"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Mercedes-AMG F1 M15 E Performance: 1.6-litre 90° V6, 24 valves, 80 mm bore, 15,000 rpm, one turbo (shown split, the compressor at the front), MGU-K of 120 kW; E10 fuel; frozen under the 2022 rules until 2025; a customer unit",
+        "tr": "Mercedes-AMG F1 M15 E Performance: 1,6 litre 90° V6, 24 supap, 80 mm çap, 15.000 d/d, tek turbo (bölünmüş gösterildi, kompresör önde), 120 kW MGU-K; E10 yakıt; 2022 kurallarıyla 2025'e kadar dondurulmuş; müşteri ünitesi"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Mercedes",
+        "tr": "Mercedes açıklamadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "McLaren, 8 speeds and reverse, longitudinal, sequential, seamless, electro-hydraulic, paddle-shifted; a carbon-fibre case; a limited-slip clutch and an epicyclic differential",
+        "tr": "McLaren, 8 ileri ve geri, boyuna, sıralı, kesintisiz, elektro-hidrolik, kulakçıkla vites; karbon fiber gövde; sınırlı kaymalı debriyaj ve episiklik diferansiyel"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "carbon-fibre and titanium wishbones; pull rods at the front, pushrods at the rear, working inboard torsion bars and dampers (McLaren, en.wikipedia)",
+        "tr": "karbon fiber ve titanyum salıncaklar; önde çekme, arkada itme çubukları, içerideki burulma çubuklarını ve amortisörleri çalıştırır (McLaren, en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "Carbone Industrie discs and pads, Brembo monobloc calipers",
+        "tr": "Carbone Industrie diskler ve balatalar, Brembo monoblok kaliperler"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305/720-18 at the front and 405/720-18 at the rear, on 18 in BBS forged magnesium wheels under the covers the rules require, Google Chrome's rings painted on them",
+        "tr": "Pirelli P Zero slikler, önde 305/720-18, arkada 405/720-18; kuralların zorunlu kıldığı kapakların altında 18 inç BBS dövme magnezyum jantlarda, kapaklarda Google Chrome'un halkaları"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Petronas Primax fuel (E10), Petronas Syntium lubricant",
+        "tr": "Petronas Primax yakıt (E10), Petronas Syntium yağ"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "not published × 2,000 (the rules' limit; de.wikipedia) × 970 mm (de.wikipedia); the drawing is about 5,570 mm long",
+        "tr": "açıklanmadı × 2.000 (kuralların sınırı; de.wikipedia) × 970 mm (de.wikipedia); çizim yaklaşık 5.570 mm uzunlukta"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "not published; the model uses the 3,600 mm the rules allow at most, and a front overhang of about 1,290 mm measured as a ratio on a side photograph; tracks estimated",
+        "tr": "açıklanmadı; model kuralların izin verdiği en çok 3.600 mm'yi ve bir yan fotoğrafta oran olarak ölçülen yaklaşık 1.290 mm ön çıkıntıyı kullanır; izler tahminî"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "798 kg at least without fuel, with the driver (the 2024 minimum, McLaren's own figure); 44.6-46.1% on the front axle (McLaren)",
+        "tr": "sürücüyle, yakıtsız en az 798 kg (2024 alt sınırı, McLaren'ın kendi rakamı); ön aksta %44,6-46,1 (McLaren)"
+      }
+    },
+    {
+      "label": {
+        "en": "2024 rules",
+        "tr": "2024 kuralları"
+      },
+      "value": {
+        "en": "the third year of ground effect, with small changes: a cooling scoop allowed on the chassis top after the heat of Qatar 2023, the tyre allocation back to 13 sets; the 2022-23 shapes kept: Venturi tunnels, 18 in wheels with covers, the simplified front wing, the beam wing, no barge boards",
+        "tr": "yer etkisinin üçüncü yılı, küçük değişikliklerle: 2023 Katar sıcağından sonra şasi üstünde bir soğutma kepçesi serbest, lastik tahsisi yine 13 set; 2022-23 biçimleri korundu: Venturi tünelleri, kapaklı 18 inç jantlar, sadeleştirilmiş ön kanat, beam kanat, bargeboard yok"
+      }
+    },
+    {
+      "label": {
+        "en": "Sidepods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "the downwash ramp with the deep \"waterslide\" channel along its top, brought to the MCL60 at Singapore 2023 and kept for 2024; a new inlet at the launch and another at Monza; Haas copied the inlet",
+        "tr": "üstünde derin \"su kaydırağı\" oluğu olan aşağı akış rampası; MCL60'a 2023 Singapur'da geldi, 2024'te korundu; tanıtımda yeni bir giriş, Monza'da bir yenisi; Haas girişi kopyaladı"
+      }
+    },
+    {
+      "label": {
+        "en": "Miami upgrade",
+        "tr": "Miami paketi"
+      },
+      "value": {
+        "en": "a new front wing, revised front and rear suspension, new brake ducts and winglets, a new floor, a revised sidepod inlet, a new engine cover: \"almost a B-spec car\", and the first win of the year",
+        "tr": "yeni ön kanat, gözden geçirilmiş ön ve arka süspansiyon, yeni fren kanalları ve kanatçıklar, yeni taban, değiştirilmiş yan kutu girişi, yeni motor kapağı: \"neredeyse B-spec bir araç\" ve yılın ilk galibiyeti"
+      }
+    },
+    {
+      "label": {
+        "en": "\"Mini-DRS\"",
+        "tr": "\"Mini-DRS\""
+      },
+      "value": {
+        "en": "at Spa, Monza and Baku the rear wing's upper flap flexed open at speed, shedding drag; it passed the FIA's deflection tests and was legal, and McLaren changed it after Red Bull's protests",
+        "tr": "Spa, Monza ve Bakü'de arka kanadın üst flabı hızda esneyip açıldı, sürüklemeyi attı; FIA'nın esneme testlerini geçti ve yasaldı, McLaren Red Bull'un itirazlarından sonra değiştirdi"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, painted papaya",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki, papaya rengine boyanmış titanyum çember"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Rob Marshall (chief designer), Peter Prodromou (aerodynamics), Neil Houldey (engineering), Mark Temple and Andrea Stella (performance), David Sanchez (car concept)",
+        "tr": "Rob Marshall (baş tasarımcı), Peter Prodromou (aerodinamik), Neil Houldey (mühendislik), Mark Temple ve Andrea Stella (performans), David Sanchez (araç konsepti)"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "24 races, 6 wins (Norris in Miami, Zandvoort, Singapore and Abu Dhabi, Piastri in Hungary and Baku), 8 poles, 21 podiums, 7 fastest laps, 666 points; constructors' champion, 14 points ahead of Ferrari; Norris second with 374 points, Piastri fourth with 292; revealed on 14 February 2024",
+        "tr": "24 yarış, 6 galibiyet (Norris Miami, Zandvoort, Singapur ve Abu Dabi'de, Piastri Macaristan ve Bakü'de), 8 pole, 21 podyum, 7 en hızlı tur, 666 puan; takımlar şampiyonu, Ferrari'nin 14 puan önünde; Norris 374 puanla ikinci, Piastri 292 ile dördüncü; 14 Şubat 2024'te tanıtıldı"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "MCL38 · 2024 · engine cover off",
+      "tr": "MCL38 · 2024 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2024 McLaren MCL38 Formula One car in a plain papaya orange livery with no logos, standing on a display plinth with its engine cover off, so the Mercedes V6 and its split turbo show. The car stands on big 18-inch wheels under flat covers, with winglets over the front tyres; its four-element front wing is joined to the slim nose, a beam wing sits under the rear wing, and the halo arches over the cockpit.",
+      "tr": "2024 McLaren MCL38 Formula 1 aracının izometrik çizimi: logosuz, düz papaya turuncusu renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Mercedes V6 ve bölünmüş turbosu görünüyor. Araç düz kapaklı büyük 18 inç jantlar üstünde, ön lastiklerin üstünde kanatçıklar var; dört elemanlı ön kanat ince buruna bağlı, arka kanadın altında beam kanat, kokpitin üstünde halo."
+    },
+    "aria": {
+      "en": "McLaren MCL38 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes M15's page.",
+      "tr": "McLaren MCL38 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes M15'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired papaya, no marks",
+          "tr": "Kaporta, esinlenme papaya, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "McLaren published none of the MCL38's dimensions but its weight and height. The drawing takes the 2024 rules' limits: a wheelbase of 3,600 mm, the car 2,000 mm wide; its front overhang, about 1,290 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph from the 2024 Austrian Grand Prix in the gallery; the rear wing's endplates end 680 mm behind the rear axle, so the drawing is about 5,570 mm long. The tracks are estimated. The wheels are the 18-inch wheels of the era under 720 mm tyres, each behind the cover the rules require, the fronts under their winglets; the four-element front wing is joined to the nose; the rear wing's tips roll into endplates that reach no higher than its main plane, with the two-element beam wing below; behind the rear axle the floor's two tunnels rise to the diffuser's exit (the rules allow 310 mm; the drawing stops its ramps at 220 mm, under the gearbox). The tunnels run under the floor, out of sight here: the floor's own page shows them from below. The front suspension works by pull rods, the rear by pushrods. The engine cover is left off so the Mercedes V6 shows, its compressor at the front, its turbine at the rear. The drawing keeps a plain papaya livery; the 3D model above carries the car's 2024 sponsor logos and the anthracite engine cover, for historical accuracy.",
+      "tr": "McLaren, MCL38'in ağırlığı ve yüksekliği dışında hiçbir ölçüsünü açıklamadı. Çizim 2024 kurallarının sınırlarını alır: 3.600 mm dingil mesafesi, 2.000 mm genişlik; ön çıkıntısı, ön kanadın hücum kenarına kadar yaklaşık 1.290 mm, galerideki 2024 Avusturya Grand Prix'sinden bir yan fotoğrafta dingil mesafesine oranla ölçüldü; arka kanadın yan plakaları arka aksın 680 mm arkasında biter, böylece çizim yaklaşık 5.570 mm uzunlukta. İzler tahminî. Jantlar dönemin 18 inç jantları, 720 mm lastiklerin altında, her biri kuralların istediği kapağın arkasında, öndekiler kanatçıklarının altında; dört elemanlı ön kanat buruna bağlıdır; arka kanadın uçları, ana düzlemden yukarı çıkmayan yan plakalara kıvrılır, altında iki elemanlı beam kanat; arka aksın arkasında tabanın iki tüneli difüzör çıkışına yükselir (kurallar 310 mm'ye izin verir; çizim rampalarını şanzımanın altında, 220 mm'de keser). Tüneller tabanın altında, burada görünmez: tabanın kendi sayfası onları alttan gösterir. Ön süspansiyon çekme, arka itme çubuklarıyla çalışır. Mercedes V6 görünsün diye motor kapağı açık: kompresör önde, türbin arkada. Çizim düz papaya renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2024 sponsor logolarını ve antrasit motor kapağını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "798 kg · Mercedes 1.6 V6 turbo hybrid · 8 speeds · ground effect",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · four elements, 2,000 mm wide, joined to the nose (2022 rules)"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · tips rolled into the endplates, a beam wing below · the flexing flap of Baku, the \"mini-DRS\""
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · downwash ramps with the deep \"waterslide\" channel along their tops"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pull rod down to a rocker on the tub · winglets over the tyres"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones high over the diffuser, pushrod up to a rocker on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "Mercedes M15 · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, the tailpipe and the wing's pylons on it · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque, halo and the tunnelled floor · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "798 kg · Mercedes 1,6 V6 turbo hibrit · 8 vites · yer etkisi",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · dört eleman, 2.000 mm genişlik, buruna bağlı (2022 kuralları)"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · uçları yan plakalara kıvrık, altında beam kanat · Bakü'nün esneyen flabı, \"mini-DRS\""
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · üstlerinde derin \"su kaydırağı\" oluğu olan aşağı akış rampaları"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, gövdedeki kola inen çekme çubuğu · lastiklerin üstünde kanatçıklar"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola çıkan itme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "Mercedes M15 · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde, halo ve tünelli taban · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}

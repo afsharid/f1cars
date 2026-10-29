@@ -1,0 +1,425 @@
+{
+  "slug": "mercedes-m15",
+  "kind": "engine",
+  "year": 2024,
+  "order": 2402,
+  "parent": "mclaren-mcl38",
+  "title": {
+    "en": "Mercedes-AMG F1 M15 E Performance",
+    "tr": "Mercedes-AMG F1 M15 E Performance"
+  },
+  "summary": {
+    "en": "The customer power unit that won the 2024 constructors' title in the back of the McLaren MCL38, the first customer engine to do so since Brawn's in 2009: Mercedes' 1.6-litre 90° V6 turbo hybrid of the 2022 rules, on E10 fuel and frozen, by those rules, to the end of 2025, so the M15 is the 2022 design kept reliable. Mercedes publishes its specification but not its layout; the technical press has described it since 2014 as a split turbo, the compressor at the front of the engine, the turbine at the rear and the MGU-H between, which the model shows. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "McLaren MCL38'in arkasında 2024 takımlar şampiyonluğunu kazanan müşteri güç ünitesi; 2009'daki Brawn'ınkinden beri bunu başaran ilk müşteri motoru: Mercedes'in 2022 kurallarının 1,6 litrelik 90° V6 turbo hibriti, E10 yakıtla ve yine o kurallarla 2025 sonuna kadar dondurulmuş; yani M15, güvenilir tutulan 2022 tasarımı. Mercedes özelliklerini yayımlar, yerleşimini değil; teknik basın 2014'ten beri onu bölünmüş turbo olarak anlatır: kompresör motorun önünde, türbin arkasında, aralarında MGU-H; model bunu gösterir. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V6, 24 valves, single turbocharger, direct injection at up to 500 bar; mid-mounted, longitudinal",
+        "tr": "90° V6, 24 supap, tek turbo, en çok 500 bar doğrudan püskürtme; ortadan, boyuna"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "1,600 cc",
+        "tr": "1.600 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore",
+        "tr": "Çap"
+      },
+      "value": {
+        "en": "80 mm (the rules); the stroke, 53 mm by the arithmetic, was not published",
+        "tr": "80 mm (kurallar); strok açıklanmadı, hesapla 53 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "15,000 rpm; the MGU-K at most 50,000 rpm, the MGU-H at most 125,000 rpm",
+        "tr": "15.000 d/d; MGU-K en çok 50.000, MGU-H en çok 125.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "E10 (the 2022 rules); at most 100 kg/h above 10,500 rpm; Petronas Primax in the MCL38",
+        "tr": "E10 (2022 kuralları); 10.500 d/d üstünde en çok 100 kg/sa; MCL38'de Petronas Primax"
+      }
+    },
+    {
+      "label": {
+        "en": "Turbo",
+        "tr": "Turbo"
+      },
+      "value": {
+        "en": "one compressor and one turbine on a common shaft with the MGU-H (Mercedes); shown split, the compressor at the front and the turbine at the rear, as the technical press describes Mercedes' layout (representative)",
+        "tr": "ortak milde bir kompresör ve bir türbin, MGU-H ile (Mercedes); teknik basının Mercedes yerleşimini anlattığı gibi bölünmüş gösterildi, kompresör önde, türbin arkada (temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-K",
+        "tr": "MGU-K"
+      },
+      "value": {
+        "en": "on the crankshaft: at most 120 kW; 2 MJ recovered and 4 MJ deployed a lap",
+        "tr": "krank milinde: en çok 120 kW; turda 2 MJ toplar, 4 MJ verir"
+      }
+    },
+    {
+      "label": {
+        "en": "Energy store",
+        "tr": "Enerji deposu"
+      },
+      "value": {
+        "en": "lithium-ion, at least 20 kg, 4 MJ usable a lap",
+        "tr": "lityum iyon, en az 20 kg, turda 4 MJ kullanılabilir"
+      }
+    },
+    {
+      "label": {
+        "en": "Freeze",
+        "tr": "Dondurma"
+      },
+      "value": {
+        "en": "specification frozen under the 2022 rules until the end of 2025; only reliability changes allowed",
+        "tr": "2022 kurallarıyla 2025 sonuna kadar dondurulmuş özellikler; yalnız güvenilirlik değişikliklerine izin var"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Mercedes",
+        "tr": "Mercedes açıklamadı"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "at least 150 kg (Mercedes; the rules' minimum)",
+        "tr": "en az 150 kg (Mercedes; kuralların alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Also in",
+        "tr": "Ayrıca"
+      },
+      "value": {
+        "en": "the Mercedes W15, the Williams FW46 and the Aston Martin AMR24",
+        "tr": "Mercedes W15, Williams FW46 ve Aston Martin AMR24'te"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "90° V6 turbo hybrid · 1.6 litres · 9 groups",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "the tall flat-topped carbon plenum lifts: the MGU-H shows in the vee"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "compressor at the front, turbine at the rear, the shaft and MGU-H between"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "the motor-generator on the turbo shaft"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "the motor-generator on the crankshaft"
+        },
+        "es": {
+          "name": "Energy store",
+          "say": "battery and control electronics, under the fuel cell in the car"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' pipes into the turbine, and the single tailpipe"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the carbon cam covers, coils and injector rails lift off"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "cast aluminium, carrying the six cylinders, three a bank, 90° apart (length not published: representative, the longest of the three 2022-24 units here)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "scavenge pumps that empty the dry sump (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "four valves a cylinder, 24 in all (Mercedes); frozen with the rest of the unit from 2022 to 2025"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts (representative)"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one per cylinder, on the carbon cam covers"
+        },
+        "timing": {
+          "name": "Front cover",
+          "does": "covers the gear train that drives the cams and the MGU-K from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "sends the coolant to the radiators (representative)"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the power unit bolts straight to the chassis and carries load"
+        },
+        "compressor": {
+          "name": "Compressor",
+          "does": "at the front of the engine, away from the hot turbine: the split layout the technical press has described on Mercedes' units since 2014 (Mercedes itself names only a common shaft: representative)"
+        },
+        "charge": {
+          "name": "Charge-air outlet",
+          "does": "the compressed air leaves for the intercooler (not part of the power unit) and comes back into the plenum"
+        },
+        "turbine": {
+          "name": "Turbine",
+          "does": "driven by the exhaust gas from both banks, behind the block, under a heat shield; it turns the compressor through the long shaft in the vee"
+        },
+        "shaft": {
+          "name": "Turbo shaft",
+          "does": "a long shaft through the vee joins the turbine and the compressor, with the MGU-H on it"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "the motor-generator on the turbo shaft, in the vee: it turns exhaust energy into electricity and can spin the compressor up so the turbo does not lag; at most 125,000 rpm"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "the tall, flat-topped carbon box over the vee that feeds the compressed air to the cylinders (shape representative)"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "feeds the injectors, which spray E10 fuel straight into the cylinders (direct injection, at up to 500 bar, one injector a cylinder: Mercedes)"
+        },
+        "primary": {
+          "name": "Exhaust pipe",
+          "does": "three a bank, from the ports back to the turbine, heat-tinted"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "lets exhaust gas round the turbine to hold the boost"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the single exit the rules allow, on the car's centre line, 550 to 565 mm behind the rear axle on the car"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "the motor-generator geared to the crankshaft: it recovers up to 2 MJ a lap under braking and gives up to 4 MJ back, at up to 120 kW"
+        },
+        "es": {
+          "name": "Energy store",
+          "does": "the lithium-ion battery, at least 20 kg; in the car it sits in the monocoque under the fuel cell, where it is shown here (shape representative)"
+        },
+        "ce": {
+          "name": "Control electronics",
+          "does": "manage the flow of energy between the MGU-K, the MGU-H and the battery (shape and place representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "carbon plates between the crankshaft and the gearbox"
+        },
+        "wgpipe": {
+          "name": "Wastegate pipe",
+          "does": "one a bank: the wastegate's gas leaves through its own small pipe over the tailpipe"
+        },
+        "shield": {
+          "name": "Heat shield",
+          "does": "wraps the turbine's top so its heat stays off the bodywork and the gearbox (representative)"
+        }
+      }
+    },
+    "tr": {
+      "rest": "90° V6 turbo hibrit · 1,6 litre · 9 grup",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "yüksek, düz üstlü karbon plenum kalkar: V'nin içinde MGU-H görünür"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "önde kompresör, arkada türbin, aralarında mil ve MGU-H"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "turbo milindeki motor-jeneratör"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "krank milindeki motor-jeneratör"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "say": "batarya ve kontrol elektroniği; araçta yakıt deposunun altında"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın türbine giden boruları ve tek egzoz çıkışı"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "karbon eksantrik kapakları, bobinler ve enjektör rayları kalkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "alüminyum döküm; altı silindiri taşır, her bankta üç, 90° açıyla (uzunluğu açıklanmadı: temsilî, buradaki üç 2022-24 ünitesinin en uzunu)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompalar (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "silindir başına dört supap, toplam 24 (Mercedes); ünitenin geri kalanıyla 2022'den 2025'e dondurulmuş"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki döküm kapak (temsilî)"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindirde bir tane, karbon eksantrik kapaklarının üstünde"
+        },
+        "timing": {
+          "name": "Ön kapak",
+          "does": "eksantrikleri ve MGU-K'yı krank milinden çeviren dişli takımını örter"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "soğutma suyunu radyatörlere gönderir (temsilî)"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "güç ünitesi doğrudan şasiye cıvatalanır ve yük taşır"
+        },
+        "compressor": {
+          "name": "Kompresör",
+          "does": "motorun önünde, sıcak türbinden uzakta: teknik basının 2014'ten beri Mercedes ünitelerinde anlattığı bölünmüş yerleşim (Mercedes yalnız ortak milden söz eder: temsilî)"
+        },
+        "charge": {
+          "name": "Basınçlı hava çıkışı",
+          "does": "sıkıştırılmış hava ara soğutucuya (güç ünitesinin parçası değil) gider ve plenuma geri döner"
+        },
+        "turbine": {
+          "name": "Türbin",
+          "does": "bloğun arkasında, ısı kalkanının altında, iki bankın egzoz gazıyla döner; V'nin içindeki uzun milden kompresörü çevirir"
+        },
+        "shaft": {
+          "name": "Turbo mili",
+          "does": "V'nin içinden geçen uzun mil türbini ve kompresörü birleştirir, üstünde MGU-H var"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "turbo milindeki, V'nin içindeki motor-jeneratör: egzoz enerjisini elektriğe çevirir, turbo gecikmesin diye kompresörü döndürebilir; en çok 125.000 d/d"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki yüksek, düz üstlü karbon kutu (biçimi temsilî)"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "E10 yakıtı doğrudan silindirlere püskürten enjektörleri besler (doğrudan püskürtme, en çok 500 bar, silindir başına bir enjektör: Mercedes)"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her bankta üç tane, portlardan türbine; ısıyla renk almış"
+        },
+        "wastegate": {
+          "name": "Atık kapı (wastegate)",
+          "does": "basıncı tutmak için egzoz gazının bir kısmını türbinin yanından geçirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuralların izin verdiği tek çıkış; aracın ortasında, araçta arka aksın 550-565 mm arkasında"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "krank miline dişliyle bağlı motor-jeneratör: frende turda en çok 2 MJ toplar, en çok 120 kW ile 4 MJ geri verir"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "does": "lityum iyon batarya, en az 20 kg; araçta gövdenin içinde, yakıt deposunun altında durur, burada da orada gösterilir (biçimi temsilî)"
+        },
+        "ce": {
+          "name": "Kontrol elektroniği",
+          "does": "MGU-K, MGU-H ve batarya arasındaki enerji akışını yönetir (biçimi ve yeri temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "krank mili ile şanzıman arasındaki karbon plakalar"
+        },
+        "wgpipe": {
+          "name": "Atık kapı borusu",
+          "does": "her bankta bir tane: atık kapıdan geçen gaz, ana egzozun üstündeki kendi küçük borusundan çıkar"
+        },
+        "shield": {
+          "name": "Isı kalkanı",
+          "does": "türbinin üstünü sarar, ısısını kaportadan ve şanzımandan uzak tutar (temsilî)"
+        }
+      }
+    }
+  }
+}

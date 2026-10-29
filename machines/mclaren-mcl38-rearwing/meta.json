@@ -1,0 +1,183 @@
+{
+  "slug": "mclaren-mcl38-rearwing",
+  "kind": "system",
+  "year": 2024,
+  "order": 2404,
+  "parent": "mclaren-mcl38",
+  "title": {
+    "en": "MCL38 rear wing",
+    "tr": "MCL38 arka kanadı"
+  },
+  "summary": {
+    "en": "The rear wing of the 2022 rules on the 2024 champion: two elements with their tips rolled down into endplates that reach no higher than the main plane, its top 910 mm above the reference plane, the two-element beam wing below, and OKX's name across the flap. At Spa, Monza and Baku its upper flap flexed open at speed under aerodynamic load, shedding drag on the straights: the \"mini-DRS\". It passed the FIA's deflection tests and was legal; after Red Bull's protests McLaren changed it anyway.",
+    "tr": "2022 kurallarının arka kanadı 2024 şampiyonunda: uçları ana düzlemden yukarı çıkmayan yan plakalara aşağı kıvrılan iki eleman, üstü referans düzleminin 910 mm üstünde, altında iki elemanlı beam kanat ve flabın üstünde OKX'in adı. Spa, Monza ve Bakü'de üst flabı hızda aerodinamik yükle esneyip açıldı, düzlüklerde sürüklemeyi attı: \"mini-DRS\". FIA'nın esneme testlerini geçti ve yasaldı; Red Bull'un itirazlarından sonra McLaren yine de değiştirdi."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Size",
+        "tr": "Ölçü"
+      },
+      "value": {
+        "en": "profiles 960 mm wide, their tips 1,230 mm; the top 910 mm above the reference plane; the endplates 140 to 680 mm behind the rear axle (2022 rules, appendix 1)",
+        "tr": "profiller 960 mm genişlikte, uçları 1.230 mm; üstü referans düzleminin 910 mm üstünde; yan plakalar arka aksın 140-680 mm arkasında (2022 kuralları, ek 1)"
+      }
+    },
+    {
+      "label": {
+        "en": "Beam wing",
+        "tr": "Beam kanat"
+      },
+      "value": {
+        "en": "two elements between 325 and 500 mm up, 270 to 550 mm behind the rear axle, up to 490 mm from the centre line",
+        "tr": "325-500 mm yukarıda, arka aksın 270-550 mm arkasında, merkez çizgisinden en çok 490 mm, iki eleman"
+      }
+    },
+    {
+      "label": {
+        "en": "DRS",
+        "tr": "DRS"
+      },
+      "value": {
+        "en": "an actuator opens the flap, hinged 670 mm up; in the race only within one second of the car ahead, in the marked zones",
+        "tr": "bir eyleyici 670 mm yukarıda menteşeli flabı açar; yarışta yalnız öndeki araca bir saniye içindeyken, işaretli bölgelerde"
+      }
+    },
+    {
+      "label": {
+        "en": "\"Mini-DRS\"",
+        "tr": "\"Mini-DRS\""
+      },
+      "value": {
+        "en": "the upper flap flexed open at speed at Spa, Monza and Baku; it passed the static deflection tests and was legal; McLaren changed it after Red Bull's protests",
+        "tr": "üst flap Spa, Monza ve Bakü'de hızda esneyip açıldı; statik esneme testlerini geçti ve yasaldı; McLaren Red Bull'un itirazlarından sonra değiştirdi"
+      }
+    },
+    {
+      "label": {
+        "en": "Mounting",
+        "tr": "Montaj"
+      },
+      "value": {
+        "en": "two pylons on the gearbox, either side of the tailpipe, through the beam wing (their form representative)",
+        "tr": "şanzımanda, egzoz çıkışının iki yanında, beam kanattan geçen iki direk (biçimleri temsilî)"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "arka kanat · 5 grup",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "flap ve DRS eyleyicisi kalkar"
+        },
+        "beam": {
+          "name": "Beam kanat",
+          "say": "beam kanat aşağı iner"
+        },
+        "endplates": {
+          "name": "Yan plakalar",
+          "say": "kıvrık yan plakalar yana çıkar"
+        },
+        "pylon": {
+          "name": "Direkler",
+          "say": "direkler şanzımandan ayrılır"
+        },
+        "main": {
+          "name": "Ana düzlem",
+          "say": "her şey ana düzlemden ayrılır"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Ana düzlem",
+          "does": "arka bastırma kuvvetinin temeli; uçları 2022 kurallarının istediği gibi yan plakalara aşağı kıvrılır, uç girdabını zayıflatır"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "dik açısı bastırma kuvveti ekler; DRS ile yukarı açılıp sürüklemeyi keser; Bakü'de üst kısmı hızda kendiliğinden esneyip açıldı, \"mini-DRS\""
+        },
+        "gurney": {
+          "name": "Gurney şeridi",
+          "does": "flabın kenarındaki küçük dik şerit"
+        },
+        "rwendplate": {
+          "name": "Yan plaka",
+          "does": "ana düzlemden yukarı çıkmaz, altında arka lastikten uzak durarak öne doğru süpürülür; panjur yok: 2022 kuralları düz plaka ister"
+        },
+        "beam": {
+          "name": "Beam kanat",
+          "does": "ana düzlemin altındaki iki kısa elemandan biri; 2014'te yasaklandı, 2022'de geri geldi: havayı difüzörden yukarı çeker, böylece tabanın altındaki tüneller daha çok çalışır"
+        },
+        "drs": {
+          "name": "DRS eyleyicisi",
+          "does": "sürücü DRS düğmesine basınca flabı açar, düzlükte sürüklemeyi keser; frende yine kapanır"
+        },
+        "rwpylon": {
+          "name": "Direk",
+          "does": "şanzımandan ana düzleme giden, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "rear wing · 5 groups",
+      "groups": {
+        "flap": {
+          "name": "Flap",
+          "say": "the flap and its DRS actuator lift off"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "say": "the beam wing drops away"
+        },
+        "endplates": {
+          "name": "Endplates",
+          "say": "the rolled endplates come off sideways"
+        },
+        "pylon": {
+          "name": "Pylons",
+          "say": "the pylons come off the gearbox"
+        },
+        "main": {
+          "name": "Main plane",
+          "say": "everything comes off the main plane"
+        }
+      },
+      "labels": {
+        "rwmain": {
+          "name": "Main plane",
+          "does": "the base of the rear downforce; its tips roll down into the endplates, as the 2022 rules want, to weaken the tip vortex"
+        },
+        "rwflap": {
+          "name": "Flap",
+          "does": "its steep angle adds downforce; with DRS it swings up to cut drag; at Baku its upper part flexed open by itself at speed, the \"mini-DRS\""
+        },
+        "gurney": {
+          "name": "Gurney strip",
+          "does": "a small upright strip on the flap's edge"
+        },
+        "rwendplate": {
+          "name": "Endplate",
+          "does": "reaches no higher than the main plane and sweeps forward below it, clear of the rear tyre; no louvres: the 2022 rules want a plain plate"
+        },
+        "beam": {
+          "name": "Beam wing",
+          "does": "one of two short elements under the main plane, banned from 2014 and back for 2022: it pulls the air up out of the diffuser, so the tunnels under the floor work harder"
+        },
+        "drs": {
+          "name": "DRS actuator",
+          "does": "opens the flap when the driver presses the DRS button, cutting drag on the straight; it closes again under braking"
+        },
+        "rwpylon": {
+          "name": "Pylon",
+          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

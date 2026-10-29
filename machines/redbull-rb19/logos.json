@@ -1,32 +1,451 @@
 {
   "note": "Placements after photographs of the RB19 in its 2023 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
   "placements": [
-    { "logo": "oracle", "part": "sculpt.podN", "from": [8, 200, 34], "dir": [0, -1, 0], "width": 46, "tint": "#ffffff" },
-    { "logo": "oracle", "part": "sculpt.podF", "from": [8, -200, 34], "dir": [0, 1, 0], "width": 46, "tint": "#ffffff" },
-    { "logo": "bybit", "part": "sculpt.podN", "from": [30, 200, 47], "dir": [0, -1, 0], "width": 16, "tint": "#ffffff" },
-    { "logo": "bybit", "part": "sculpt.podF", "from": [30, -200, 47], "dir": [0, 1, 0], "width": 16, "tint": "#ffffff" },
-    { "logo": "siemens", "part": "sculpt.podN", "from": [-30, 200, 24], "dir": [0, -1, 0], "width": 9, "tint": "#ffffff" },
-    { "logo": "siemens", "part": "sculpt.podF", "from": [-30, -200, 24], "dir": [0, 1, 0], "width": 9, "tint": "#ffffff" },
-    { "logo": "redbull", "part": "sculpt.cover", "from": [-62, 200, 52], "dir": [0, -1, 0], "width": 34, "both": true, "tint": "#d3213d" },
-    { "logo": "honda", "part": "sculpt.cover", "from": [-104, 200, 50], "dir": [0, -1, 0], "width": 26, "both": true, "tint": "#ffffff" },
-    { "logo": "bybit", "part": "sculpt.tubnose", "from": [20, 200, 50], "dir": [0, -1, 0], "width": 20, "both": true, "tint": "#ffffff" },
-    { "logo": "tagheuer", "part": "sculpt.tubnose", "from": [50, 200, 46], "dir": [0, -1, 0], "width": 7, "both": true, "tint": "#ffffff" },
-    { "logo": "cashapp", "part": "sculpt.tubnose", "from": [240, 200, 33], "dir": [0, -1, 0], "width": 6, "both": true, "tint": "#ffffff" },
-    { "logo": "mobil", "part": "sculpt.tubnose", "from": [256, 200, 28], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
-    { "logo": "telcel", "part": "sculpt.tubnose", "from": [272, 200, 24], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
-    { "logo": "hp", "part": "sculpt.tubnose", "from": [286, 200, 21], "dir": [0, -1, 0], "width": 5, "both": true, "tint": "#ffffff" },
-    { "logo": "esso", "part": "frontWing.endplate", "from": [288, 200, 17], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
-    { "logo": "bybit", "part": "frontWing.flap2", "from": [288, 60, 200], "dir": [0, 0, -1], "width": 30, "both": true, "tint": "#ffffff" },
-    { "logo": "bybit", "part": "rearWing.flap", "from": [-203, 0, 200], "dir": [0, 0, -1], "width": 70, "tint": "#ffffff" },
-    { "logo": "mobil", "part": "rearWing.endplate", "from": [-210, 200, 58], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
-    { "logo": "heineken", "part": "rearWing.endplate", "from": [-210, 200, 46], "dir": [0, -1, 0], "width": 14, "both": true, "tint": "#ffffff" },
-    { "logo": "pokerstars", "part": "sculpt.podN", "from": [-12, 200, 46], "dir": [0, -1, 0], "width": 14, "tint": "#ffffff" },
-    { "logo": "pokerstars", "part": "sculpt.podF", "from": [-12, -200, 46], "dir": [0, 1, 0], "width": 14, "tint": "#ffffff" },
-    { "logo": "cdw", "part": "sculpt.tubnose", "from": [232, 200, 36], "dir": [0, -1, 0], "width": 8, "both": true, "tint": "#ffffff" },
-    { "logo": "claro", "part": "sculpt.tubnose", "from": [36, 200, 52], "dir": [0, -1, 0], "width": 5, "both": true, "tint": "#ffffff" },
-    { "logo": "pirelli", "part": "frontN.tyre", "from": [205, 200, 66], "dir": [0, -1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "frontF.tyre", "from": [205, -200, 66], "dir": [0, 1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "rearN.tyre", "from": [-155, 200, 66], "dir": [0, -1, 0], "width": 15, "tint": "#e2373c" },
-    { "logo": "pirelli", "part": "rearF.tyre", "from": [-155, -200, 66], "dir": [0, 1, 0], "width": 15, "tint": "#e2373c" }
+    {
+      "logo": "oracle",
+      "part": "sculpt.podN",
+      "from": [
+        8,
+        200,
+        34
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 46,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "oracle",
+      "part": "sculpt.podF",
+      "from": [
+        8,
+        -200,
+        34
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 46,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "bybit",
+      "part": "sculpt.podN",
+      "from": [
+        30,
+        200,
+        47
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 16,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "bybit",
+      "part": "sculpt.podF",
+      "from": [
+        30,
+        -200,
+        47
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 16,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "siemens",
+      "part": "sculpt.podN",
+      "from": [
+        -30,
+        200,
+        24
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "siemens",
+      "part": "sculpt.podF",
+      "from": [
+        -30,
+        -200,
+        24
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 9,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "redbull",
+      "part": "sculpt.cover",
+      "from": [
+        -62,
+        200,
+        52
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 34,
+      "both": true,
+      "tint": "#d3213d"
+    },
+    {
+      "logo": "honda",
+      "part": "sculpt.cover",
+      "from": [
+        -104,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 26,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "bybit",
+      "part": "sculpt.tubnose",
+      "from": [
+        20,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 20,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "tagheuer",
+      "part": "sculpt.tubnose",
+      "from": [
+        50,
+        200,
+        46
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 7,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "cashapp",
+      "part": "sculpt.tubnose",
+      "from": [
+        240,
+        200,
+        33
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 6,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mobil",
+      "part": "sculpt.tubnose",
+      "from": [
+        256,
+        200,
+        28
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "telcel",
+      "part": "sculpt.tubnose",
+      "from": [
+        272,
+        200,
+        24
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "hp",
+      "part": "sculpt.tubnose",
+      "from": [
+        286,
+        200,
+        21
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 5,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "esso",
+      "part": "frontWing.endplate",
+      "from": [
+        288,
+        200,
+        17
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "bybit",
+      "part": "frontWing.flap2",
+      "from": [
+        288,
+        60,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 30,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "bybit",
+      "part": "rearWing.flap",
+      "from": [
+        -203,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 70,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "mobil",
+      "part": "rearWing.endplate",
+      "from": [
+        -210,
+        200,
+        58
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 16,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "heineken",
+      "part": "rearWing.endplate",
+      "from": [
+        -210,
+        200,
+        46
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pokerstars",
+      "part": "sculpt.podN",
+      "from": [
+        -12,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pokerstars",
+      "part": "sculpt.podF",
+      "from": [
+        -12,
+        -200,
+        36
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "cdw",
+      "part": "sculpt.tubnose",
+      "from": [
+        232,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 8,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "claro",
+      "part": "sculpt.tubnose",
+      "from": [
+        36,
+        200,
+        52
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 5,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        205,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        205,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    }
   ]
 }

@@ -1,0 +1,396 @@
+{
+  "note": "Placements after photographs of the MCL38 in its 2024 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    {
+      "logo": "okx",
+      "part": "sculpt.podN",
+      "from": [
+        6,
+        200,
+        34
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 34,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "okx",
+      "part": "sculpt.podF",
+      "from": [
+        6,
+        -200,
+        34
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 34,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "oxxo",
+      "part": "sculpt.podN",
+      "from": [
+        30,
+        200,
+        40
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "oxxo",
+      "part": "sculpt.podF",
+      "from": [
+        30,
+        -200,
+        40
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 14,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "google",
+      "part": "sculpt.cover",
+      "from": [
+        -74,
+        200,
+        56
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 40,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "dell",
+      "part": "sculpt.cover",
+      "from": [
+        -120,
+        200,
+        40
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "cisco",
+      "part": "sculpt.tubnose",
+      "from": [
+        0,
+        200,
+        52
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "richardmille",
+      "part": "sculpt.tubnose",
+      "from": [
+        40,
+        200,
+        50
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 22,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "darktrace",
+      "part": "sculpt.tubnose",
+      "from": [
+        66,
+        200,
+        44
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 12,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "salesforce",
+      "part": "sculpt.tubnose",
+      "from": [
+        86,
+        200,
+        40
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 8,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "android",
+      "part": "sculpt.tubnose",
+      "from": [
+        250,
+        200,
+        32
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "webex",
+      "part": "sculpt.tubnose",
+      "from": [
+        288,
+        200,
+        20
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 10,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "arrow",
+      "part": "frontWing.endplate",
+      "from": [
+        292,
+        200,
+        17
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "okx",
+      "part": "frontWing.flap2",
+      "from": [
+        292,
+        60,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 26,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "okx",
+      "part": "rearWing.flap",
+      "from": [
+        -203,
+        0,
+        200
+      ],
+      "dir": [
+        0,
+        0,
+        -1
+      ],
+      "width": 60,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "workday",
+      "part": "rearWing.endplate",
+      "from": [
+        -210,
+        200,
+        56
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 14,
+      "both": true,
+      "tint": "#ffffff"
+    },
+    {
+      "logo": "chrome",
+      "part": "frontN.cover",
+      "from": [
+        205,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 30
+    },
+    {
+      "logo": "chrome",
+      "part": "frontF.cover",
+      "from": [
+        205,
+        -200,
+        36
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 30
+    },
+    {
+      "logo": "chrome",
+      "part": "rearN.cover",
+      "from": [
+        -155,
+        200,
+        36
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 30
+    },
+    {
+      "logo": "chrome",
+      "part": "rearF.cover",
+      "from": [
+        -155,
+        -200,
+        36
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 30
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontN.tyre",
+      "from": [
+        205,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "frontF.tyre",
+      "from": [
+        205,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearN.tyre",
+      "from": [
+        -155,
+        200,
+        66
+      ],
+      "dir": [
+        0,
+        -1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    },
+    {
+      "logo": "pirelli",
+      "part": "rearF.tyre",
+      "from": [
+        -155,
+        -200,
+        66
+      ],
+      "dir": [
+        0,
+        1,
+        0
+      ],
+      "width": 15,
+      "tint": "#e2373c"
+    }
+  ]
+}
