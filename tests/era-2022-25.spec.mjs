@@ -25,6 +25,18 @@ const CARS = [
     engineText: { rest: "90° V6", label: "compressor", says: "Ferrari alone kept the turbo's halves together" },
     sources: ["Ray-Ban logo.svg", "Banco santander logo.svg"],
   },
+  {
+    slug: "redbull-rb19",
+    engine: "honda-rbpth001",
+    systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
+    logos: 0,
+    photos: 12,
+    // The yellow of the bull on the nose, against the matt dark blue.
+    paint: (r, g, b) => r > 180 && g > 140 && b < 90,
+    figures: { en: ["21 wins (Verstappen 19, Pérez 2)", "the floor edges raised 15 mm and the diffuser throat 10 mm", "pull rods at the front, pushrods at the rear", "built by Honda Racing Corporation under the Red Bull Powertrains name"], tr: ["22 yarışta 21 galibiyet", "aşağı akış", "çekme, arkada itme çubukları"] },
+    engineText: { rest: "90° V6", label: "block", says: "modified for E10" },
+    sources: ["Bybit Logo.svg", "Square Cash app logo.svg"],
+  },
 ];
 
 for (const car of CARS) {
@@ -145,6 +157,22 @@ for (const car of CARS) {
     for (const text of car.sources) await expect(page.locator("main")).toContainText(text);
   });
 }
+
+test("RB19: the downwash sidepods, the 2023 floor and the Honda RBPT unit are explained, in both languages", async ({ page }) => {
+  await page.goto("/en/redbull-rb19-sidepods/");
+  const view = page.locator("[data-car3d]");
+  await view.scrollIntoViewIfNeeded();
+  await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
+  await view.locator('[data-label="pod"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText('its top ramps down to the floor (the "downwash")');
+  await expect(page.locator("main")).toContainText("The Ferrari F1-75 took the opposite road, scooping its tops into a channel");
+  await page.goto("/tr/redbull-rb19-floor/");
+  await expect(page.locator("main")).toContainText("taban kenarları 15 mm, difüzör boğazı 10 mm yükseltildi");
+  await page.goto("/en/honda-rbpth001/");
+  await expect(page.locator("main")).toContainText("built and run by Honda Racing Corporation under the Red Bull Powertrains name");
+  await page.goto("/en/legal/");
+  await expect(page.locator("main")).toContainText("Red Bull Powertrains");
+});
 
 test("F1-75: the tunnels, porpoising and the bathtub sidepods are explained on its pages, in both languages", async ({ page }) => {
   await page.goto("/en/ferrari-f1-75-floor/");

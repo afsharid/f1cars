@@ -1,0 +1,437 @@
+{
+  "slug": "honda-rbpth001",
+  "kind": "engine",
+  "year": 2023,
+  "order": 2302,
+  "parent": "redbull-rb19",
+  "title": {
+    "en": "Honda RBPTH001",
+    "tr": "Honda RBPTH001"
+  },
+  "summary": {
+    "en": "The power unit of the 2023 RB19, the most dominant car of the era: Honda's 2021 engine, kept alive after Honda's formal exit, built and run by Honda Racing Corporation under the Red Bull Powertrains name. For the 2022 rules it was adapted to E10 fuel (ignition, cylinder pressures, the MGU-H, the crankshaft and block, a cylinder-wall coating from Honda's motorcycles) and then frozen, by those rules, to the end of 2025; Wikipedia calls its dimensions all but identical to the RA621H's. It won 21 of 22 races. Like every Honda since 2017 it splits the turbo, the compressor at the front of the engine and the turbine at the rear. Turn it, click a group to take it off, and point at a part to see what it does.",
+    "tr": "2023 RB19'un, dönemin en baskın aracının güç ünitesi: Honda'nın resmen çekilmesinden sonra Red Bull Powertrains adıyla, Honda Racing Corporation tarafından yapılıp çalıştırılan 2021 Honda motoru. 2022 kuralları için E10 yakıta uyarlandı (ateşleme, silindir basınçları, MGU-H, krank mili ve blok, Honda motosikletlerinden gelen silindir duvarı kaplaması), sonra yine o kurallarla 2025 sonuna kadar donduruldu; Wikipedia ölçülerini RA621H'ninkiyle hemen hemen aynı sayar. 22 yarışın 21'ini kazandı. 2017'den beri her Honda gibi turboyu böler: kompresör motorun önünde, türbin arkasında. Çevirin, bir gruba tıklayıp ayırın, ne işe yaradığını görmek için bir parçanın üstüne gelin."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Layout",
+        "tr": "Düzen"
+      },
+      "value": {
+        "en": "90° V6, single turbocharger split in two, direct injection; mid-mounted, longitudinal",
+        "tr": "90° V6, ikiye bölünmüş tek turbo, doğrudan püskürtme; ortadan, boyuna"
+      }
+    },
+    {
+      "label": {
+        "en": "Displacement",
+        "tr": "Silindir hacmi"
+      },
+      "value": {
+        "en": "1,600 cc",
+        "tr": "1.600 cc"
+      }
+    },
+    {
+      "label": {
+        "en": "Bore × stroke",
+        "tr": "Çap × strok"
+      },
+      "value": {
+        "en": "80 mm (the rules) × 53 mm",
+        "tr": "80 mm (kurallar) × 53 mm"
+      }
+    },
+    {
+      "label": {
+        "en": "Rev limit",
+        "tr": "Devir sınırı"
+      },
+      "value": {
+        "en": "15,000 rpm",
+        "tr": "15.000 d/d"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel",
+        "tr": "Yakıt"
+      },
+      "value": {
+        "en": "E10: at least 10% advanced sustainable ethanol (2022 rules); at most 100 kg/h; Esso",
+        "tr": "E10: en az %10 ileri sürdürülebilir etanol (2022 kuralları); en çok 100 kg/sa; Esso"
+      }
+    },
+    {
+      "label": {
+        "en": "Who built it",
+        "tr": "Kimin yaptığı"
+      },
+      "value": {
+        "en": "Honda Racing Corporation, under the Red Bull Powertrains name after Honda's formal exit; badged Honda RBPT in 2023",
+        "tr": "Honda'nın resmen çekilmesinden sonra Red Bull Powertrains adıyla Honda Racing Corporation; 2023'te Honda RBPT rozetiyle"
+      }
+    },
+    {
+      "label": {
+        "en": "From the RA621H",
+        "tr": "RA621H'den"
+      },
+      "value": {
+        "en": "the 2021 engine adapted to E10: ignition timing, cylinder pressures, the MGU-H, the crankshaft and block, a cylinder-wall coating from Honda's motorcycles; dimensions all but identical (en.wikipedia)",
+        "tr": "E10'a uyarlanmış 2021 motoru: ateşleme zamanlaması, silindir basınçları, MGU-H, krank mili ve blok, Honda motosikletlerinden silindir duvarı kaplaması; ölçüler hemen hemen aynı (en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Split turbo",
+        "tr": "Bölünmüş turbo"
+      },
+      "value": {
+        "en": "since the RA617H (2017): the compressor at the front of the engine, the turbine at the rear, the MGU-H in the vee",
+        "tr": "RA617H'den (2017) beri: kompresör motorun önünde, türbin arkasında, MGU-H V'nin içinde"
+      }
+    },
+    {
+      "label": {
+        "en": "MGU-K",
+        "tr": "MGU-K"
+      },
+      "value": {
+        "en": "on the crankshaft: at most 120 kW",
+        "tr": "krank milinde: en çok 120 kW"
+      }
+    },
+    {
+      "label": {
+        "en": "Freeze",
+        "tr": "Dondurma"
+      },
+      "value": {
+        "en": "specification frozen under the 2022 rules until the end of 2025; only reliability changes allowed",
+        "tr": "2022 kurallarıyla 2025 sonuna kadar dondurulmuş özellikler; yalnız güvenilirlik değişikliklerine izin var"
+      }
+    },
+    {
+      "label": {
+        "en": "2023 season",
+        "tr": "2023 sezonu"
+      },
+      "value": {
+        "en": "21 wins of 22 races, a winning rate of 0.954 (Honda)",
+        "tr": "22 yarışta 21 galibiyet, 0,954 kazanma oranı (Honda)"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Honda (900 hp on Red Bull's page, 1,040 hp on Wikipedia)",
+        "tr": "Honda açıklamadı (Red Bull'un sayfasında 900 hp, Wikipedia'da 1.040 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "150 kg (Honda; the rules' minimum)",
+        "tr": "150 kg (Honda; kuralların alt sınırı)"
+      }
+    },
+    {
+      "label": {
+        "en": "Also in",
+        "tr": "Ayrıca"
+      },
+      "value": {
+        "en": "the AlphaTauri AT04",
+        "tr": "AlphaTauri AT04'te"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "90° V6 turbo hybrid · 1.6 litres · 9 groups",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "the domed carbon plenum lifts: the MGU-H shows in the vee"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "compressor at the front, turbine at the rear, the shaft and MGU-H between"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "the motor-generator on the turbo shaft"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "the motor-generator on the crankshaft"
+        },
+        "es": {
+          "name": "Energy store",
+          "say": "battery and control electronics, under the fuel cell in the car"
+        },
+        "exhaust": {
+          "name": "Exhaust",
+          "say": "both banks' pipes into the turbine, and the single tailpipe"
+        },
+        "camcovers": {
+          "name": "Cam covers",
+          "say": "the cam covers, purple coil caps and injector rails lift off"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "say": "flywheel and carbon clutch"
+        },
+        "block": {
+          "name": "Block",
+          "say": "everything comes off the block"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Block",
+          "does": "the 2021 billet-machined block, modified for E10 with a cylinder-wall coating from Honda's motorcycles; three cylinders a bank, 90° apart (shown as short as the RA621H; its real length was not published)"
+        },
+        "sump": {
+          "name": "Sump plate",
+          "does": "the plate under the crankcase (representative)"
+        },
+        "oilpump": {
+          "name": "Oil pumps",
+          "does": "scavenge pumps that empty the dry sump (representative)"
+        },
+        "head": {
+          "name": "Cylinder head",
+          "does": "the RA621H's compact head with its narrow valve angle, its camshafts close together (shown lower than the other V6s here); four valves a cylinder"
+        },
+        "camcover": {
+          "name": "Cam cover",
+          "does": "a cast cover over the camshafts (representative)"
+        },
+        "coil": {
+          "name": "Ignition coil",
+          "does": "one per cylinder, under purple caps, as on the RA621H on show at the Honda Collection Hall"
+        },
+        "timing": {
+          "name": "Front cover",
+          "does": "covers the gear train that drives the cams and the MGU-K from the crankshaft"
+        },
+        "waterpump": {
+          "name": "Water pump",
+          "does": "sends the coolant to the radiators (representative)"
+        },
+        "mount": {
+          "name": "Mounting point",
+          "does": "the power unit bolts straight to the chassis and carries load"
+        },
+        "compressor": {
+          "name": "Compressor",
+          "does": "at the front of the engine, away from the hot turbine: the split turbo Honda has used since the RA617H (2017)"
+        },
+        "charge": {
+          "name": "Charge-air outlet",
+          "does": "the compressed air leaves for the intercooler (not part of the power unit) and comes back into the plenum"
+        },
+        "turbine": {
+          "name": "Turbine",
+          "does": "driven by the exhaust gas from both banks, behind the block; it turns the compressor through the long shaft in the vee"
+        },
+        "shaft": {
+          "name": "Turbo shaft",
+          "does": "a long shaft through the vee joins the turbine and the compressor, with the MGU-H on it"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "the motor-generator on the turbo shaft, in the vee, reworked for E10: it turns exhaust energy into electricity and can spin the compressor up so the turbo does not lag"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "the domed carbon box over the vee, as on the RA621H on show, that feeds the compressed air to the cylinders"
+        },
+        "rail": {
+          "name": "Fuel rail",
+          "does": "feeds the injectors, which spray E10 fuel straight into the cylinders (direct injection, at up to 500 bar)"
+        },
+        "primary": {
+          "name": "Exhaust pipe",
+          "does": "three a bank, from the ports back to the turbine, wrapped in heat-reflective foil as on the RA621H on show"
+        },
+        "wastegate": {
+          "name": "Wastegate",
+          "does": "lets exhaust gas round the turbine to hold the boost"
+        },
+        "tailpipe": {
+          "name": "Tailpipe",
+          "does": "the single exit the rules allow, on the car's centre line, 550 to 565 mm behind the rear axle on the car"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "the motor-generator geared to the crankshaft: it recovers energy under braking and gives up to 120 kW back"
+        },
+        "es": {
+          "name": "Energy store",
+          "does": "the battery; in the car it sits in the monocoque under the fuel cell, where it is shown here (shape representative)"
+        },
+        "ce": {
+          "name": "Control electronics",
+          "does": "manage the flow of energy between the MGU-K, the MGU-H and the battery (shape and place representative)"
+        },
+        "clutch": {
+          "name": "Clutch",
+          "does": "carbon plates between the crankshaft and the gearbox"
+        },
+        "wgpipe": {
+          "name": "Wastegate pipe",
+          "does": "one a bank: the wastegate's gas leaves through its own small pipe over the tailpipe"
+        }
+      }
+    },
+    "tr": {
+      "rest": "90° V6 turbo hibrit · 1,6 litre · 9 grup",
+      "groups": {
+        "airbox": {
+          "name": "Plenum",
+          "say": "kubbeli karbon plenum kalkar: V'nin içinde MGU-H görünür"
+        },
+        "turbo": {
+          "name": "Turbo",
+          "say": "önde kompresör, arkada türbin, aralarında mil ve MGU-H"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "say": "turbo milindeki motor-jeneratör"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "say": "krank milindeki motor-jeneratör"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "say": "batarya ve kontrol elektroniği; araçta yakıt deposunun altında"
+        },
+        "exhaust": {
+          "name": "Egzoz",
+          "say": "iki bankın türbine giden boruları ve tek egzoz çıkışı"
+        },
+        "camcovers": {
+          "name": "Eksantrik kapakları",
+          "say": "eksantrik kapakları, mor bobin kapakları ve enjektör rayları kalkar"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "say": "volan ve karbon debriyaj"
+        },
+        "block": {
+          "name": "Blok",
+          "say": "her şey bloktan ayrılır"
+        }
+      },
+      "labels": {
+        "block": {
+          "name": "Blok",
+          "does": "2021'in kütükten işlenmiş bloğu, E10 için Honda motosikletlerinden gelen silindir duvarı kaplamasıyla değiştirildi; her bankta üç silindir, 90° açıyla (RA621H kadar kısa gösterildi; gerçek uzunluğu açıklanmadı)"
+        },
+        "sump": {
+          "name": "Karter tabanı",
+          "does": "karterin altındaki plaka (temsilî)"
+        },
+        "oilpump": {
+          "name": "Yağ pompaları",
+          "does": "kuru karteri boşaltan pompalar (temsilî)"
+        },
+        "head": {
+          "name": "Silindir kafası",
+          "does": "RA621H'nin dar supap açılı, eksantrikleri birbirine yakın küçük kafası (buradaki diğer V6'lardan alçak gösterildi); silindir başına dört supap"
+        },
+        "camcover": {
+          "name": "Eksantrik kapağı",
+          "does": "eksantrik millerinin üstündeki döküm kapak (temsilî)"
+        },
+        "coil": {
+          "name": "Ateşleme bobini",
+          "does": "her silindirde bir tane, Honda Collection Hall'daki RA621H'deki gibi mor kapaklar altında"
+        },
+        "timing": {
+          "name": "Ön kapak",
+          "does": "eksantrikleri ve MGU-K'yı krank milinden çeviren dişli takımını örter"
+        },
+        "waterpump": {
+          "name": "Su pompası",
+          "does": "soğutma suyunu radyatörlere gönderir (temsilî)"
+        },
+        "mount": {
+          "name": "Bağlantı noktası",
+          "does": "güç ünitesi doğrudan şasiye cıvatalanır ve yük taşır"
+        },
+        "compressor": {
+          "name": "Kompresör",
+          "does": "motorun önünde, sıcak türbinden uzakta: Honda'nın RA617H'den (2017) beri kullandığı bölünmüş turbo"
+        },
+        "charge": {
+          "name": "Basınçlı hava çıkışı",
+          "does": "sıkıştırılmış hava ara soğutucuya (güç ünitesinin parçası değil) gider ve plenuma geri döner"
+        },
+        "turbine": {
+          "name": "Türbin",
+          "does": "bloğun arkasında, iki bankın egzoz gazıyla döner; V'nin içindeki uzun milden kompresörü çevirir"
+        },
+        "shaft": {
+          "name": "Turbo mili",
+          "does": "V'nin içinden geçen uzun mil türbini ve kompresörü birleştirir, üstünde MGU-H var"
+        },
+        "mguh": {
+          "name": "MGU-H",
+          "does": "turbo milindeki, V'nin içindeki, E10 için elden geçirilmiş motor-jeneratör: egzoz enerjisini elektriğe çevirir, turbo gecikmesin diye kompresörü döndürebilir"
+        },
+        "plenum": {
+          "name": "Plenum",
+          "does": "sıkıştırılmış havayı silindirlere dağıtan, V'nin üstündeki, sergilenen RA621H'deki gibi kubbeli karbon kutu"
+        },
+        "rail": {
+          "name": "Yakıt rayı",
+          "does": "E10 yakıtı doğrudan silindirlere püskürten enjektörleri besler (doğrudan püskürtme, en çok 500 bar)"
+        },
+        "primary": {
+          "name": "Egzoz borusu",
+          "does": "her bankta üç tane, portlardan türbine; sergilenen RA621H'deki gibi ısı yansıtan folyoyla sarılı"
+        },
+        "wastegate": {
+          "name": "Atık kapı (wastegate)",
+          "does": "basıncı tutmak için egzoz gazının bir kısmını türbinin yanından geçirir"
+        },
+        "tailpipe": {
+          "name": "Egzoz çıkışı",
+          "does": "kuralların izin verdiği tek çıkış; aracın ortasında, araçta arka aksın 550-565 mm arkasında"
+        },
+        "mguk": {
+          "name": "MGU-K",
+          "does": "krank miline dişliyle bağlı motor-jeneratör: frende enerji toplar, en çok 120 kW geri verir"
+        },
+        "es": {
+          "name": "Enerji deposu",
+          "does": "batarya; araçta gövdenin içinde, yakıt deposunun altında durur, burada da orada gösterilir (biçimi temsilî)"
+        },
+        "ce": {
+          "name": "Kontrol elektroniği",
+          "does": "MGU-K, MGU-H ve batarya arasındaki enerji akışını yönetir (biçimi ve yeri temsilî)"
+        },
+        "clutch": {
+          "name": "Debriyaj",
+          "does": "krank mili ile şanzıman arasındaki karbon plakalar"
+        },
+        "wgpipe": {
+          "name": "Atık kapı borusu",
+          "does": "her bankta bir tane: atık kapıdan geçen gaz, ana egzozun üstündeki kendi küçük borusundan çıkar"
+        }
+      }
+    }
+  }
+}

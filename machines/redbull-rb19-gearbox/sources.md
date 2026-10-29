@@ -1,0 +1,3 @@
+- [Red Bull Racing RB19 — Wikipedia (de)](https://de.wikipedia.org/wiki/Red_Bull_Racing_RB19): a Red Bull Racing sequential eight-speed gearbox with reverse, paddle-operated. [(en)](https://en.wikipedia.org/wiki/Red_Bull_Racing_RB19): push-rod rear suspension.
+- [2022 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship): the gearbox and the fuel system standardised through 2024.
+- Not published: the case's material, the ratios and the internal layout; the model's are representative.

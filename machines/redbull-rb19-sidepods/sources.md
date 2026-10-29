@@ -1,0 +1,3 @@
+- Shapes follow photographs of the RB19 in 2023 (the Austrian Grand Prix; see the car's gallery); exact dimensions were not published, so they are representative.
+- [RacingNews365, "Red Bull's F1 weaponry analysed"](https://racingnews365.com/red-bull-f1-weaponry-analysed): the sidepod inlets cut smaller at Baku and by more than 40% at the Hungarian Grand Prix, the lower lip raised and the radius at the floor junction widened (journalist analysis).
+- [2022 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2022_Formula_One_World_Championship): the barge boards eliminated for 2022. [Ferrari F1-75 — Wikipedia (it)](https://it.wikipedia.org/wiki/Ferrari_F1-75): Ferrari's scooped sidepod tops, for the comparison.

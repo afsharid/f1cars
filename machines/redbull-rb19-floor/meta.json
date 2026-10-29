@@ -1,0 +1,169 @@
+{
+  "slug": "redbull-rb19-floor",
+  "kind": "system",
+  "year": 2023,
+  "order": 2309,
+  "parent": "redbull-rb19",
+  "title": {
+    "en": "RB19 floor and tunnels",
+    "tr": "RB19 tabanı ve tünelleri"
+  },
+  "summary": {
+    "en": "The floor of the car that never porpoised: two Venturi tunnels under it, from inlets behind the front wheels, past a throat ahead of the rear axle, to a diffuser whose exit rises to 310 mm, with fences at the inlets and an edge wing along each side. For 2023 the rules raised the floor edges 15 mm and the throat 10 mm and tightened the floor's deflection tests, to tame the bouncing of 2022; Red Bull's suspension and the floor's \"discontinuous volumes\" had already kept the RB18 steady. Turn the model and look from below.",
+    "tr": "Hiç porpoising yapmayan aracın tabanı: altında iki Venturi tüneli; ön tekerleklerin arkasındaki girişlerden, arka aksın önündeki boğazdan geçip çıkışı 310 mm'ye yükselen difüzöre gider; girişlerde perdeler, her kenarda kenar kanadı. 2023 için kurallar 2022'nin zıplamasını yatıştırmak için taban kenarlarını 15 mm, boğazı 10 mm yükseltti ve tabanın esneme testlerini sıkılaştırdı; Red Bull'un süspansiyonu ve tabanın \"süreksiz hacimleri\" RB18'i zaten sabit tutmuştu. Modeli çevirip alttan bakın."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Floor",
+        "tr": "Taban"
+      },
+      "value": {
+        "en": "one body up to 800 mm from the centre line, from 325 mm behind the front axle to the diffuser's exit 450 mm behind the rear axle (2022 rules, appendix 1)",
+        "tr": "merkez çizgisinden en çok 800 mm, ön aksın 325 mm arkasından arka aksın 450 mm arkasındaki difüzör çıkışına kadar tek gövde (2022 kuralları, ek 1)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tunnels",
+        "tr": "Tüneller"
+      },
+      "value": {
+        "en": "two channels under the floor; their ceilings may rise to 310 mm at the exit; the model follows the rules' limits (Red Bull's shapes not published)",
+        "tr": "tabanın altında iki kanal; tavanları çıkışta 310 mm'ye yükselebilir; model kuralların sınırlarını izler (Red Bull'un biçimleri açıklanmadı)"
+      }
+    },
+    {
+      "label": {
+        "en": "2023 changes",
+        "tr": "2023 değişiklikleri"
+      },
+      "value": {
+        "en": "the floor edges raised 15 mm and the diffuser throat 10 mm; the floor-edge deflection allowed cut from 8 mm to 5 mm; a sensor to measure porpoising (The Race, Wikipedia)",
+        "tr": "taban kenarları 15 mm, difüzör boğazı 10 mm yükseltildi; taban kenarının izin verilen esnemesi 8 mm'den 5 mm'ye indi; porpoising'i ölçen bir sensör (The Race, Wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Fences",
+        "tr": "Perdeler"
+      },
+      "value": {
+        "en": "curved vanes at each tunnel's inlet, between 760 and 1,290 mm behind the front axle: they do what the barge boards did",
+        "tr": "her tünel girişinde kıvrık kanatçıklar, ön aksın 760-1.290 mm arkasında: bargeboard'ların işini yaparlar"
+      }
+    },
+    {
+      "label": {
+        "en": "Plank",
+        "tr": "Plaka"
+      },
+      "value": {
+        "en": "under the centre from 430 mm behind the front axle to 600 mm ahead of the rear axle; its wear is measured after the race",
+        "tr": "ortada, ön aksın 430 mm arkasından arka aksın 600 mm önüne; aşınması yarıştan sonra ölçülür"
+      }
+    },
+    {
+      "label": {
+        "en": "Porpoising",
+        "tr": "Porpoising"
+      },
+      "value": {
+        "en": "none to speak of on the RB19: its suspension worked with the floor (RacingNews365), where the 2022 Ferrari bounced badly",
+        "tr": "RB19'da söz etmeye değmez: süspansiyonu tabanla birlikte çalıştı (RacingNews365); 2022 Ferrari'si kötü zıplamıştı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "taban · 4 grup",
+      "groups": {
+        "plank": {
+          "name": "Plaka",
+          "say": "ahşap plaka iner"
+        },
+        "diffuser": {
+          "name": "Difüzör perdeleri",
+          "say": "perdeler arkaya çıkar"
+        },
+        "fences": {
+          "name": "Perdeler ve kenar kanadı",
+          "say": "perdeler ve kenar kanatları girişten ayrılır"
+        },
+        "floor": {
+          "name": "Taban",
+          "say": "her şey tabandan ayrılır"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Taban ve tüneller",
+          "does": "altı iki Venturi tüneli: hava arka aksın önündeki boğazda hızlanır, basıncı düşer, aracı aşağı emer; 2023'te kenarlar 15 mm, boğaz 10 mm daha yüksek (temsilî)"
+        },
+        "plank": {
+          "name": "Plaka ve kayma blokları",
+          "does": "aracı çok alçak çalıştırmayı sınırlar; titanyum bloklar aşınmayı taşır; tabanın onun çevresindeki esnemesini esneme testleri sınırlar"
+        },
+        "fence": {
+          "name": "Taban perdesi",
+          "does": "tünel girişindeki, her yanda dört kıvrık kanatçıktan biri: havayı tünele çevirir ve kenarını kapatan girdapları yapar; 2021'e kadar bargeboard'ların işi"
+        },
+        "edgewing": {
+          "name": "Taban kenar kanadı",
+          "does": "taban kenarı boyunca ince bir dudak; tüneli yandan gelen havaya karşı kapatmaya yardım eder"
+        },
+        "diffuser": {
+          "name": "Difüzör perdesi",
+          "does": "tünel çıkışındaki dikey perde; tavan burada 310 mm'ye yükselir, hava yavaşlayıp genişler ve tabanın altındaki alçak basıncı yapar"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarına (2023 yarışları) ve 2023 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "floor · 4 groups",
+      "groups": {
+        "plank": {
+          "name": "Plank",
+          "say": "the plank drops away"
+        },
+        "diffuser": {
+          "name": "Diffuser strakes",
+          "say": "the strakes come away rearward"
+        },
+        "fences": {
+          "name": "Fences and edge wing",
+          "say": "the fences and the edge wings come off the inlet"
+        },
+        "floor": {
+          "name": "Floor",
+          "say": "everything comes off the floor"
+        }
+      },
+      "labels": {
+        "floor": {
+          "name": "Floor and tunnels",
+          "does": "the underside is two Venturi tunnels: air speeds up through the throat ahead of the rear axle and its pressure falls, sucking the car down; for 2023 the edges sit 15 mm higher and the throat 10 mm (representative)"
+        },
+        "plank": {
+          "name": "Plank and skids",
+          "does": "stops the car running too low; titanium blocks take the wear; the floor's flexing around it is limited by the deflection tests"
+        },
+        "fence": {
+          "name": "Floor fence",
+          "does": "one of four curved vanes a side at the tunnel's inlet: they turn the air into the tunnel and make the vortices that seal its edge, the work the barge boards did until 2021"
+        },
+        "edgewing": {
+          "name": "Floor edge wing",
+          "does": "a narrow lip along the floor's edge that helps seal the tunnel against the air from the side"
+        },
+        "diffuser": {
+          "name": "Diffuser strake",
+          "does": "a vertical strake at the tunnel's exit, where the ceiling rises to 310 mm and the air slows and expands, making the low pressure under the floor"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB19 (the 2023 races) and the 2023 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "slug": "redbull-rb19-sidepods",
+  "kind": "system",
+  "year": 2023,
+  "order": 2306,
+  "parent": "redbull-rb19",
+  "title": {
+    "en": "RB19 sidepods",
+    "tr": "RB19 yan kutuları"
+  },
+  "summary": {
+    "en": "The \"downwash\" sidepods that the rest of the grid copied: small inlets set high over a deep undercut, wide shoulders at the front, and tops that fall steeply rearward and outward to the floor behind the cockpit, so the air washes down onto the floor's edge and the beam wing and seals the tunnels. The Ferrari F1-75 took the opposite road, scooping its tops into a channel. Through 2023 Red Bull cut the inlets smaller still, by more than 40% at the Hungarian Grand Prix. Inside, the radiators that cool the Honda power unit, its charge air and the hybrid system.",
+    "tr": "Gridin geri kalanının kopyaladığı \"aşağı akış\" yan kutuları: derin bir alt kesiğin üstünde yüksek, küçük girişler, önde geniş omuzlar ve kokpitin arkasında geriye ve dışa doğru tabana dik inen üstler; böylece hava taban kenarına ve beam kanada yıkanır, tünelleri kapatır. Ferrari F1-75 tam tersi yolu tuttu, üstlerini oluk gibi oydu. 2023 boyunca Red Bull girişleri daha da küçülttü, Macaristan Grand Prix'sinde %40'tan fazla. İçeride Honda güç ünitesini, basınçlı havasını ve hibrit sistemini soğutan radyatörler."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Inlets",
+        "tr": "Girişler"
+      },
+      "value": {
+        "en": "small and high, over a deep undercut; cut smaller at Baku and by more than 40% at the Hungarian Grand Prix (RacingNews365)",
+        "tr": "küçük ve yüksek, derin bir alt kesiğin üstünde; Bakü'de küçültüldü, Macaristan Grand Prix'sinde %40'tan fazla (RacingNews365)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tops",
+        "tr": "Üstler"
+      },
+      "value": {
+        "en": "ramps falling rearward and outward to the floor: the \"downwash\" that sends air onto the floor's edge and the beam wing",
+        "tr": "geriye ve dışa doğru tabana inen rampalar: havayı taban kenarına ve beam kanada gönderen \"aşağı akış\""
+      }
+    },
+    {
+      "label": {
+        "en": "Undercut",
+        "tr": "Alt kesik"
+      },
+      "value": {
+        "en": "deep, feeding air to the floor's edge and the tunnels' inlets",
+        "tr": "derin; havayı taban kenarına ve tünel girişlerine besler"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod, louvres along the engine cover (number and layout not published; representative)",
+        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar (sayı ve düzen açıklanmadı; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Bargeboard'lar"
+      },
+      "value": {
+        "en": "none: gone under the 2022 rules; the floor's fences do their work",
+        "tr": "yok: 2022 kurallarıyla kalktı; işlerini tabanın perdeleri yapar"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "yan kutular · 3 grup",
+      "groups": {
+        "pods": {
+          "name": "Yan kutular",
+          "say": "kutular yana çıkar, radyatörler görünür"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "kutular çıkar, sonra radyatör petekleri"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey ayrılır"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan kutu",
+          "does": "radyatörleri barındırır; üstü tabana doğru alçalır (\"aşağı akış\"), alt kesiği tabanı besler"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "suyu, yağı ve basınçlı havayı soğutan kanatçıklı petek"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarına (2023 yarışları) ve 2023 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "sidepods · 3 groups",
+      "groups": {
+        "pods": {
+          "name": "Sidepods",
+          "say": "the pods come off sideways, showing the radiators"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "pods off, then the radiator cores"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything comes away"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "houses the radiators; its top ramps down to the floor (the \"downwash\") and its undercut feeds the floor"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the finned core that cools water, oil and the charge air"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB19 (the 2023 races) and the 2023 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

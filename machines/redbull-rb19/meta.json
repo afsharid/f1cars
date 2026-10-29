@@ -1,0 +1,350 @@
+{
+  "slug": "redbull-rb19",
+  "kind": "car",
+  "year": 2023,
+  "order": 2300,
+  "title": {
+    "en": "Red Bull Racing RB19",
+    "tr": "Red Bull Racing RB19"
+  },
+  "summary": {
+    "en": "The most dominant car of the ground-effect era: 21 wins in 22 races in 2023 (Verstappen 19, Pérez 2), 860 points, both titles, and a win rate that beat the McLaren MP4/4's of 1988. The RB19 is the RB18 refined: the \"downwash\" sidepods, whose tops ramp down to the floor behind small inlets, pull-rod front suspension with strong anti-dive, a floor the car's suspension kept steady, so it never porpoised, and a drag reduction system (DRS) worth more than its rivals'. Its power unit is Honda's, built under the Red Bull Powertrains name. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the Honda RBPTH001's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Yer etkisi döneminin en baskın aracı: 2023'te 22 yarışta 21 galibiyet (Verstappen 19, Pérez 2), 860 puan, iki şampiyonluk ve 1988 McLaren MP4/4'ünkini geçen bir kazanma oranı. RB19, RB18'in inceltilmiş hâli: küçük girişlerin arkasında üstleri tabana doğru alçalan \"aşağı akış\" yan kutuları, güçlü anti-dalış özellikli çekme çubuklu ön süspansiyon, süspansiyonun sabit tuttuğu bir taban (bu yüzden hiç porpoising yapmadı) ve rakiplerinkinden daha etkili bir sürükleme azaltma sistemi (DRS). Güç ünitesi Honda'nın, Red Bull Powertrains adıyla yapılmış. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; Honda RBPTH001'in kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Chassis",
+        "tr": "Şasi"
+      },
+      "value": {
+        "en": "carbon-fibre composite monocoque; side-impact structures of PBO (Zylon)",
+        "tr": "karbon fiber kompozit monokok; PBO (Zylon) yan çarpma yapıları"
+      }
+    },
+    {
+      "label": {
+        "en": "Power unit",
+        "tr": "Güç ünitesi"
+      },
+      "value": {
+        "en": "Honda RBPTH001: 1.6-litre 90° V6, 80 mm bore, 15,000 rpm, one turbo split in two (compressor at the front, turbine at the rear), MGU-K of 120 kW; the 2021 RA621H adapted to E10 and frozen; built by Honda Racing Corporation under the Red Bull Powertrains name",
+        "tr": "Honda RBPTH001: 1,6 litre 90° V6, 80 mm çap, 15.000 d/d, ikiye bölünmüş tek turbo (önde kompresör, arkada türbin), 120 kW MGU-K; E10'a uyarlanıp dondurulmuş 2021 RA621H; Red Bull Powertrains adıyla Honda Racing Corporation yaptı"
+      }
+    },
+    {
+      "label": {
+        "en": "Power",
+        "tr": "Güç"
+      },
+      "value": {
+        "en": "not published by Honda (900 hp on Red Bull's own page, 1,040 hp on Wikipedia)",
+        "tr": "Honda açıklamadı (Red Bull'un kendi sayfasında 900 hp, Wikipedia'da 1.040 hp)"
+      }
+    },
+    {
+      "label": {
+        "en": "Transmission",
+        "tr": "Şanzıman"
+      },
+      "value": {
+        "en": "Red Bull Racing, 8 speeds and reverse, longitudinal, sequential, paddle-shifted",
+        "tr": "Red Bull Racing, 8 ileri ve geri, boyuna, sıralı, kulakçıkla vites"
+      }
+    },
+    {
+      "label": {
+        "en": "Suspension",
+        "tr": "Süspansiyon"
+      },
+      "value": {
+        "en": "pull rods at the front, pushrods at the rear (en and ja.wikipedia), on carbon wishbones; the front geometry with a strong anti-dive effect (RacingNews365)",
+        "tr": "önde çekme, arkada itme çubukları (en ve ja.wikipedia), karbon salıncaklarda; ön geometri güçlü anti-dalış etkili (RacingNews365)"
+      }
+    },
+    {
+      "label": {
+        "en": "Brakes",
+        "tr": "Frenler"
+      },
+      "value": {
+        "en": "carbon discs (maker not named in the sources checked)",
+        "tr": "karbon diskler (üretici bakılan kaynaklarda yok)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tyres and wheels",
+        "tr": "Lastikler ve jantlar"
+      },
+      "value": {
+        "en": "Pirelli P Zero slicks, 305/720-18 at the front and 405/720-18 at the rear, on 18 in wheels under the covers the rules require",
+        "tr": "Pirelli P Zero slikler, önde 305/720-18, arkada 405/720-18; kuralların zorunlu kıldığı kapakların altında 18 inç jantlarda"
+      }
+    },
+    {
+      "label": {
+        "en": "Fuel and oil",
+        "tr": "Yakıt ve yağ"
+      },
+      "value": {
+        "en": "Esso fuel, E10; Mobil 1 lubricants",
+        "tr": "Esso yakıt, E10; Mobil 1 yağ"
+      }
+    },
+    {
+      "label": {
+        "en": "Length × width × height",
+        "tr": "Uzunluk × genişlik × yükseklik"
+      },
+      "value": {
+        "en": "not published × 2,000 (the rules' limit) × not published; the drawing is about 5,530 mm long",
+        "tr": "açıklanmadı × 2.000 (kuralların sınırı) × açıklanmadı; çizim yaklaşık 5.530 mm uzunlukta"
+      }
+    },
+    {
+      "label": {
+        "en": "Wheelbase and tracks",
+        "tr": "Dingil mesafesi ve izler"
+      },
+      "value": {
+        "en": "not published; the model uses the 3,600 mm the rules allow at most, and a front overhang of about 1,250 mm measured as a ratio on a side photograph; tracks estimated",
+        "tr": "açıklanmadı; model kuralların izin verdiği en çok 3.600 mm'yi ve bir yan fotoğrafta oran olarak ölçülen yaklaşık 1.250 mm ön çıkıntıyı kullanır; izler tahminî"
+      }
+    },
+    {
+      "label": {
+        "en": "Weight",
+        "tr": "Ağırlık"
+      },
+      "value": {
+        "en": "798 kg at least without fuel, with the driver (the 2023 minimum; a cut to 796 kg was dropped)",
+        "tr": "sürücüyle, yakıtsız en az 798 kg (2023 alt sınırı; 796 kg'a indirme vazgeçildi)"
+      }
+    },
+    {
+      "label": {
+        "en": "2023 rules",
+        "tr": "2023 kuralları"
+      },
+      "value": {
+        "en": "the second year of ground effect: the floor edges raised 15 mm and the diffuser throat 10 mm against porpoising, the floor's flexing tests tightened, a sensor to measure the bouncing, a stronger roll hoop, wider mirrors (200 mm); the 2022 shapes otherwise kept: Venturi tunnels, 18 in wheels with covers, the simplified front wing, the beam wing, no barge boards",
+        "tr": "yer etkisinin ikinci yılı: porpoising'e karşı taban kenarları 15 mm, difüzör boğazı 10 mm yükseltildi, tabanın esneme testleri sıkılaştı, zıplamayı ölçen bir sensör, daha güçlü roll hoop, daha geniş aynalar (200 mm); 2022 biçimleri yoksa korundu: Venturi tünelleri, kapaklı 18 inç jantlar, sadeleştirilmiş ön kanat, beam kanat, bargeboard yok"
+      }
+    },
+    {
+      "label": {
+        "en": "Sidepods",
+        "tr": "Yan kutular"
+      },
+      "value": {
+        "en": "the \"downwash\" ramps: small, high inlets over a deep undercut, and tops that fall steeply to the floor behind the cockpit, washing the air down onto the floor's edge and the beam wing; the opposite of the Ferrari F1-75's scooped \"bathtub\"; the inlets were cut smaller through 2023 (RacingNews365)",
+        "tr": "\"aşağı akış\" rampaları: derin bir alt kesiğin üstünde küçük, yüksek girişler ve kokpitin arkasında tabana dik inen üstler; havayı taban kenarına ve beam kanada yıkar; Ferrari F1-75'in oyuk \"küvet\"inin tam tersi; girişler 2023 boyunca küçültüldü (RacingNews365)"
+      }
+    },
+    {
+      "label": {
+        "en": "Porpoising",
+        "tr": "Porpoising"
+      },
+      "value": {
+        "en": "none to speak of: the suspension and the floor's \"discontinuous volumes\" kept it the one car practically insensitive to the bouncing (RacingNews365)",
+        "tr": "söz etmeye değmez: süspansiyon ve tabanın \"süreksiz hacimleri\" onu zıplamaya pratikte duyarsız tek araç yaptı (RacingNews365)"
+      }
+    },
+    {
+      "label": {
+        "en": "DRS",
+        "tr": "DRS"
+      },
+      "value": {
+        "en": "more effective than its rivals' by more than 30%, worth over 20 km/h on a straight (RacingNews365's estimate)",
+        "tr": "rakiplerinkinden %30'dan fazla etkili, düzlükte 20 km/sa'den fazla kazandırdı (RacingNews365'in tahmini)"
+      }
+    },
+    {
+      "label": {
+        "en": "Cost cap",
+        "tr": "Bütçe sınırı"
+      },
+      "value": {
+        "en": "for 2022's overspend the FIA fined Red Bull US$7 million and cut its wind-tunnel and CFD time by 10% for 2023",
+        "tr": "2022'deki aşım için FIA Red Bull'a 7 milyon dolar ceza verdi ve 2023 rüzgâr tüneli ve CFD süresini %10 kıstı"
+      }
+    },
+    {
+      "label": {
+        "en": "Halo",
+        "tr": "Halo"
+      },
+      "value": {
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, painted dark blue",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki, koyu maviye boyanmış titanyum çember"
+      }
+    },
+    {
+      "label": {
+        "en": "Designers",
+        "tr": "Tasarımcılar"
+      },
+      "value": {
+        "en": "Adrian Newey (chief technical officer), Pierre Waché (technical director), Enrico Balbo (aerodynamics) and others",
+        "tr": "Adrian Newey (baş teknik sorumlu), Pierre Waché (teknik direktör), Enrico Balbo (aerodinamik) ve diğerleri"
+      }
+    },
+    {
+      "label": {
+        "en": "Record",
+        "tr": "Sicil"
+      },
+      "value": {
+        "en": "22 races, 21 wins (Verstappen 19, Pérez 2), 14 poles (15 on Red Bull's page), 30 podiums, 11 fastest laps, 860 points; both titles; Verstappen 575 points, 19 wins, 10 in a row; the only loss Singapore; revealed on 3 February 2023 in New York",
+        "tr": "22 yarış, 21 galibiyet (Verstappen 19, Pérez 2), 14 pole (Red Bull'un sayfasında 15), 30 podyum, 11 en hızlı tur, 860 puan; iki şampiyonluk; Verstappen 575 puan, 19 galibiyet, 10'u art arda; tek kayıp Singapur; 3 Şubat 2023'te New York'ta tanıtıldı"
+      }
+    }
+  ],
+  "figure": {
+    "fig": {
+      "en": "Fig 1",
+      "tr": "Şekil 1"
+    },
+    "title": {
+      "en": "RB19 · 2023 · engine cover off",
+      "tr": "RB19 · 2023 · motor kapağı açık"
+    },
+    "hint": {
+      "en": "Click a system to take it off · Esc to rebuild",
+      "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla"
+    },
+    "hintTouch": {
+      "en": "Tap a system to take it off",
+      "tr": "Ayırmak için bir sisteme dokun"
+    },
+    "label": {
+      "en": "Isometric drawing of a 2023 Red Bull Racing RB19 Formula One car in a plain dark blue livery with no logos, standing on a display plinth with its engine cover off, so the Honda V6 and its split turbo show. The car stands on big 18-inch wheels under flat covers, with winglets over the front tyres; its four-element front wing is joined to the slim nose, a beam wing sits under the rear wing, and the halo arches over the cockpit.",
+      "tr": "2023 Red Bull Racing RB19 Formula 1 aracının izometrik çizimi: logosuz, düz koyu mavi renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Honda V6 ve bölünmüş turbosu görünüyor. Araç düz kapaklı büyük 18 inç jantlar üstünde, ön lastiklerin üstünde kanatçıklar var; dört elemanlı ön kanat ince buruna bağlı, arka kanadın altında beam kanat, kokpitin üstünde halo."
+    },
+    "aria": {
+      "en": "Red Bull Racing RB19 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Honda RBPTH001's page.",
+      "tr": "Red Bull Racing RB19 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Honda RBPTH001'in sayfasını açar."
+    },
+    "keys": [
+      {
+        "mark": "red",
+        "label": {
+          "en": "Bodywork, inspired dark blue, no marks",
+          "tr": "Kaporta, esinlenme koyu mavi, işaretsiz"
+        }
+      },
+      {
+        "mark": "raised",
+        "label": {
+          "en": "Carbon monocoque and floor",
+          "tr": "Karbon gövde ve taban"
+        }
+      },
+      {
+        "mark": "lit",
+        "label": {
+          "en": "Selected system",
+          "tr": "Seçili sistem"
+        }
+      },
+      {
+        "mark": "flat",
+        "label": {
+          "en": "Exhaust, heat-tinted",
+          "tr": "Egzoz, ısıyla renk almış"
+        }
+      }
+    ],
+    "caption": {
+      "en": "Red Bull published none of the RB19's dimensions. The drawing takes the 2023 rules' limits: a wheelbase of 3,600 mm, the car 2,000 mm wide; its front overhang, about 1,250 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph from the 2023 Austrian Grand Prix in the gallery; the rear wing's endplates end 680 mm behind the rear axle, so the drawing is about 5,530 mm long. The tracks are estimated. The wheels are the 18-inch wheels of the era under 720 mm tyres, each behind the cover the rules require, the fronts under their winglets; the four-element front wing is joined to the nose; the rear wing's tips roll into endplates that reach no higher than its main plane, with the two-element beam wing below; behind the rear axle the floor's two tunnels rise to the diffuser's exit (the rules allow 310 mm; the drawing stops its ramps at 220 mm, under the gearbox). The tunnels run under the floor, out of sight here: the floor's own page shows them from below. The front suspension works by pull rods, the rear by pushrods. The engine cover is left off so the Honda V6 shows, its compressor at the front, its turbine at the rear. The drawing keeps a plain dark blue livery; the 3D model above carries the car's 2023 sponsor logos, for historical accuracy.",
+      "tr": "Red Bull, RB19'un hiçbir ölçüsünü açıklamadı. Çizim 2023 kurallarının sınırlarını alır: 3.600 mm dingil mesafesi, 2.000 mm genişlik; ön çıkıntısı, ön kanadın hücum kenarına kadar yaklaşık 1.250 mm, galerideki 2023 Avusturya Grand Prix'sinden bir yan fotoğrafta dingil mesafesine oranla ölçüldü; arka kanadın yan plakaları arka aksın 680 mm arkasında biter, böylece çizim yaklaşık 5.530 mm uzunlukta. İzler tahminî. Jantlar dönemin 18 inç jantları, 720 mm lastiklerin altında, her biri kuralların istediği kapağın arkasında, öndekiler kanatçıklarının altında; dört elemanlı ön kanat buruna bağlıdır; arka kanadın uçları, ana düzlemden yukarı çıkmayan yan plakalara kıvrılır, altında iki elemanlı beam kanat; arka aksın arkasında tabanın iki tüneli difüzör çıkışına yükselir (kurallar 310 mm'ye izin verir; çizim rampalarını şanzımanın altında, 220 mm'de keser). Tüneller tabanın altında, burada görünmez: tabanın kendi sayfası onları alttan gösterir. Ön süspansiyon çekme, arka itme çubuklarıyla çalışır. Honda V6 görünsün diye motor kapağı açık: kompresör önde, türbin arkada. Çizim düz koyu mavi renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2023 sponsor logolarını taşır."
+    },
+    "live": {
+      "en": {
+        "rest": "798 kg · Honda 1.6 V6 turbo hybrid · 8 speeds · ground effect",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": {
+            "name": "Front wing",
+            "say": "front wing · four elements, 2,000 mm wide, joined to the nose (2022 rules)"
+          },
+          "rearWing": {
+            "name": "Rear wing",
+            "say": "rear wing · tips rolled into the endplates, a beam wing below · the era's most effective DRS"
+          },
+          "bodywork": {
+            "name": "Sidepods",
+            "say": "sidepods · \"downwash\" ramps: small high inlets, deep undercut, tops falling to the floor"
+          },
+          "front": {
+            "name": "Front suspension",
+            "say": "front suspension · carbon wishbones, pull rod down to a rocker on the tub · winglets over the tyres"
+          },
+          "rear": {
+            "name": "Rear suspension",
+            "say": "rear suspension · wishbones high over the diffuser, pushrod up to a rocker on the gearbox"
+          },
+          "engine": {
+            "name": "Power unit",
+            "say": "Honda RBPTH001 · 1.6 V6 · compressor at the front, turbine at the rear · rear wing off first"
+          },
+          "gearbox": {
+            "name": "Gearbox",
+            "say": "gearbox · 8 speeds, the tailpipe and the wing's pylons on it · wing off first"
+          },
+          "chassis": {
+            "name": "Chassis",
+            "say": "monocoque, halo and the tunnelled floor · everything else comes off it"
+          }
+        }
+      },
+      "tr": {
+        "rest": "798 kg · Honda 1,6 V6 turbo hibrit · 8 vites · yer etkisi",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": {
+            "name": "Ön kanat",
+            "say": "ön kanat · dört eleman, 2.000 mm genişlik, buruna bağlı (2022 kuralları)"
+          },
+          "rearWing": {
+            "name": "Arka kanat",
+            "say": "arka kanat · uçları yan plakalara kıvrık, altında beam kanat · dönemin en etkili DRS'i"
+          },
+          "bodywork": {
+            "name": "Yan kutular",
+            "say": "yan kutular · \"aşağı akış\" rampaları: küçük yüksek girişler, derin alt kesik, tabana inen üstler"
+          },
+          "front": {
+            "name": "Ön süspansiyon",
+            "say": "ön süspansiyon · karbon salıncaklar, gövdedeki kola inen çekme çubuğu · lastiklerin üstünde kanatçıklar"
+          },
+          "rear": {
+            "name": "Arka süspansiyon",
+            "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola çıkan itme çubuğu"
+          },
+          "engine": {
+            "name": "Güç ünitesi",
+            "say": "Honda RBPTH001 · 1,6 V6 · önde kompresör, arkada türbin · önce arka kanat çıkar"
+          },
+          "gearbox": {
+            "name": "Şanzıman",
+            "say": "şanzıman · 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar"
+          },
+          "chassis": {
+            "name": "Şasi",
+            "say": "gövde, halo ve tünelli taban · her şey ondan ayrılır"
+          }
+        }
+      }
+    }
+  }
+}
