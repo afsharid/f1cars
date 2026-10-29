@@ -1,0 +1,1 @@
+- Representative: Mercedes published no drawing or switch map of the W17's wheel; Motion Applied makes the display ([F1 W17: 2026 technical specifications](https://www.mercedesamgf1.com/f1-w17-2026-technical-specifications)). Overtake Mode and Boost Mode after [2026 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship).

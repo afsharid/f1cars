@@ -1,0 +1,123 @@
+{
+  "slug": "mercedes-w17-sidepods",
+  "kind": "system",
+  "year": 2026,
+  "order": 2506,
+  "parent": "mercedes-w17",
+  "title": {
+    "en": "W17 sidepods",
+    "tr": "W17 yan kutuları"
+  },
+  "summary": {
+    "en": "Downwash sidepods on a narrower car: inlets at mid height over an undercut, wide shoulders and tops that ramp down to the floor, the Petronas green line along their undercut and the AMG rhombus pattern on top. The 2026 rules took 100 mm out of the car's width and most of a metre out of its length, so the radiators that cool the engine, its charge air and the bigger hybrid system have less room than before: packaging them was the designers' hardest job, McLaren's Rob Marshall said of the same problem. Inside, the radiator cores.",
+    "tr": "Daha dar bir araçta aşağı akış yan kutuları: alt kesiğin üstünde orta yükseklikte girişler, geniş omuzlar ve tabana doğru alçalan üstler, alt kesikleri boyunca Petronas yeşili çizgi, üstte AMG eşkenar dörtgen deseni. 2026 kuralları aracın genişliğinden 100 mm, uzunluğundan neredeyse bir metre aldı; motoru, basınçlı havasını ve büyüyen hibrit sistemi soğutan radyatörlere öncekinden az yer kaldı: McLaren'dan Rob Marshall aynı sorun için bunları yerleştirmenin tasarımcıların en zor işi olduğunu söyledi. İçeride radyatör peteği."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Inlets",
+        "tr": "Girişler"
+      },
+      "value": {
+        "en": "at mid height over the undercut (photographs; representative)",
+        "tr": "alt kesiğin üstünde orta yükseklikte (fotoğraflar; temsilî)"
+      }
+    },
+    {
+      "label": {
+        "en": "Tops",
+        "tr": "Üstler"
+      },
+      "value": {
+        "en": "downwash ramps falling to the floor, smooth, with the AMG rhombus pattern printed on them (Mercedes' launch text)",
+        "tr": "tabana alçalan aşağı akış rampaları, düz, üstlerinde AMG eşkenar dörtgen deseni basılı (Mercedes'in tanıtım metni)"
+      }
+    },
+    {
+      "label": {
+        "en": "Undercut",
+        "tr": "Alt kesik"
+      },
+      "value": {
+        "en": "feeds the floor's edge and the diffuser; the Petronas green line runs along its lip",
+        "tr": "taban kenarını ve difüzörü besler; Petronas yeşili çizgi dudağı boyunca uzanır"
+      }
+    },
+    {
+      "label": {
+        "en": "Cooling",
+        "tr": "Soğutma"
+      },
+      "value": {
+        "en": "radiators in each pod, louvres along the engine cover; the hybrid system's cooling (ERS) in the circuit too (McLaren's specification lists charge air, engine oil, gearbox oil, hydraulic oil, water and ERS cooling); number and layout not published, representative",
+        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar; devrede hibrit sistemin soğutması da (McLaren'ın föyü basınçlı hava, motor yağı, şanzıman yağı, hidrolik yağ, su ve ERS soğutmasını sayar); sayı ve düzen açıklanmadı, temsilî"
+      }
+    },
+    {
+      "label": {
+        "en": "Rules",
+        "tr": "Kurallar"
+      },
+      "value": {
+        "en": "the sidepod within its reference volume, at least 50 mm from the floor board, no convex radius under 50 mm (art. C3.8.1); the mirrors on stays from the chassis and the pod (art. C3.7.5)",
+        "tr": "yan kutu referans hacminin içinde, taban levhasından en az 50 mm uzak, 50 mm'den küçük dışbükey yarıçap yok (md. C3.8.1); aynalar şasiden ve kutudan gelen ayaklarda (md. C3.7.5)"
+      }
+    }
+  ],
+  "model3d": {
+    "en": {
+      "rest": "sidepods · 3 groups",
+      "groups": {
+        "pods": {
+          "name": "Sidepods",
+          "say": "the pods slide out from the chassis"
+        },
+        "radiators": {
+          "name": "Radiators",
+          "say": "the radiator cores come forward out of the inlets"
+        },
+        "all": {
+          "name": "All",
+          "say": "everything"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Sidepod",
+          "does": "the pod's skin, after photographs of the car: an inlet at mid height over the undercut, a smooth top ramping down to the floor"
+        },
+        "radiator": {
+          "name": "Radiator",
+          "does": "the core just inside the inlet that cools the engine's water, its charge air and the hybrid system (representative)"
+        }
+      }
+    },
+    "tr": {
+      "rest": "yan kutular · 3 grup",
+      "groups": {
+        "pods": {
+          "name": "Yan kutular",
+          "say": "kutular şasiden dışarı kayar"
+        },
+        "radiators": {
+          "name": "Radyatörler",
+          "say": "radyatör petekleri girişlerden öne çıkar"
+        },
+        "all": {
+          "name": "Hepsi",
+          "say": "her şey"
+        }
+      },
+      "labels": {
+        "pod": {
+          "name": "Yan kutu",
+          "does": "aracın fotoğraflarına göre kutunun kabuğu: alt kesiğin üstünde orta yükseklikte giriş, tabana alçalan düz bir üst"
+        },
+        "radiator": {
+          "name": "Radyatör",
+          "does": "girişin hemen içinde motorun suyunu, basınçlı havasını ve hibrit sistemi soğutan petek (temsilî)"
+        }
+      }
+    }
+  }
+}

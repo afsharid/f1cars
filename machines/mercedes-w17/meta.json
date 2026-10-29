@@ -1,0 +1,202 @@
+{
+  "slug": "mercedes-w17",
+  "kind": "car",
+  "year": 2026,
+  "order": 2500,
+  "title": {
+    "en": "Mercedes-AMG F1 W17 E Performance",
+    "tr": "Mercedes-AMG F1 W17 E Performance"
+  },
+  "summary": {
+    "en": "The car of the new rules: smaller, narrower and lighter than its predecessor, with moving front and rear wings and an engine that makes close to half its power electrically. The W17 took pole and won the first race of 2026 in Melbourne and has dominated the season since: as of the United States Grand Prix, round 18 of 23, it has 12 wins (Antonelli 9, Russell 3), 12 poles, 23 podiums and 607 points, Mercedes leading the constructors' standings and Kimi Antonelli, at 19 the youngest polesitter in history, two points short of the drivers' title. Pushrods at both ends; the Mercedes-AMG F1 M17 E Performance behind the driver, 350 kW from its MGU-K and no MGU-H. Turn the 3D model with your mouse and click a system to take it off; click the engine twice to open the M17's own page. The technical drawing below shows the car with its engine cover off.",
+    "tr": "Yeni kuralların aracı: selefinden küçük, dar ve hafif; hareketli ön ve arka kanatları var, motoru gücünün yarısına yakınını elektrikle üretir. W17, 2026'nın ilk yarışında Melbourne'da pole aldı ve kazandı; o günden beri sezona hükmediyor: 23 yarışın 18'incisi ABD Grand Prix'si itibarıyla 12 galibiyet (Antonelli 9, Russell 3), 12 pole, 23 podyum ve 607 puan; Mercedes takımlar sıralamasında önde, 19 yaşında tarihin en genç pole sahibi Kimi Antonelli pilotlar şampiyonluğuna iki puan uzakta. İki uçta da itme çubukları; sürücünün arkasında Mercedes-AMG F1 M17 E Performance, MGU-K'sinden 350 kW, MGU-H yok. 3B modeli fareyle çevirin, bir sisteme tıklayıp ayırın; M17'nin kendi sayfası için motora iki kez tıklayın. Aşağıdaki teknik çizim aracı motor kapağı açık gösterir."
+  },
+  "specs": [
+    {
+      "label": { "en": "Chassis", "tr": "Şasi" },
+      "value": {
+        "en": "moulded carbon-fibre and honeycomb composite monocoque; the 2026 rules' two-stage front impact structure and stronger side intrusion panels (Mercedes' specification, en.wikipedia)",
+        "tr": "kalıplanmış karbon fiber ve petek kompozit monokok; 2026 kurallarının iki kademeli ön çarpma yapısı ve güçlendirilmiş yan koruma panelleri (Mercedes'in teknik föyü, en.wikipedia)"
+      }
+    },
+    {
+      "label": { "en": "Power unit", "tr": "Güç ünitesi" },
+      "value": {
+        "en": "Mercedes-AMG F1 M17 E Performance: 1.6-litre 90° V6, 24 valves, 15,000 rpm, one turbocharger at up to 150,000 rpm (drawn split, the compressor at the front: representative), an MGU-K of 350 kW recovering up to 9.0 MJ a lap, no MGU-H; at least 185 kg; 100% advanced sustainable fuel at up to 3,000 MJ/h",
+        "tr": "Mercedes-AMG F1 M17 E Performance: 1,6 litre 90° V6, 24 supap, 15.000 d/d, en çok 150.000 d/d'lik tek turbo (bölünmüş çizildi, kompresör önde: temsilî), turda 9,0 MJ'a kadar toplayan 350 kW'lık MGU-K, MGU-H yok; en az 185 kg; en çok 3.000 MJ/sa ile %100 ileri sürdürülebilir yakıt"
+      }
+    },
+    {
+      "label": { "en": "Power", "tr": "Güç" },
+      "value": {
+        "en": "not published by Mercedes; under the 2026 rules the engine's share is about 400 kW and the MGU-K's up to 350 kW, so a little over 1,000 hp in all (en.wikipedia; Audi's launch release)",
+        "tr": "Mercedes açıklamadı; 2026 kurallarında motorun payı yaklaşık 400 kW, MGU-K'ninki 350 kW'a kadar, toplam 1.000 beygirin biraz üstü (en.wikipedia; Audi'nin tanıtım bülteni)"
+      }
+    },
+    {
+      "label": { "en": "Transmission", "tr": "Şanzıman" },
+      "value": {
+        "en": "Mercedes, 8 speeds and reverse, sequential, semi-automatic, hydraulically actuated, in a carbon-fibre main case; a carbon-plate clutch",
+        "tr": "Mercedes, 8 ileri ve geri, sıralı, yarı otomatik, hidrolik kumandalı, karbon fiber ana gövdede; karbon plakalı debriyaj"
+      }
+    },
+    {
+      "label": { "en": "Suspension", "tr": "Süspansiyon" },
+      "value": {
+        "en": "carbon-fibre wishbones; pushrod-activated springs and dampers at the front and inboard at the rear (Mercedes' specification)",
+        "tr": "karbon fiber salıncaklar; önde ve arkada itme çubuğuyla çalışan yaylar ve amortisörler, arkadakiler içeride (Mercedes'in teknik föyü)"
+      }
+    },
+    {
+      "label": { "en": "Brakes", "tr": "Frenler" },
+      "value": {
+        "en": "Carbone Industries carbon discs and pads, Brembo monobloc calipers in nickel-plated aluminium, rear brake-by-wire",
+        "tr": "Carbone Industries karbon diskler ve balatalar, nikel kaplı alüminyumdan Brembo monoblok kaliperler, arkada kablolu fren"
+      }
+    },
+    {
+      "label": { "en": "Tyres and wheels", "tr": "Lastikler ve jantlar" },
+      "value": {
+        "en": "Pirelli P Zero slicks on 18 in OZ forged magnesium wheels; the 2026 tyres 280 mm wide at the front and 375 mm at the rear, 25 and 30 mm narrower than before (de.wikipedia, en.wikipedia); no wheel covers, but an annular disc on each rim's outer face as the rules require",
+        "tr": "18 inç OZ dövme magnezyum jantlarda Pirelli P Zero slikler; 2026 lastikleri önde 280 mm, arkada 375 mm genişliğinde, öncekinden 25 ve 30 mm dar (de.wikipedia, en.wikipedia); jant kapağı yok, ama kuralların istediği gibi her jantın dış yüzünde halka bir disk"
+      }
+    },
+    {
+      "label": { "en": "Fuel and oil", "tr": "Yakıt ve yağ" },
+      "value": {
+        "en": "Petronas Primax, an advanced sustainable fuel developed with the team (the 2026 rules allow no fossil fuel); Petronas Syntium lubricant, Tutela fluids",
+        "tr": "Petronas Primax, takımla geliştirilmiş ileri sürdürülebilir yakıt (2026 kuralları fosil yakıta izin vermez); Petronas Syntium yağ, Tutela sıvılar"
+      }
+    },
+    {
+      "label": { "en": "Length × width × height", "tr": "Uzunluk × genişlik × yükseklik" },
+      "value": {
+        "en": "under 5,505 × 1,900 × 970 mm (Mercedes' specification); the drawing is about 5,400 mm long over the wings",
+        "tr": "5.505'ten az × 1.900 × 970 mm (Mercedes'in teknik föyü); çizim kanatlar üzerinden yaklaşık 5.400 mm uzunlukta"
+      }
+    },
+    {
+      "label": { "en": "Wheelbase and tracks", "tr": "Dingil mesafesi ve izler" },
+      "value": {
+        "en": "3,400 mm, the 2026 rules' maximum, 200 mm shorter than before (en.wikipedia); tracks not published, estimated",
+        "tr": "3.400 mm, 2026 kurallarının üst sınırı, öncekinden 200 mm kısa (en.wikipedia); izler açıklanmadı, tahminî"
+      }
+    },
+    {
+      "label": { "en": "Weight", "tr": "Ağırlık" },
+      "value": {
+        "en": "772 kg with the driver, coolant and oil, without fuel (Mercedes' specification); the rules ask at least 724 kg plus the tyres' nominal mass, 726 kg in qualifying (art. C4.1), and at least 44% of it on the front axle (art. C4.2)",
+        "tr": "sürücü, soğutma sıvısı ve yağla, yakıtsız 772 kg (Mercedes'in teknik föyü); kurallar en az 724 kg artı lastiklerin nominal kütlesini, sıralamada 726 kg'ı ister (md. C4.1) ve en az %44'ünün ön aksta olmasını (md. C4.2)"
+      }
+    },
+    {
+      "label": { "en": "2026 rules", "tr": "2026 kuralları" },
+      "value": {
+        "en": "the biggest change in the sport's history, chassis and engine at once: the wheelbase cut from 3,600 to 3,400 mm and the width from 2,000 to 1,900 mm, the minimum mass down 30 kg, narrower tyres, a flatter floor with weaker ground effect, a front wing 1,800 mm wide of up to three elements, a rear wing of up to three elements with no beam wing; active aerodynamics in place of DRS: on the straights the car's electronics drop both wings' flaps into Straight Mode and lift them back into Corner Mode; an Overtake Mode that lends extra electrical energy within a second of the car ahead; the MGU-H gone, the MGU-K up from 120 to 350 kW, the fuel limited by energy (3,000 MJ/h) and fully sustainable; at least 55% of the body painted",
+        "tr": "sporun tarihindeki en büyük değişiklik, şasi ve motor birlikte: dingil mesafesi 3.600'den 3.400 mm'ye, genişlik 2.000'den 1.900 mm'ye indi, alt ağırlık sınırı 30 kg düştü, lastikler daraldı, yer etkisi zayıflatılmış daha düz bir taban, en çok üç elemanlı 1.800 mm genişlikte ön kanat, beam kanatsız en çok üç elemanlı arka kanat; DRS yerine aktif aerodinamik: düzlüklerde aracın elektroniği iki kanadın flaplarını Düz Modu'na indirir, Viraj Modu'na geri kaldırır; öndeki araca bir saniye içindeyken fazladan elektrik enerjisi veren Geçiş Modu; MGU-H kalktı, MGU-K 120'den 350 kW'a çıktı, yakıt enerjiyle sınırlandı (3.000 MJ/sa) ve tamamen sürdürülebilir; gövdenin en az %55'i boyalı"
+      }
+    },
+    {
+      "label": { "en": "Active aerodynamics", "tr": "Aktif aerodinamik" },
+      "value": {
+        "en": "the rear wing's flap drops by a fixed angle in under 400 ms and the front wing's flap turns with it, both on the FIA's standard electronics, on the straights the FIA names; switched off only at Monaco (en.wikipedia; art. C3.10.10 and C3.11.6)",
+        "tr": "arka kanadın flabı 400 ms'den kısa sürede sabit bir açıyla iner, ön kanadın flabı onunla döner; ikisi de FIA'nın standart elektroniğinde, FIA'nın belirlediği düzlüklerde; yalnız Monako'da kapalıydı (en.wikipedia; md. C3.10.10 ve C3.11.6)"
+      }
+    },
+    {
+      "label": { "en": "Livery", "tr": "Boyama" },
+      "value": {
+        "en": "black with Mercedes silver at the front and a Petronas green flow line sweeping low along the car; the AMG rhombus pattern on the sidepods, the three-pointed stars on the engine cover, Microsoft on the airbox where INEOS' red was (Mercedes' launch text; en.wikipedia); Petronas blue for the Bahrain Grand Prix in Malaysia",
+        "tr": "önde Mercedes gümüşü ve aracın alt boyunca süzülen Petronas yeşili bir çizgiyle siyah; yan kutularda AMG eşkenar dörtgen deseni, motor kapağında üç köşeli yıldızlar, hava kutusunda INEOS'un kırmızısı yerine Microsoft (Mercedes'in tanıtım metni; en.wikipedia); Malezya'daki Bahreyn Grand Prix'si için Petronas mavisi"
+      }
+    },
+    {
+      "label": { "en": "Compression-ratio row", "tr": "Sıkıştırma oranı tartışması" },
+      "value": {
+        "en": "the 2026 rules cap the compression ratio at 16; Mercedes (and Red Bull Powertrains) built an engine that met it cold but expanded past it hot, since the FIA measured at ambient temperature; from 1 June 2026 the rules measure at 130 °C too (en.wikipedia; art. C5.4.3)",
+        "tr": "2026 kuralları sıkıştırma oranını 16 ile sınırlar; Mercedes (ve Red Bull Powertrains) soğukken sınırı karşılayan, ısınınca aşan bir motor yaptı, çünkü FIA ortam sıcaklığında ölçüyordu; 1 Haziran 2026'dan beri kurallar 130 °C'de de ölçer (en.wikipedia; md. C5.4.3)"
+      }
+    },
+    {
+      "label": { "en": "Halo", "tr": "Halo" },
+      "value": {
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, painted black; the roll hoop behind it now proven to 20 g (2026 rules)",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki, siyaha boyanmış titanyum çember; arkasındaki devrilme çemberi artık 20 g'ye sınanıyor (2026 kuralları)"
+      }
+    },
+    {
+      "label": { "en": "Designers", "tr": "Tasarımcılar" },
+      "value": {
+        "en": "James Allison (technical director), Simone Resta (deputy), John Owen (car design), Jarrod Murphy (aerodynamics), David Nelson (performance), Giacomo Tortora (engineering); Hywel Thomas and Lorenzo Sassi (power unit)",
+        "tr": "James Allison (teknik direktör), Simone Resta (yardımcısı), John Owen (araç tasarımı), Jarrod Murphy (aerodinamik), David Nelson (performans), Giacomo Tortora (mühendislik); Hywel Thomas ve Lorenzo Sassi (güç ünitesi)"
+      }
+    },
+    {
+      "label": { "en": "Record", "tr": "Sicil" },
+      "value": {
+        "en": "as of the United States Grand Prix (round 18 of 23): 12 wins (Antonelli in China, Japan, Miami, Canada, Monaco, Belgium, Italy, Spain and the United States, Russell in Australia, Austria and Azerbaijan), 12 poles, 23 podiums, 9 fastest laps, 4 sprint wins; 607 points, first in the constructors' standings, 133 ahead of Ferrari; Antonelli first with 365 points, Russell second with 242; livery unveiled online on 22 January 2026, shakedown at Silverstone",
+        "tr": "ABD Grand Prix'si itibarıyla (23 yarışın 18'incisi): 12 galibiyet (Antonelli Çin, Japonya, Miami, Kanada, Monako, Belçika, İtalya, İspanya ve ABD'de, Russell Avustralya, Avusturya ve Azerbaycan'da), 12 pole, 23 podyum, 9 en hızlı tur, 4 sprint galibiyeti; 607 puan, takımlar sıralamasında birinci, Ferrari'nin 133 puan önünde; Antonelli 365 puanla birinci, Russell 242 ile ikinci; boyaması 22 Ocak 2026'da çevrim içi tanıtıldı, ilk sürüş Silverstone'da"
+      }
+    }
+  ],
+  "figure": {
+    "fig": { "en": "Fig 1", "tr": "Şekil 1" },
+    "title": { "en": "W17 · 2026 · engine cover off", "tr": "W17 · 2026 · motor kapağı açık" },
+    "hint": { "en": "Click a system to take it off · Esc to rebuild", "tr": "Ayırmak için bir sisteme tıkla · Esc ile topla" },
+    "hintTouch": { "en": "Tap a system to take it off", "tr": "Ayırmak için bir sisteme dokun" },
+    "label": {
+      "en": "Isometric drawing of a 2026 Mercedes W17 Formula One car in a plain black livery with no logos, standing on a display plinth with its engine cover off, so the Mercedes V6 and its split turbo show. The car stands on 18-inch wheels whose spokes show inside an annular disc, with a small lip over each front tyre; its three-element front wing carries the broad nose on two pylons, a brace runs between the rear wing's endplates where the beam wing used to be, and the halo arches over the cockpit. Each system comes off on a click.",
+      "tr": "2026 Mercedes W17 Formula 1 aracının izometrik çizimi: logosuz, düz siyah renkte, bir sergi kaidesinin üstünde, motor kapağı açık; Mercedes V6 ve bölünmüş turbosu görünüyor. Araç, halka bir diskin içinde jant kolları görünen 18 inç jantlar üstünde, her ön lastiğin üstünde küçük bir dudak var; üç elemanlı ön kanadı geniş burnu iki direk üstünde taşıyor, arka kanadın yan plakaları arasında eskiden beam kanadın olduğu yerde bir destek uzanıyor, kokpitin üstünde halo kemeri var. Her sistem tıklamayla ayrılır."
+    },
+    "aria": {
+      "en": "Mercedes W17 anatomy. Click a system, or use the arrow keys, to take it off the car; click it again or press Escape to put it back. Space takes every system off. With the engine off, Enter opens the Mercedes M17's page.",
+      "tr": "Mercedes W17 anatomisi. Bir sisteme tıklayın ya da ok tuşlarını kullanın, araçtan ayrılsın; geri koymak için yeniden tıklayın ya da Escape'e basın. Boşluk tuşu bütün sistemleri ayırır. Motor ayrıkken Enter, Mercedes M17'nin sayfasını açar."
+    },
+    "keys": [
+      { "mark": "red", "label": { "en": "Bodywork, plain black, no marks", "tr": "Kaporta, düz siyah, işaretsiz" } },
+      { "mark": "raised", "label": { "en": "Carbon monocoque and floor", "tr": "Karbon gövde ve taban" } },
+      { "mark": "lit", "label": { "en": "Selected system", "tr": "Seçili sistem" } },
+      { "mark": "flat", "label": { "en": "Exhaust, heat-tinted", "tr": "Egzoz, ısıyla renk almış" } }
+    ],
+    "caption": {
+      "en": "Mercedes published the W17's size and weight: under 5,505 mm long, 1,900 mm wide, 970 mm tall, 772 kg; its wheelbase is the 2026 rules' 3,400 mm. The drawing takes the rules' limits for what the team did not publish: the front wing 1,800 mm wide and its leading edge 1,250 mm ahead of the front axle, the rear wing's endplates ending 750 mm behind the rear one, the tailpipe's exit 390-400 mm behind it; the tracks are estimated. The 3D model above carries the car's 2026 sponsor logos and the Petronas green line; the drawing's livery is a plain black inspired by the car, with no team or sponsor marks. The engine cover is off so the M17 shows, drawn split, the compressor at the front of the engine, as Mercedes' units were until 2025: whether the M17 keeps that layout is not published.",
+      "tr": "Mercedes W17'nin boyutlarını ve ağırlığını açıkladı: 5.505 mm'den kısa, 1.900 mm geniş, 970 mm yüksek, 772 kg; dingil mesafesi 2026 kurallarının 3.400 mm'si. Çizim, takımın açıklamadıkları için kuralların sınırlarını alır: 1.800 mm genişlikte ön kanat, hücum kenarı ön aksın 1.250 mm önünde, arka kanadın yan plakaları arka aksın 750 mm arkasında biter, egzoz çıkışı onun 390-400 mm arkasında; izler tahminî. Yukarıdaki 3B model aracın 2026 sponsor logolarını ve Petronas yeşili çizgiyi taşır; çizimin boyaması araçtan esinlenmiş düz bir siyahtır, takım ya da sponsor işareti yoktur. Motor kapağı açık, M17 görünsün diye; Mercedes'in 2025'e kadarki üniteleri gibi bölünmüş, kompresör motorun önünde çizildi: M17'nin bu düzeni koruyup korumadığı açıklanmadı."
+    },
+    "live": {
+      "en": {
+        "rest": "772 kg · Mercedes 1.6 V6 turbo hybrid, 350 kW MGU-K · 8 speeds · active aero",
+        "apart": "apart · 7 systems",
+        "opening": "taking apart",
+        "closing": "putting back",
+        "openEngine": "click the engine again for its own page",
+        "groups": {
+          "frontWing": { "name": "Front wing", "say": "front wing · three elements, 1,800 mm wide, the nose on two pylons over it · its flap moves for Straight Mode" },
+          "rearWing": { "name": "Rear wing", "say": "rear wing · three elements, the flap drops on the straights · a brace below, where the beam wing was" },
+          "bodywork": { "name": "Sidepods", "say": "sidepods · downwash ramps with mid-height inlets, the Petronas line along their undercut" },
+          "front": { "name": "Front suspension", "say": "front suspension · carbon wishbones, pushrod up into the bulkhead · a lip over each tyre" },
+          "rear": { "name": "Rear suspension", "say": "rear suspension · wishbones high over the diffuser, pushrod up to a rocker on the gearbox" },
+          "engine": { "name": "Power unit", "say": "Mercedes M17 · 1.6 V6 · 350 kW MGU-K, no MGU-H · compressor drawn at the front · rear wing off first" },
+          "gearbox": { "name": "Gearbox", "say": "gearbox · 8 speeds, the tailpipe and the wing's pylons on it · wing off first" },
+          "chassis": { "name": "Chassis", "say": "monocoque, halo and the flatter floor of 2026 · everything else comes off it" }
+        }
+      },
+      "tr": {
+        "rest": "772 kg · Mercedes 1,6 V6 turbo hibrit, 350 kW MGU-K · 8 vites · aktif aero",
+        "apart": "ayrık · 7 sistem",
+        "opening": "ayrılıyor",
+        "closing": "toplanıyor",
+        "openEngine": "motorun kendi sayfası için motora yeniden tıkla",
+        "groups": {
+          "frontWing": { "name": "Ön kanat", "say": "ön kanat · üç eleman, 1.800 mm genişlik, burun iki direk üstünde · flabı Düz Modu için hareket eder" },
+          "rearWing": { "name": "Arka kanat", "say": "arka kanat · üç eleman, flap düzlüklerde iner · altında beam kanadın yerinde bir destek" },
+          "bodywork": { "name": "Yan kutular", "say": "yan kutular · orta yükseklikte girişli aşağı akış rampaları, alt kesiklerinde Petronas çizgisi" },
+          "front": { "name": "Ön süspansiyon", "say": "ön süspansiyon · karbon salıncaklar, bölmeye çıkan itme çubuğu · her lastiğin üstünde bir dudak" },
+          "rear": { "name": "Arka süspansiyon", "say": "arka süspansiyon · difüzörün üstünde yüksek salıncaklar, şanzımandaki kola çıkan itme çubuğu" },
+          "engine": { "name": "Güç ünitesi", "say": "Mercedes M17 · 1,6 V6 · 350 kW MGU-K, MGU-H yok · kompresör önde çizildi · önce arka kanat çıkar" },
+          "gearbox": { "name": "Şanzıman", "say": "şanzıman · 8 vites, egzoz çıkışı ve kanat direkleri üstünde · önce kanat çıkar" },
+          "chassis": { "name": "Şasi", "say": "gövde, halo ve 2026'nın daha düz tabanı · her şey ondan ayrılır" }
+        }
+      }
+    }
+  }
+}

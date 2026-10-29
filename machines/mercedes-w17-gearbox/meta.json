@@ -1,0 +1,345 @@
+{
+  "slug": "mercedes-w17-gearbox",
+  "kind": "system",
+  "year": 2026,
+  "order": 2507,
+  "parent": "mercedes-w17",
+  "title": {
+    "en": "W17 gearbox",
+    "tr": "W17 şanzımanı"
+  },
+  "summary": {
+    "en": "Mercedes' own eight-speed sequential gearbox with reverse, longitudinal behind the M17, shifting hydraulically from the paddles in a carbon-fibre main case, with a carbon-plate clutch (Mercedes' specification). Its case carries the rear suspension's pushrod rockers on its top, the rear wing's pylons and the tailpipe, which now exits 390-400 mm behind the rear axle. Take the cover off to see the gear cluster.",
+    "tr": "Mercedes'in kendi sekiz vitesli, geri vitesli sıralı şanzımanı; M17'nin arkasında boyuna, karbon fiber ana gövdede kulakçıklardan hidrolikle vites, karbon plakalı debriyajla (Mercedes'in teknik föyü). Gövdesi arka süspansiyonun itme çubuğu kollarını üstünde, arka kanadın direklerini ve artık arka aksın 390-400 mm arkasından çıkan egzozu taşır. Dişli takımını görmek için kapağı çıkarın."
+  },
+  "specs": [
+    {
+      "label": {
+        "en": "Type",
+        "tr": "Tip"
+      },
+      "value": {
+        "en": "Mercedes, longitudinal, sequential, semi-automatic, hydraulically actuated, paddle-shifted (Mercedes)",
+        "tr": "Mercedes, boyuna, sıralı, yarı otomatik, hidrolik kumandalı, kulakçıkla vites (Mercedes)"
+      }
+    },
+    {
+      "label": {
+        "en": "Gears",
+        "tr": "Vitesler"
+      },
+      "value": {
+        "en": "8 forward + reverse",
+        "tr": "8 ileri + geri"
+      }
+    },
+    {
+      "label": {
+        "en": "Case",
+        "tr": "Gövde"
+      },
+      "value": {
+        "en": "carbon-fibre main case (Mercedes); also supplied to the customer Alpine from 2026 (en.wikipedia)",
+        "tr": "karbon fiber ana gövde (Mercedes); 2026'dan beri müşteri Alpine'e de verilir (en.wikipedia)"
+      }
+    },
+    {
+      "label": {
+        "en": "Clutch",
+        "tr": "Debriyaj"
+      },
+      "value": {
+        "en": "carbon plates (Mercedes)",
+        "tr": "karbon plakalar (Mercedes)"
+      }
+    },
+    {
+      "label": {
+        "en": "Rear suspension",
+        "tr": "Arka süspansiyon"
+      },
+      "value": {
+        "en": "pushrods (Mercedes), their rockers on the case's top; the wishbones high over the diffuser",
+        "tr": "itme çubukları (Mercedes), kolları gövdenin üstünde; salıncaklar difüzörün üstünde yüksekte"
+      }
+    },
+    {
+      "label": {
+        "en": "Internals",
+        "tr": "İç parçalar"
+      },
+      "value": {
+        "en": "representative: ratios and layout were not published",
+        "tr": "temsilî: oranlar ve düzen açıklanmadı"
+      }
+    }
+  ],
+  "model3d": {
+    "tr": {
+      "rest": "8 ileri + geri · 6 grup",
+      "groups": {
+        "cover": {
+          "name": "Yan kapak",
+          "say": "kapak çıkar, dişliler görünür"
+        },
+        "internals": {
+          "name": "Dişli kümesi",
+          "say": "8 çift, geri vites ve vites tamburu"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "say": "taç dişli ve akslar"
+        },
+        "actuator": {
+          "name": "Aktüatör",
+          "say": "hidrolik vites değiştirme"
+        },
+        "crash": {
+          "name": "Çarpışma yapısı",
+          "say": "karbon arka çarpışma kutusu"
+        },
+        "case": {
+          "name": "Gövde",
+          "say": "her şey gövdeden ayrılır"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Gövde",
+          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanadın direkleri ona bağlanır; karbon fiber kompozit (Mercedes)"
+        },
+        "cover": {
+          "name": "Yan kapak",
+          "does": "sökülünce dişli kümesi görünür; cıvatalı ve nervürlü"
+        },
+        "bell": {
+          "name": "Çan muhafaza",
+          "does": "motorun arka yüzüne cıvatalanır; içinde debriyaj göbeği"
+        },
+        "input": {
+          "name": "Giriş mili",
+          "does": "debriyajdan gelen dönüşü kutuya alır"
+        },
+        "mainshaft": {
+          "name": "Ana mil",
+          "does": "dişliler bu milin üstünde döner"
+        },
+        "layshaft": {
+          "name": "Ara mil",
+          "does": "ana milin altındaki ikinci mil; dişli çiftlerinin eşi"
+        },
+        "g1": {
+          "name": "1. vites",
+          "does": "en küçük ana mil dişlisi: en yüksek çevrim, kalkış ve yavaş virajlar"
+        },
+        "g2": {
+          "name": "2. vites",
+          "does": "dişli çifti; oranlar takıma özeldi ve açıklanmadı"
+        },
+        "g3": {
+          "name": "3. vites",
+          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+        },
+        "g4": {
+          "name": "4. vites",
+          "does": "dişli çifti"
+        },
+        "g5": {
+          "name": "5. vites",
+          "does": "dişli çifti"
+        },
+        "g6": {
+          "name": "6. vites",
+          "does": "dişli çifti"
+        },
+        "rev": {
+          "name": "Geri vites",
+          "does": "araya giren kırmızı ara dişli dönüş yönünü çevirir"
+        },
+        "barrel": {
+          "name": "Seçici tambur",
+          "does": "döndükçe çatallar kayar ve bir sonraki vitesi takar"
+        },
+        "valves": {
+          "name": "Valf bloğu",
+          "does": "direksiyondaki kulakçıktan gelen komutla yağı aktüatöre yollar"
+        },
+        "actuator": {
+          "name": "Vites aktüatörü",
+          "does": "hidrolik silindir; seçici tamburu döndürür"
+        },
+        "diff": {
+          "name": "Diferansiyel",
+          "does": "taç dişli; virajda iç ve dış tekerleğin farklı hızda dönmesine izin verir"
+        },
+        "cv": {
+          "name": "Aks ve homokinetik mafsal",
+          "does": "dönüşü arka tekerleklere taşır, süspansiyon hareketine izin verir"
+        },
+        "crash": {
+          "name": "Arka çarpışma yapısı",
+          "does": "arkadan darbede enerjiyi sönümleyen karbon kutu"
+        },
+        "light": {
+          "name": "Stop lambası",
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+        },
+        "rocker": {
+          "name": "Kol",
+          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükar ve amortisörü çalıştırır; aracın kolları gövdenin üstünde durur (konum temsilî)"
+        },
+        "damper": {
+          "name": "Amortisör",
+          "does": "süspansiyonun ne kadar hızlı hareket ettiğini denetler (temsilî)"
+        },
+        "torsion": {
+          "name": "Burulma çubuğu",
+          "does": "arka yay: gövde boyunca uzanan, kolun burduğu çelik çubuk"
+        },
+        "g7": {
+          "name": "7. vites",
+          "does": "dişli çifti"
+        },
+        "g8": {
+          "name": "8. vites",
+          "does": "ana milin en büyük dişlisi: en uzun oran, düzlükler için"
+        }
+      },
+      "controls": "Parçalar",
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W17'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+    },
+    "en": {
+      "rest": "8 forward + reverse · 6 groups",
+      "groups": {
+        "cover": {
+          "name": "Side cover",
+          "say": "the cover comes off, the gears show"
+        },
+        "internals": {
+          "name": "Gear cluster",
+          "say": "8 pairs, reverse and the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "say": "crown wheel and drive shafts"
+        },
+        "actuator": {
+          "name": "Actuator",
+          "say": "hydraulic gearshift"
+        },
+        "crash": {
+          "name": "Crash structure",
+          "say": "carbon rear crash box"
+        },
+        "case": {
+          "name": "Case",
+          "say": "everything comes off the case"
+        }
+      },
+      "labels": {
+        "case": {
+          "name": "Case",
+          "does": "carries the oil and gears; the rear suspension and the rear wing's pylons mount on it; carbon-fibre composite (Mercedes)"
+        },
+        "cover": {
+          "name": "Side cover",
+          "does": "comes off to show the gear cluster; bolted and ribbed"
+        },
+        "bell": {
+          "name": "Bellhousing",
+          "does": "bolts to the engine's rear face; the clutch hub sits inside"
+        },
+        "input": {
+          "name": "Input shaft",
+          "does": "takes the drive from the clutch into the box"
+        },
+        "mainshaft": {
+          "name": "Main shaft",
+          "does": "the gears turn on this shaft"
+        },
+        "layshaft": {
+          "name": "Layshaft",
+          "does": "the second shaft below the main shaft, carrying each pair's partner"
+        },
+        "g1": {
+          "name": "1st gear",
+          "does": "smallest main-shaft gear: the highest reduction, for the start and slow corners"
+        },
+        "g2": {
+          "name": "2nd gear",
+          "does": "a gear pair; ratios were the team's own and never published"
+        },
+        "g3": {
+          "name": "3rd gear",
+          "does": "a gear pair; ratios were changed for each circuit"
+        },
+        "g4": {
+          "name": "4th gear",
+          "does": "a gear pair"
+        },
+        "g5": {
+          "name": "5th gear",
+          "does": "a gear pair"
+        },
+        "g6": {
+          "name": "6th gear",
+          "does": "gear pair"
+        },
+        "rev": {
+          "name": "Reverse",
+          "does": "the red idler between the shafts turns the drive the other way"
+        },
+        "barrel": {
+          "name": "Selector barrel",
+          "does": "as it turns, the forks slide and engage the next gear"
+        },
+        "valves": {
+          "name": "Valve block",
+          "does": "sends oil to the actuator when the driver pulls a paddle"
+        },
+        "actuator": {
+          "name": "Shift actuator",
+          "does": "a hydraulic cylinder that turns the selector barrel"
+        },
+        "diff": {
+          "name": "Differential",
+          "does": "a crown wheel; lets the inside and outside wheels turn at different speeds in a corner"
+        },
+        "cv": {
+          "name": "Drive shaft and CV joint",
+          "does": "takes the drive to the rear wheels while the suspension moves"
+        },
+        "crash": {
+          "name": "Rear crash structure",
+          "does": "a carbon box that absorbs energy in a rear impact"
+        },
+        "light": {
+          "name": "Rain light",
+          "does": "the red rear light used in rain and low visibility"
+        },
+        "rocker": {
+          "name": "Rocker",
+          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; the car's rockers sit on the case's top (position representative)"
+        },
+        "damper": {
+          "name": "Damper",
+          "does": "controls how fast the suspension moves (representative)"
+        },
+        "torsion": {
+          "name": "Torsion bar",
+          "does": "the rear spring: a steel bar along the case that the rocker twists"
+        },
+        "g7": {
+          "name": "7th gear",
+          "does": "gear pair"
+        },
+        "g8": {
+          "name": "8th gear",
+          "does": "the largest gear on the main shaft: the longest ratio, for the straights"
+        }
+      },
+      "controls": "Parts",
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W17 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+    }
+  }
+}

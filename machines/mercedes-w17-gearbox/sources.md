@@ -1,0 +1,3 @@
+- [F1 W17: 2026 technical specifications — Mercedes-AMG Petronas F1 Team](https://www.mercedesamgf1.com/f1-w17-2026-technical-specifications): eight forward speeds and one reverse in a carbon-fibre main case, sequential, semi-automatic, hydraulic activation, a carbon-plate clutch; pushrod-activated inboard rear springs and dampers.
+- [2026 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2026_Formula_One_World_Championship): Alpine a customer of Mercedes' engines and gearboxes from 2026.
+- Not published: the ratios and the internal layout; the model's internals are representative.

@@ -1,0 +1,28 @@
+{
+  "note": "Placements after photographs of the W17 in its 2026 livery (the Austrian and Chinese Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "placements": [
+    { "logo": "petronas-word", "part": "sculpt.podN", "from": [-6, 200, 29], "dir": [0, -1, 0], "width": 36, "tint": "#ffffff" },
+    { "logo": "petronas-word", "part": "sculpt.podF", "from": [-6, -200, 29], "dir": [0, 1, 0], "width": 36, "tint": "#ffffff" },
+    { "logo": "signify", "part": "sculpt.podN", "from": [30, 200, 15], "dir": [0, -1, 0], "width": 12, "tint": "#ffffff" },
+    { "logo": "signify", "part": "sculpt.podF", "from": [30, -200, 15], "dir": [0, 1, 0], "width": 12, "tint": "#ffffff" },
+    { "logo": "teamviewer", "part": "sculpt.cover", "from": [-44, 200, 52], "dir": [0, -1, 0], "width": 22, "both": true, "tint": "#ffffff" },
+    { "logo": "solera", "part": "sculpt.cover", "from": [-56, 200, 63], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
+    { "logo": "microsoft", "part": "sculpt.airbox", "from": [-32, 200, 80], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#ffffff" },
+    { "logo": "snapdragon", "part": "sculpt.tubnose", "from": [44, 200, 44], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
+    { "logo": "amg", "part": "sculpt.tubnose", "from": [84, 200, 40], "dir": [0, -1, 0], "width": 16, "both": true, "tint": "#ffffff" },
+    { "logo": "amd", "part": "sculpt.tubnose", "from": [4, 200, 58], "dir": [0, -1, 0], "width": 7, "both": true, "tint": "#ffffff" },
+    { "logo": "nu", "part": "sculpt.tubnose", "from": [18, 200, 58], "dir": [0, -1, 0], "width": 5, "both": true, "tint": "#ffffff" },
+    { "logo": "ineos", "part": "sculpt.tubnose", "from": [236, 200, 24], "dir": [0, -1, 0], "width": 15, "both": true, "tint": "#101214" },
+    { "logo": "einhell", "part": "sculpt.tubnose", "from": [266, 200, 19], "dir": [0, -1, 0], "width": 10, "both": true, "tint": "#d2232a" },
+    { "logo": "mercedes-star", "part": "sculpt.tubnose", "from": [296, 0, 200], "dir": [0, 0, -1], "width": 6, "tint": "#101214" },
+    { "logo": "iwc", "part": "frontWing.endplate", "from": [280, 200, 19], "dir": [0, -1, 0], "width": 9, "both": true, "tint": "#ffffff" },
+    { "logo": "microsoft", "part": "frontWing.endplate", "from": [280, 200, 11.5], "dir": [0, -1, 0], "width": 10, "both": true, "tint": "#ffffff" },
+    { "logo": "crowdstrike", "part": "rearWing.endplate", "from": [-206, 200, 52], "dir": [0, -1, 0], "width": 20, "both": true, "tint": "#ffffff" },
+    { "logo": "petronas-word", "part": "rearWing.endplate", "from": [-214, 200, 38], "dir": [0, -1, 0], "width": 12, "both": true, "tint": "#ffffff" },
+    { "logo": "petronas-word", "part": "rearWing.flap", "from": [-194, 0, 200], "dir": [0, 0, -1], "width": 56, "tint": "#ffffff" },
+    { "logo": "pirelli", "part": "frontN.tyre", "from": [185, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "frontF.tyre", "from": [185, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "rearN.tyre", "from": [-155, 200, 66], "dir": [0, -1, 0], "width": 13, "tint": "#e2373c" },
+    { "logo": "pirelli", "part": "rearF.tyre", "from": [-155, -200, 66], "dir": [0, 1, 0], "width": 13, "tint": "#e2373c" }
+  ]
+}
