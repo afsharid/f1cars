@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  models3d:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -27,12 +27,171 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
-      - name: Build figures and Astro static site
-        # Skip heavy parallel raycast --audit on hosted runner (already audited locally); output artifacts are identical.
-        run: node scripts/build-figures.mjs --no-audit --no-lines && npx astro build
+      - name: Build 3D component models and copy GLB/logo assets
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { spawn } = require("node:child_process");
+            const root = "machines";
+            const dirs = fs.readdirSync(root, { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort();
+            const models = dirs.filter(d => fs.existsSync(path.join(root, d, "model3d.mjs")));
+            fs.mkdirSync("public/models", { recursive: true });
+            async function runOne(slug) {
+              return new Promise((resolve, reject) => {
+                const c = spawn(process.execPath, [path.join(root, slug, "model3d.mjs")], { stdio: ["ignore", "pipe", "pipe"] });
+                let err = "";
+                c.stderr.on("data", d => err += d);
+                c.on("exit", code => code === 0 ? resolve() : reject(new Error(`${slug} model3d failed (${code}): ${err}`)));
+              });
+            }
+            (async () => {
+              const pool = 8;
+              let i = 0;
+              await Promise.all(Array.from({ length: pool }, async () => {
+                while (i < models.length) {
+                  const slug = models[i++];
+                  await runOne(slug);
+                }
+              }));
+              for (const slug of dirs) {
+                const glb = path.join(root, slug, `${slug}.glb`);
+                if (fs.existsSync(glb)) fs.copyFileSync(glb, path.join("public/models", `${slug}.glb`));
+                const logos = path.join(root, slug, "logos");
+                if (fs.existsSync(logos)) {
+                  const out = path.join("public/models/logos", slug);
+                  fs.mkdirSync(out, { recursive: true });
+                  for (const f of fs.readdirSync(logos)) {
+                    if (f.endsWith(".svg")) fs.copyFileSync(path.join(logos, f), path.join(out, f));
+                  }
+                }
+              }
+              console.log(`Built ${models.length} 3D component models and copied GLB/logo assets.`);
+            })().catch(e => { console.error(e); process.exit(1); });
+          '
+      - name: Upload 3D models artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: models3d
+          path: public/models
+          retention-days: 1
+
+  figures:
+    needs: models3d
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: true
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Download 3D component models
+        uses: actions/download-artifact@v4
+        with:
+          name: models3d
+          path: public/models
+      - name: Build figure shard ${{ matrix.shard }} (concurrency 2)
+        env:
+          SHARD: ${{ matrix.shard }}
+          SHARDS: 6
+        run: |
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const { spawn } = require("node:child_process");
+            const shard = Number(process.env.SHARD);
+            const shards = Number(process.env.SHARDS);
+            const root = "machines";
+            const all = fs.readdirSync(root, { withFileTypes: true })
+              .filter(d => d.isDirectory() && fs.existsSync(path.join(root, d.name, "build.mjs")))
+              .map(d => d.name)
+              .sort();
+            const mine = all.filter((_, idx) => idx % shards === shard);
+            console.log(`Shard ${shard}/${shards} building (${mine.length}): ${mine.join(", ")}`);
+            fs.mkdirSync("dist-figures", { recursive: true });
+            fs.mkdirSync("shard-out/public/models", { recursive: true });
+            async function runOne(slug) {
+              const t0 = Date.now();
+              return new Promise((resolve, reject) => {
+                const c = spawn(process.execPath, [path.join(root, slug, "build.mjs")], { stdio: ["ignore", "pipe", "pipe"] });
+                let out = "", err = "";
+                c.stdout.on("data", d => out += d);
+                c.stderr.on("data", d => err += d);
+                c.on("exit", code => {
+                  const sec = ((Date.now() - t0) / 1000).toFixed(1);
+                  if (code === 0) {
+                    console.log(`✓ ${slug} (${sec}s)`);
+                    resolve();
+                  } else {
+                    reject(new Error(`${slug} failed (${code}): ${out}\n${err}`));
+                  }
+                });
+              });
+            }
+            (async () => {
+              const pool = 2;
+              let i = 0;
+              await Promise.all(Array.from({ length: Math.min(pool, mine.length) }, async () => {
+                while (i < mine.length) {
+                  const slug = mine[i++];
+                  await runOne(slug);
+                  const mesh = path.join("public/models", `${slug}.mesh.json`);
+                  if (fs.existsSync(mesh)) fs.copyFileSync(mesh, path.join("shard-out/public/models", `${slug}.mesh.json`));
+                }
+              }));
+              fs.cpSync("dist-figures", "shard-out/dist-figures", { recursive: true });
+            })().catch(e => { console.error(e); process.exit(1); });
+          '
+      - name: Upload shard artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: figures-shard-${{ matrix.shard }}
+          path: shard-out
+          retention-days: 1
+
+  build-site:
+    needs: [models3d, figures]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Download 3D component models
+        uses: actions/download-artifact@v4
+        with:
+          name: models3d
+          path: public/models
+      - name: Download all figure shards
+        uses: actions/download-artifact@v4
+        with:
+          pattern: figures-shard-*
+          merge-multiple: true
+          path: .
+      - name: Build Astro static site
+        run: npx astro build
+      - name: Verify CNAME and output
+        run: |
+          cat dist/CNAME
+          test -f dist/.nojekyll
+          test -f dist/tr/index.html
+          test -f dist/en/index.html
       - name: Setup Pages
         uses: actions/configure-pages@v5
-      - name: Upload artifact
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist
@@ -42,7 +201,7 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: build-site
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
