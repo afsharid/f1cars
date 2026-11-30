@@ -8,3 +8,6 @@ playwright-report/
 .wrangler/
 .DS_Store
 public/models/
+.claude/
+.worktrees/
+f1-v10/

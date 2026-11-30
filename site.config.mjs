@@ -2,7 +2,7 @@
 // yet (see legal notes in README); change these two values when it is.
 export const site = {
   name: "Grid Anatomy",
-  url: "https://grid-anatomy.pages.dev",
+  url: "https://paddock.ozan.ing",
   langs: ["tr", "en"],
   defaultLang: "tr",
   // Shown on the legal page when set, e.g. "mailto:hello@example.org".
