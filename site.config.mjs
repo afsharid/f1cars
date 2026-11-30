@@ -3,8 +3,8 @@
 export const site = {
   name: "Grid Anatomy",
   url: "https://paddock.ozan.ing",
-  langs: ["tr", "en"],
-  defaultLang: "tr",
+  langs: ["en", "tr"],
+  defaultLang: "en",
   // Shown on the legal page when set, e.g. "mailto:hello@example.org".
   contact: "",
 };

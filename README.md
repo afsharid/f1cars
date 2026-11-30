@@ -1,27 +1,59 @@
-# Grid Anatomy (working name)
+# Grid Anatomy (`paddock.ozan.ing`)
 
-Interactive isometric anatomies of racing machines. Astro static site on Cloudflare Pages, TR/EN.
-The site name and URL live only in `site.config.mjs`; the domain is not decided yet (the `f1cars.racing`
-idea is on hold because of trademark risk, see the legal page and the planning notes).
+[🇬🇧 English](#english) · [🇹🇷 Türkçe](#türkçe)
 
-## Layout
-- `kit/` — vendored anatomy kit (`kit/kit`) and its scripts (`kit/scripts`); see `kit/README.md`.
-- `machines/<slug>/` — one machine per folder: `build.mjs` (geometry), `model.mjs` or `section.mjs` (truth),
-  `live.js` (page behaviour), `meta.json` (titles, specs, figure text in TR and EN), `sources.md`.
-- `scripts/build-figures.mjs` — builds every machine, runs its `--audit` and the line check on the dark and
-  light pages, and fails on any problem. Output goes to `dist-figures/` (ignored).
-- `src/pages/[lang]/[slug].astro` — inlines a machine's figure fragment for that language.
+---
 
-## Commands
+## English
+
+**Live Site (Default EN):** [https://paddock.ozan.ing/en/](https://paddock.ozan.ing/en/) • **Turkish:** [https://paddock.ozan.ing/tr/](https://paddock.ozan.ing/tr/) • **Lab Hub:** [https://ozan.ing](https://ozan.ing)
+
+Interactive isometric anatomies and 3D technical breakdowns of Formula 1 racing machines across eras — built with **Astro** (`output: "static"`) and deployed via GitHub Actions + GitHub Pages (`paddock.ozan.ing`). English (`en`) is the primary default language, with Turkish (`tr`) as the second language.
+
+### Key Features
+
+- **22 Era-Spanning F1 Cars & Subsystems:** Clickable isometric assemblies (chassis, engine, gearbox, steering wheel, front/rear wing, sidepods, floor) plus dedicated cutaway views and interactive 3D models.
+- **Bilingual (`EN` 1st / `TR` 2nd):** Every car, subsystem, specification table, and source citation is available at `/en/...` (default root redirect) and `/tr/...`.
+- **Verified Geometry & Visual Checks:** Reproducible parametric builds (`machines/*/build.mjs` & `model3d.mjs`) with optional pose-intersection audits (`--audit`) and headless line-end checks.
+
+### Repository Layout
+
+- `site.config.mjs` — Site metadata, URL (`https://paddock.ozan.ing`), and language order (`langs: ["en", "tr"]`, `defaultLang: "en"`).
+- `kit/` — Vendored isometric anatomy kit (`kit/kit`) and line/verification scripts (`kit/scripts`).
+- `machines/<slug>/` — One car or subsystem per folder: `build.mjs`, `model.mjs` / `section.mjs`, `live.js`, `meta.json` (`en` / `tr`), and `sources.md`.
+- `scripts/build-figures.mjs` — Builds every 3D component and isometric figure into `dist-figures/` and `public/models/`.
+- `src/pages/[lang]/[slug].astro` — Renders each static machine page in English and Turkish.
+- `.github/workflows/deploy.yml` — Sharded CI pipeline (`models3d` → 6 parallel `figures` matrix runners → `npx astro build` → `deploy-pages`).
+
+### Commands
+
+```bash
+npm run build          # Build all figures + geometry audit + headless line checks + Astro build
+npm run build:ci       # Same without headless-Chrome line checks
+npx astro build        # Rebuild static pages after dist-figures & public/models exist
+npm test               # Playwright smoke & era tests against astro preview
 ```
-npm run build          # every figure + audit + line check, then the Astro build
-npm run build:ci       # same without the headless-Chrome line check
-npm test               # Playwright smoke tests (desktop + phone) against astro preview
-npm run deploy:preview # wrangler pages deploy to the 'preview' branch of project grid-anatomy
-```
-`ISO_CHROME_TIMEOUT` (ms) lengthens headless Chrome's start window on a busy machine.
 
-## F2004 interaction
-Click a system: it comes off the car. Click it again, click the background, or press Esc: it goes back.
-The chassis takes every other system off. The gearbox comes out with the rear wing. With the engine off,
-a second click (or Enter) opens the Tipo 053 V10 cutaway page. Space toggles the full explode; arrows step.
+`ISO_CHROME_TIMEOUT` (ms) lengthens headless Chrome's start window on busy machines.
+
+---
+
+## Türkçe
+
+**Canlı Site (Türkçe):** [https://paddock.ozan.ing/tr/](https://paddock.ozan.ing/tr/) • **İngilizce (Varsayılan):** [https://paddock.ozan.ing/en/](https://paddock.ozan.ing/en/) • **Lab Hub:** [https://ozan.ing](https://ozan.ing)
+
+Farklı dönemlerden Formula 1 yarış makinelerinin etkileşimli izometrik anatomileri ve 3D teknik kesitleri. **Astro** ile statik olarak derlenir ve GitHub Actions'ta **6 paralel matrix shard** üzerinden GitHub Pages'e (`paddock.ozan.ing`) yayınlanır. Varsayılan 1. dil **İngilizce (`en`)**, 2. dil **Türkçe (`tr`)** şeklindedir.
+
+### Öne Çıkanlar
+
+- **22 Dönem Aracı & Alt Sistemler:** Tıklanabilir izometrik gruplar (şasi, motor, şanzıman, direksiyon, ön/arka kanat, sidepod, taban), kesit sayfaları ve etkileşimli 3D görünümler.
+- **Çift Dilli (`EN` 1. / `TR` 2.):** Tüm araç başlıkları, teknik tablolar ve kaynakçalar `/en/...` ve `/tr/...` rotalarında sunulur.
+- **Doğrulanabilir Parametrik Çizimler:** Her makine için `machines/<slug>/build.mjs` ve `model3d.mjs` ile üretilen SVG/3D modeller.
+
+### Komutlar
+
+```bash
+npm run build          # Tüm figürler + geometri denetimi (--audit) + çizgi kontrolü + Astro build
+npm run build:ci       # Headless-Chrome çizgi kontrolü olmadan derleme
+npm test               # Playwright duman ve dönem testleri
+```
