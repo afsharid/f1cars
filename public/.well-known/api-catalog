@@ -1,0 +1,35 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://paddock.ozan.ing",
+      "service-desc": [
+        {
+          "href": "https://paddock.ozan.ing/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://paddock.ozan.ing/llms.txt",
+          "type": "text/plain"
+        },
+        {
+          "href": "https://paddock.ozan.ing/llms-full.txt",
+          "type": "text/plain"
+        }
+      ],
+      "agent-skills": [
+        {
+          "href": "https://paddock.ozan.ing/.well-known/agent-skills/index.json",
+          "type": "application/json"
+        }
+      ],
+      "ai-catalog": [
+        {
+          "href": "https://paddock.ozan.ing/.well-known/ai-catalog.json",
+          "type": "application/json"
+        }
+      ]
+    }
+  ]
+}

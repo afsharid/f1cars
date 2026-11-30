@@ -39,6 +39,27 @@ const nav = [
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={site.name} />
+    <meta name="agent:protocol" content="webmcp, agent-skills, ard-catalog" />
+    <meta name="agent:skills" content="https://paddock.ozan.ing/.well-known/agent-skills/index.json" />
+    <meta name="agent:catalog" content="https://paddock.ozan.ing/.well-known/ai-catalog.json" />
+    <meta name="agent:license" content="https://paddock.ozan.ing/license.xml" />
+    <link rel="api-catalog" type="application/linkset+json" href="https://paddock.ozan.ing/.well-known/api-catalog" />
+    <link rel="agent-skills" type="application/json" href="https://paddock.ozan.ing/.well-known/agent-skills/index.json" />
+    <link rel="ai-catalog" type="application/json" href="https://paddock.ozan.ing/.well-known/ai-catalog.json" />
+    <link rel="service-desc" type="application/json" href="https://paddock.ozan.ing/openapi.json" />
+    <link rel="alternate" type="text/plain" title="LLMs Summary" href="https://paddock.ozan.ing/llms.txt" />
+    <link rel="alternate" type="text/markdown" title="Markdown Overview" href="https://paddock.ozan.ing/index.md" />
+    <link rel="license" type="application/rsl+xml" href="https://paddock.ozan.ing/license.xml" />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      "url": canonical,
+      "name": pageTitle,
+      "description": description,
+      "inLanguage": ["en", "tr"],
+      "isPartOf": { "@type": "WebSite", "url": "https://ozan.ing/", "name": "ozan.ing" },
+    })} />
     <script is:inline>
       (() => {
         let theme = null;
@@ -84,6 +105,38 @@ const nav = [
       const rolls = document.querySelectorAll("[data-roll]");
       const io = new IntersectionObserver((entries) => entries.forEach((e) => e.isIntersecting && (e.target.setAttribute("data-in", ""), io.unobserve(e.target))));
       rolls.forEach((r) => io.observe(r));
+
+      if (typeof navigator !== "undefined" && navigator.modelContext && typeof navigator.modelContext.registerTool === "function") {
+        [
+          {
+            name: "get_paddock_overview",
+            description: "Read-only overview of the current Grid Anatomy (paddock.ozan.ing) page and available catalogs.",
+            inputSchema: { type: "object", properties: {} },
+            annotations: { readOnlyHint: true },
+            execute: () => ({
+              site: "Grid Anatomy",
+              lang: document.documentElement.lang || "en",
+              title: document.title,
+              url: window.location.href,
+              llmsTxt: "https://paddock.ozan.ing/llms.txt",
+              llmsFullTxt: "https://paddock.ozan.ing/llms-full.txt",
+              sitemap: "https://paddock.ozan.ing/sitemap.xml",
+            }),
+          },
+          {
+            name: "list_languages",
+            description: "List supported bilingual paths on Grid Anatomy (EN primary, TR secondary).",
+            inputSchema: { type: "object", properties: {} },
+            annotations: { readOnlyHint: true },
+            execute: () => [
+              { code: "en", label: "English (Primary)", url: "https://paddock.ozan.ing/en/" },
+              { code: "tr", label: "Türkçe", url: "https://paddock.ozan.ing/tr/" },
+            ],
+          },
+        ].forEach((tool) => {
+          try { navigator.modelContext.registerTool(tool); } catch {}
+        });
+      }
     </script>
   </body>
 </html>

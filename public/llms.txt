@@ -1,0 +1,43 @@
+# Grid Anatomy (paddock.ozan.ing)
+
+> Interactive isometric anatomies, cutaways, and 3D WebGL PBR breakdowns of 21 Formula 1 racing cars (2004-2026) in English and Turkish. Unofficial educational site.
+
+- **Default English Hub:** https://paddock.ozan.ing/en/
+- **Turkish Edition:** https://paddock.ozan.ing/tr/
+- **Parent Hub:** https://ozan.ing/
+- **Legal Notice:** https://paddock.ozan.ing/en/legal/ · https://paddock.ozan.ing/tr/legal/
+
+## Formula 1 Cars (21)
+
+- **Ferrari F2004** (2004): https://paddock.ozan.ing/en/ferrari-f2004/ · https://paddock.ozan.ing/tr/ferrari-f2004/
+- **Williams-BMW FW26** (2004): https://paddock.ozan.ing/en/williams-fw26/ · https://paddock.ozan.ing/tr/williams-fw26/
+- **Renault R25** (2005): https://paddock.ozan.ing/en/renault-r25/ · https://paddock.ozan.ing/tr/renault-r25/
+- **Ferrari 248 F1** (2006): https://paddock.ozan.ing/en/ferrari-248f1/ · https://paddock.ozan.ing/tr/ferrari-248f1/
+- **Ferrari F2007** (2007): https://paddock.ozan.ing/en/ferrari-f2007/ · https://paddock.ozan.ing/tr/ferrari-f2007/
+- **McLaren-Mercedes MP4-23** (2008): https://paddock.ozan.ing/en/mclaren-mp4-23/ · https://paddock.ozan.ing/tr/mclaren-mp4-23/
+- **Brawn BGP 001** (2009): https://paddock.ozan.ing/en/brawn-bgp001/ · https://paddock.ozan.ing/tr/brawn-bgp001/
+- **Red Bull RB7** (2011): https://paddock.ozan.ing/en/redbull-rb7/ · https://paddock.ozan.ing/tr/redbull-rb7/
+- **McLaren MP4-27** (2012): https://paddock.ozan.ing/en/mclaren-mp4-27/ · https://paddock.ozan.ing/tr/mclaren-mp4-27/
+- **Mercedes F1 W05 Hybrid** (2014): https://paddock.ozan.ing/en/mercedes-w05/ · https://paddock.ozan.ing/tr/mercedes-w05/
+- **Williams FW36** (2014): https://paddock.ozan.ing/en/williams-fw36/ · https://paddock.ozan.ing/tr/williams-fw36/
+- **Ferrari SF16-H** (2016): https://paddock.ozan.ing/en/ferrari-sf16h/ · https://paddock.ozan.ing/tr/ferrari-sf16h/
+- **Mercedes-AMG F1 W08 EQ Power+** (2017): https://paddock.ozan.ing/en/mercedes-w08/ · https://paddock.ozan.ing/tr/mercedes-w08/
+- **Ferrari SF71H** (2018): https://paddock.ozan.ing/en/ferrari-sf71h/ · https://paddock.ozan.ing/tr/ferrari-sf71h/
+- **Red Bull Racing RB16B** (2021): https://paddock.ozan.ing/en/redbull-rb16b/ · https://paddock.ozan.ing/tr/redbull-rb16b/
+- **Ferrari F1-75** (2022): https://paddock.ozan.ing/en/ferrari-f1-75/ · https://paddock.ozan.ing/tr/ferrari-f1-75/
+- **Red Bull Racing RB19** (2023): https://paddock.ozan.ing/en/redbull-rb19/ · https://paddock.ozan.ing/tr/redbull-rb19/
+- **McLaren MCL38** (2024): https://paddock.ozan.ing/en/mclaren-mcl38/ · https://paddock.ozan.ing/tr/mclaren-mcl38/
+- **Mercedes-AMG F1 W17 E Performance** (2026): https://paddock.ozan.ing/en/mercedes-w17/ · https://paddock.ozan.ing/tr/mercedes-w17/
+- **McLaren MCL40** (2026): https://paddock.ozan.ing/en/mclaren-mcl40/ · https://paddock.ozan.ing/tr/mclaren-mcl40/
+- **Audi R26** (2026): https://paddock.ozan.ing/en/audi-r26/ · https://paddock.ozan.ing/tr/audi-r26/
+
+## Static Machine Endpoints (GET)
+
+- Markdown Summary: https://paddock.ozan.ing/index.md
+- Full Machine & Subsystem Directory (166 total): https://paddock.ozan.ing/llms-full.txt
+- ARD AI Catalog (v1.0): https://paddock.ozan.ing/.well-known/ai-catalog.json
+- Agent Skills (v0.2.0): https://paddock.ozan.ing/.well-known/agent-skills/index.json
+- API Catalog (RFC 9727): https://paddock.ozan.ing/.well-known/api-catalog
+- OpenAPI 3.1 Spec: https://paddock.ozan.ing/openapi.json
+- Sitemap XML: https://paddock.ozan.ing/sitemap.xml
+- RSL 1.0 License: https://paddock.ozan.ing/license.xml

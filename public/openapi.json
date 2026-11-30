@@ -1,0 +1,68 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Grid Anatomy Static Discovery API",
+    "version": "1.0.0",
+    "description": "Read-only static GET discovery documents for Grid Anatomy (paddock.ozan.ing).",
+    "license": {
+      "name": "RSL 1.0 (Search & AI-Input permitted, AI-Train prohibited)",
+      "url": "https://paddock.ozan.ing/license.xml"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://paddock.ozan.ing",
+      "description": "GitHub Pages Static Origin"
+    }
+  ],
+  "paths": {
+    "/index.md": {
+      "get": {
+        "summary": "Markdown overview of Grid Anatomy",
+        "responses": { "200": { "description": "Markdown document" } }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Concise LLM navigation file",
+        "responses": { "200": { "description": "Plain-text summary" } }
+      }
+    },
+    "/llms-full.txt": {
+      "get": {
+        "summary": "Complete bilingual car, engine & subsystem index",
+        "responses": { "200": { "description": "Plain-text full reference" } }
+      }
+    },
+    "/sitemap.xml": {
+      "get": {
+        "summary": "Full sitemap covering all English and Turkish machine pages",
+        "responses": { "200": { "description": "XML sitemap" } }
+      }
+    },
+    "/.well-known/api-catalog": {
+      "get": {
+        "summary": "RFC 9727 API catalog linkset",
+        "responses": { "200": { "description": "Linkset JSON" } }
+      }
+    },
+    "/.well-known/agent-skills/index.json": {
+      "get": {
+        "summary": "Agent Skills Discovery v0.2.0 manifest",
+        "responses": { "200": { "description": "Skills manifest JSON" } }
+      }
+    },
+    "/.well-known/ai-catalog.json": {
+      "get": {
+        "summary": "Agentic Resource Discovery (ARD) v1.0 catalog",
+        "responses": { "200": { "description": "ARD JSON catalog" } }
+      }
+    },
+    "/license.xml": {
+      "get": {
+        "summary": "Really Simple Licensing (RSL 1.0) document",
+        "responses": { "200": { "description": "RSL XML" } }
+      }
+    }
+  }
+}

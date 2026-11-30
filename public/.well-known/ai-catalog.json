@@ -1,0 +1,33 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Grid Anatomy (paddock.ozan.ing)",
+    "identifier": "paddock.ozan.ing",
+    "documentationUrl": "https://paddock.ozan.ing/llms.txt"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:paddock.ozan.ing:api:static-catalog",
+      "displayName": "Grid Anatomy Static Documentation & OpenAPI",
+      "type": "rest-api",
+      "url": "https://paddock.ozan.ing/openapi.json",
+      "documentationUrl": "https://paddock.ozan.ing/llms-full.txt",
+      "description": "Static HTTP GET documentation, Markdown overview, full car/subsystem sitemap, RFC 9727 api-catalog, and OpenAPI 3.1 metadata for Grid Anatomy.",
+      "representativeQueries": [
+        "List Formula 1 cars and engines on paddock.ozan.ing",
+        "Open Ferrari F2004 or Brawn BGP 001 isometric anatomy"
+      ]
+    },
+    {
+      "identifier": "urn:air:paddock.ozan.ing:skill:explore-paddock",
+      "displayName": "Explore paddock.ozan.ing Skill",
+      "type": "agent-skill",
+      "url": "https://paddock.ozan.ing/.well-known/agent-skills/explore-paddock/SKILL.md",
+      "documentationUrl": "https://paddock.ozan.ing/.well-known/agent-skills/index.json",
+      "description": "Static SKILL.md with verified SHA-256 digest describing bilingual URL patterns and F1 machine anatomies on paddock.ozan.ing.",
+      "representativeQueries": [
+        "How are Formula 1 subsystem URLs structured on paddock.ozan.ing?"
+      ]
+    }
+  ]
+}

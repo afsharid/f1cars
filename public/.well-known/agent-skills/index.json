@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "explore-paddock",
+      "type": "skill-md",
+      "description": "Browse Formula 1 isometric technical drawings, 3D PBR car models, power units, subsystems, specs, and citations (2004-2026) on paddock.ozan.ing.",
+      "url": "https://paddock.ozan.ing/.well-known/agent-skills/explore-paddock/SKILL.md",
+      "digest": "sha256:066da7ba78b86e0e01099c7991a00bf720224f9559007f214e3b31e474d1b628"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+# Content Signals (RSL 1.0 & Open Agent Policy)
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+License: https://paddock.ozan.ing/license.xml
+
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://paddock.ozan.ing/sitemap.xml
