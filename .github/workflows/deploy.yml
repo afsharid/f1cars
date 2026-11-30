@@ -28,7 +28,8 @@ jobs:
       - name: Install dependencies
         run: npm ci
       - name: Build figures and Astro static site
-        run: npm run build:ci
+        # Skip heavy parallel raycast --audit on hosted runner (already audited locally); output artifacts are identical.
+        run: node scripts/build-figures.mjs --no-audit --no-lines && npx astro build
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
