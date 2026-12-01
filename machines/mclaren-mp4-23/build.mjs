@@ -310,6 +310,18 @@ const CAP = sym([
 const NOSE_L = CAR.noseTip - 5 - CAR.noseRoot;
 const noseUnder = (x) => 20 + (4 * (x - CAR.noseRoot)) / NOSE_L;
 // A closed rounded rectangle on a planar face: `face(u, v)` maps face coordinates to world.
+// A livery field painted on a planar face, after the 3D model's paint bands: `face(x, v)` maps face coordinates to
+// world, the field runs from x0 to x1 between v = lo(x) and v = hi(x), and takes the face's own light band
+// (outward normal `n`), drawn in `mat` with a fine edge where the colours meet.
+function paintOn(mat, face, n, x0, x1, lo, hi, steps = 12) {
+  const xs = Array.from({ length: steps + 1 }, (_, i) => x0 + ((x1 - x0) * i) / steps);
+  const pts = [...xs.map((x) => face(x, lo(x))), ...[...xs].reverse().map((x) => face(x, Math.max(lo(x), hi(x))))];
+  const d = k.pathOf(pts.map(at), true);
+  const band = G.toneOf(n, P);
+  const shades = ["", "", "", ""];
+  if (band < 4) shades[band] = d;
+  return wrap(mat, S({ fill: d, outline: d, crease: "", top: band === 4 ? d : "", shades }, { tone: "lo" }));
+}
 function panelOn(face, u0, v0, w, h, r = 1.2, n = 4) {
   const pts = [];
   const arc = (cu, cv, a0) => {
@@ -430,8 +442,17 @@ const noseSide = (x, z) => [x, 21 - (12 * (x - CAR.noseRoot)) / NOSE_L + 0.05, z
 const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 25.5, 56, 6.5, 1.6);
 const noseLatches = Dots([10, 28, 46].map((d) => at(noseSide(CAR.noseRoot + d, 28.75))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
-loft("chassis", "silver", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 5, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
-loft("chassis", "silver", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
+// Livery after photographs of the car (as the 3D model's paint bands): McLaren's red-orange over the nose's
+// lower flank from 225 mm ahead of its root (below a line a little under the section's middle), and its tip.
+const noseT = (x) => (x - CAR.noseRoot) / NOSE_L;
+const noseLine = (x) => {
+  const zb = noseUnder(x);
+  const zt = 58 - 21 * noseT(x);
+  return (zb + zt) / 2 - 0.15 * ((zt - zb) / 2);
+};
+const noseOrange = paintOn("orange", noseSide, [12 / NOSE_L, 1, 0], 196, CAR.noseTip - 5, (x) => 23 + 4 * noseT(x), noseLine);
+loft("chassis", "silver", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 5, { name: "chassis.nose", inner: noseOrange + Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
+loft("chassis", "orange", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
 // Roll hoop and airbox over the tub's rear, an intake facing forward.
 const HOOP_A = sym([
   [16, 64],
@@ -456,13 +477,16 @@ put("chassis", [-23.8, 0, 85], `<path class="f-void" d="${k.pathOf(INTAKE.map(at
 // steps of 3.5; the front one's top is at z 95.4), then the cross pod with its two lenses facing forward.
 boxAt("chassis", "carbon", [-27, -1, 95.375], [-24.5, 1, 100], { name: "chassis.tcamstalk", r: 0.3, bevel: 0 });
 boxAt("chassis", "carbon", [-29.75, -7, 100], [-21.75, 7, 103.5], { name: "chassis.tcam", r: 1.6, steps: 3, bevel: 0.5, extra: Dots([at([-21.75, 4.5, 101.75]), at([-21.75, -4.5, 101.75])], { size: 0.6, tone: "hi" }) });
-// Mirrors on posts at the cockpit shoulders.
+// Mirrors after photographs of the car (the Goodwood car and the front view in the gallery): on stalks from the
+// tub's upper edge beside the dash (here the edge of the tub's flat top, which ends at y 32), the housings just
+// outboard of the cockpit and inboard of the horn winglets; not out on the sidepods.
 for (const side of [1, -1]) {
-  boxAt("chassis", "carbon", [36, side > 0 ? 28 : -31, 64], [40, side > 0 ? 31 : -28, 68], { name: "chassis.mirrorpost", r: 0.4, bevel: 0 });
-  boxAt("chassis", "silver", [34, side > 0 ? 25 : -36, 68], [42, side > 0 ? 36 : -25, 73], { name: "chassis.mirror", r: 1.2, steps: 3, bevel: 0.4 });
+  boxAt("chassis", "carbon", [55.5, side > 0 ? 29.5 : -32, 64], [58.5, side > 0 ? 32 : -29.5, 70], { name: "chassis.mirrorpost", r: 0.4, bevel: 0 });
+  boxAt("chassis", "silver", [52, side > 0 ? 30 : -43, 70], [62, side > 0 ? 43 : -30, 75], { name: "chassis.mirror", r: 2.2, steps: 3, bevel: 0.6 });
 }
-// Barge boards beside the pods' inlets, standing on the floor.
-for (const side of [1, -1]) prism("chassis", "carbon", YF, [[58, FLOOR_Z], [92, FLOOR_Z], [88, 26], [66, 30]], side * 60 - 0.6, side * 60 + 0.6, { name: "chassis.bargeboard" });
+// Barge boards beside the pods' inlets, standing on the floor: chrome silver with the body, after photographs
+// of the car (the Goodwood car in the gallery).
+for (const side of [1, -1]) prism("chassis", "silver", YF, [[58, FLOOR_Z], [92, FLOOR_Z], [88, 26], [66, 30]], side * 60 - 0.6, side * 60 + 0.6, { name: "chassis.bargeboard" });
 
 // Suspension pick-up brackets on the tub (front) and gearbox (rear) are set below with each corner.
 
@@ -520,6 +544,13 @@ function pod(side) {
     podDetail = `<path class="f-void" d="${louvres}"/>${Ln(louvres, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 72, 30])), { size: 0.5, tone: "hi" })}${Dots(panelPins, { size: 0.45, tone: "hi" })}`;
   }
   loft(piece, "silver", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
+  // The "horn" winglets (2008): a tall curved fin rising from the pod's top just outboard of the cockpit, capped
+  // by a short horizontal winglet, after photographs of the car (the front view at Silverstone 2025 and the
+  // Goodwood car in the gallery). Sizes estimated from the photographs; the fin's foot sits on this drawing's
+  // lower pod top (it falls from z 46 at x 20 to 42 at the mouth, x 48).
+  const podTop = (x) => 46 - (x - 20) / 7;
+  prism(piece, "silver", YF, [[34, podTop(34)], [48, podTop(48)], [51, 58], [50.5, 71.6], [44, 71.93], [39, 60]], side > 0 ? 48.5 : -49.5, side > 0 ? 49.5 : -48.5, { name: `${piece}.horn` });
+  prism(piece, "silver", YF, [[51, 71.6], [46.5, 71.6], [42, 72.2], [42, 73.2], [46.5, 73], [51, 72.6]], side > 0 ? 45 : -55, side > 0 ? 55 : -45, { name: `${piece}.hornwing` });
   // Cooling exits: five gills across the tail's sloping top (z climbs 18 over 34), each a closed slot that
   // shows the dark radiator duct behind it, plus a cover seam where the tail meets the body.
   const tailTop = (x, y) => [x, side * y, 28 + (18 * (x - CAR.podRear)) / 34 + 0.05];
@@ -533,7 +564,14 @@ function pod(side) {
   const tailSide = (x, z) => [x, side * (54 + (18 * (x - CAR.podRear)) / 34 + 0.05), z];
   const tailPanel = side > 0 ? Ln(panelOn(tailSide, -42, 12.5, 20, 9, 1.4), { tone: "lo" }) : "";
   const tailPins = side > 0 ? Dots([[-40.4, 14.1], [-23.6, 14.1], [-40.4, 19.9], [-23.6, 19.9]].map(([x, z]) => at(tailSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "silver", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
+  // McLaren's red-orange over the rear of the pod's outer flank, around the Vodafone mark, as the 3D model's
+  // paint band after photographs of the car (the Goodwood car): it starts low near the pod's middle and sweeps
+  // up to fill the flank by the coke-bottle; the pod's front stays silver (the field ends about at the seam). The flank's foot runs z 9 to 10, its
+  // top z 22 to 38 (TAIL to MID).
+  const redLine = (x) => (x < -64 ? 42 : x < -40 ? 42 - (12 * (x + 64)) / 24 : x < -20 ? 30 - (14 * (x + 40)) / 20 : 16 - (8 * (x + 20)) / 12);
+  const tailT = (x) => (x - CAR.podRear) / (-14 - CAR.podRear);
+  const tailOrange = side > 0 ? paintOn("orange", tailSide, [-18 / 34, 1, 0], CAR.podRear, -14, (x) => 9 + tailT(x), (x) => Math.min(redLine(x), 22 + 16 * tailT(x))) : "";
+  loft(piece, "silver", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailOrange + tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
 }
 pod(1);
 pod(-1);
@@ -772,7 +810,14 @@ const FW_FLAP = [
 ];
 // 2004 rules: front wing at most 1,400 mm wide.
 const SPAN_F = 68.8;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// Livery after photographs of the car (the museum car at Goodwood and Silverstone, in the gallery): a chrome-silver
+// main plane and endplates, red-orange flaps, and the silver "bridge" element over the main plane.
+prism("frontWing", "silver", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The bridge wing (McLaren's from Monaco 2007, kept on the MP4-23): a slim silver element across the full span
+// just under the nose tip, ahead of the pylons, held up in the middle by two short struts on the main plane.
+// After photographs of the car; sizes estimated.
+prism("frontWing", "silver", YF, [[CAR.noseTip - 3, 20.6], [CAR.noseTip - 6.5, 21], [CAR.noseTip - 10.5, 21.8], [CAR.noseTip - 10.5, 22.8], [CAR.noseTip - 6.5, 22.2], [CAR.noseTip - 3, 21.6]], -SPAN_F, SPAN_F, { name: "frontWing.bridge" });
+for (const side of [1, -1]) prism("frontWing", "silver", YF, [[CAR.noseTip - 5, 17.2], [CAR.noseTip - 6, 17.95], [CAR.noseTip - 9.5, 17.65], [CAR.noseTip - 9.5, 21.6], [CAR.noseTip - 5, 20.83]], side * 11 - 0.4, side * 11 + 0.4, { name: "frontWing.bridgestrut" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 20.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
 // The flaps run only outboard of the nose (the raised wing would meet its underside); the middle is the main plane alone.
@@ -780,7 +825,7 @@ for (const side of [1, -1]) {
   const ys = side > 0 ? [16, 52] : [-60, -24];
   const hinges = ys.map((y) => panelOn(fFlapTop, CAR.noseTip - 42, y, 14, 8, 1.4)).join("");
   const pins = Dots(ys.flatMap((y) => [CAR.noseTip - 39, CAR.noseTip - 31].map((x) => at(fFlapTop(x, y + 4)))), { size: 0.45, tone: "hi" });
-  prism("frontWing", "silver", YF, FW_FLAP, side > 0 ? 14 : -SPAN_F, side > 0 ? SPAN_F : -14, { name: "frontWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: pins });
+  prism("frontWing", "orange", YF, FW_FLAP, side > 0 ? 14 : -SPAN_F, side > 0 ? SPAN_F : -14, { name: "frontWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: pins });
 }
 // The near endplate's outer face: the flap adjuster's slot and the fasteners of the wing's mounting brackets.
 const fwPlate = (x, z) => [x, SPAN_F + 1.25, z];
@@ -820,8 +865,9 @@ const pylonPlate = panelOn(mainTop, -185.5, -4, 14, 8, 1.4);
 const pylonPins = Dots([[-183.9, -2.4], [-173.1, -2.4], [-183.9, 2.4], [-173.1, 2.4]].map(([x, y]) => at(mainTop(x, y))), { size: 0.45, tone: "hi" });
 const hinges = [1, -1].map((s) => panelOn(flapTop, -185.5, s > 0 ? 36 : -44, 9, 8, 1.4)).join("");
 const hingePins = Dots([1, -1].flatMap((s) => [-183.5, -178.5].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
-prism("rearWing", "silver", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
-prism("rearWing", "silver", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
+// Red-orange main plane and flap between silver endplates, after photographs of the car (as the 3D model).
+prism("rearWing", "orange", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
+prism("rearWing", "orange", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
 for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-176.5, 42], [-186.5, 41], [-186.5, 43], [-178.5, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
 for (const side of [1, -1]) {
   const slot = side > 0 ? Ln(k.pathOf([at([-192.5, SPAN_R + 1.4, 60]), at([-168 - 2 * (20 / 56), SPAN_R + 1.4, 60])]), { tone: "lo" }) : "";
@@ -896,7 +942,7 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|pod[NF]\.(horn|hornwing)|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

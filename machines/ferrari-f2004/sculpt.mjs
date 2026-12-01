@@ -134,6 +134,35 @@ function podSection({ inner, yo, zb, zt, N = 48 }) {
   return out;
 }
 
+// The top of a closed (y, z) section at y: its highest crossing there.
+function topAt(poly, y) {
+  let best = -Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const [u0, v0] = poly[i];
+    const [u1, v1] = poly[(i + 1) % poly.length];
+    if (u0 !== u1 && (u0 - y) * (u1 - y) <= 0) best = Math.max(best, v0 + ((v1 - v0) * (y - u0)) / (u1 - u0));
+  }
+  return best;
+}
+
+// Periscope exhaust outlets: on the 2004-06 cars each bank's tailpipe turns up through the bodywork ahead of the
+// rear wheels and ends in a low cowl on its shoulder, open to the rear. `top(x, y)` is the bodywork's top
+// surface; the cowl grows out of it from x0 (front) to its dark mouth at x1, half-width w, h tall at the mouth.
+function exhaustCowls(top, mat, { x0, x1, y = 24, w = 3.4, h = 2.8 }) {
+  const parts = [];
+  for (const side of [1, -1]) {
+    const yc = side * y;
+    const stations = range(x1, x0, 1).map((x) => {
+      const t = Math.sqrt((x0 - x) / (x0 - x1));
+      const base = Math.min(...[top(x, yc - w), top(x, yc), top(x, yc + w)].filter(Number.isFinite)) - 1.5;
+      const poly = superSection({ a: w * (0.55 + 0.45 * t), zb: base, zt: top(x, yc) + 0.2 + h * t, nTop: 2.6, nBot: 6, N: 32 });
+      return { s: r3(x), poly: roundPoly(poly.map(([u, v]) => [u + yc, v])) };
+    });
+    parts.push({ kind: "sweep", piece: "cover", mat, name: "sculpt.exhaust", F: XF, caps: ["void", mat], stations });
+  }
+  return parts;
+}
+
 // A thin cambered aerofoil (u = x along the chord, v = z), inverted for downforce: the trailing edge rises.
 export function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04, N = 32 }) {
   const out = [];
@@ -238,6 +267,11 @@ export function sculpt(CAR) {
       return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
     }),
   });
+
+  // The exhaust cowls, after photographs of the car, each mouth over its engine model's tailpipe (the drawing's
+  // tailpipes are left out of the 3D view).
+  const coverTop = (x, y) => topAt(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) }), y);
+  parts.push(...exhaustCowls(coverTop, "red", { x0: -106, x1: -121, y: 22 }));
 
   // Sidepods: undercut, a dark radiator mouth at the front, coke-bottle taper at the back.
   // After photographs of the car: a tall, full front behind the inlet, then the top falls away steeply from

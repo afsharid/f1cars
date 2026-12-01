@@ -134,6 +134,35 @@ function podSection({ inner, yo, zb, zt, N = 48 }) {
   return out;
 }
 
+// The top of a closed (y, z) section at y: its highest crossing there.
+function topAt(poly, y) {
+  let best = -Infinity;
+  for (let i = 0; i < poly.length; i++) {
+    const [u0, v0] = poly[i];
+    const [u1, v1] = poly[(i + 1) % poly.length];
+    if (u0 !== u1 && (u0 - y) * (u1 - y) <= 0) best = Math.max(best, v0 + ((v1 - v0) * (y - u0)) / (u1 - u0));
+  }
+  return best;
+}
+
+// Periscope exhaust outlets: on the 2004-06 cars each bank's tailpipe turns up through the bodywork ahead of the
+// rear wheels and ends in a low cowl on its shoulder, open to the rear. `top(x, y)` is the bodywork's top
+// surface; the cowl grows out of it from x0 (front) to its dark mouth at x1, half-width w, h tall at the mouth.
+function exhaustCowls(top, mat, { x0, x1, y = 24, w = 3.4, h = 2.8 }) {
+  const parts = [];
+  for (const side of [1, -1]) {
+    const yc = side * y;
+    const stations = range(x1, x0, 1).map((x) => {
+      const t = Math.sqrt((x0 - x) / (x0 - x1));
+      const base = Math.min(...[top(x, yc - w), top(x, yc), top(x, yc + w)].filter(Number.isFinite)) - 1.5;
+      const poly = superSection({ a: w * (0.55 + 0.45 * t), zb: base, zt: top(x, yc) + 0.2 + h * t, nTop: 2.6, nBot: 6, N: 32 });
+      return { s: r3(x), poly: roundPoly(poly.map(([u, v]) => [u + yc, v])) };
+    });
+    parts.push({ kind: "sweep", piece: "cover", mat, name: "sculpt.exhaust", F: XF, caps: ["void", mat], stations });
+  }
+  return parts;
+}
+
 // A thin cambered aerofoil (u = x along the chord, v = z), inverted for downforce: the trailing edge rises.
 export function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04, N = 32 }) {
   const out = [];
@@ -180,11 +209,12 @@ export function sculpt(CAR) {
   // Monocoque and nose as one surface: cockpit section, scuttle, the vertical-sided bulkhead where the front
   // rockers mount, then the walrus nose: high, flat-bottomed and still wide where it stops, blunt, well
   // behind the front wing (two tusks carry the wing; they are in aero3d.mjs).
-  // After photographs of the car: ahead of the suspension the cone draws in quickly to a narrow, round-topped
-  // nose, its sides leaning in; the cockpit's sides stay upright.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [180, 15], [195, 12.5], [207, 11], [211.5, 9.5], [CAR.noseTip, 7]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseTip, 20]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [190, 47], [207, 39.5], [211.5, 37], [CAR.noseTip, 33]]);
+  // After photographs of the car: ahead of the suspension the cone draws in to a round-topped nose, its sides
+  // leaning in, that stays broad (about 190 mm across) and high to its blunt end; its underside rises from the
+  // bulkhead to about 270 mm above the plinth, so the tusks below it stand tall. The cockpit's sides stay upright.
+  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [180, 17], [195, 14.5], [207, 13], [211.5, 12], [CAR.noseTip, 9.5]]);
+  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [185, 23], [200, 26], [CAR.noseTip, 27]]);
+  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, 58], [CAR.noseRoot, 58], [190, 49], [207, 43], [211.5, 41], [CAR.noseTip, 38]]);
   const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseTip, 2.8]]);
   const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.34], [CAR.noseTip, 0.3]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 8], [CAR.noseTip, 5]]);
@@ -239,6 +269,11 @@ export function sculpt(CAR) {
     caps: ["white", "white"],
     stations: range(-190, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
   });
+
+  // The exhaust cowls, after photographs of the car, each mouth over its engine model's tailpipe (the drawing's
+  // tailpipes are left out of the 3D view).
+  const coverTop = (x, y) => topAt(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) }), y);
+  parts.push(...exhaustCowls(coverTop, "white", { x0: -110, x1: -125, y: 25 }));
 
   // Sidepods: undercut, a dark radiator mouth at the front, coke-bottle taper at the back.
   const yo = curve([[-104, 44.5], [-84, 50], [-56, 60], [-30, 67], [-10, 71], [16, 72], [36, 69.5], [CAR.podFront, 63]]);

@@ -5,7 +5,7 @@
 // Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip and front wing leading edge at
 // x = 273.5, rear axle at x = -155.
 import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
-import { aerofoil, curve, plate, range } from "./sculpt.mjs";
+import { aerofoil, ccw, curve, plate, range } from "./sculpt.mjs";
 
 const XF = frame([0, 0, 0], X, Y, Z);
 const YF = frame([0, 0, 0], Y, X, Z);
@@ -81,11 +81,27 @@ export function rearWing(CAR, M = model()) {
   gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -189.8 + BX, 80.4 + DZ, 1.2);
   // Beam wing low down, split by the central pylon.
   for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -175 + BX, 11, 41.5, 4, "carbon", "beam", a, b);
-  // Endplates with five louvre slots near the top rear, a footplate, and bolts along the main plane joint.
+  // Endplates, a footplate, and bolts along the main plane joint. After photographs of the car (the rear view
+  // at the 2009 German GP, in the gallery): plain flat white plates whose lower front corner is cut away in a
+  // long concave curve over the rear tyre, with a short diagonal row of small slits near the top front corner
+  // (not the 2005-08 cars' big horizontal louvres at the top rear, which the earlier model carried).
   const top = curve([[-194.5 + BX, 97.8], [-184.5 + BX, 99], [-175 + BX, 97.3], [-169 + BX, 92.8]]);
-  const outline = plate({ front: -168 + BX, rear: -194.5 + BX, zb: 38, top, rearTop: 97.8, frontTop: 86.8 });
-  // Louvres near the top rear corner, after photographs of the car.
-  const slots = [0, 1, 2, 3, 4].map((i) => rounded([[-192 + BX, 76.8 + i * 3.4], [-180.5 + BX, 76.8 + i * 3.4], [-180.5 + BX, 78.4 + i * 3.4], [-192 + BX, 78.4 + i * 3.4]], 0.7, 3).reverse());
+  const F0 = -168 + BX;
+  const R0 = -194.5 + BX;
+  const outline = (() => {
+    const pts = [[R0, 38], [R0, 97.8]];
+    for (let i = 1; i < 18; i++) {
+      const x = R0 + ((F0 - R0) * i) / 18;
+      pts.push([x, top(x)]);
+    }
+    pts.push([F0, 86.8], [F0, 66], [F0 - 1.2, 58], [F0 - 3.5, 51], [F0 - 7, 45], [F0 - 11.5, 40.5], [F0 - 15, 38]);
+    return ccw(pts.map(([x, z]) => [r3(x), r3(z)]));
+  })();
+  const slots = [0, 1, 2, 3, 4, 5].map((i) => {
+    const x = F0 - 3.2 - i * 1.7;
+    const z = 85.5 - i * 1.6;
+    return rounded([[x - 0.35, z], [x + 0.35, z], [x + 0.35, z + 3.2], [x - 0.35, z + 3.2]], 0.3, 2).reverse();
+  });
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span : -span - 1.4;
     M.shape("rearWing", "paintwhite", YF, outline, s0, s0 + 1.4, { holes: slots, bevel: 0.25, name: "rearWing.endplate", label: "rwendplate" });

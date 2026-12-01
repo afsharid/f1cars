@@ -526,6 +526,14 @@ function pod(side) {
 }
 pod(1);
 pod(-1);
+// Flip-up winglets ahead of the rear wheels, after photographs of the car (the F2004 at Monaco, 2004: a tall red
+// vane with the Bridgestone mark). Each stands on the floor's outer edge and leans back, rising to about 300 mm
+// above the floor just ahead of the tyre; it comes off with its sidepod.
+for (const side of [1, -1]) {
+  const piece = side > 0 ? "podN" : "podF";
+  const feet = side > 0 ? Dots([-90.5, -97].map((x) => at([x, 59.05, 7.6])), { size: 0.45, tone: "hi" }) : "";
+  prism(piece, "red", YF, [[-88, FLOOR_Z], [-100, FLOOR_Z], [-119, 29], [-116.5, 33.5], [-110.5, 34.5], [-91, 11]], side > 0 ? 58 : -59, side > 0 ? 59 : -58, { name: `${piece}.flipup`, extra: feet });
+}
 
 // ---------- wheels ----------
 function wheel(piece, x, yc, width, side) {
@@ -759,7 +767,8 @@ const FW_FLAP = [
 ];
 // 2004 rules: front wing at most 1,400 mm wide.
 const SPAN_F = 68.8;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The main plane painted red on top, as in photographs of the car.
+prism("frontWing", "red", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 15.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
 const fHinges = [-60, -24, 16, 52].map((y) => panelOn(fFlapTop, CAR.noseTip - 42, y, 14, 8, 1.4)).join("");
@@ -770,7 +779,8 @@ const fwPlate = (x, z) => [x, SPAN_F + 1.25, z];
 const fwSlot = panelOn(fwPlate, CAR.noseTip - 31.2, 11.5, 2.4, 11, 1.1, 3);
 const fwPins = Dots([[CAR.noseTip - 4, 10], [CAR.noseTip - 16, 10], [CAR.noseTip - 40, 21], [CAR.noseTip - 46, 21]].map(([x, z]) => at(fwPlate(x, z))), { size: 0.45, tone: "hi" });
 for (const side of [1, -1]) {
-  prism("frontWing", "carbon", YF, [[CAR.noseTip - 0.5, 7], [CAR.noseTip - 50, 7], [CAR.noseTip - 50, 24], [CAR.noseTip - 12, 24]], side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([200, 207, 214, 221, 228].map((x) => at([x, -SPAN_F + 0.05, 22.4])), { size: 0.45, tone: "hi" }) });
+  // The endplates red as well, as in photographs of the car (and the 3D model).
+  prism("frontWing", "red", YF, [[CAR.noseTip - 0.5, 7], [CAR.noseTip - 50, 7], [CAR.noseTip - 50, 24], [CAR.noseTip - 12, 24]], side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([200, 207, 214, 221, 228].map((x) => at([x, -SPAN_F + 0.05, 22.4])), { size: 0.45, tone: "hi" }) });
   prism("frontWing", "carbon", YF, [[CAR.noseTip - 11, 12 + 0.58], [CAR.noseTip - 23, 11 + 0.58], [CAR.noseTip - 23, 20], [CAR.noseTip - 11, 20]], side * 7 - 0.6, side * 7 + 0.6, { name: "frontWing.pylon" });
   // Footplate: a flat plate along the endplate's foot, turned outboard.
   const outer = side > 0 ? SPAN_F + 1.2 : -SPAN_F - 1.2;
@@ -873,11 +883,11 @@ mkdirSync(MODELS, { recursive: true });
 const MESH_JSON = JSON.stringify({
   unit: "10 mm",
   // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
+  // The wings, floor, diffuser and flip-ups come from the detailed aero module, and the engine, gearbox and steering
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(pod[NF]\.flipup|chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

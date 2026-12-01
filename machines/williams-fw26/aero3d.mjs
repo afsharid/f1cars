@@ -29,8 +29,9 @@ export function frontWing(CAR, M = model()) {
     const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
     return lift * (t * t * (3 - 2 * t));
   };
-  // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard.
-  wing(M, "frontWing", "carbon", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
+  // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard. White
+  // on top, as in photographs of the car (the navy panels and logos are decals).
+  wing(M, "frontWing", "white", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
   // Two flaps, both outboard of the tusks (the middle is the main plane alone); each ends in a Gurney strip.
   for (const side of [1, -1]) {
     wing(M, "frontWing", "navy", "frontWing.flap", side * 14, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 14.6 + spoon(y, 3.6), thickness: 0.07, incidence: 16 + spoon(y, 6) }), "fwflap");
@@ -57,8 +58,10 @@ export function frontWing(CAR, M = model()) {
   // The walrus tusks: two sloping spars from the underside of the short nose down and forward to the main
   // plane, in place of the usual pylons under a long nose. Each is a thin, rounded-edged plate.
   for (const side of [1, -1]) {
-    const tusk = rounded([[T - 11, 12.58], [T - 23, 11.58], [CAR.noseTip - 20, 20], [CAR.noseTip - 8, 20]], 1.2, 4);
-    M.shape("frontWing", "navy", YF, tusk, side * 10 - 0.6, side * 10 + 0.6, { bevel: 0.4, name: "frontWing.tusk", label: "tusk" });
+    // After photographs of the car: they leave the nose's underside about 270 mm up, near its blunt end, and fall
+    // about 160 mm forward and down to the main plane, some 220 mm apart; white, as the nose.
+    const tusk = rounded([[T - 11, 12.58], [T - 23, 11.58], [CAR.noseTip - 15, 28.5], [CAR.noseTip - 3, 28.5]], 1.2, 4);
+    M.shape("frontWing", "white", YF, tusk, side * 11 - 1, side * 11 + 1, { bevel: 0.5, name: "frontWing.tusk", label: "tusk" });
   }
   return M;
 }
@@ -72,7 +75,8 @@ export function rearWing(CAR, M = model()) {
   const el = (name, le, chord, z, incidence, mat, label, y0 = -span, y1 = span) =>
     wing(M, "rearWing", mat, name, y0, y1, 2.5, () => ({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 }), label);
   el("rearWing.main", -178.5, 22, 63.8, 8, "navy", "rwmain");
-  el("rearWing.flap", -192.5, 15, 72.3, 34, "navy", "rwflap");
+  // The flap white, as in photographs of the car (it carries the "invent" lettering, a decal).
+  el("rearWing.flap", -192.5, 15, 72.3, 34, "white", "rwflap");
   gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -204.8, 80.4, 1.2);
   // Beam wing low down, split by the central pylon.
   for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -190, 11, 41.5, 4, "carbon", "beam", a, b);

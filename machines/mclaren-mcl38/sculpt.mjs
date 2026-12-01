@@ -244,6 +244,8 @@ export function sculpt(CAR) {
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
   const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
+  // How far up the section (0 the underside, 1 the top) the anthracite reaches.
+  const darkTo = curve([[CAR.tubRear, 0.78], [60, 0.78], [100, 0.6], [160, 0.32], [CAR.noseRoot, 0.15], [CAR.noseTip, 0.15]]);
   const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, CAR.noseTip - 12, 2.5).slice(1), ...range(CAR.noseTip - 11, CAR.noseTip, 1)];
   parts.push({
     kind: "sweep",
@@ -253,11 +255,17 @@ export function sculpt(CAR) {
     F: XF,
     caps: ["paintorange", "paintorange"],
     interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): papaya all over the tub and nose.
-    paint: "paintblack",
+    // Livery after photographs of the car (the logos are decals, logos.json; the 2024 Austrian and Japanese Grands
+    // Prix): the nose and the tub's top papaya, the tub's flanks anthracite. The line between them runs high along
+    // the cockpit (only the rim, which carries on into the papaya halo, is orange; Richard Mille and DP World sit on
+    // the anthracite) and falls forward over the bulkhead until only the nose's underside is dark. The line is
+    // taken on the undented section (the cockpit well's dip added back), so every station crosses it exactly twice.
+    paint: "matteanthracite",
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      const banded = paintBands(poly, ([, z]) => z, [zb(x) - 1], () => false, 4, [shade]);
+      const line = zb(x) + darkTo(x) * (zt(x) - zb(x));
+      const lifted = new Map(poly.map((p, i) => [p, p[1] + shade[i] * wellD(x)]));
+      const banded = paintBands(poly, (p) => lifted.get(p) ?? p[1], [line], ([y, z]) => z < line && !(wellD(x) > 0.01 && Math.abs(y) < wellW(x) && z > (zb(x) + zt(x)) / 2), 4, [shade]);
       return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0].map(r3), paint: banded.paint };
     }),
   });
@@ -279,12 +287,18 @@ export function sculpt(CAR) {
   parts.push({
     kind: "sweep",
     piece: "cover",
-    mat: "paintdark",
+    mat: "matteanthracite",
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // Anthracite all over: McLaren left the engine cover in bare carbon, with the Chrome name as a decal.
-    stations: range(X0, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    // Anthracite (bare carbon) over the front, where the Chrome name sits on it; from behind the sidepods to the
+    // rear wing the cover turns papaya, the orange sweeping up from the sidepods' flanks over the coke-bottle and the
+    // spine (photographs of the car). Whole stations, so the edge is a straight cut across the cover.
+    paint: "paintorange",
+    stations: range(X0, -40, 2.5).map((x) => {
+      const poly = roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) }));
+      return { s: r3(x), poly, paint: poly.map(() => (x < -96 ? 1 : 0)) };
+    }),
   });
   // Cooling louvres along the cover's lower flanks, behind the cockpit (photographs of the car): six slots a side.
   for (const side of [1, -1]) for (let i = 0; i < 6; i++) {
@@ -304,14 +318,15 @@ export function sculpt(CAR) {
   const tubD = curve([[-100, 0], [-70, 0], [-50, 3], [-30, 6], [-6, 7], [16, 6], [34, 2], [40, 0]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
-    // Papaya all over (the black floor edge is the floor's own edge wing). No livery band: a band whose cut lands
-    // on a different point from one station to the next twists the sweep.
+    // Anthracite, as the car's flanks are in the photographs (the OKX name in white on it). The papaya stripe that
+    // rises diagonally across them from the inlet to the cover's orange rear is not drawn: a band whose cut lands on
+    // a different point from one station to the next twists the sweep.
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection2022({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x), yu: yu(x), zu: zu(x), tubD: tubD(x), tubIn: 50, tubOut: yo(x) - (yo(x) - 42) * 0.22 - 3 });
       if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
       return { s: r3(x), poly: roundPoly(poly) };
     });
-    parts.push({ kind: "sweep", piece, mat: "paintorange", name: `sculpt.${piece}`, F: XF, caps: ["paintorange", "void"], stations });
+    parts.push({ kind: "sweep", piece, mat: "matteanthracite", name: `sculpt.${piece}`, F: XF, caps: ["matteanthracite", "void"], stations });
   }
 
   // The wings, floor and tunnels are in aero3d.mjs. No barge boards: the 2022 rules took them away.

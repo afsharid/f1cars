@@ -79,8 +79,12 @@ export const CAR = {
 };
 
 // The 2024 livery after photographs of the car: papaya orange and bare carbon, which McLaren called anthracite
-// (en.wikipedia); the body and wings papaya, the engine cover, floor and lower flanks anthracite, no blue.
-export const PAINT = { paintorange: "#ff8000", paintblack: "#141516", paintdark: "#1c1d20", matteyellow: "#f4bd1a", mattered: "#d3213d" };
+// (en.wikipedia); the nose, the tub's top, the halo, the cover's rear and the rear wing papaya; the tub's flanks,
+// the sidepods, the cover's front, the floor and the front wing's main plane and endplates anthracite, no blue.
+// The bare-carbon parts (matteanthracite on the body, matteblack on the wings) are matt, as satin carbon is, not
+// lacquered: a lacquered black on the flat endplates and sidepod flanks mirrors the studio's light panels and
+// reads as light grey from the side, which the photographs never show.
+export const PAINT = { paintorange: "#ff8000", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#18191c", matteanthracite: "#222428" };
 // The wheel covers were black, with Google Chrome's rings on them.
 export const RIM = "#1a1b1e";
 

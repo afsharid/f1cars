@@ -201,9 +201,9 @@ export function sculpt(CAR) {
   const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + 60, 2.6], [CAR.noseTip, 2.2]]);
   const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + 60, 0.1], [CAR.noseTip, 0]]);
   const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + 60, 3], [CAR.noseTip, 2.2]]);
-  // The Martini stripes along each upper flank, from the cockpit's side to the nose tip, as in photographs of the car:
-  // dark blue on top, then light blue, then red.
-  const pin = curve([[-14, 0.5], [60, 0.45], [140, 0.3], [CAR.noseRoot + 40, 0.1], [CAR.noseTip - 4, -0.1]]);
+  // The Martini stripes along each upper shoulder, from the cockpit's rim to the nose tip, as in photographs of the
+  // car (seen from the front they frame the white top of the nose): dark blue on top, then light blue, then red.
+  const pin = curve([[-14, 0.84], [60, 0.84], [140, 0.8], [CAR.noseRoot + 40, 0.72], [CAR.noseTip - 4, 0.55]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
@@ -270,7 +270,9 @@ export function sculpt(CAR) {
 
   // Sidepods: low and tightly undercut, a dark radiator mouth at the front, a steep coke-bottle taper behind.
   const yo = curve([[-100, 42.5], [-84, 46], [-56, 55], [-30, 63], [-10, 68], [16, 70], [36, 68], [CAR.podFront, 63.5]]);
-  const pt = curve([[-100, 22], [-80, 30], [-50, 36], [-14, 40.5], [10, 42.5], [36, 42.5], [CAR.podFront, 41]]);
+  // The tops stand high at the inlet, nearly level with the cockpit's rim (about 530 mm on the photographs, against
+  // the 660 mm wheels), then fall steeply over the rear half to the low coke-bottle tail.
+  const pt = curve([[-100, 22], [-80, 28], [-50, 36], [-20, 45], [10, 51], [36, 53], [CAR.podFront, 52]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-100, CAR.podFront, 2).map((x) => {
@@ -288,10 +290,11 @@ export function sculpt(CAR) {
 
   // The wings are in aero3d.mjs.
 
-  // Barge boards: carbon plates behind the front wheels, low at the front and rising toward the sidepod mouth.
-  const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
-  const bbH = curve([[54, 28], [60, 28.5], [68, 26], [78, 22], [88, 17.5], [100, 12]]);
-  const bbX = range(54, 100, 2);
+  // Barge boards: after the photographs, a tall vertical vane standing just ahead of each sidepod's mouth, nearly as
+  // high as the pod's top at its rear edge, falling lower toward the front wheels.
+  const bbY = curve([[56, 64], [66, 62.5], [76, 61], [88, 59]]);
+  const bbH = curve([[56, 47], [62, 48], [70, 45], [76, 34], [82, 22], [88, 16]]);
+  const bbX = range(56, 88, 2);
   for (const side of [1, -1]) {
     const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
     for (let i = 0; i < bbX.length - 1; i++) {
@@ -306,8 +309,9 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
-  parts.push(...mirrors("paintwhite"));
+  // Rear-view mirrors: mounted out on the sidepods' tops just behind the inlets, on short stalks, as in the
+  // photographs of the car (the drawing's boxes stand there too).
+  parts.push(...mirrors("paintwhite", { y: 53, z: 61.5, foot: [39, 53, pt(39) - 0.5] }));
   return parts;
 }
 

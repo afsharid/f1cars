@@ -289,18 +289,20 @@ const FOOT = sym([
   [21, 50],
   [16, 58],
 ]);
-// The walrus nose ends blunt: still 260 mm wide where it stops, well behind the front wing.
+// The walrus nose ends blunt, after photographs of the car: it stays broad (about 260 mm across, 190 mm at
+// its blunt face) and high to its end, its underside rising from the bulkhead to about 270 mm above the plinth
+// so the tusks below it stand tall (as the 3D nose in sculpt.mjs).
 const TIP = sym([
-  [11, 20],
-  [13, 23],
-  [13, 36],
-  [10, 39],
+  [11.5, 26.5],
+  [13, 28.5],
+  [13, 41],
+  [10, 43],
 ]);
 const CAP = sym([
-  [7, 22],
-  [9, 24],
-  [9, 32],
-  [7, 34],
+  [7.5, 27],
+  [9.5, 29],
+  [9.5, 36],
+  [7.5, 38],
 ]);
 // A closed rounded rectangle on a planar face: `face(u, v)` maps face coordinates to world.
 function panelOn(face, u0, v0, w, h, r = 1.2, n = 4) {
@@ -318,9 +320,9 @@ function panelOn(face, u0, v0, w, h, r = 1.2, n = 4) {
   return k.pathOf(pts.map(at), true);
 }
 const circleOn = (face, cu, cv, r, n = 20) => k.pathOf(Array.from({ length: n }, (_, i) => face(cu + r * Math.cos((i / n) * 2 * Math.PI), cv + r * Math.sin((i / n) * 2 * Math.PI))).map(at), true);
-// The tub's near upper side (y falls 2 for every 30 up) and the nose's top (z falls 19 over 43).
+// The tub's near upper side (y falls 2 for every 30 up) and the nose's top (z falls 15 over 43).
 const tubSide = (x, z) => [x, 42 - (2 * (z - 26)) / 30 + 0.05, z];
-const noseTop = (x, y) => [x, y, 58 - (19 * (x - CAR.noseRoot)) / 43 + 0.05];
+const noseTop = (x, y) => [x, y, 58 - (15 * (x - CAR.noseRoot)) / 43 + 0.05];
 const cockpitInner =Ln(k.onTop([[-26, -24], [36, -24], [44, -16], [44, 16], [36, 24], [-26, 24]], 64, P, false), { tone: "lo" });
 // A seam along the near side, running edge to edge (the side faces the viewer; the far one never shows).
 const sideAt = (x0, x1, y, z) => Ln(k.pathOf([at([x0, y, z]), at([x1, y, z])]), { tone: "lo" });
@@ -420,8 +422,8 @@ const noseInlet = panelOn(noseTop, 196, -2.4, 8, 4.8, 2.2);
 const noseHatch = panelOn(noseTop, 172, -6, 20, 12, 2.4);
 // The nose's near side (y falls 8 over 43): the bonded seam of the crash box's lower skin, on latch pins.
 const noseSide = (x, z) => [x, 21 - (8 * (x - CAR.noseRoot)) / 43 + 0.05, z];
-const noseSeam = panelOn(noseSide, 170, 24.5, 34, 6.5, 1.6);
-const noseLatches = Dots([178, 190, 200].map((x) => at(noseSide(x, 27.75))), { size: 0.45, tone: "hi" });
+const noseSeam = panelOn(noseSide, 170, 30, 34, 6.5, 1.6);
+const noseLatches = Dots([178, 190, 200].map((x) => at(noseSide(x, 33.25))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(168, y))), ...[[174, -4.5], [190, -4.5], [174, 4.5], [190, 4.5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
 loft("chassis", "white", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 6, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
 loft("chassis", "white", XF, TIP, CAP, CAR.noseTip - 6, CAR.noseTip, { name: "chassis.nosetip" });
@@ -768,7 +770,8 @@ const FW_FLAP = [
 ];
 // 2004 rules: front wing at most 1,400 mm wide.
 const SPAN_F = 68.8;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The main plane white on top, as in photographs of the car (the navy panels and logos are decals).
+prism("frontWing", "white", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 15.2 + ((CAR.wingTip - 24 - x) * 5.2) / 20 + 0.05];
 // The flap runs only outboard of the tusks; the middle of the wing is the main plane alone.
@@ -785,7 +788,10 @@ const fwPins = Dots([[CAR.wingTip - 4, 10], [CAR.wingTip - 16, 10], [CAR.wingTip
 for (const side of [1, -1]) {
   prism("frontWing", "navy", YF, [[CAR.wingTip + 1, 7], [CAR.wingTip - 50, 7], [CAR.wingTip - 50, 24], [CAR.wingTip - 12, 24]], side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([CAR.wingTip - d, -SPAN_F + 0.05, 22.4])), { size: 0.45, tone: "hi" }) });
   // The walrus tusks: two sloping spars from the underside of the blunt nose down and forward to the main plane.
-  prism("frontWing", "navy", YF, [[CAR.wingTip - 11, 12 + 0.58], [CAR.wingTip - 23, 11 + 0.58], [194, 20], [206, 20]], side * 10 - 0.6, side * 10 + 0.6, { name: "frontWing.tusk" });
+  // After photographs of the car: white, as the nose, they leave its underside near the blunt end, about 270 mm
+  // up, some 220 mm apart, and fall forward to the main plane (their tops follow the nose's rising underside).
+  const under = (x) => 20 + (6.5 * (x - CAR.noseRoot)) / 43;
+  prism("frontWing", "white", YF, [[CAR.wingTip - 11, 12 + 0.58], [CAR.wingTip - 23, 11 + 0.58], [195, under(195)], [206, under(206)]], side * 11 - 0.8, side * 11 + 0.8, { name: "frontWing.tusk" });
   // Footplate: a flat plate along the endplate's foot, turned outboard.
   const outer = side > 0 ? SPAN_F + 1.2 : -SPAN_F - 1.2;
   boxAt("frontWing", "carbon2", [CAR.wingTip - 50, side > 0 ? outer : outer - 4, 7], [CAR.wingTip + 1, side > 0 ? outer + 4 : outer, 8], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
@@ -816,7 +822,8 @@ const pylonPins = Dots([[-198.9, -2.4], [-188.1, -2.4], [-198.9, 2.4], [-188.1, 
 const hinges = [1, -1].map((s) => panelOn(flapTop, -200.5, s > 0 ? 36 : -44, 9, 8, 1.4)).join("");
 const hingePins = Dots([1, -1].flatMap((s) => [-198.5, -193.5].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
 prism("rearWing", "navy", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
-prism("rearWing", "navy", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
+// The flap white, as in photographs of the car (it carries the "invent" lettering, a decal).
+prism("rearWing", "white", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
 for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-191.5, 42], [-201.5, 41], [-201.5, 43], [-193.5, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
 for (const side of [1, -1]) {
   const slot = side > 0 ? Ln(k.pathOf([at([-207.5, SPAN_R + 1.4, 60]), at([-183 - 2 * (20 / 56), SPAN_R + 1.4, 60])]), { tone: "lo" }) : "";

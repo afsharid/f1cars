@@ -41,7 +41,7 @@ const CARS = [
     slug: "redbull-rb16b",
     engine: "honda-ra621h",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 23,
+    logos: 25,
     photos: 12,
     // Red Bull's red against the matt dark blue.
     paint: (r, g, b) => r > 150 && g < 70 && b < 90,

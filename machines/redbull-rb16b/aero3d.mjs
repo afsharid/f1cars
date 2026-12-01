@@ -35,26 +35,45 @@ export function frontWing(CAR, M = model()) {
     const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
     return lift * (t * t * (3 - 2 * t));
   };
-  // Main plane: the rules' neutral section across the middle 500 mm, then sweeping down into a low spoon
-  // outboard (after photographs of the car).
-  wing(M, "frontWing", "carbon", "frontWing.main", -span, span, 2, (y) => ({ le: T0 - sweep(y) - 1, chord: 30 - 3 * spoon(y, 1), z: 11.6 + UP - spoon(y, 3.2), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
-  // Two flaps outboard of the nose, each ending in a Gurney strip.
-  for (const side of [1, -1]) {
-    wing(M, "frontWing", "matteblue", "frontWing.flap", side * 26, side * span, 2, (y) => ({ le: T0 - sweep(y) - 25, chord: 19, z: 13.4 + UP - spoon(y, 2.2), thickness: 0.07, incidence: 16 + spoon(y, 8) }), "fwflap");
-    wing(M, "frontWing", "mattered", "frontWing.flap2", side * 34, side * span, 2, (y) => ({ le: T0 - sweep(y) - 39, chord: 12, z: 18.5 + UP - spoon(y, 1.2), thickness: 0.07, incidence: 30 + spoon(y, 8) }), "fwflap2");
-    gurney(M, "frontWing", "frontWing.gurney", side * 34, side * (span - 1), T0 - CAR.frontSweep - 50.2, 24.8 + UP + 1.2);
+  // Five elements, the most the 2019 rules allowed (a main plane and four flaps), simpler than the 2017-18 wings:
+  // the flaps run almost the full width, stepping up toward the endplate, the last ending in a Gurney strip
+  // (after photographs of the car). The main plane: the rules' neutral section across the middle 500 mm, then
+  // sweeping down into a low spoon outboard.
+  const els = [
+    { name: "frontWing.main", mat: "carbon", label: "fwmain", y0: 0, le: 1, chord: 26, z: 11.6, sz: 3.2, inc: 4, si: 5, t: 0.085 },
+    { name: "frontWing.flap", mat: "matteblue", label: "fwflap", y0: 22, le: 21, chord: 12, z: 12.6, sz: 2.2, inc: 12, si: 8 },
+    { name: "frontWing.flap2", mat: "mattered", label: "fwflap2", y0: 24, le: 30, chord: 10, z: 15.4, sz: 1.6, inc: 22, si: 8 },
+    { name: "frontWing.flap3", mat: "matteblue", label: "fwflap2", y0: 26, le: 37.5, chord: 9, z: 18.4, sz: 1.0, inc: 32, si: 8 },
+    { name: "frontWing.flap4", mat: "mattered", label: "fwflap2", y0: 28, le: 44.5, chord: 8, z: 21.6, sz: 0.6, inc: 42, si: 8 },
+  ];
+  const section = (e, y) => ({ le: T0 - sweep(y) - e.le, chord: e.chord, z: e.z + UP - spoon(y, e.sz), thickness: e.t ?? 0.07, incidence: e.inc + spoon(y, e.si) });
+  for (const e of els) {
+    if (!e.y0) wing(M, "frontWing", e.mat, e.name, -span, span, 2, (y) => section(e, y), e.label);
+    else for (const side of [1, -1]) wing(M, "frontWing", e.mat, e.name, side * e.y0, side * span, 2, (y) => section(e, y), e.label);
   }
+  // The Gurney strip follows the last flap's trailing edge as it sweeps back, in short straight lengths.
+  const last = els[els.length - 1];
+  for (const side of [1, -1])
+    for (const y of range(last.y0, span - 1, 4).slice(0, -1)) {
+      const q = section(last, y + 2);
+      const inc = (q.incidence * Math.PI) / 180;
+      const x = q.le - q.chord * Math.cos(inc);
+      const z = q.z + q.chord * Math.sin(inc);
+      gurney(M, "frontWing", "frontWing.gurney", side * y, side * Math.min(y + 4, span - 1), x, z - 0.2, 1.1);
+    }
   // The endplates and their fittings stand at the swept tips.
   const T = T0 - CAR.frontSweep;
   // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
-  // a small turning vane inside, and the flap adjuster brackets with their bolts.
+  // a strake under the wing inside, and the flap adjuster brackets with their bolts.
   const top = curve([[T - 51, 26], [T - 40, 28], [T - 24, 26], [T - 10, 20], [T - 1, 14]]);
   const outline = plate({ front: T - 0.5, rear: T - 52, zb: 6, top, rearTop: 24, frontTop: 11 });
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span : -span - 1.2;
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "matteblue", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
     M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 4 : -span, 6], [T - 0.5, side > 0 ? span : -span + 4, 6.8], { r: 0.4, name: "frontWing.footplate", label: "footplate" });
-    const vane = plate({ front: T - 6, rear: T - 30, zb: 8, top: curve([[T - 30, 17], [T - 18, 19], [T - 6, 15]]), rearTop: 16, frontTop: 13 });
+    // The 2019 rules cleared the endplate's inner face of turning vanes and cascades; what is left is a strake under
+    // the main plane, inside the endplate (after photographs of the car).
+    const vane = plate({ front: T - 3, rear: T - 34, zb: 4.8, top: curve([[T - 34, 7.4], [T - 18, 7.2], [T - 3, 7.6]]), rearTop: 7.4, frontTop: 6.4 });
     const vy = side > 0 ? span - 9 : -span + 9 - 0.8;
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "matteblue", name: "frontWing.vane", F: YF, A: vane, B: vane, s0: vy, s1: vy + 0.8, label: "vane" });
     for (const x of [T - 36, T - 46]) {

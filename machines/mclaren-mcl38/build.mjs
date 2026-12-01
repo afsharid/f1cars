@@ -346,6 +346,20 @@ function panelOn(face, u0, v0, w, h, r = 1.2, n = 4) {
   arc(u0 + r, v0 + r, Math.PI);
   return k.pathOf(pts.map(at), true);
 }
+// A livery field painted on a face, after the 3D model's paint bands: `face(x, v)` maps face coordinates to world,
+// the field runs from x0 to x1 between v = lo(x) and v = hi(x), and takes the face's own light band (outward
+// normal `n`), drawn in `mat` with a fine edge where the colours meet.
+function paintOn(mat, face, n, x0, x1, lo, hi, steps = 12) {
+  const xs = Array.from({ length: steps + 1 }, (_, i) => x0 + ((x1 - x0) * i) / steps);
+  const pts = [...xs.map((x) => face(x, lo(x))), ...[...xs].reverse().map((x) => face(x, Math.max(lo(x), hi(x))))];
+  // A face turned away from the viewer shows nothing.
+  if (G.dot3(G.unit3(n), V) <= 1e-6) return "";
+  const d = k.pathOf(pts.map(at), true);
+  const band = G.toneOf(n, P);
+  const shades = ["", "", "", ""];
+  if (band < 4) shades[band] = d;
+  return wrap(mat, S({ fill: d, outline: d, crease: "", top: band === 4 ? d : "", shades }, { tone: "lo" }));
+}
 const circleOn = (face, cu, cv, r, n = 20) => k.pathOf(Array.from({ length: n }, (_, i) => face(cu + r * Math.cos((i / n) * 2 * Math.PI), cv + r * Math.sin((i / n) * 2 * Math.PI))).map(at), true);
 // The tub's near upper side (y falls 2 for every 30 up) and the nose's top (z falls from the bulkhead to the tip).
 const tubSide = (x, z) => [x, 42 - (2 * (z - 26)) / 30 + 0.05, z];
@@ -357,7 +371,44 @@ const tubBolts = Dots(Array.from({ length: 8 }, (_, i) => at([-34 + i * 12, 41.5
 // Fuel filler flap behind the driver's shoulder, and two access panels on fasteners: one over the pod, one ahead of it.
 const tubPanels = [panelOn(tubSide, -2, 47.5, 38, 6.5, 1.4), panelOn(tubSide, 49.5, 29, 8.5, 22, 1.4), circleOn(tubSide, -30, 50.5, 3.2), circleOn(tubSide, -30, 50.5, 2.2)].join("");
 const tubFasteners = Dots([...[0, 9, 18, 27, 34].map((x) => at(tubSide(x, 52.3))), ...[31, 36, 41, 46].map((z) => at(tubSide(53.75, z)))], { size: 0.45, tone: "hi" });
-loft("chassis", "paintorange", XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40) + Ln(tubPanels, { tone: "lo" }), extra: tubBolts + tubFasteners });
+// Livery after photographs of the car (as the 3D model's paint bands; the 2024 Austrian and Japanese Grands Prix):
+// the tub's top and the nose papaya, its flanks bare anthracite carbon. The line between them runs high along the
+// cockpit, just over the fuel flap (the 3D model's line is 30 mm lower; raised so the flap stays whole on one colour),
+// then falls forward over the scuttle and the bulkhead until only the nose's underside is dark. The tub, scuttle and
+// bulkhead are drawn anthracite with the papaya painted over their tops, so their dark flanks keep dark edges.
+const darkLine = (x) => {
+  const L = [[CAR.tubRear, 54.5], [60, 54.5], [100, 41.8], [160, 31.8], [CAR.noseRoot, 25.5]];
+  for (let i = 1; i < L.length; i++) if (x <= L[i][0]) return L[i - 1][1] + ((L[i][1] - L[i - 1][1]) * (x - L[i - 1][0])) / (L[i][0] - L[i - 1][0]);
+  return L[L.length - 1][1];
+};
+// One side face of a section loft between x0 and x1: the edge from a to b (both [y, z]) of the first section to the
+// edge a1 to b1 of the second, lerped over x; v runs 0 to 1 from a to b.
+const faceAt = (x0, x1, a0, b0, a1 = a0, b1 = b0) => {
+  const edge = (x) => {
+    const t = (x - x0) / (x1 - x0);
+    return [[a0[0] + (a1[0] - a0[0]) * t, a0[1] + (a1[1] - a0[1]) * t], [b0[0] + (b1[0] - b0[0]) * t, b0[1] + (b1[1] - b0[1]) * t]];
+  };
+  const face = (x, v) => {
+    const [a, b] = edge(x);
+    return [x, a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v];
+  };
+  // Where the livery line crosses the face (0 to 1 along it), and the face's normal, outward from the tub's core.
+  face.vLine = (x) => {
+    const [a, b] = edge(x);
+    return Math.max(0, Math.min(1, (darkLine(x) - a[1]) / (b[1] - a[1])));
+  };
+  const xm = (x0 + x1) / 2;
+  const n = G.cross3(G.sub3(face(x1, 0.5), face(x0, 0.5)), G.sub3(face(xm, 1), face(xm, 0)));
+  face.n = G.dot3(n, G.sub3(face(xm, 0.5), [xm, 0, 35])) < 0 ? G.mul3(n, -1) : n;
+  return face;
+};
+const DARK = "matteanthracite";
+const ORANGE = "paintorange";
+// Papaya over the line on a side face, and over the whole of the shoulder and top faces.
+const papaya = (x0, x1, side, shoulder, top, steps = 2) =>
+  paintOn(ORANGE, side, side.n, x0, x1, side.vLine, () => 1, steps) + paintOn(ORANGE, shoulder, shoulder.n, x0, x1, () => 0, () => 1, steps) + paintOn(ORANGE, top, top.n, x0, x1, () => 0, () => 1, steps);
+const tubPapaya = papaya(CAR.tubRear, 60, faceAt(CAR.tubRear, 60, [42, 26], [40, 56]), faceAt(CAR.tubRear, 60, [40, 56], [32, 64]), faceAt(CAR.tubRear, 60, [32, 64], [-32, 64]));
+loft("chassis", DARK, XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: tubPapaya + sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40) + Ln(tubPanels, { tone: "lo" }), extra: tubBolts + tubFasteners });
 // The cockpit opening: a recess painted on the tub's top face, with its padded rim and the headrest.
 const OPEN = [
   [-14, -22],
@@ -434,18 +485,23 @@ const scuttlePins = Dots([[67.6, 9.6], [90.4, 9.6], [67.6, 18.4], [90.4, 18.4]].
 // Its top is a plane (z falls to the bulkhead's top over 40): the dash access hatch, on six fasteners.
 const scuttleTop = (x, y) => [x, y, 64 - ((64 - CAR.bulkTop) * (x - 60)) / 40 + 0.05];
 const dashHatch = panelOn(scuttleTop, 66, -11, 26, 22, 2.4);
+const scuttlePapaya = papaya(60, 100, faceAt(60, 100, [42, 26], [40, 56], [21, 23], [21, CAR.bulkTop - 8]), faceAt(60, 100, [40, 56], [32, 64], [21, CAR.bulkTop - 8], [16, CAR.bulkTop]), faceAt(60, 100, [32, 64], [-32, 64], [16, CAR.bulkTop], [-16, CAR.bulkTop]), 8);
 const dashPins = Dots([[67.8, -9.2], [79, -9.2], [90.2, -9.2], [67.8, 9.2], [79, 9.2], [90.2, 9.2]].map(([x, y]) => at(scuttleTop(x, y))), { size: 0.45, tone: "hi" });
-loft("chassis", "paintorange", XF, COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", inner: Ln(scuttlePanel + dashHatch, { tone: "lo" }), extra: scuttlePins + dashPins });
+loft("chassis", DARK, XF, COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", inner: scuttlePapaya + Ln(scuttlePanel, { tone: "lo" }) + wrap(ORANGE, Ln(dashHatch, { tone: "lo" })), extra: scuttlePins + wrap(ORANGE, dashPins) });
 // Rocker covers: a hatch over each front rocker on the bulkhead top, on four fasteners, and the damper hatch between them.
 const bulkTop = (x, y) => [x, y, CAR.bulkTop + 0.05];
 const FA = CAR.frontAxle;
 const rockerCovers = [panelOn(bulkTop, FA - 12, 5, 24, 10, 2), panelOn(bulkTop, FA - 12, -15, 24, 10, 2), panelOn(bulkTop, FA - 38, -8, 22, 16, 2)].join("");
 const coverPins = Dots([...[1, -1].flatMap((s) => [[FA - 10, 6.6], [FA + 10, 6.6], [FA - 10, 13.4], [FA + 10, 13.4]].map(([x, y]) => at(bulkTop(x, s * y)))), ...[[FA - 36, -6.4], [FA - 18, -6.4], [FA - 36, 6.4], [FA - 18, 6.4]].map(([x, y]) => at(bulkTop(x, y)))], { size: 0.45, tone: "hi" });
-// The bulkhead's near side (the plane y = 21): a steering-rack access panel clear of the suspension brackets.
+// The bulkhead's near side (the plane y = 21): a steering-rack access panel clear of the suspension brackets, on the
+// papaya above the livery line.
 const bulkSide = (x, z) => [x, 21.05, z];
-const rackPanel = panelOn(bulkSide, 104, 38.5, 22, 9, 1.4);
-const rackPins = Dots([[105.6, 40.1], [124.4, 40.1], [105.6, 45.9], [124.4, 45.9]].map(([x, z]) => at(bulkSide(x, z))), { size: 0.45, tone: "hi" });
-prism("chassis", "paintorange", XF, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", inner: sideAt(100, CAR.noseRoot, 21, 36) + Ln(rockerCovers + rackPanel, { tone: "lo" }), extra: coverPins + rackPins });
+const rackPanel = panelOn(bulkSide, 104, 42, 22, 5.5, 1.4);
+const rackPins = Dots([[105.6, 43.6], [124.4, 43.6], [105.6, 45.9], [124.4, 45.9]].map(([x, z]) => at(bulkSide(x, z))), { size: 0.45, tone: "hi" });
+const bulkPapaya = papaya(100, CAR.noseRoot, faceAt(100, CAR.noseRoot, [21, 23], [21, CAR.bulkTop - 8]), faceAt(100, CAR.noseRoot, [21, CAR.bulkTop - 8], [16, CAR.bulkTop]), faceAt(100, CAR.noseRoot, [16, CAR.bulkTop], [-16, CAR.bulkTop]), 6);
+// The side seam at z 36 is dark behind the point where the line falls through it, papaya ahead of it.
+const bulkSeamX = 100 + (60 * (41.8 - 36)) / (41.8 - 31.8);
+prism("chassis", DARK, XF, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", inner: bulkPapaya + sideAt(100, bulkSeamX, 21, 36) + wrap(ORANGE, sideAt(bulkSeamX, CAR.noseRoot, 21, 36) + Ln(rockerCovers + rackPanel, { tone: "lo" })), extra: wrap(ORANGE, coverPins + rackPins) });
 // Nose: the fixing pins at its root, a ballast hatch on top and the cockpit-cooling inlet near the tip.
 const noseInlet = panelOn(noseTop, CAR.noseTip - 26, -2.4, 10, 4.8, 2.2);
 const noseHatch = panelOn(noseTop, CAR.noseRoot + 6, -7, 28, 14, 2.4);
@@ -454,7 +510,10 @@ const noseSide = (x, z) => [x, 21 - (11 * (x - CAR.noseRoot)) / NOSE_L + 0.05, z
 const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 24, 36, 5, 1.6);
 const noseLatches = Dots([10, 22, 34].map((d) => at(noseSide(CAR.noseRoot + d, 26.5))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
-loft("chassis", "paintorange", XF, FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `${nosePins}${noseLatches}` });
+// Only the nose's lower chamfer stays dark, to its middle section.
+const noseChamfer = faceAt(CAR.noseRoot, NOSE_MID, FOOT[0], FOOT[1], MID[0], MID[1]);
+const noseDark = paintOn(DARK, noseChamfer, noseChamfer.n, CAR.noseRoot, NOSE_MID, () => 0, () => 1, 2);
+loft("chassis", "paintorange", XF, FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", inner: noseDark + Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `${nosePins}${noseLatches}` });
 loft("chassis", "paintorange", XF, MID, TIP, NOSE_MID, CAR.noseTip - 5, { name: "chassis.nosefront", extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}` });
 loft("chassis", "paintorange", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
 // Two keel plates under the bulkhead, close together, that carry the lower front wishbones (representative).
@@ -489,25 +548,26 @@ for (const side of [1, -1]) {
   boxAt("chassis", "paintblack", [34, side > 0 ? 25 : -36, 68], [42, side > 0 ? 36 : -25, 73], { name: "chassis.mirror", r: 1.2, steps: 3, bevel: 0.4 });
 }
 // The halo (2018 rules): a titanium hoop over the cockpit on two feet behind the driver, on the headrest, and a
-// central pillar in front of the driver down to the tub. Its exact shape follows photographs (representative).
+// central pillar in front of the driver down to the tub. Its exact shape follows photographs (representative); it
+// is papaya, carrying the cockpit rim's orange over the driver (photographs of the car).
 if (CAR.halo) {
   const HR = 2.3;
   const NODE = [51, 0, 84];
   const NODE_R = 3.3;
   const into = Math.sqrt(NODE_R * NODE_R - HR * HR);
-  ballAt("chassis", "paintblack", NODE, NODE_R, { name: "chassis.halonode" });
+  ballAt("chassis", "paintorange", NODE, NODE_R, { name: "chassis.halonode" });
   for (const side of [1, -1]) {
     // From a foot on the headrest's top, up and forward around the cockpit to the node over the dash; each end
     // meets its mount square on.
     const pts = [[-19, side * 19, 70], [-19, side * 19, 79], [-6, side * 19.6, 86.5], [12, side * 18.6, 87], [30, side * 12.5, 85.6]];
     const dir = G.unit3(G.sub3([43, side * 6.5, 84.8], NODE));
     const route = G.fillet([...pts, G.add3(NODE, G.mul3(dir, into + 3)), G.add3(NODE, G.mul3(dir, into))], 10, 12, { P, tube: HR });
-    tubeItems("chassis", route, HR, { mat: "paintblack", name: `chassis.halo${side > 0 ? "N" : "F"}`, caps: [false, false], maxLength: 10 });
+    tubeItems("chassis", route, HR, { mat: "paintorange", name: `chassis.halo${side > 0 ? "N" : "F"}`, caps: [false, false], maxLength: 10 });
   }
   // The pillar: from the node down to the tub's top just ahead of the cockpit opening.
   const down = G.unit3([4, 0, -8]);
   const pillar = [G.add3(NODE, G.mul3(down, into)), G.add3(NODE, G.mul3(down, into + 2.5)), [56.5, 0, 69], [56.5, 0, 64]];
-  tubeItems("chassis", G.fillet(pillar, 3, 12, { P, tube: HR }), HR, { mat: "paintblack", name: "chassis.halopillar", caps: [false, false], maxLength: 8 });
+  tubeItems("chassis", G.fillet(pillar, 3, 12, { P, tube: HR }), HR, { mat: "paintorange", name: "chassis.halopillar", caps: [false, false], maxLength: 8 });
 }
 // No barge boards: the 2022 rules took them away; the floor's fences under its front do their work (3D view).
 
@@ -520,6 +580,8 @@ function pod(side) {
   const s = (list) => ccw(list.map(([y, z]) => [side * y, z]));
   // 2022 sidepods after photographs of the car: a tall inlet set high above the floor, a deep undercut under it,
   // wide shoulders, the body falling steeply toward the gearbox.
+  // Bare anthracite carbon, as the car's flanks are in the photographs (the papaya stripe across them is not drawn,
+  // as in the 3D view).
   const FRONT = s([
     [POD_IN, FLOOR_Z],
     [48, FLOOR_Z],
@@ -559,7 +621,7 @@ function pod(side) {
   const inletSide = (x, z) => [x, side * (74 - (4 * (x - 20)) / 26 + 0.05), z];
   const inletPanel = side > 0 ? Ln(panelOn(inletSide, 24, 26, 18, 10, 1.6), { tone: "lo" }) : "";
   const inletPins = side > 0 ? Dots([[25.6, 27.6], [40.4, 27.6], [25.6, 34.4], [40.4, 34.4]].map(([x, z]) => at(inletSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "paintorange", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
+  loft(piece, "matteanthracite", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
   let podDetail = "";
   let podInner = "";
   if (side > 0) {
@@ -572,7 +634,7 @@ function pod(side) {
     const panelPins = [[-8.4, 25.6], [14.4, 25.6], [-8.4, 32.4], [14.4, 32.4]].map(([x, z]) => at(podSide(x, z)));
     podDetail = `${Ln(trough, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 74, 34])), { size: 0.5, tone: "hi" })}${Dots(panelPins, { size: 0.45, tone: "hi" })}`;
   }
-  loft(piece, "paintorange", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
+  loft(piece, "matteanthracite", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
   // Cooling exits: five gills across the tail's sloping top (z climbs 22 over 34), each a closed slot that
   // shows the dark radiator duct behind it, plus a cover seam where the tail meets the body.
   const tailTop = (x, y) => [x, side * y, 30 + (22 * (x - CAR.podRear)) / 34 + 0.05];
@@ -586,7 +648,7 @@ function pod(side) {
   const tailSide = (x, z) => [x, side * (58 + (16 * (x - CAR.podRear)) / 34 + 0.05), z];
   const tailPanel = side > 0 ? Ln(panelOn(tailSide, -42, 14.5, 20, 7, 1.4), { tone: "lo" }) : "";
   const tailPins = side > 0 ? Dots([[-40.4, 16.1], [-23.6, 16.1], [-40.4, 19.9], [-23.6, 19.9]].map(([x, z]) => at(tailSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "paintorange", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
+  loft(piece, "matteanthracite", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
 }
 pod(1);
 pod(-1);
@@ -650,13 +712,21 @@ function corner(piece, { x, yc, width, side, host, wishbones, pushTop, rocker, t
   const duct = span(-10, -3);
   const mouth = k.pathOf([[-9, -2], [-4, -2], [-4, 5], [-9, 5]].map(([s, z]) => at([x + 13.05, sy(s), CAR.tyreR + z])), true);
   boxAt(piece, "carbon", [x + 4.5, duct[0], CAR.tyreR - 3], [x + 13, duct[1], CAR.tyreR + 6], { name: `${piece}.brakeduct`, r: 0.6, steps: 2, bevel: 0.3, extra: `<path class="f-void" d="${mouth}"/>${Ln(mouth, { tone: "lo" })}` });
-  // Over-wheel winglet (2022 rules): a plate over the top of each front tyre on a post from the upright, to
-  // manage the tyre's wake; it comes off with the corner.
+  // Over-wheel deflector (2022 rules): a narrow carbon strip that follows the top front of each front tyre a few
+  // millimetres off the tread, over its inner half only, carried by an arm from the brake drum inboard of the wheel;
+  // it turns the tyre's wake and comes off with the corner.
   if (CAR.frontWinglets && piece.startsWith("front")) {
-    const post = span(-9, -5);
-    boxAt(piece, "carbon", [x - 1.2, post[0], CAR.tyreR + 12], [x + 1.2, post[1], 2 * CAR.tyreR + 2.5], { name: `${piece}.wingletpost`, r: 0.3, bevel: 0 });
-    const plateY = side > 0 ? [post[0], wh.inner + side * (width + 2)] : [wh.inner + side * (width + 2), post[1]];
-    boxAt(piece, "paintblack", [x - 15, plateY[0], 2 * CAR.tyreR + 2.5], [x + 15, plateY[1], 2 * CAR.tyreR + 3.3], { name: `${piece}.winglet`, r: 2, steps: 3, bevel: 0.3 });
+    const R0 = CAR.tyreR + 1.2;
+    const R1 = R0 + 0.7;
+    const pt = (r, deg) => [r * Math.cos((deg * Math.PI) / 180), r * Math.sin((deg * Math.PI) / 180)];
+    const FW = G.frameOf([x, 0, CAR.tyreR], [0, 1, 0], [1, 0, 0], [0, 0, 1]);
+    const strip = span(-7, width * 0.45);
+    const arc = [30, 42, 54, 66, 78];
+    for (let i = 0; i < arc.length - 1; i++) {
+      prism(piece, "paintblack", FW, [pt(R0, arc[i]), pt(R1, arc[i]), pt(R1, arc[i + 1]), pt(R0, arc[i + 1])], strip[0], strip[1], { name: `${piece}.winglet` });
+    }
+    const arm = span(-7, -6.2);
+    prism(piece, "carbon", FW, [[5, 6], [12, 6], pt(R0, 66), pt(R0, 78)], arm[0], arm[1], { name: `${piece}.wingletarm` });
   }
   const faceY = yIn;
   const BR = 1.6;
@@ -862,6 +932,8 @@ turned("gearbox", "heat5", G.frameAlong([CAR.tailX, 0, CAR.tailZ], [-1, 0, 0]), 
 // Front wing (2022 rules): four elements between two endplates, the main plane running under the nose, which sits
 // on the second element; outboard the elements lift into a spoon. Profiles reach 900 mm from the centre line, the
 // endplates 975 mm, so the wing is 1,950 mm wide (appendix 1). Drawn unswept; the 3D view sweeps the tips back.
+// MCL38 colours (photographs of the car, 2024): the main plane, the first flap and the endplates bare anthracite
+// carbon ("matteblack"), the two upper flaps and the diveplanes papaya.
 const T0 = CAR.noseTip + 7;
 const FW_IN = 90;
 const SPAN_F = CAR.frontSpan;
@@ -892,8 +964,8 @@ const FW_FLAP3 = [
 // The main plane's top (z climbs 0.4 over 18) carries the hinge brackets of the flaps; the far endplate's inner
 // face, its fasteners.
 const fMainTop = (x, y) => [x, y, 10.6 + ((T0 - 6 - x) * 0.4) / 18 + 0.05];
-prism("frontWing", "paintorange", YF, FW_MAIN, -FW_IN, FW_IN, { name: "frontWing.main" });
-prism("frontWing", "paintorange", YF, FW_FLAP, -FW_IN, FW_IN, { name: "frontWing.flap" });
+prism("frontWing", "matteblack", YF, FW_MAIN, -FW_IN, FW_IN, { name: "frontWing.main" });
+prism("frontWing", "matteblack", YF, FW_FLAP, -FW_IN, FW_IN, { name: "frontWing.flap" });
 for (const side of [1, -1]) {
   const ys = side > 0 ? [20, 72] : [-80, -28];
   const hinges = ys.map((y) => panelOn(fMainTop, T0 - 23, y, 14, 8, 1.4)).join("");
@@ -901,9 +973,9 @@ for (const side of [1, -1]) {
   prism("frontWing", "paintorange", YF, FW_FLAP2, side > 0 ? 15 : -FW_IN, side > 0 ? FW_IN : -15, { name: "frontWing.flap2", inner: Ln(hinges, { tone: "lo" }), extra: pins });
   prism("frontWing", "paintorange", YF, FW_FLAP3, side > 0 ? 16.5 : -FW_IN, side > 0 ? FW_IN : -16.5, { name: "frontWing.flap3" });
   // The tip: a filler between the elements' ends and the endplate, where the 2022 rules roll them together.
-  prism("frontWing", "paintorange", YF, [[T0 - 4, 8], [T0 - 46, 8], [T0 - 46, 20], [T0 - 24, 20], [T0 - 4, 11]], side > 0 ? FW_IN : -SPAN_F + 1.2, side > 0 ? SPAN_F - 1.2 : -FW_IN, { name: "frontWing.tip" });
+  prism("frontWing", "matteblack", YF, [[T0 - 4, 8], [T0 - 46, 8], [T0 - 46, 20], [T0 - 24, 20], [T0 - 4, 11]], side > 0 ? FW_IN : -SPAN_F + 1.2, side > 0 ? SPAN_F - 1.2 : -FW_IN, { name: "frontWing.tip" });
   // The nose sits on the second element: a joining block either side of the centre line, under its underside.
-  prism("frontWing", "paintorange", YF, [[T0 - 24, 13.16], [T0 - 30, 13.72], [T0 - 30, 14], [T0 - 24, 14]], side * 3 - 1.2, side * 3 + 1.2, { name: "frontWing.joint" });
+  prism("frontWing", "matteblack", YF, [[T0 - 24, 13.16], [T0 - 30, 13.72], [T0 - 30, 14], [T0 - 24, 14]], side * 3 - 1.2, side * 3 + 1.2, { name: "frontWing.joint" });
 }
 // The near endplate's outer face: the flap adjuster's slot and the fasteners of the wing's mounting brackets.
 const fwPlate = (x, z) => [x, SPAN_F + 0.05, z];
@@ -912,7 +984,7 @@ const fwPins = Dots([[T0 - 4, 9], [T0 - 14, 9], [T0 - 40, 21], [T0 - 47, 20]].ma
 for (const side of [1, -1]) {
   // Endplate (2022 rules): a plate curving up from a footplate to a top edge that falls toward the nose, its lower
   // rear corner carrying a small diveplane turned out.
-  prism("frontWing", "paintorange", YF, [[T0 - 0.5, 7], [T0 - 51, 7], [T0 - 51, 22], [T0 - 36, 26], [T0 - 14, 20], [T0 - 2, 12]], side > 0 ? SPAN_F - 1.2 : -SPAN_F, side > 0 ? SPAN_F : -SPAN_F + 1.2, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([T0 - d, -SPAN_F + 1.25, 21 - (45 - d) * 0.2])), { size: 0.45, tone: "hi" }) });
+  prism("frontWing", "matteblack", YF, [[T0 - 0.5, 7], [T0 - 51, 7], [T0 - 51, 22], [T0 - 36, 26], [T0 - 14, 20], [T0 - 2, 12]], side > 0 ? SPAN_F - 1.2 : -SPAN_F, side > 0 ? SPAN_F : -SPAN_F + 1.2, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([T0 - d, -SPAN_F + 1.25, 21 - (45 - d) * 0.2])), { size: 0.45, tone: "hi" }) });
   // Footplate: a flat plate along the endplate's foot, turned inboard (the 975 mm limit is at the endplate's outer face).
   boxAt("frontWing", "carbon2", [T0 - 50, side > 0 ? SPAN_F - 4 : -SPAN_F, 6], [T0 - 1, side > 0 ? SPAN_F : -SPAN_F + 4, 7], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
   // The diveplane on the outer face.
@@ -950,7 +1022,8 @@ const hinges = [1, -1].map((s) => panelOn(flapTop, -206, s > 0 ? 36 : -44, 9, 8,
 const hingePins = Dots([1, -1].flatMap((s) => [-204, -199].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
 prism("rearWing", "paintorange", YF, RW_MAIN, -TIP_R, TIP_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
 prism("rearWing", "paintorange", YF, RW_FLAP, -TIP_R, TIP_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
-// The beam wing: two short elements between the endplates, either side of the pylon.
+// The beam wing: two short elements between the endplates, either side of the pylon; bare anthracite carbon
+// under the papaya wing (photographs of the car).
 const BEAM1 = [
   [-184, 42.6],
   [-196, 44],
@@ -966,9 +1039,9 @@ const BEAM2 = [
 // The beam reaches 490 mm from the centre line (appendix 1), inboard of the rear tyres; the pylons split it.
 const BEAM_Y = 49;
 for (const side of [1, -1]) {
-  prism("rearWing", "paintorange", YF, BEAM1, side > 0 ? 6 : -BEAM_Y, side > 0 ? BEAM_Y : -6, { name: "rearWing.beam" });
+  prism("rearWing", "matteblack", YF, BEAM1, side > 0 ? 6 : -BEAM_Y, side > 0 ? BEAM_Y : -6, { name: "rearWing.beam" });
   // The upper element, behind the tyres, runs out to the endplates.
-  prism("rearWing", "paintorange", YF, BEAM2, side > 0 ? 6 : -TIP_R, side > 0 ? TIP_R : -6, { name: "rearWing.beam2" });
+  prism("rearWing", "matteblack", YF, BEAM2, side > 0 ? 6 : -TIP_R, side > 0 ? TIP_R : -6, { name: "rearWing.beam2" });
 }
 for (const side of [1, -1]) {
   // Endplate: from the beam wing's foot up to the main plane's underside, swept forward below, cut away behind.

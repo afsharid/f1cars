@@ -5,7 +5,6 @@
 // Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still meet the
 // surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
-import { paintBands } from "../../scripts/lib/livery.mjs";
 import { mirrors } from "../../scripts/lib/mirrors.mjs";
 
 const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
@@ -74,6 +73,30 @@ function cockpitSection(params, well) {
     return [y, z - f * well.d];
   });
   return { poly: out, shade };
+}
+
+// A livery split at half the cockpit section's height: its 96 points run round from the right side's mid-height
+// (point 0, t = 0) over the top to the left side's (point 48) and back under the bottom, so the upper half is points
+// 1-47 and the lower 49-95 at every station. Points 0 and 48 are doubled, the first copy painted like the half it
+// ends, the second like the half it starts, so the line is crisp and every station keeps the same point count.
+// `upper` and `lower` are the paint values (0 or 1) of the two halves.
+function splitHalf(poly, shade, upper, lower) {
+  const half = poly.length / 2;
+  const out = [];
+  const paint = [];
+  const sh = [];
+  poly.forEach((p, i) => {
+    if (i === 0 || i === half) {
+      out.push(p, p);
+      paint.push(i === 0 ? lower : upper, i === 0 ? upper : lower);
+      sh.push(shade[i], shade[i]);
+    } else {
+      out.push(p);
+      paint.push(i < half ? upper : lower);
+      sh.push(shade[i]);
+    }
+  });
+  return { poly: out, paint, shade: sh };
 }
 
 // Engine cover section, after photographs of the car: a wide lower body over the V10's banks up to a
@@ -244,6 +267,8 @@ export function sculpt(CAR) {
   // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
   const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
   const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
+  // The silver/black line: half the section's height (splitHalf's), which keeps it below the cockpit well's floor.
+  const noseLine = (x) => zb(x) + 0.5 * (zt(x) - zb(x));
   const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, CAR.noseTip - 12, 2.5).slice(1), ...range(CAR.noseTip - 11, CAR.noseTip, 1)];
   parts.push({
     kind: "sweep",
@@ -253,15 +278,26 @@ export function sculpt(CAR) {
     F: XF,
     caps: ["paintblack", "paintsilver"],
     interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): black over the tub, Mercedes silver from
-    // the dash forward over the nose. The paint changes at a station, so every point of a station carries one value
-    // and the sweep's quads stay straight.
+    // Livery after photographs of the car (the logos are decals, logos.json; gallery photographs 2 and 5): Mercedes
+    // silver over the upper half of the nose and the chassis from the tip back to the cockpit's front, black below a
+    // line at half the section's height and over the cockpit's sides. The line falls on the section's own points
+    // (splitHalf), the same ones at every station, so it stays crisp.
     paint: "paintsilver",
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      return { s: r3(x), poly: roundPoly(poly), shade: shade.map(r3), paint: poly.map(() => (x >= 66 ? 1 : 0)) };
+      const split = splitHalf(poly, shade, x >= 38 ? 1 : 0, 0);
+      return { s: r3(x), poly: roundPoly(split.poly), shade: split.shade.map(r3), paint: split.paint };
     }),
   });
+  // The Petronas green line where the silver meets the black, along each side of the nose and chassis (photographs).
+  for (const side of [1, -1]) {
+    const pts = range(38, CAR.noseTip - 4, 4).map((x) => {
+      const { poly } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, null);
+      const y = sideAt(poly, noseLine(x), side);
+      return [r3(x), r3((y ?? side * a(x)) + side * 0.2), r3(noseLine(x))];
+    });
+    parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.noseline", points: pts, r: 0.6 });
+  }
 
   // Airbox over the roll hoop, black as on the car, its intake a dark cap facing forward.
   const ab = curve([[-40, 15], [-30, 11.5], [-24, 8.5]]);
@@ -307,15 +343,17 @@ export function sculpt(CAR) {
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     // Black all over. No livery band: a band whose cut lands on a different point from one station to the next
-    // twists the sweep; the Petronas green line is its own ribbon along the undercut's lip (below).
+    // twists the sweep; the Petronas green sweep is its own ribbon along the pod's shoulder (below).
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection2022({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x), yu: yu(x), zu: zu(x), tubD: tubD(x), tubIn: 50, tubOut: yo(x) - (yo(x) - 42) * 0.22 - 3 });
       if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
       return { s: r3(x), poly: roundPoly(poly) };
     });
     parts.push({ kind: "sweep", piece, mat: "paintblack", name: `sculpt.${piece}`, F: XF, caps: ["paintblack", "void"], stations });
-    // The Petronas green flow line, low along the pod (Mercedes' launch text): a ribbon on the undercut's lip.
-    parts.push({ kind: "tube", piece, mat: "paintteal", name: `sculpt.${piece}line`, points: range(-96, CAR.podFront - 2, 4).map((x) => [r3(x), r3(side * (yu(x) + 0.35)), r3(zu(x) + 0.6)]), r: 0.75 });
+    // The Petronas green sweep (gallery photographs 2 and 5): from the inlet's top it runs back along the pod's widest
+    // point and falls with it towards the floor ahead of the rear wheel, over the PETRONAS lettering. A ribbon on the
+    // outer face at the shoulder's foot (zm in podSection2022: 60% of the way up).
+    parts.push({ kind: "tube", piece, mat: "paintteal", name: `sculpt.${piece}line`, points: range(-84, CAR.podFront - 2, 4).map((x) => [r3(x), r3(side * (yo(x) + 0.3)), r3(CAR.floorZ + 0.6 * (pt(x) - CAR.floorZ))]), r: 1.1 });
   }
 
   // The wings, floor and tunnels are in aero3d.mjs. No barge boards since 2022.

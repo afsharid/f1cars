@@ -18,7 +18,7 @@ const CARS = [
     slug: "mercedes-w17",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 36,
+    logos: 38,
     photos: 12,
     // The Petronas green line and the silver nose on the black car: count the silver.
     paint: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.abs(r - b) < 25 && r < 235,
@@ -30,7 +30,7 @@ const CARS = [
     slug: "mclaren-mcl40",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 44,
+    logos: 48,
     photos: 12,
     // Papaya orange.
     paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,

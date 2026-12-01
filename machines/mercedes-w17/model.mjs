@@ -27,8 +27,9 @@ export const CAR = {
   rearW: 37.5,
   slick: true,
   wheelCovers: true,
-  // A lip over each front tyre, on the brake drum (art. C3.14.3, optional); drawn small.
-  frontWinglets: true,
+  // No deflector over the front tyres: the 2022-25 brake-drum winglets were deleted for 2026 (FIA 2026 rules
+  // summary; PlanetF1, Formula1.com). The wheel wake control boards ahead of the sidepods take their job.
+  frontWinglets: false,
   floorZ: 6,
   tubZ: 6,
   tubRear: -40,
@@ -83,10 +84,11 @@ export const CAR = {
   floorCut2021: false,
 };
 
-// The 2026 livery after photographs of the car: black over most of the body, Mercedes silver on the nose and the
-// front of the chassis, a Petronas green line low along the sidepods (Mercedes' launch text); the silver three-pointed
-// stars on the engine cover and the AMG rhombus pattern on the pods are not drawn.
-export const PAINT = { paintblack: "#0f1114", paintsilver: "#b9bec4", paintteal: "#00a19a", paintdark: "#1c1d20" };
+// The 2026 livery after photographs of the car: black over most of the body, Mercedes silver over the upper half of
+// the nose and the chassis ahead of the cockpit, a Petronas green line where the two meet and a green sweep along the
+// sidepods' shoulders; the silver three-pointed stars on the engine cover and the silver stripes on the pods are not
+// drawn. The silver a mid metallic grey, as it photographs (a lighter value renders near white).
+export const PAINT = { paintblack: "#0f1114", paintsilver: "#a2a7ad", paintteal: "#00a19a", paintdark: "#1c1d20" };
 // The rims were black, their annular discs black.
 export const RIM = "#1a1b1e";
 

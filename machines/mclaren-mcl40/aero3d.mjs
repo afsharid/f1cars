@@ -40,10 +40,11 @@ export function frontWing(CAR, M = model()) {
   const sweep = (y) => CAR.frontSweep * smooth((Math.abs(y) - 22) / (span - 22));
   const spoon = (y, lift) => lift * smooth((Math.abs(y) - 8) / (inner - 8));
   const el = (name, mat, le, chord, z, inc, label, y0, y1) => wing(M, "frontWing", mat, name, y0, y1, 2, (y) => ({ le: T0 - sweep(y) - le, chord: chord - 2 * spoon(y, 1), z: z + spoon(y, 1.6), thickness: 0.08, incidence: inc + spoon(y, 4) }), label);
-  el("frontWing.main", "paintorange", 0, 22, 9.2, 3, "fwmain", -inner, inner);
-  el("frontWing.flap", "paintorange", 16, 15, 11.4, 12, "fwflap", -inner, inner);
+  // Livery after the gallery photographs: the elements, pylons and diveplanes black, the endplates papaya.
+  el("frontWing.main", "paintblack", 0, 22, 9.2, 3, "fwmain", -inner, inner);
+  el("frontWing.flap", "paintblack", 16, 15, 11.4, 12, "fwflap", -inner, inner);
   for (const side of [1, -1]) {
-    el("frontWing.flap2", "paintorange", 27, 13, 14.6, 22, "fwflap2", side * 15, side * inner);
+    el("frontWing.flap2", "paintblack", 27, 13, 14.6, 22, "fwflap2", side * 15, side * inner);
     gurney(M, "frontWing", "frontWing.gurney", side * 17, side * (inner - 1), T0 - CAR.frontSweep - 39.8, 19.6 + 1.3);
   }
   // Endplates at the swept tips: a thin plate curving up from a footplate to a top edge that falls toward the nose,
@@ -56,19 +57,19 @@ export function frontWing(CAR, M = model()) {
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintorange", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
     // The tip: the elements' ends curl into the endplate (a filler between the last section and the plate).
     const tip = [[T - 4, 8], [T - 42, 8], [T - 42, 18], [T - 24, 18], [T - 4, 11]];
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintorange", name: "frontWing.tip", F: YF, A: ccw(tip), B: ccw(tip), s0: side > 0 ? inner : -span + 1.2, s1: side > 0 ? span - 1.2 : -inner, label: "tip" });
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintblack", name: "frontWing.tip", F: YF, A: ccw(tip), B: ccw(tip), s0: side > 0 ? inner : -span + 1.2, s1: side > 0 ? span - 1.2 : -inner, label: "tip" });
     // Footplates: outboard to the wing's full 900 mm (§24), a short one inboard (§25).
     M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 4 : -CAR.frontFoot, 6.6], [T - 1, side > 0 ? CAR.frontFoot : -span + 4, 7.2], { r: 0.4, name: "frontWing.footplate", label: "footplate" });
     // The diveplane: a small cambered vane on the endplate's outer face, low at the rear.
     const dp = rounded([[T - 44, 16], [T - 32, 18.5], [T - 30, 20.5], [T - 46, 18]], 0.6, 3);
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintorange", name: "frontWing.diveplane", F: YF, A: dp, B: dp, s0: side > 0 ? span : -span - 3.5, s1: side > 0 ? span + 3.5 : -span, label: "diveplane" });
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintblack", name: "frontWing.diveplane", F: YF, A: dp, B: dp, s0: side > 0 ? span : -span - 3.5, s1: side > 0 ? span + 3.5 : -span, label: "diveplane" });
     // A strake under the wing, 450-555 mm out (§27).
     const strake = [[T - 14, 7.5], [T - 32, 7.5], [T - 32, 12], [T - 18, 11]];
     M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.strake", F: YF, A: ccw(strake), B: ccw(strake), s0: side * 50 - 0.3, s1: side * 50 + 0.3, label: "strake" });
     for (const x of [T - 34, T - 44]) M.bolt("frontWing", [x, side * (span - 0.1), 15], [0, side, 0], 0.7, 0.4);
   }
   // The nose stands on two pylons from the main plane, 50-150 mm from the centre line (art. C3.10.7).
-  for (const side of [1, -1]) M.box("frontWing", "paintorange", [T0 - 14, side * 10 - 1.2, 10.7], [T0 - 6, side * 10 + 1.2, 13.95], { r: 0.4, name: "frontWing.pylon", label: "pylon" });
+  for (const side of [1, -1]) M.box("frontWing", "paintblack", [T0 - 14, side * 10 - 1.2, 10.7], [T0 - 6, side * 10 + 1.2, 13.95], { r: 0.4, name: "frontWing.pylon", label: "pylon" });
   // The flap's actuator: a small fairing on the main plane by each pylon, which the electronics drive (art. C3.10.10;
   // its form representative).
   for (const side of [1, -1]) M.box("frontWing", "carbon", [T0 - 14, side * 13 - 1, 10.9], [T0 - 8, side * 13 + 1, 12.6], { r: 0.4, name: "frontWing.adjuster", label: "adjuster" });

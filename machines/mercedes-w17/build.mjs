@@ -169,6 +169,32 @@ function loft(piece, mat, F, A0, B0, s0, s1, { name, inner = "", extra = "", bia
   return { id, paths };
 }
 const prism = (piece, mat, F, poly, s0, s1, options) => loft(piece, mat, F, poly, poly, s0, s1, options);
+// Livery: a colour field painted on one side face of a loft (the face from section vertex i to vertex j, before
+// ccw). `samples` are [u, t0, t1]: at u (within s0..s1) the field runs from fraction t0 to t1 of the way from i
+// to j. It is drawn in the face's own shade, in the paint's colours, and goes in the loft's `inner` so the panel
+// lines stay on top.
+function paintField(mat, F, A0, B0, s0, s1, i, j, samples) {
+  const sec = (u) => lerpPoly(A0, B0, (u - s0) / (s1 - s0));
+  const on = (u, t) => {
+    const q = sec(u);
+    return inFrame(F, u, [q[i][0] + (q[j][0] - q[i][0]) * t, q[i][1] + (q[j][1] - q[i][1]) * t]);
+  };
+  const lower = samples.map(([u, t0]) => on(u, t0));
+  const upper = samples.map(([u, , t1]) => on(u, t1));
+  const ring = [...lower, ...upper.reverse()];
+  const uMid = (samples[0][0] + samples[samples.length - 1][0]) / 2;
+  const mid = sec(uMid);
+  const c = inFrame(F, uMid, mid.reduce((sum, p) => [sum[0] + p[0] / mid.length, sum[1] + p[1] / mid.length], [0, 0]));
+  const face = G.mul3(ring.reduce((sum, p) => G.add3(sum, p), [0, 0, 0]), 1 / ring.length);
+  const [p0, p1] = [on(s0, 0), on(s1, 1)];
+  const [p2, p3] = [on(s1, 0), on(s0, 1)];
+  let n = G.unit3(G.cross3(G.sub3(p1, p0), G.sub3(p3, p2)));
+  if (G.dot3(n, G.sub3(face, c)) < 0) n = G.mul3(n, -1);
+  if (G.dot3(n, V) <= 1e-6) return "";
+  const band = G.bandOf(G.dot3(n, G.lightOf(P)));
+  const d = k.pathOf(ring.map(at), true);
+  return `<g class="m-${mat}">${band === 4 ? `<path class="iso-top" d="${d}"/>` : `<path class="iso-shade" data-shade="${band}" d="${d}"/>`}</g>`;
+}
 function boxAt(piece, mat, min, max, { name, extra = "", inner = "", bias = 0, owner, bevel = 0.4, steps = 2, r = 0.6 } = {}) {
   const id = nameFor(name ?? `${piece}.box`);
   const plan = { x: min[0], y: min[1], w: max[0] - min[0], d: max[1] - min[1], r };
@@ -436,13 +462,38 @@ const scuttleSide = (x, h) => {
   const hi = [x, 40 - 19 * t, 56 - (64 - CAR.bulkTop) * t];
   return G.add3(G.add3(lo, G.mul3(G.sub3(hi, lo), h / 27)), [0, 0.05, 0]);
 };
-const scuttlePanel = panelOn(scuttleSide, 66, 8, 26, 12, 1.6);
-const scuttlePins = Dots([[67.6, 9.6], [90.4, 9.6], [67.6, 18.4], [90.4, 18.4]].map(([x, h]) => at(scuttleSide(x, h))), { size: 0.45, tone: "hi" });
+// (The panel sits above the silver/black line, which crosses this face at h 8 to 16.)
+const scuttlePanel = panelOn(scuttleSide, 66, 15.5, 26, 9, 1.6);
+const scuttlePins = Dots([[67.6, 17.1], [90.4, 17.1], [67.6, 22.9], [90.4, 22.9]].map(([x, h]) => at(scuttleSide(x, h))), { size: 0.45, tone: "hi" });
 // Its top is a plane (z falls to the bulkhead's top over 40): the dash access hatch, on six fasteners.
 const scuttleTop = (x, y) => [x, y, 64 - ((64 - CAR.bulkTop) * (x - 60)) / 40 + 0.05];
 const dashHatch = panelOn(scuttleTop, 66, -11, 26, 22, 2.4);
 const dashPins = Dots([[67.8, -9.2], [79, -9.2], [90.2, -9.2], [67.8, 9.2], [79, 9.2], [90.2, 9.2]].map(([x, y]) => at(scuttleTop(x, y))), { size: 0.45, tone: "hi" });
-loft("chassis", "paintblack", XF, COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", inner: Ln(scuttlePanel + dashHatch, { tone: "lo" }), extra: scuttlePins + dashPins });
+// The 2026 livery along the chassis and nose, after photographs of the car (gallery photographs 2 and 5) and as in
+// sculpt.mjs: Mercedes silver over the upper half, black under a line at half the section's height, a Petronas green
+// line where the two meet. Each section is cut across its side faces (between its points 1 and 2, the same on every
+// section, so the halves loft cleanly): the lower half is drawn as its own black loft under the silver one.
+const splitSec = (sec) => {
+  const zs = sec.map(([, z]) => z);
+  const h = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const f = (h - sec[1][1]) / (sec[2][1] - sec[1][1]);
+  const c = [sec[1][0] + (sec[2][0] - sec[1][0]) * f, h];
+  const cm = [-c[0], h];
+  return { lower: [sec[0], sec[1], c, cm, sec[6], sec[7]], upper: [c, sec[2], sec[3], sec[4], sec[5], cm], cut: c };
+};
+function liveryLoft(A0, B0, s0, s1, { name, upper = {}, lower = {} }) {
+  const a = splitSec(A0);
+  const b = B0 === A0 ? a : splitSec(B0); // one prism, as before, when the section is constant
+  // The green line: a band 0.9 tall on the near side's silver face, just above the cut (its vertices 0 and 1).
+  const tall = (u) => {
+    const t = (u - s0) / (s1 - s0);
+    return (a.upper[1][1] + (b.upper[1][1] - a.upper[1][1]) * t) - (a.cut[1] + (b.cut[1] - a.cut[1]) * t);
+  };
+  const line = paintField("paintteal", XF, a.upper, b.upper, s0, s1, 0, 1, Array.from({ length: 7 }, (_, i) => s0 + ((s1 - s0) * i) / 6).map((u) => [u, 0, Math.min(0.5, 0.9 / tall(u))]));
+  loft("chassis", "paintblack", XF, a.lower, b.lower, s0, s1, { name: `${name}lo`, ...lower });
+  loft("chassis", "paintsilver", XF, a.upper, b.upper, s0, s1, { name, ...upper, inner: line + (upper.inner ?? "") });
+}
+liveryLoft(COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", upper: { inner: Ln(scuttlePanel + dashHatch, { tone: "lo" }), extra: scuttlePins + dashPins } });
 // Rocker covers: a hatch over each front rocker on the bulkhead top, on four fasteners, and the damper hatch between them.
 const bulkTop = (x, y) => [x, y, CAR.bulkTop + 0.05];
 const FA = CAR.frontAxle;
@@ -452,18 +503,18 @@ const coverPins = Dots([...[1, -1].flatMap((s) => [[FA - 10, 6.6], [FA + 10, 6.6
 const bulkSide = (x, z) => [x, 21.05, z];
 const rackPanel = panelOn(bulkSide, 104, 38.5, 22, 9, 1.4);
 const rackPins = Dots([[105.6, 40.1], [124.4, 40.1], [105.6, 45.9], [124.4, 45.9]].map(([x, z]) => at(bulkSide(x, z))), { size: 0.45, tone: "hi" });
-prism("chassis", "paintblack", XF, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", inner: sideAt(100, CAR.noseRoot, 21, 36) + Ln(rockerCovers + rackPanel, { tone: "lo" }), extra: coverPins + rackPins });
+liveryLoft(FOOT, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", lower: { inner: sideAt(100, CAR.noseRoot, 21, 30) }, upper: { inner: Ln(rockerCovers + rackPanel, { tone: "lo" }), extra: coverPins + rackPins } });
 // Nose: the fixing pins at its root, a ballast hatch on top and the cockpit-cooling inlet near the tip.
 const noseInlet = panelOn(noseTop, CAR.noseTip - 26, -2.4, 10, 4.8, 2.2);
 const noseHatch = panelOn(noseTop, CAR.noseRoot + 6, -7, 28, 14, 2.4);
 // The nose's near side (y falls 12 over its length): the bonded seam of the crash box's lower skin, on latch pins.
 const noseSide = (x, z) => [x, 21 - (11 * (x - CAR.noseRoot)) / NOSE_L + 0.05, z];
-const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 24, 36, 5, 1.6);
-const noseLatches = Dots([10, 22, 34].map((d) => at(noseSide(CAR.noseRoot + d, 26.5))), { size: 0.45, tone: "hi" });
+const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 22.5, 36, 5, 1.6);
+const noseLatches = Dots([10, 22, 34].map((d) => at(noseSide(CAR.noseRoot + d, 25))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
-loft("chassis", "paintblack", XF, FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `${nosePins}${noseLatches}` });
-loft("chassis", "paintblack", XF, MID, TIP, NOSE_MID, CAR.noseTip - 5, { name: "chassis.nosefront", extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}` });
-loft("chassis", "paintblack", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
+liveryLoft(FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", lower: { inner: Ln(noseSeam, { tone: "lo" }), extra: noseLatches }, upper: { inner: Ln(noseHatch, { tone: "lo" }), extra: nosePins } });
+liveryLoft(MID, TIP, NOSE_MID, CAR.noseTip - 5, { name: "chassis.nosefront", upper: { extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}` } });
+liveryLoft(TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
 // Two keel plates under the bulkhead, close together, that carry the lower front wishbones (representative).
 for (const side of [1, -1]) boxAt("chassis", "carbon", [CAR.frontAxle - 24, side > 0 ? CAR.keelY - 3 : -CAR.keelY, CAR.keelZ], [CAR.frontAxle + 15, side > 0 ? CAR.keelY : -CAR.keelY + 3, 20], { name: "chassis.keel", r: 0.6, steps: 2, bevel: 0.3 });
 // Roll hoop and airbox over the tub's rear, an intake facing forward.
@@ -566,7 +617,13 @@ function pod(side) {
   const inletSide = (x, z) => [x, side * (74 - (4 * (x - 20)) / 26 + 0.05), z];
   const inletPanel = side > 0 ? Ln(panelOn(inletSide, 24, 26, 18, 10, 1.6), { tone: "lo" }) : "";
   const inletPins = side > 0 ? Dots([[25.6, 27.6], [40.4, 27.6], [25.6, 34.4], [40.4, 34.4]].map(([x, z]) => at(inletSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "paintblack", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
+  // The Petronas green sweep (gallery photographs 2 and 5; sculpt.mjs): along the pod's widest point from the inlet
+  // back, falling with the tail towards the floor ahead of the rear wheel. A band on the shoulder face just above the
+  // widest point (that point and the next one up, the same vertices on all three sections).
+  const wide = MID.findIndex(([y]) => Math.abs(y) === 74);
+  const shoulder = MID.findIndex(([y, z]) => Math.abs(y) === 68 && z === 52);
+  const sweep = (A0, B0, s0, s1, t1) => (side > 0 ? paintField("paintteal", XF, A0, B0, s0, s1, wide, shoulder, [[s0, 0, t1], [s1, 0, t1]]) : "");
+  loft(piece, "paintblack", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: sweep(MID, FRONT, 20, CAR.podFront, 0.09) + inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
   let podDetail = "";
   let podInner = "";
   if (side > 0) {
@@ -579,7 +636,7 @@ function pod(side) {
     const panelPins = [[-8.4, 25.6], [14.4, 25.6], [-8.4, 32.4], [14.4, 32.4]].map(([x, z]) => at(podSide(x, z)));
     podDetail = `${Ln(trough, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 74, 34])), { size: 0.5, tone: "hi" })}${Dots(panelPins, { size: 0.45, tone: "hi" })}`;
   }
-  loft(piece, "paintblack", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
+  loft(piece, "paintblack", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: sweep(MID, MID, -14, 20, 0.09) + podInner, extra: podDetail });
   // Cooling exits: five gills across the tail's sloping top (z climbs 22 over 34), each a closed slot that
   // shows the dark radiator duct behind it, plus a cover seam where the tail meets the body.
   const tailTop = (x, y) => [x, side * y, 30 + (22 * (x - CAR.podRear)) / 34 + 0.05];
@@ -593,7 +650,7 @@ function pod(side) {
   const tailSide = (x, z) => [x, side * (58 + (16 * (x - CAR.podRear)) / 34 + 0.05), z];
   const tailPanel = side > 0 ? Ln(panelOn(tailSide, -42, 14.5, 20, 7, 1.4), { tone: "lo" }) : "";
   const tailPins = side > 0 ? Dots([[-40.4, 16.1], [-23.6, 16.1], [-40.4, 19.9], [-23.6, 19.9]].map(([x, z]) => at(tailSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "paintblack", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
+  loft(piece, "paintblack", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: sweep(TAIL, MID, CAR.podRear, -14, 0.09) + tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
 }
 pod(1);
 pod(-1);
@@ -1057,7 +1114,7 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^chassis\.(scuttle|bulkhead|nose|nosefront|nosetip)lo$/.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

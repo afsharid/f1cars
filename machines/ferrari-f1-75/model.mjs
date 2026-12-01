@@ -80,7 +80,9 @@ export const CAR = {
 
 // The 2022 livery after photographs of the car: "Rosso F1-75", a red Ferrari's styling centre made for the car, with
 // the wings and the floor's edges black (it.wikipedia, de.wikipedia).
-export const PAINT = { paintred: "#c80b1c", paintblack: "#141516", paintdark: "#1c1d20" };
+// The wings are bare black carbon under a satin finish, not lacquered paint: a lacquered black on their flat
+// endplates mirrors the studio's light panels and reads as light grey from the side, which the photographs never show.
+export const PAINT = { paintred: "#c80b1c", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#16171a" };
 // The wheel covers were black.
 export const RIM = "#1a1b1e";
 

@@ -1,4 +1,4 @@
-// Brawn BGP 001 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon, 750 mm wide and 950 mm high (2009 rules).
+// Brawn BGP 001 rear wing, 3D: main plane, flap, flat endplates with a row of small slits, beam wing and pylon, 750 mm wide and 950 mm high (2009 rules).
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR, PAINT } from "../brawn-bgp001/model.mjs";

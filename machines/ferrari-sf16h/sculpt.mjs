@@ -1,5 +1,5 @@
 // Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the SF16-H's shapes more closely than the
-// drawing's faceted prisms (the nose falling to its long, thin tip, undercut sidepods, the narrow coke-bottle rear),
+// drawing's faceted prisms (the short, blunt nose, undercut sidepods, the narrow coke-bottle rear),
 // after the photographs in the gallery (2016 races).
 // Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still meet the
 // surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
@@ -195,12 +195,15 @@ export function sculpt(CAR) {
   // rockers mount, then the nose. After photographs of the car: under the 2014 rules it falls steeply from the
   // bulkhead (at most 525 mm above the reference plane) to a wide, low, rounded tip (at most 185 mm), just above
   // the front wing.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [CAR.noseRoot + 30, 17], [CAR.noseRoot + 60, 11.5], [CAR.noseRoot + 80, 6], [CAR.noseTip - 8, 4.4], [CAR.noseTip, 3.4]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [CAR.noseRoot + 40, 17], [CAR.noseRoot + 75, 15], [CAR.noseTip, 14.6]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, CAR.bulkTop + 0.5], [CAR.noseRoot, CAR.bulkTop], [CAR.noseRoot + 25, 48], [CAR.noseRoot + 50, 37], [CAR.noseRoot + 75, 27], [CAR.noseRoot + 92, 23.5], [CAR.noseTip, CAR.tipTop - 0.5]]);
-  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + 60, 2.6], [CAR.noseTip, 2.2]]);
-  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + 60, 0.1], [CAR.noseTip, 0]]);
-  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + 60, 3], [CAR.noseTip, 2.2]]);
+  // The SF16-H's nose is short and blunt (photographs of the car): it narrows only gently from the bulkhead and ends
+  // in a rounded tip some 150 mm wide, well behind the front wing's leading edge.
+  const L = CAR.noseTip - CAR.noseRoot;
+  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [CAR.noseRoot + 0.3 * L, 17.5], [CAR.noseRoot + 0.6 * L, 13], [CAR.noseRoot + 0.85 * L, 9.5], [CAR.noseTip - 3, 8.2], [CAR.noseTip, 6.5]]);
+  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [CAR.noseRoot + 0.4 * L, 17], [CAR.noseRoot + 0.75 * L, 15], [CAR.noseTip, 14.6]]);
+  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, CAR.bulkTop + 0.5], [CAR.noseRoot, CAR.bulkTop], [CAR.noseRoot + 0.25 * L, 47], [CAR.noseRoot + 0.5 * L, 37], [CAR.noseRoot + 0.75 * L, 28], [CAR.noseRoot + 0.92 * L, 24], [CAR.noseTip, CAR.tipTop - 0.5]]);
+  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + 0.6 * L, 2.8], [CAR.noseTip, 2.6]]);
+  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + 0.6 * L, 0.15], [CAR.noseTip, 0.05]]);
+  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + 0.6 * L, 4], [CAR.noseTip, 3]]);
   // (The Martini stripes of the FW36 are not used here.)
   const pin = curve([[-14, 0.5], [60, 0.45], [140, 0.3], [CAR.noseRoot + 40, 0.1], [CAR.noseTip - 4, -0.1]]);
   // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
@@ -256,19 +259,23 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // White over the crest from the airbox back, as in photographs of the car.
+    // White over the crest from the airbox back to about 700 mm ahead of the rear axle, its lower edge rising to a
+    // point at the rear; red behind (after the side photograph of the car, the 2016 British Grand Prix).
     paint: "paintwhite",
     stations: range(X0, -40, 2.5).map((x) => {
       const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
-      const level = zm(x) - 4;
-      const banded = paintBands(poly, ([, z]) => z, [level], ([, z]) => x < -84 && x > -150 && z > level, 8);
+      const t = Math.min(1, Math.max(0, (-40 - x) / 50));
+      const level = zm(x) - 4 + (ct(x) - 2 - (zm(x) - 4)) * t ** 1.4;
+      const banded = paintBands(poly, ([, z]) => z, [level], ([, z]) => x > -90 && z > level, 8);
       return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
     }),
   });
 
   // Sidepods: low and tightly undercut, a dark radiator mouth at the front, a steep coke-bottle taper behind.
   const yo = curve([[-100, 42.5], [-84, 46], [-56, 55], [-30, 63], [-10, 68], [16, 70], [36, 68], [CAR.podFront, 63.5]]);
-  const pt = curve([[-100, 22], [-80, 30], [-50, 36], [-14, 40.5], [10, 42.5], [36, 42.5], [CAR.podFront, 41]]);
+  // The tops stand high at the inlet, nearly level with the cockpit's rim (about 530 mm on the photographs, against
+  // the 660 mm wheels), then fall steeply over the rear half to the low coke-bottle tail.
+  const pt = curve([[-100, 22], [-80, 28], [-50, 36], [-20, 45], [10, 51], [36, 53], [CAR.podFront, 52]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-100, CAR.podFront, 2).map((x) => {
@@ -286,10 +293,11 @@ export function sculpt(CAR) {
 
   // The wings are in aero3d.mjs.
 
-  // Barge boards: carbon plates behind the front wheels, low at the front and rising toward the sidepod mouth.
-  const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
-  const bbH = curve([[54, 28], [60, 28.5], [68, 26], [78, 22], [88, 17.5], [100, 12]]);
-  const bbX = range(54, 100, 2);
+  // Barge boards: after the photographs, a tall vertical vane standing just ahead of each sidepod's mouth, nearly as
+  // high as the pod's top at its rear edge, falling lower toward the front wheels.
+  const bbY = curve([[56, 64], [66, 62.5], [76, 61], [88, 59]]);
+  const bbH = curve([[56, 47], [62, 48], [70, 45], [76, 34], [82, 22], [88, 16]]);
+  const bbX = range(56, 88, 2);
   for (const side of [1, -1]) {
     const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
     for (let i = 0; i < bbX.length - 1; i++) {
@@ -304,8 +312,9 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Rear-view mirrors: aero housings on curved stalks (the drawing keeps its boxes).
-  parts.push(...mirrors("paintred"));
+  // Rear-view mirrors: mounted out on the sidepods' tops just behind the inlets, on short stalks, as in the
+  // photographs of the car (the drawing's boxes stand there too).
+  parts.push(...mirrors("paintred", { y: 53, z: 61.5, foot: [39, 53, pt(39) - 0.5] }));
   return parts;
 }
 

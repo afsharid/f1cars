@@ -30,6 +30,8 @@ function gurney(M, piece, name, y0, y1, x, z, h = 0.9, label = "gurney") {
 
 // ---------- front wing ----------
 export function frontWing(CAR, M = model()) {
+  // MCL38 colours (photographs of the car, 2024): the main plane, the first flap and the endplates bare anthracite
+  // carbon, the two upper flaps papaya.
   // Four elements, the main plane running the full width under the nose; outboard the elements sweep back and
   // lift into a spoon, and each ends in the endplate, which the 2022 rules merge with the wing's tip.
   const span = CAR.frontSpan;
@@ -40,8 +42,8 @@ export function frontWing(CAR, M = model()) {
   // The nose sits on the second element over the middle; the main plane dips under it (the "spoon" of the
   // photographs: its middle lower than its ends).
   const el = (name, mat, le, chord, z, inc, label, y0, y1) => wing(M, "frontWing", mat, name, y0, y1, 2, (y) => ({ le: T0 - sweep(y) - le, chord: chord - 2 * spoon(y, 1), z: z + spoon(y, 1.6), thickness: 0.08, incidence: inc + spoon(y, 4) }), label);
-  el("frontWing.main", "paintorange", 0, 22, 9.2, 3, "fwmain", -inner, inner);
-  el("frontWing.flap", "paintorange", 16, 15, 11.4, 12, "fwflap", -inner, inner);
+  el("frontWing.main", "matteblack", 0, 22, 9.2, 3, "fwmain", -inner, inner);
+  el("frontWing.flap", "matteblack", 16, 15, 11.4, 12, "fwflap", -inner, inner);
   for (const side of [1, -1]) {
     el("frontWing.flap2", "paintorange", 27, 12, 14.6, 20, "fwflap2", side * 15, side * inner);
     el("frontWing.flap3", "paintorange", 36, 9, 18.2, 30, "fwflap3", side * 16.5, side * inner);
@@ -54,10 +56,10 @@ export function frontWing(CAR, M = model()) {
   const outline = plate({ front: T - 0.5, rear: T - 51, zb: 7, top, rearTop: 22, frontTop: 10 });
   for (const side of [1, -1]) {
     const s0 = side > 0 ? span - 1.2 : -span;
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintorange", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "matteblack", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
     // The tip: the elements' ends curl into the endplate (a filler between the last section and the plate).
     const tip = [[T - 4, 8], [T - 46, 8], [T - 46, 20], [T - 24, 20], [T - 4, 11]];
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintorange", name: "frontWing.tip", F: YF, A: ccw(tip), B: ccw(tip), s0: side > 0 ? inner : -span + 1.2, s1: side > 0 ? span - 1.2 : -inner, label: "tip" });
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "matteblack", name: "frontWing.tip", F: YF, A: ccw(tip), B: ccw(tip), s0: side > 0 ? inner : -span + 1.2, s1: side > 0 ? span - 1.2 : -inner, label: "tip" });
     M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 4 : -span, 6.6], [T - 1, side > 0 ? span : -span + 4, 7.2], { r: 0.4, name: "frontWing.footplate", label: "footplate" });
     // The diveplane: a small cambered vane on the endplate's outer face, low at the rear.
     const dp = rounded([[T - 44, 16], [T - 32, 18.5], [T - 30, 20.5], [T - 46, 18]], 0.6, 3);
@@ -65,7 +67,7 @@ export function frontWing(CAR, M = model()) {
     for (const x of [T - 34, T - 44]) M.bolt("frontWing", [x, side * (span - 0.1), 15], [0, side, 0], 0.7, 0.4);
   }
   // The nose's underside meets the second element: two short joining blocks either side of the centre.
-  for (const side of [1, -1]) M.box("frontWing", "paintorange", [T0 - 26, side * 3 - 1.2, 11.4], [T0 - 16, side * 3 + 1.2, 14], { r: 0.4, name: "frontWing.joint", label: "joint" });
+  for (const side of [1, -1]) M.box("frontWing", "matteblack", [T0 - 26, side * 3 - 1.2, 11.4], [T0 - 16, side * 3 + 1.2, 14], { r: 0.4, name: "frontWing.joint", label: "joint" });
   return M;
 }
 
@@ -94,8 +96,10 @@ export function rearWing(CAR, M = model()) {
   }
   // The beam wing: two short-chord elements under the main plane, from endplate to endplate (2022 rules: between
   // 325 and 500 mm up, 270 to 550 mm behind the rear axle); the tailpipe passes under its middle.
+  // MCL38 colours (photographs of the car, 2024): the main plane, flap and endplates papaya, the beam wing bare
+  // anthracite carbon.
   if (CAR.beamWing) {
-    const beam = (name, le, chord, z, inc, label, y1) => wing(M, "rearWing", "paintorange", name, -y1, y1, 2.5, () => ({ le, chord, z, thickness: 0.11, incidence: inc, camber: 0.06 }), label);
+    const beam = (name, le, chord, z, inc, label, y1) => wing(M, "rearWing", "matteblack", name, -y1, y1, 2.5, () => ({ le, chord, z, thickness: 0.11, incidence: inc, camber: 0.06 }), label);
     beam("rearWing.beam", -184, 12, 42.6, 12, "beam", 49);
     beam("rearWing.beam2", -196, 9, 47.6, 26, "beam", tip - 1.2);
   }

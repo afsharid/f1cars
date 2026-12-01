@@ -41,7 +41,7 @@ const CARS = [
     slug: "mclaren-mcl38",
     engine: "mercedes-m15",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 35,
+    logos: 39,
     photos: 12,
     // Papaya orange.
     paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,
@@ -178,7 +178,7 @@ test("MCL38: the waterslide sidepods, the mini-DRS and the customer M15 are expl
   await page.goto("/en/mercedes-m15/");
   await expect(page.locator("main")).toContainText("the first customer engine to do so since Brawn's in 2009");
   await page.goto("/en/mclaren-mcl38/");
-  await expect(page.locator(".iso-caption")).toContainText("the 3D model above carries the car's 2024 sponsor logos and the anthracite engine cover");
+  await expect(page.locator(".iso-caption")).toContainText("Both the drawing and the 3D model above carry the car's anthracite (bare carbon) areas");
 });
 
 test("RB19: the downwash sidepods, the 2023 floor and the Honda RBPT unit are explained, in both languages", async ({ page }) => {

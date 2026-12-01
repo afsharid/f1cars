@@ -22,7 +22,8 @@ function gurney(M, piece, name, y0, y1, x, z, h = 0.9, label = "gurney") {
 }
 
 // ---------- front wing ----------
-// Livery after photographs of the car: red-orange planes, silver endplates.
+// Livery after photographs of the car (the museum car at Goodwood and Silverstone, in the gallery): a chrome-silver
+// main plane and endplates, red-orange flaps, and the silver "bridge" element over the nose.
 export function frontWing(CAR, M = model()) {
   // At most 1,400 mm wide, so its endplates stand ahead of the front tyres; everything 50 mm (5 units) higher than
   // on the 2004 cars.
@@ -34,12 +35,20 @@ export function frontWing(CAR, M = model()) {
     return lift * (t * t * (3 - 2 * t));
   };
   // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard.
-  wing(M, "frontWing", "orange", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + UP + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
+  wing(M, "frontWing", "silver", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + UP + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
   // Two flaps, both outboard of the nose (the middle is the main plane alone); each ends in a Gurney strip.
   for (const side of [1, -1]) {
     wing(M, "frontWing", "orange", "frontWing.flap", side * 14, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 14.6 + UP + spoon(y, 3.6), thickness: 0.07, incidence: 16 + spoon(y, 6) }), "fwflap");
     wing(M, "frontWing", "orange", "frontWing.flap2", side * 22, side * span, 2, (y) => ({ le: T - 39, chord: 12, z: 20.5 + UP + spoon(y, 3.6), thickness: 0.07, incidence: 28 + spoon(y, 6) }), "fwflap2");
     gurney(M, "frontWing", "frontWing.gurney", side * 22, side * (span - 1), T - 50.2, 26.8 + UP + 1.2);
+  }
+  // The bridge wing (McLaren's from Monaco 2007, kept on the MP4-23): a slim silver element across the full span
+  // near the leading edge, just under the nose tip, arching up outboard to meet the endplates, held up in the
+  // middle by two short struts on the main plane. After photographs of the car; sizes estimated.
+  wing(M, "frontWing", "silver", "frontWing.bridge", -span, span, 2, (y) => ({ le: T - 4, chord: 9, z: 21.2 + spoon(y, 5), thickness: 0.09, incidence: 8, camber: 0.05 }), "fwflap2");
+  for (const side of [1, -1]) {
+    const strut = [[T - 6, 14.2], [T - 11, 14.2], [T - 11, 21.6], [T - 6, 21.8]];
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "silver", name: "frontWing.bridgestrut", F: YF, A: strut, B: strut, s0: side * 11 - 0.4, s1: side * 11 + 0.4, label: "pylon" });
   }
   // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
   // a small turning vane inside, and the flap adjuster brackets with their bolts.
@@ -111,6 +120,13 @@ export function sidepodDetails(CAR, M = model()) {
     // Chimney outlet on the pod top near the back: a raised cowl with a dark slot.
     M.shape(piece, "silver", XF, rounded([[side * 49, 38], [side * 58, 38], [side * 57, 43], [side * 50, 43]].map((p) => p), 1, 3), -46, -34, { bevel: 0.5, name: `${piece}.chimney`, label: "chimney" });
     M.box(piece, "void", [-46.2, side > 0 ? 50.5 : -56.5, 39], [-45.9, side > 0 ? 56.5 : -50.5, 42.4], { r: 0.3, name: `${piece}.outlet`, label: "chimney" });
+    // The "horn" winglets (2008): a tall curved fin rising from each sidepod's top just outboard of the cockpit,
+    // capped by a short horizontal winglet, after photographs of the car (the front view at Silverstone 2025 and
+    // the Goodwood car in the gallery). Sizes estimated from the photographs.
+    const horn = [[34, 46], [50, 46], [52, 62], [50, 72], [44, 72], [40, 62]];
+    const hy = side * 49;
+    M.parts.push({ kind: "loft", piece, mat: "silver", name: `${piece}.horn`, F: YF, A: roundPoly(horn), B: roundPoly(horn), s0: hy - 0.5, s1: hy + 0.5, label: "chimney" });
+    wing(M, piece, "silver", `${piece}.hornwing`, side > 0 ? 43 : -55, side > 0 ? 55 : -43, 2, () => ({ le: 52, chord: 9, z: 71.5, thickness: 0.12, incidence: 6, camber: 0.05 }), "chimney");
     // Flip-up winglet ahead of the rear wheel, on the floor's edge.
     const flip = [[-104, 7], [-118, 7], [-120, 22], [-110, 24]];
     M.parts.push({ kind: "loft", piece, mat: "carbon", name: `${piece}.flipup`, F: YF, A: flip, B: flip, s0: side > 0 ? 58 : -59, s1: side > 0 ? 59 : -58, label: "flipup" });

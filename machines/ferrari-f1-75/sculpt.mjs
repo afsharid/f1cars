@@ -282,8 +282,16 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // Red all over (the car's black spine is left to the photographs: a band cut at varying points would twist the sweep).
-    stations: range(X0, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    // Red, with the car's black spine: the cover's top behind the airbox is black (the "75" anniversary mark and the
+    // Italian flag sit on it), fading back into red ahead of the race number (photographs of the car, the 2022
+    // Austrian Grand Prix). Drawn as everything within 14 of the crest from the airbox back to x -82; the cut is taken
+    // relative to the crest, so every station crosses it exactly twice and the sweep keeps its point count.
+    paint: "paintblack",
+    stations: range(X0, -40, 2.5).map((x) => {
+      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
+      const banded = paintBands(poly, ([, z]) => z - ct(x), [-14], ([, z]) => x > -82 && z - ct(x) > -14, 4);
+      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
+    }),
   });
   // Cooling louvres along the cover's lower flanks, behind the cockpit (photographs of the car): eight slots a side.
   for (const side of [1, -1]) for (let i = 0; i < 8; i++) {
@@ -321,7 +329,8 @@ export function sculpt(CAR) {
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
   // Rear-view mirrors on the sidepods' shoulders, on a stay (the 2022 rules put them there; the drawing keeps its boxes).
-  parts.push(...mirrors("paintblack", { y: 66, z: 61, rear: 32, front: 43, foot: [37, 66, 50.5] }));
+  // Their housings red, on red stalks (photographs of the car).
+  parts.push(...mirrors("paintred", { y: 66, z: 61, rear: 32, front: 43, foot: [37, 66, 50.5] }));
   return parts;
 }
 

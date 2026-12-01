@@ -302,12 +302,13 @@ export function sculpt(CAR) {
   const tubD = curve([[-100, 0], [CAR.podFront, 0]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
-    // Titanium at the front, Audi Red from the shoulders back (the car's two-part livery). The paint changes at a
-    // station, so every point of a station carries one value and the sweep's quads stay straight.
+    // Titanium at the front, Audi Red from the roll hoop's line back (the car's two-part livery; in the gallery
+    // photographs the red begins about 2.1 m behind the front axle, x -22, and runs to the pod's tail). The paint
+    // changes at a station, so every point of a station carries one value and the sweep's quads stay straight.
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection2022({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x), yu: yu(x), zu: zu(x), tubD: tubD(x), tubIn: 50, tubOut: yo(x) - (yo(x) - 42) * 0.22 - 3 });
       if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
-      return { s: r3(x), poly: roundPoly(poly), paint: poly.map(() => (x <= 4 ? 1 : 0)) };
+      return { s: r3(x), poly: roundPoly(poly), paint: poly.map(() => (x <= -22 ? 1 : 0)) };
     });
     parts.push({ kind: "sweep", piece, mat: "metaltitanium", paint: "paintred", name: `sculpt.${piece}`, F: XF, caps: ["metaltitanium", "void"], stations });
   }

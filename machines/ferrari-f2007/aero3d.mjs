@@ -111,6 +111,18 @@ export function sidepodDetails(CAR, M = model()) {
     // Chimney outlet on the pod top near the back: a raised cowl with a dark slot.
     M.shape(piece, "red", XF, rounded([[side * 49, 38], [side * 58, 38], [side * 57, 43], [side * 50, 43]].map((p) => p), 1, 3), -46, -34, { bevel: 0.5, name: `${piece}.chimney`, label: "chimney" });
     M.box(piece, "void", [-46.2, side > 0 ? 50.5 : -56.5, 39], [-45.9, side > 0 ? 56.5 : -50.5, 42.4], { r: 0.3, name: `${piece}.outlet`, label: "chimney" });
+    // "Horn" winglet on the sidepod's top beside the cockpit, after photographs of the car (the 2007 Malaysian
+    // and Spanish GP photographs and the museum car, chassis 259): a short flat wing on a vertical pillar, just
+    // ahead of the driver's helmet, turning the air over the sidepods. Sizes estimated from the photographs.
+    M.box(piece, "red", [37, side > 0 ? 39.4 : -40.6, 58], [44, side > 0 ? 40.6 : -39.4, 68], { r: 0.4, name: `${piece}.hornpillar`, label: "chimney" });
+    wing(M, piece, "red", `${piece}.horn`, side > 0 ? 33 : -47, side > 0 ? 47 : -33, 2, () => ({ le: 47, chord: 12, z: 68.5, thickness: 0.12, incidence: 6, camber: 0.05 }), "chimney");
+    // The sidepod deflector: a tall curved plate standing off each pod's flank just behind the radiator mouth,
+    // its top turned out in a small horizontal lip (after the same photographs: it carries the Shell logo
+    // on the museum car).
+    const dx = [[30, 20], [50, 20], [50, 44], [44, 50], [30, 50]];
+    const dy = side * 73.5;
+    M.parts.push({ kind: "loft", piece, mat: "red", name: `${piece}.deflector`, F: YF, A: roundPoly(dx), B: roundPoly(dx), s0: side > 0 ? dy - 0.4 : dy - 0.4, s1: dy + 0.4, label: "chimney" });
+    M.box(piece, "red", [30, side > 0 ? 69 : -77.5, 49.2], [46, side > 0 ? 77.5 : -69, 50.4], { r: 0.3, name: `${piece}.deflectorlip`, label: "chimney" });
     // Flip-up winglet ahead of the rear wheel, on the floor's edge.
     const flip = [[-104, 7], [-118, 7], [-120, 22], [-110, 24]];
     M.parts.push({ kind: "loft", piece, mat: "carbon", name: `${piece}.flipup`, F: YF, A: flip, B: flip, s0: side > 0 ? 58 : -59, s1: side > 0 ? 59 : -58, label: "flipup" });

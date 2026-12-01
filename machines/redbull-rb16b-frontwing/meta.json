@@ -9,8 +9,8 @@
     "tr": "RB16B ön kanadı"
   },
   "summary": {
-    "en": "1,800 mm wide over the endplates, its outer ends swept back towards the wide front tyres, at the end of a long nose, about 1,220 mm ahead of the front axle on a side photograph. It hangs on two short pylons; its main plane sweeps down outboard of the neutral middle section, under two flaps.",
-    "tr": "Uç plakaları üzerinden 1.800 mm genişlikte, dış uçları geniş ön lastiklere doğru geriye kıvrık; bir yan fotoğrafa göre ön aksın yaklaşık 1.220 mm önünde biten uzun bir burnun ucunda. İki kısa direğe asılıdır; ana düzlemi nötr orta bölümün dışında, iki flabın altında aşağı iner."
+    "en": "1,800 mm wide over the endplates, its outer ends swept back towards the wide front tyres, at the end of a long nose, about 1,220 mm ahead of the front axle on a side photograph. It hangs on two short pylons; its main plane sweeps down outboard of the neutral middle section, under four flaps: five elements, the most the 2019 rules allowed.",
+    "tr": "Uç plakaları üzerinden 1.800 mm genişlikte, dış uçları geniş ön lastiklere doğru geriye kıvrık; bir yan fotoğrafa göre ön aksın yaklaşık 1.220 mm önünde biten uzun bir burnun ucunda. İki kısa direğe asılıdır; ana düzlemi nötr orta bölümün dışında, dört flabın altında aşağı iner: 2019 kurallarının izin verdiği en çok beş eleman."
   },
   "specs": [
     {
@@ -105,8 +105,8 @@
           "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
         },
         "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+          "name": "Kanat altı şeridi",
+          "does": "uç plakasının içinde, ana kanadın altında bir şerit; 2019 kuralları uç plakasındaki eski kanatçıkları ve kaskadları kaldırdı"
         },
         "pylon": {
           "name": "Direk",
@@ -166,8 +166,8 @@
           "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
         },
         "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
+          "name": "Under-wing strake",
+          "does": "a strake under the main plane inside the endplate; the 2019 rules cleared the endplate of its earlier vanes and cascades"
         },
         "pylon": {
           "name": "Pylon",

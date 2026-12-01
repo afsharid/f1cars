@@ -14,7 +14,7 @@ import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
+import { SCULPTED, curve as curveOf, sculpt } from "./sculpt.mjs";
 import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
 import { place } from "../../scripts/lib/transform.mjs";
 
@@ -786,7 +786,8 @@ const FW_FLAP = [
 ];
 // 2009 rules: front wing 1,800 mm wide, so its endplates stand just outboard of the front tyres.
 const SPAN_F = CAR.frontSpan;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The main plane is white like the flaps, as on the 3D model after photographs of the car.
+prism("frontWing", "paintwhite", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 15.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
 // The flaps run only outboard of the nose (the raised wing would meet its underside); the middle is the main plane alone.
@@ -837,14 +838,31 @@ const hingePins = Dots([1, -1].flatMap((s) => [-193.5, -188.5].map((x) => at(fla
 prism("rearWing", "paintwhite", YF, RW_MAIN, -SPAN_R, SPAN_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
 prism("rearWing", "paintblack", YF, RW_FLAP, -SPAN_R, SPAN_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
 for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-186.5, 42], [-196.5, 41], [-196.5, 43], [-188.5, 44]], side > 0 ? 1.2 : -SPAN_R, side > 0 ? SPAN_R : -1.2, { name: "rearWing.beam" });
+// Endplates after photographs of the car (the rear view at the 2009 German GP, in the gallery), as in the 3D
+// model: plain flat white plates, the top crowned, the lower front corner cut away in a long curve over the
+// rear tyre, and a short diagonal row of small slits near the top front corner (not the 2005-08 cars' big
+// horizontal louvres at the top rear). The outline stays convex, so it is one prism.
+const RW_F0 = -178;
+const RW_R0 = -204.5;
+const rwTop = curveOf([[-204.5, 97.8], [-194.5, 99], [-185, 97.3], [-179, 92.8]]);
+const RW_PLATE = [
+  [RW_R0, 40],
+  ...Array.from({ length: 18 }, (_, i) => RW_R0 + ((RW_F0 - RW_R0) * i) / 18).map((x) => [x, rwTop(x)]),
+  [RW_F0, 86.8],
+  [RW_F0, 66],
+  [RW_F0 - 1.2, 58],
+  [RW_F0 - 3.5, 51],
+  [RW_F0 - 7, 45],
+  [RW_F0 - 12, 40],
+].map(([x, z]) => [Math.round(x * 1000) / 1000, Math.round(z * 1000) / 1000]);
 for (const side of [1, -1]) {
-  // Louvres high on the trailing edge, each a closed slot open to the dark behind it.
+  // The slits: six short upright cuts stepping down and back from the top front corner, open to the dark.
   const rwPlate = (x, z) => [x, SPAN_R + 1.45, z];
-  const louvres = [0, 1, 2, 3].map((i) => panelOn(rwPlate, -201, 85 + i * 3.4, 12, 1.8, 0.9, 3)).join("");
-  const pins = side > 0 ? Dots([-180.5, -188.5, -196.5].map((x) => at([x, SPAN_R + 1.4, 82.8])), { size: 0.5, tone: "hi" }) + `<path class="f-void" d="${louvres}"/>` + Ln(louvres, { tone: "lo" }) : "";
+  const slits = [0, 1, 2, 3, 4, 5].map((i) => panelOn(rwPlate, RW_F0 - 3.2 - i * 1.7 - 0.45, 85.5 - i * 1.6, 0.9, 3.2, 0.45, 2)).join("");
+  const pins = side > 0 ? Dots([-180.5, -196.5].map((x) => at([x, SPAN_R + 1.4, 82.8])), { size: 0.5, tone: "hi" }) + `<path class="f-void" d="${slits}"/>` + Ln(slits, { tone: "lo" }) : "";
   // The far endplate shows its inner face: the bolts that hold both elements and the beam wing.
   const innerBolts = side < 0 ? Dots([[-177.5, 86.3], [-184.5, 86.3], [-191.5, 85], [-186.5, 90.2], [-193.5, 92.4], [-189.5, 46], [-194.5, 45.5]].map(([x, z]) => at([x, -SPAN_R + 0.05, z])), { size: 0.5, tone: "hi" }) : "";
-  prism("rearWing", "paintwhite", YF, [[-178, 40], [-204.5, 40], [-204.5, CAR.rearWingTop], [-180, CAR.rearWingTop]], side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate", extra: pins + innerBolts });
+  prism("rearWing", "paintwhite", YF, RW_PLATE, side > 0 ? SPAN_R : -SPAN_R - 1.4, side > 0 ? SPAN_R + 1.4 : -SPAN_R, { name: "rearWing.endplate", extra: pins + innerBolts });
 }
 const pylonSide = (x, z) => [x, 1.25, z];
 const pylonSlot = panelOn(pylonSide, -182, 45, 4, 8, 2, 4);

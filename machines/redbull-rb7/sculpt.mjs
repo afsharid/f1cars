@@ -228,7 +228,9 @@ export function sculpt(CAR) {
         const y = sideAt(poly, zc + pin(x) * h, sign);
         if (y !== null) edges[tag].push([r3(x), r3(y + sign * 0.12), r3(zc + pin(x) * h)]);
       }
-      return { s: r3(x), poly: roundPoly(poly), shade: shade.map(r3), paint: poly.map(() => (x > 262 ? 1 : 0)) };
+      // The yellow's rear edge is raked, as in photographs of the car: it reaches further back over the top
+      // than along the underside.
+      return { s: r3(x), poly: roundPoly(poly), shade: shade.map(r3), paint: poly.map(([, z]) => (x > 258 - 8 * ((z - zc) / h) ? 1 : 0)) };
     }),
   });
   for (const tag of ["N", "F"]) parts.push({ kind: "tube", piece: "chassis", mat: "paintred", name: "sculpt.stripe", mats: null, points: edges[tag].filter((_, i) => i % 2 === 0), r: 0.35 });

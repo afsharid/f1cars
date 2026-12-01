@@ -258,15 +258,19 @@ export function sculpt(CAR) {
   // Sidepods: low, without the 2011 car's U shape, a dark radiator mouth at the front, a steep taper behind; the
   // red Vodafone field over the middle of each side, as in photographs of the car.
   const yo = curve([[-100, 42.5], [-84, 46], [-56, 55], [-30, 63], [-10, 68], [16, 70], [36, 68], [CAR.podFront, 63.5]]);
-  const pt = curve([[-100, 22], [-80, 30], [-50, 36], [-14, 40.5], [10, 42.5], [36, 42.5], [CAR.podFront, 41]]);
-  const redTop = curve([[-96, 9], [-80, 14], [-50, 24], [-20, 31], [10, 33], [34, 30]]);
+  // The tops stand high at the inlet, nearly level with the cockpit's rim (about 530 mm, measured on the side
+  // photographs against the 660 mm wheels), then fall steeply over the rear half to the low coke-bottle tail.
+  const pt = curve([[-100, 22], [-80, 28], [-50, 36], [-20, 45], [10, 51], [36, 53], [CAR.podFront, 52]]);
+  // The red field's top edge: just under the shoulder at the inlet, falling to a point low down about level with
+  // the rear of the engine cover's hump (x -80), as in the side photographs.
+  const redTop = curve([[-82, 8.5], [-70, 13], [-50, 21], [-20, 33], [10, 43], [30, 46], [44, 45]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x) });
       // The red field: from just behind the inlet back toward the rear wheel, tapering to a point (photographs).
       const top = redTop(x);
-      const banded = paintBands(poly, ([, z]) => z, [8, top], ([y, z]) => x > -96 && x < 34 && y > 43 && z > 8 && z < top, 8);
+      const banded = paintBands(poly, ([, z]) => z, [8, top], ([y, z]) => x > -82 && x < 44 && y > 43 && z > 8 && z < top, 8);
       poly = banded.poly;
       let paint = banded.paint;
       if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
@@ -278,9 +282,11 @@ export function sculpt(CAR) {
   // The wings are in aero3d.mjs.
 
   // Barge boards: carbon plates behind the front wheels, low at the front and rising toward the sidepod mouth.
-  const bbY = curve([[54, 62], [70, 59], [86, 56], [100, 54]]);
-  const bbH = curve([[54, 28], [60, 28.5], [68, 26], [78, 22], [88, 17.5], [100, 12]]);
-  const bbX = range(54, 100, 2);
+  // After the photographs: a tall vertical vane standing just ahead of each sidepod's mouth, nearly as high as
+  // the pod's top at its rear edge, falling lower toward the front wheels.
+  const bbY = curve([[56, 64], [66, 62.5], [76, 61], [88, 59]]);
+  const bbH = curve([[56, 46], [62, 47], [70, 44], [76, 34], [82, 22], [88, 16]]);
+  const bbX = range(56, 88, 2);
   for (const side of [1, -1]) {
     const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
     for (let i = 0; i < bbX.length - 1; i++) {

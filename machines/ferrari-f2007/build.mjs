@@ -453,13 +453,16 @@ put("chassis", [-23.8, 0, 85], `<path class="f-void" d="${k.pathOf(INTAKE.map(at
 // steps of 3.5; the front one's top is at z 95.4), then the cross pod with its two lenses facing forward.
 boxAt("chassis", "carbon", [-27, -1, 95.375], [-24.5, 1, 100], { name: "chassis.tcamstalk", r: 0.3, bevel: 0 });
 boxAt("chassis", "carbon", [-29.75, -7, 100], [-21.75, 7, 103.5], { name: "chassis.tcam", r: 1.6, steps: 3, bevel: 0.5, extra: Dots([at([-21.75, 4.5, 101.75]), at([-21.75, -4.5, 101.75])], { size: 0.6, tone: "hi" }) });
-// Mirrors on posts at the cockpit shoulders.
+// Mirrors after photographs of the car (every photograph in the gallery): on tall stalks rising from the tub's
+// upper edge just ahead of the cockpit, the housings standing above the tub's shoulders (as in the 3D model;
+// here the stalk stands on the edge of the tub's flat top, which ends at y 32).
 for (const side of [1, -1]) {
-  boxAt("chassis", "carbon", [36, side > 0 ? 28 : -31, 64], [40, side > 0 ? 31 : -28, 68], { name: "chassis.mirrorpost", r: 0.4, bevel: 0 });
-  boxAt("chassis", "red", [34, side > 0 ? 25 : -36, 68], [42, side > 0 ? 36 : -25, 73], { name: "chassis.mirror", r: 1.2, steps: 3, bevel: 0.4 });
+  boxAt("chassis", "carbon", [56.5, side > 0 ? 29.5 : -32, 64], [59.5, side > 0 ? 32 : -29.5, 72], { name: "chassis.mirrorpost", r: 0.4, bevel: 0 });
+  boxAt("chassis", "red", [52, side > 0 ? 30 : -45, 72], [63, side > 0 ? 45 : -30, 77], { name: "chassis.mirror", r: 2.2, steps: 3, bevel: 0.6 });
 }
-// Barge boards beside the pods' inlets, standing on the floor.
-for (const side of [1, -1]) prism("chassis", "carbon", YF, [[58, FLOOR_Z], [92, FLOOR_Z], [88, 26], [66, 30]], side * 60 - 0.6, side * 60 + 0.6, { name: "chassis.bargeboard" });
+// Barge boards beside the pods' inlets, standing on the floor: painted red with the body, after photographs of
+// the car (red panels under the sidepod mouth), not bare carbon.
+for (const side of [1, -1]) prism("chassis", "red", YF, [[58, FLOOR_Z], [92, FLOOR_Z], [88, 26], [66, 30]], side * 60 - 0.6, side * 60 + 0.6, { name: "chassis.bargeboard" });
 
 // Suspension pick-up brackets on the tub (front) and gearbox (rear) are set below with each corner.
 
@@ -517,6 +520,19 @@ function pod(side) {
     podDetail = `<path class="f-void" d="${louvres}"/>${Ln(louvres, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 72, 30])), { size: 0.5, tone: "hi" })}${Dots(panelPins, { size: 0.45, tone: "hi" })}`;
   }
   loft(piece, "red", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
+  // "Horn" winglet beside the cockpit, after photographs of the car (the 2007 Malaysian and Spanish GP
+  // photographs and the museum car, chassis 259): a short flat wing on a vertical pillar standing on the pod's
+  // top just ahead of the driver's helmet. Sizes estimated from the photographs; the pillar stands a little
+  // further out than in the 3D model, on this drawing's lower pod top (it falls from z 46 at x 20 to 42 at the
+  // mouth, x 48).
+  const podTop = (x) => 46 - (x - 20) / 7;
+  prism(piece, "red", YF, [[36, podTop(36)], [46, podTop(46)], [44.5, 64.167], [38, 64.8]], side > 0 ? 44 : -45.2, side > 0 ? 45.2 : -44, { name: `${piece}.hornpillar` });
+  prism(piece, "red", YF, [[47, 64], [41, 64.4], [35, 65.2], [35, 66.4], [41, 65.8], [47, 65.2]], side > 0 ? 38 : -52, side > 0 ? 52 : -38, { name: `${piece}.horn` });
+  // The sidepod deflector: a tall plate standing off the pod's flank just behind the radiator mouth, its top
+  // turned in as a lip that rests on the pod's top (after the same photographs: it carries the Shell logo on
+  // the museum car).
+  prism(piece, "red", YF, [[30, 20], [46, 20], [46, 38], [40, podTop(40)], [30, podTop(30)]], side > 0 ? 73.1 : -73.9, side > 0 ? 73.9 : -73.1, { name: `${piece}.deflector` });
+  prism(piece, "red", YF, [[30, podTop(30)], [40, podTop(40)], [40, podTop(40) + 1.2], [30, podTop(30) + 1.2]], side > 0 ? 58 : -73.9, side > 0 ? 73.9 : -58, { name: `${piece}.deflectorlip` });
   // Cooling exits: five gills across the tail's sloping top (z climbs 18 over 34), each a closed slot that
   // shows the dark radiator duct behind it, plus a cover seam where the tail meets the body.
   const tailTop = (x, y) => [x, side * y, 28 + (18 * (x - CAR.podRear)) / 34 + 0.05];
@@ -769,7 +785,8 @@ const FW_FLAP = [
 ];
 // 2004 rules: front wing at most 1,400 mm wide.
 const SPAN_F = 68.8;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The main plane is painted red with the flaps, as on the 3D model and in photographs of the car.
+prism("frontWing", "red", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 20.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
 // The flaps run only outboard of the nose (the raised wing would meet its underside); the middle is the main plane alone.
@@ -893,7 +910,7 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|pod[NF]\.(horn|hornpillar|deflector|deflectorlip)|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

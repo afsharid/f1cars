@@ -4,7 +4,7 @@
 // high. Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip and front wing leading edge
 // at x = 265.5, rear axle at x = -155.
 import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
-import { aerofoil, curve, plate, range } from "./sculpt.mjs";
+import { aerofoil, ccw, curve, plate, range } from "./sculpt.mjs";
 
 const XF = frame([0, 0, 0], X, Y, Z);
 const YF = frame([0, 0, 0], Y, X, Z);
@@ -109,9 +109,10 @@ export function sidepodDetails(CAR, M = model()) {
     // Chimney outlet on the pod top near the back: a raised cowl with a dark slot.
     M.shape(piece, "blue", XF, rounded([[side * 49, 38], [side * 58, 38], [side * 57, 43], [side * 50, 43]].map((p) => p), 1, 3), -46, -34, { bevel: 0.5, name: `${piece}.chimney`, label: "chimney" });
     M.box(piece, "void", [-46.2, side > 0 ? 50.5 : -56.5, 39], [-45.9, side > 0 ? 56.5 : -50.5, 42.4], { r: 0.3, name: `${piece}.outlet`, label: "chimney" });
-    // Flip-up winglet ahead of the rear wheel, on the floor's edge.
-    const flip = [[-104, 7], [-118, 7], [-120, 22], [-110, 24]];
-    M.parts.push({ kind: "loft", piece, mat: "carbon", name: `${piece}.flipup`, F: YF, A: flip, B: flip, s0: side > 0 ? 58 : -59, s1: side > 0 ? 59 : -58, label: "flipup" });
+    // Flip-up winglet ahead of the rear wheel, after photographs of the car (the R25 at the Museo Fernando Alonso, in the gallery: a tall blue vane reaching almost to the top of the rear tyre). Its foot stands
+    // on the floor's outer edge and it leans back, rising to about 400 mm above the floor just ahead of the tyre.
+    const flip = rounded(ccw([[-88, 6], [-100, 6], [-121, 39], [-118, 44], [-111, 45], [-91, 11]]), 1, 3);
+    M.shape(piece, "blue", YF, flip, side > 0 ? 58 : -59, side > 0 ? 59 : -58, { bevel: 0.25, name: `${piece}.flipup`, label: "flipup" });
   }
   return M;
 }

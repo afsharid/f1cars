@@ -189,6 +189,57 @@ export function plate({ front, rear, zb, top, rearTop, frontTop, steps = 18 }) {
   return roundPoly(ccw(out));
 }
 
+// A thin flat plate standing on the floor at an angle to the car's axis: `outline` in (u, z), u measured along
+// the plate forward from (x, y), the plate turned `deg` degrees (positive: its front toward the car's centre on
+// the near side), mirrored for the far side; `holes` are slots cut through it.
+function vanePlate({ name, mat = "carbon", side, x, y, deg, outline, holes = [], t = 0.5 }) {
+  const a = (-side * deg * Math.PI) / 180;
+  const F = { o: [x, side * y, 0], a: [-Math.sin(a), Math.cos(a), 0], u: [Math.cos(a), Math.sin(a), 0], v: [0, 0, 1] };
+  return { kind: "shape", piece: "chassis", mat, name, F, outline: roundPoly(ccw(outline)), holes: holes.map((h) => roundPoly(ccw(h).reverse())), s0: -t / 2, s1: t / 2, bevel: 0.12 };
+}
+// The outline of a plate from u = 0 (rear) to `len` (front), its foot on the floor at `zb`, its top following
+// `top` (points [u, z]); `teeth` cuts open-bottomed slots into its lower edge, from u0 to u1 every `pitch`.
+function plateOutline(len, zb, top, teeth = null) {
+  const out = [[0, zb]];
+  if (teeth) for (let u = teeth.u0; u + teeth.w <= teeth.u1; u += teeth.pitch) out.push([u, zb], [u, zb + teeth.h], [u + teeth.w, zb + teeth.h], [u + teeth.w, zb]);
+  out.push([len, zb]);
+  const tf = curve(top);
+  for (const u of range(len, 0, 1.5)) out.push([u, tf(u)]);
+  return out;
+}
+// A slanted slot through a plate: a thin parallelogram from (u0, z0) to (u1, z1), `w` high.
+const slotHole = (u0, z0, u1, z1, w) => [[u0, z0], [u1, z1], [u1, z1 + w], [u0, z0 + w]];
+
+// The 2017-21 barge boards, as thin plates (the drawing's own board is a single prism). The main board behind
+// the front wheel: a plate from x 114 to x 52 on the floor, toed out toward the sidepod, its lower edge a row of
+// fingers and its face cut by three slanted slots. Ahead of it, on the floor's leading edge, three upright turning
+// vanes in a staggered row, each turned outward to carry the front tyre's wake away from the floor. Outboard, the
+// low outer board along the floor's edge, slotted. Positions and sizes after photographs of the 2017-21 cars.
+function bargeBoards(CAR, { mainTop, mat = "carbon", extra = [] }) {
+  const out = [];
+  const zb = CAR.floorZ;
+  const [xr, yr, xf, yf] = [52, 62.5, 114, 57.5];
+  const len = Math.hypot(xf - xr, yf - yr);
+  const deg = (Math.atan2(yr - yf, xf - xr) * 180) / Math.PI;
+  const main = plateOutline(len, zb, mainTop, { u0: 8, u1: 52, pitch: 4, w: 1.3, h: 4.5 });
+  const slots = [0, 1, 2].map((i) => slotHole(16 + i * 2, 15 + i * 5, 40 + i * 2, 13 + i * 5, 1.3));
+  for (const side of [1, -1]) {
+    out.push(vanePlate({ name: "sculpt.bargeboard", mat, side, x: xr, y: yr, deg, outline: main, holes: slots }));
+    // The car's own further panels (each described where it is passed in).
+    for (const e of extra) out.push(vanePlate({ name: "sculpt.bargeboard", side, deg, ...e, outline: plateOutline(e.len, e.zb, e.top, e.teeth) }));
+    // Three turning vanes ahead of the board, each a little lower and further out than the one before.
+    for (const [x, y, h] of [[104, 63.5, 16], [100, 67, 14], [96, 70.5, 12]]) {
+      const top = [[0, zb + h * 0.9], [2, zb + h], [5, zb + h * 0.97], [16, zb + h * 0.22]];
+      out.push(vanePlate({ name: "sculpt.bargevane", mat, side, x, y, deg: 12, outline: plateOutline(16, zb, top), t: 0.35 }));
+    }
+    // The low outer board along the floor's edge, its face cut by a row of slanted slots.
+    const outer = plateOutline(48, zb, [[0, zb + 5.5], [20, zb + 7.5], [40, zb + 7], [46, zb + 4], [48, zb + 2.5]]);
+    const louvres = range(4, 36, 4.5).map((u) => slotHole(u, zb + 1.6, u + 2.6, zb + 1.6, 3.6).map(([uu, z], i) => [uu + (i >= 2 ? 1.2 : 0), z]));
+    out.push(vanePlate({ name: "sculpt.bargeouter", mat, side, x: 56, y: 73, deg: -2, outline: outer, holes: louvres, t: 0.4 }));
+  }
+  return out;
+}
+
 export function sculpt(CAR) {
   const parts = [];
 
@@ -290,36 +341,20 @@ export function sculpt(CAR) {
   // The wings are in aero3d.mjs.
 
   // Barge boards, freed by the 2017 rules (their leading edge brought forward): after photographs of the car, a
-  // tall main board behind each front wheel that runs forward almost to the wheel, three upright vanes on the floor
-  // ahead of it, and a slotted outer board low down.
-  const bbY = curve([[54, 63], [80, 60.5], [104, 58], [112, 57.5]]);
-  const bbH = curve([[54, 30], [64, 31], [80, 29], [96, 22], [112, 13]]);
-  const bbX = range(54, 112, 2);
+  // low slotted main board behind each front wheel, under the side-impact fairing, its lower edge cut into fingers;
+  // three upright vanes on the floor ahead of it, and a slotted outer board low down along the floor's edge.
+  // Ahead of them, right behind the front
+  // wheel, the SF71H's tall red panel with its vertical slots, standing on a black slotted plate (gallery photos 0
+  // and 1: red above, carbon below).
+  const redFront = { mat: "red", x: 118, y: 57.2, deg: 3, len: 44, zb: 17, top: [[0, 42], [14, 46.5], [30, 47], [40, 44], [44, 39]], holes: [[[12, 21], [13.4, 21], [13.4, 40], [12, 40]], [[24, 21], [25.4, 21], [25.4, 41], [24, 41]]] };
+  const blackFront = { mat: "carbon", x: 117, y: 57.4, deg: 3, len: 42, zb: CAR.floorZ, top: [[0, 18], [42, 18]], teeth: { u0: 4, u1: 40, pitch: 4, w: 1.2, h: 5 }, t: 0.4 };
+  parts.push(...bargeBoards(CAR, { mainTop: [[0, 21], [10, 21.5], [30, 21], [46, 19.5], [56, 17], [62, 16]], extra: [redFront, blackFront] }));
   for (const side of [1, -1]) {
-    const section = (y, x, z0, z1, t = 0.45) => roundPoly(ccw([[side * y - t, z0], [side * y + t, z0], [side * y + t, z1], [side * y - t, z1]]));
-    for (let i = 0; i < bbX.length - 1; i++) {
-      const [x0, x1] = [bbX[i], bbX[i + 1]];
-      // A horizontal slot splits the board's middle into a lower plate and an upper vane.
-      const slot = (x0 + x1) / 2 > 62 && (x0 + x1) / 2 < 92;
-      const z = (x, f) => CAR.floorZ + (bbH(x) - CAR.floorZ) * f;
-      const bands = slot ? [[0, 0.5], [0.62, 1]] : [[0, 1]];
-      for (const [f0, f1] of bands) parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(bbY(x0), x0, z(x0, f0), z(x0, f1)), B: section(bbY(x1), x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
-    }
-    // Three upright vanes on the floor's edge, ahead of the board, each turned a little outward.
-    for (const [x, h] of [[105, 15], [111, 13], [117, 11]]) {
-      const y0 = 64, y1 = 66.5;
-      const A = section(y0, x, CAR.floorZ, CAR.floorZ + h, 0.35);
-      const B = section(y1, x - 6, CAR.floorZ, CAR.floorZ + h, 0.35);
-      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargevane", F: XF, A: B, B: A, s0: r3(x - 6), s1: r3(x) });
-    }
-    // A slotted outer board low down, along the floor's edge between the board and the sidepod.
-    for (let k = 0; k < 4; k++) {
-      const x0 = 56 + k * 12;
-      parts.push({ kind: "loft", piece: "chassis", mat: "carbon2", name: "sculpt.bargeouter", F: XF, A: section(72, x0, CAR.floorZ, CAR.floorZ + 7, 0.35), B: section(72.5, x0 + 9, CAR.floorZ, CAR.floorZ + 7, 0.35), s0: r3(x0), s1: r3(x0 + 9) });
-    }
-    // The fairing over the side-impact structure, standing ahead of the set-back sidepod mouth (after photographs
-    // of the car; its size is representative).
-    parts.push({ kind: "box", piece: side > 0 ? "podN" : "podF", mat: "red", name: "sculpt.sidewing", min: [42, side > 0 ? 50 : -68, 17], max: [53.5, side > 0 ? 68 : -50, 38], r: 1.5 });
+    // The fairing over the side-impact structure, standing ahead of the set-back sidepod mouth: a long box from the
+    // mouth almost to the barge boards' front panel, about 500 mm long and 270 mm tall, its top level with the
+    // pod's (measured on the side photographs in the gallery, 0 and 1, against the wheelbase; the barge boards run
+    // under it).
+    parts.push({ kind: "box", piece: side > 0 ? "podN" : "podF", mat: "red", name: "sculpt.sidewing", min: [47, side > 0 ? 40 : -65, 21], max: [100, side > 0 ? 65 : -40, 48], r: 2 });
   }
 
   // No shark fin or T-wing: the 2018 rules banned both.
@@ -334,6 +369,6 @@ export function sculpt(CAR) {
   return parts;
 }
 
-// Parts of the drawing that the sculpted surfaces replace in the 3D view.
+// Parts of the drawing that the sculpted surfaces replace in the 3D view (the drawing's barge boards and its side-impact fairings included).
 // The car's 3D view draws its own tailpipe from the power unit's turbine, so the drawing's is left out.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|chassis\.bargeboard|chassis\.mirror|chassis\.mirrorpost|engine\.(tailpipe|tailtip)[NF])$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox)|pod[NF]\.(inlet|body|taper|sidewing)|cover\.engine|chassis\.(bargeboard|bargevane|bargeouter|bargepanel)|chassis\.mirror|chassis\.mirrorpost|engine\.(tailpipe|tailtip)[NF])$/;

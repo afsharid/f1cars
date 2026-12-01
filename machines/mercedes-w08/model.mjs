@@ -62,7 +62,7 @@ export const CAR = {
   pullRear: true,
 };
 
-// The 2014 livery after photographs of the car: metallic silver, Petronas teal along the flanks, black low down.
+// The 2017 livery after photographs of the car: metallic silver, Petronas teal along the flanks, black low down.
 export const PAINT = { silver: "#c9ced4", paintteal: "#00a19a", paintblack: "#16181b" };
 // The Advanti wheels were bare metal with a teal rim edge (the edge is left out).
 export const RIM = null;

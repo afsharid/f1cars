@@ -58,6 +58,17 @@ export function frontWing(CAR, M = model()) {
       M.bolt("frontWing", [x, y - side * 2.5, 20], [0, -side, 0], 0.7, 0.4);
     }
   }
+  // Cascades: a pair of short raised elements over the outer main plane, just inside each endplate, held by a
+  // small fence at their inner end (2012 front wings all carried them; after the photographs of the car).
+  for (const side of [1, -1]) {
+    const y0 = side * (span - 21);
+    const y1 = side * (span - 1.5);
+    wing(M, "frontWing", "metalsilver", "frontWing.cascade", y0, y1, 2, () => ({ le: T - 7, chord: 11, z: 20.5 + UP, thickness: 0.08, incidence: 18 }), "fwflap2");
+    wing(M, "frontWing", "paintred", "frontWing.cascade", y0, y1, 2, () => ({ le: T - 19, chord: 9, z: 24 + UP, thickness: 0.08, incidence: 30 }), "fwflap2");
+    const fence = plate({ front: T - 5, rear: T - 30, zb: 10, top: curve([[T - 30, 29], [T - 18, 27], [T - 5, 22]]), rearTop: 29, frontTop: 21 });
+    const fy = side > 0 ? span - 21.6 : -span + 21;
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "metalsilver", name: "frontWing.cascadefence", F: YF, A: fence, B: fence, s0: fy, s1: fy + 0.6, label: "fwflap2" });
+  }
   // Two pylons from the underside of the nose down to the main plane.
   for (const side of [1, -1]) {
     // Long: the nose tip stands well above the wing.
@@ -76,7 +87,8 @@ export function rearWing(CAR, M = model()) {
   const el = (name, le, chord, z, incidence, mat, label, y0 = -span, y1 = span) =>
     wing(M, "rearWing", mat, name, y0, y1, 2.5, () => ({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 }), label);
   const BX = -CAR.rearWingBack;
-  el("rearWing.main", -163.5 + BX, 22, 63.8 + DZ, 8, "metalsilver", "rwmain");
+  // Both elements red (Vodafone), as in the photographs.
+  el("rearWing.main", -163.5 + BX, 22, 63.8 + DZ, 8, "paintred", "rwmain");
   el("rearWing.flap", -177.5 + BX, 15, 72.3 + DZ, 34, "paintred", "rwflap");
   gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -189.8 + BX, 80.4 + DZ, 1.2);
   // Beam wing low down, split by the central pylon.
@@ -108,9 +120,9 @@ export function sidepodDetails(CAR, M = model()) {
     // Radiator core just inside the mouth: a dark matrix of thin fins.
     for (let i = 0; i < 9; i++) {
       const y = side * (45 + i * 2.2);
-      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 36], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
+      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 46], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
     }
-    for (let k = 0; k < 6; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
+    for (let k = 0; k < 8; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4.4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4.4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
     // No chimneys or flip-ups: the 2009 rules removed such small bodywork appendages.
   }
   return M;
@@ -125,8 +137,8 @@ export function floorDetails(CAR, M = model()) {
   M.box("chassis", "gold", [-60, -10, 3], [80, 10, 4], { r: 0.6, name: "chassis.plank", label: "plank" });
   for (const x of [-40, 10, 60]) M.box("chassis", "ti", [x - 3, -6, 2.6], [x + 3, 6, 3], { r: 0.4, name: "chassis.skid", label: "plank" });
   // Diffuser ramp with five channels between fences: from the rear axle line, at most 125 mm above the
-  // reference plane (2011 rules). The exhausts end on the floor just ahead of it, by the rear tyres, and blow its
-  // flanks (the tailpipes are the engine's).
+  // reference plane (2011 rules). The 2012 rules moved the exhausts up off the floor, so nothing blows it
+  // directly: the tailpipes (the engine's) end on the sidepods' tops and their flow is turned down the bodywork.
   const ramp = [[-155, 4], [-155, 6], [-190, CAR.diffuserTop], [-190, CAR.diffuserTop - 2]];
   M.parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "chassis.diffuser", F: YF, A: ramp, B: ramp, s0: -40, s1: 40, label: "diffuser" });
   for (const y of [-40, -24, -8, 8, 24, 40]) {

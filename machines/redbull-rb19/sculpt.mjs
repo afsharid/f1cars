@@ -262,10 +262,12 @@ export function sculpt(CAR) {
     }),
   });
 
-  // Airbox over the roll hoop, dark blue as on the car, its intake a dark cap facing forward.
+  // Airbox over the roll hoop, its intake a dark cap facing forward. Yellow, as on the car: the bull's sun is
+  // painted around the intake and over the airbox's flanks, the red bull charging behind it on the cover (photographs
+  // of the car, the 2023 races).
   const ab = curve([[-40, 15], [-30, 11.5], [-24, 8.5]]);
   const abTop = curve([[-40, 91], [-32, 94], [-24, 95.5]]);
-  parts.push({ kind: "sweep", piece: "chassis", mat: "matteblue", name: "sculpt.airbox", F: XF, caps: ["matteblue", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "matteyellow", name: "sculpt.airbox", F: XF, caps: ["matteyellow", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
 
   // Engine cover: wide where it meets the sidepods, a rounded crown over the vee, a narrow spine running back as a
   // low fin, then the coke-bottle rear that ends in an opening around the tailpipe, under the beam wing.
@@ -283,8 +285,16 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // Matt dark blue all over (the bull and its sun on the cover are artwork with no free copy, so they are not drawn).
-    stations: range(X0, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    // Matt dark blue, with the charging bull's red over the cover's upper flanks from the airbox (its yellow sun)
+    // back to above the gearbox, after photographs of the car. The bull itself is artwork with no free copy, so only
+    // its colour field is drawn: everything within 15 of the crest. The cut is taken relative to the crest, so every
+    // station crosses it exactly twice and the sweep keeps its point count.
+    paint: "mattered",
+    stations: range(X0, -40, 2.5).map((x) => {
+      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
+      const banded = paintBands(poly, ([, z]) => z - ct(x), [-15], ([, z]) => x > -98 && z - ct(x) > -15, 4);
+      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
+    }),
   });
   // Cooling louvres along the cover's lower flanks, behind the cockpit (photographs of the car): six slots a side.
   for (const side of [1, -1]) for (let i = 0; i < 6; i++) {
@@ -323,7 +333,8 @@ export function sculpt(CAR) {
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
   // Rear-view mirrors on the sidepods' shoulders, on a stay (the 2022 rules put them there; the drawing keeps its boxes).
-  parts.push(...mirrors("paintblack", { y: 66, z: 61, rear: 32, front: 43, foot: [37, 66, 50.5] }));
+  // Their housings matt dark blue, as the body (photographs of the car).
+  parts.push(...mirrors("matteblue", { y: 66, z: 61, rear: 32, front: 43, foot: [37, 66, 50.5] }));
   return parts;
 }
 

@@ -2,7 +2,7 @@
 // photographs of the car; exact profiles and settings were never published. Car coordinates: 10 mm units,
 // x forward, y to the left side, z up; nose tip at x = 245, rear axle at x = -155.
 import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
-import { aerofoil, curve, plate, range } from "./sculpt.mjs";
+import { aerofoil, ccw, curve, plate, range } from "./sculpt.mjs";
 
 const XF = frame([0, 0, 0], X, Y, Z);
 const YF = frame([0, 0, 0], Y, X, Z);
@@ -28,8 +28,9 @@ export function frontWing(CAR, M = model()) {
     const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
     return lift * (t * t * (3 - 2 * t));
   };
-  // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard.
-  wing(M, "frontWing", "carbon", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
+  // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard. Painted
+  // red on top, as in photographs of the car.
+  wing(M, "frontWing", "red", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
   // Two flaps, the upper only outboard; each ends in a Gurney strip.
   for (const side of [1, -1]) {
     wing(M, "frontWing", "red", "frontWing.flap", side * 6, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 14.6 + spoon(y, 3.6), thickness: 0.07, incidence: 16 + spoon(y, 6) }), "fwflap");
@@ -111,9 +112,10 @@ export function sidepodDetails(CAR, M = model()) {
     // Chimney outlet on the pod top near the back: a raised cowl with a dark slot.
     M.shape(piece, "red", XF, rounded([[side * 49, 38], [side * 58, 38], [side * 57, 43], [side * 50, 43]].map((p) => p), 1, 3), -46, -34, { bevel: 0.5, name: `${piece}.chimney`, label: "chimney" });
     M.box(piece, "void", [-46.2, side > 0 ? 50.5 : -56.5, 39], [-45.9, side > 0 ? 56.5 : -50.5, 42.4], { r: 0.3, name: `${piece}.outlet`, label: "chimney" });
-    // Flip-up winglet ahead of the rear wheel, on the floor's edge.
-    const flip = [[-104, 7], [-118, 7], [-120, 22], [-110, 24]];
-    M.parts.push({ kind: "loft", piece, mat: "carbon", name: `${piece}.flipup`, F: YF, A: flip, B: flip, s0: side > 0 ? 58 : -59, s1: side > 0 ? 59 : -58, label: "flipup" });
+    // Flip-up winglet ahead of the rear wheel, after photographs of the car (the F2004 at Monaco, 2004, in the gallery: a tall red vane with the Bridgestone mark). Its foot stands
+    // on the floor's outer edge and it leans back, rising to about 300 mm above the floor just ahead of the tyre.
+    const flip = rounded(ccw([[-88, 6], [-100, 6], [-121, 29], [-118, 34], [-111, 35], [-91, 11]]), 1, 3);
+    M.shape(piece, "red", YF, flip, side > 0 ? 58 : -59, side > 0 ? 59 : -58, { bevel: 0.25, name: `${piece}.flipup`, label: "flipup" });
   }
   return M;
 }

@@ -99,16 +99,16 @@
       "logo": "lenovo",
       "part": "sculpt.sidewing",
       "from": [
-        48.5,
+        74,
         200,
-        26
+        34.5
       ],
       "dir": [
         0,
         -1,
         0
       ],
-      "width": 10,
+      "width": 24,
       "both": true,
       "tint": "#ffffff"
     },

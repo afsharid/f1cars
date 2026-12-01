@@ -5,7 +5,6 @@
 // Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still meet the
 // surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
 
-import { paintBands } from "../../scripts/lib/livery.mjs";
 import { mirrors } from "../../scripts/lib/mirrors.mjs";
 
 const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
@@ -74,6 +73,30 @@ function cockpitSection(params, well) {
     return [y, z - f * well.d];
   });
   return { poly: out, shade };
+}
+
+// A livery split at half the cockpit section's height: its 96 points run round from the right side's mid-height
+// (point 0, t = 0) over the top to the left side's (point 48) and back under the bottom, so the upper half is points
+// 1-47 and the lower 49-95 at every station. Points 0 and 48 are doubled, the first copy painted like the half it
+// ends, the second like the half it starts, so the line is crisp and every station keeps the same point count.
+// `upper` and `lower` are the paint values (0 or 1) of the two halves.
+function splitHalf(poly, shade, upper, lower) {
+  const half = poly.length / 2;
+  const out = [];
+  const paint = [];
+  const sh = [];
+  poly.forEach((p, i) => {
+    if (i === 0 || i === half) {
+      out.push(p, p);
+      paint.push(i === 0 ? lower : upper, i === 0 ? upper : lower);
+      sh.push(shade[i], shade[i]);
+    } else {
+      out.push(p);
+      paint.push(i < half ? upper : lower);
+      sh.push(shade[i]);
+    }
+  });
+  return { poly: out, paint, shade: sh };
 }
 
 // Engine cover section, after photographs of the car: a wide lower body over the V10's banks up to a
@@ -253,13 +276,14 @@ export function sculpt(CAR) {
     F: XF,
     caps: ["paintorange", "paintorange"],
     interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): papaya all over the tub and nose, black
-    // along the underside (a band whose cut lands on the same point index at every station).
+    // Livery after photographs of the car (the logos are decals, logos.json; gallery photographs 2 and 3): papaya over
+    // the top of the nose and the tub, black along the lower half of their sides and underneath (splitHalf: the line on
+    // the section's own points, the same ones at every station).
     paint: "paintblack",
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      const banded = paintBands(poly, ([, z]) => z, [zb(x) - 1], () => false, 4, [shade]);
-      return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0].map(r3), paint: banded.paint };
+      const split = splitHalf(poly, shade, 0, 1);
+      return { s: r3(x), poly: roundPoly(split.poly), shade: split.shade.map(r3), paint: split.paint };
     }),
   });
 
@@ -284,8 +308,14 @@ export function sculpt(CAR) {
     name: "sculpt.cover",
     F: XF,
     caps: ["void", "void"],
-    // Anthracite, as the car's bare-carbon cover; Gemini's and Dell's marks are decals.
-    stations: range(X0, -40, 2.5).map((x) => ({ s: r3(x), poly: roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) })) })),
+    // Anthracite, as the car's cover; Gemini's and Dell's marks are decals. The papaya diagonal that crosses the cover
+    // ahead of the rear wing (gallery photographs 1-6) is drawn as a papaya band from x -127 to -90, stepped down onto the
+    // sidepods (below), an estimate after the photographs. The paint changes at a station.
+    paint: "paintorange",
+    stations: range(X0, -40, 2.5).map((x) => {
+      const poly = roundPoly(coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) }));
+      return { s: r3(x), poly, paint: poly.map(() => (x >= -127 && x <= -90 ? 1 : 0)) };
+    }),
   });
   // Cooling louvres along the cover's lower flanks, behind the cockpit (photographs of the car): six slots a side.
   for (const side of [1, -1]) for (let i = 0; i < 6; i++) {
@@ -305,14 +335,22 @@ export function sculpt(CAR) {
   const tubD = curve([[-100, 0], [-60, 0], [-40, 2], [-10, 3.5], [16, 3], [34, 1], [40, 0]]);
   for (const side of [1, -1]) {
     const piece = side > 0 ? "podN" : "podF";
-    // Papaya all over. No livery band: a band whose cut lands on a different point from one station to the next
-    // twists the sweep.
+    // Livery after the gallery photographs: the undercut black all along (podSection2022's points 0-15: the floor's
+    // top, the undercut's wall and its sweep up to the widest point; the same indices at every station, so the line is
+    // straight); above it papaya over the inlet, then the black of the engine cover from 120 mm behind the inlet's rear
+    // (x -12) and the papaya diagonal crossing low (x -52 to -92), black again at the tail. A z-level band would
+    // land on different points from one station to the next and twist the sweep.
+    const black = (x) => (x < -12 && x > -52) || x < -92;
     const stations = range(-100, CAR.podFront, 2).map((x) => {
       let poly = podSection2022({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x), yu: yu(x), zu: zu(x), tubD: tubD(x), tubIn: 50, tubOut: yo(x) - (yo(x) - 42) * 0.22 - 3 });
-      if (side < 0) poly = poly.map(([y, z]) => [-y, z]).reverse();
-      return { s: r3(x), poly: roundPoly(poly) };
+      let paint = poly.map((_, i) => (i <= 15 || black(x) ? 1 : 0));
+      if (side < 0) {
+        poly = poly.map(([y, z]) => [-y, z]).reverse();
+        paint = paint.reverse();
+      }
+      return { s: r3(x), poly: roundPoly(poly), paint };
     });
-    parts.push({ kind: "sweep", piece, mat: "paintorange", name: `sculpt.${piece}`, F: XF, caps: ["paintorange", "void"], stations });
+    parts.push({ kind: "sweep", piece, mat: "paintorange", paint: "paintblack", name: `sculpt.${piece}`, F: XF, caps: ["paintorange", "void"], stations });
   }
 
   // The wings, floor and tunnels are in aero3d.mjs. No barge boards since 2022.
@@ -322,8 +360,9 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Rear-view mirrors on the sidepods' shoulders, on a stay (the rules put them there; the drawing keeps its boxes).
-  parts.push(...mirrors("paintgreen", { y: 62, z: 59, rear: 32, front: 43, foot: [37, 62, 48.5] }));
+  // Rear-view mirrors on the sidepods' shoulders, on a stay (the rules put them there; the drawing keeps its boxes);
+  // their housings black, as in the gallery photographs.
+  parts.push(...mirrors("paintblack", { y: 62, z: 59, rear: 32, front: 43, foot: [37, 62, 48.5] }));
   return parts;
 }
 

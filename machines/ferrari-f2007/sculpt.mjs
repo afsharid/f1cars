@@ -260,7 +260,9 @@ export function sculpt(CAR) {
     const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
     const plate = (x0, x1, f0, f1) => {
       const z = (x, f) => CAR.floorZ + (bbH(x) - CAR.floorZ) * f;
-      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
+      // Painted red with the body, after photographs of the car (photographs 2-5 in the gallery: red panels
+      // with a white stripe under the sidepod mouth), not bare carbon.
+      parts.push({ kind: "loft", piece: "chassis", mat: "red", name: "sculpt.bargeboard", F: XF, A: section(x0, z(x0, f0), z(x0, f1)), B: section(x1, z(x1, f0), z(x1, f1)), s0: r3(x0), s1: r3(x1) });
     };
     for (let i = 0; i < bbX.length - 1; i++) {
       const [x0, x1] = [bbX[i], bbX[i + 1]];
@@ -274,8 +276,10 @@ export function sculpt(CAR) {
   parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
   parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
   for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Mirrors on the sidepods' outer edges, where they moved in 2006, on short stalks from the pod tops.
-  parts.push(...mirrors("red", { y: 60, z: 55, rear: 24, front: 35, foot: [30, 60, 46.5] }));
+  // Mirrors after photographs of the car (every photograph in the gallery): on tall stalks rising from the
+  // chassis's upper edge just ahead of the cockpit, the housings standing above the tub's shoulders, well
+  // ahead of the sidepods (the earlier model had them on the pod tops, which the F2007 did not do).
+  parts.push(...mirrors("red", { y: 41, z: 75, rear: 52, front: 63, foot: [58, 38, 58] }));
   return parts;
 }
 

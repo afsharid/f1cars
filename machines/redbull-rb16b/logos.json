@@ -84,7 +84,7 @@
       "logo": "citrix",
       "part": "sculpt.cover",
       "from": [
-        -26,
+        -46,
         200,
         62
       ],
@@ -169,7 +169,7 @@
       "logo": "telcel",
       "part": "frontWing.flap",
       "from": [
-        292,
+        298,
         62,
         200
       ],

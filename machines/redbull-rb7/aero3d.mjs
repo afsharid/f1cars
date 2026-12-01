@@ -41,6 +41,17 @@ export function frontWing(CAR, M = model()) {
     wing(M, "frontWing", "mattenavy", "frontWing.flap2", side * 34, side * span, 2, (y) => ({ le: T - 39, chord: 12, z: 18.5 + UP - spoon(y, 1.2), thickness: 0.07, incidence: 30 + spoon(y, 8) }), "fwflap2");
     gurney(M, "frontWing", "frontWing.gurney", side * 34, side * (span - 1), T - 50.2, 24.8 + UP + 1.2);
   }
+  // The cascades, after photographs of the car (the museum car in the gallery): a two-tier stack of short
+  // winglets over the outboard main plane, ahead of the flaps and inboard of each endplate, each tier carried
+  // between two vertical fences. Sizes estimated from the photographs.
+  for (const side of [1, -1]) {
+    const y0 = side * (span - 25);
+    const y1 = side * (span - 9);
+    wing(M, "frontWing", "mattenavy", "frontWing.cascade", Math.min(y0, y1), Math.max(y0, y1), 2, () => ({ le: T - 9, chord: 9, z: 19.5, thickness: 0.09, incidence: 14, camber: 0.06 }), "fwflap2");
+    wing(M, "frontWing", "mattenavy", "frontWing.cascade", Math.min(y0, y1) + (side > 0 ? 5 : 0), Math.max(y0, y1) - (side > 0 ? 0 : 5), 2, () => ({ le: T - 15, chord: 8, z: 24.5, thickness: 0.09, incidence: 20, camber: 0.06 }), "fwflap2");
+    const fence = plate({ front: T - 7, rear: T - 26, zb: 9, top: curve([[T - 26, 27.5], [T - 16, 27.5], [T - 7, 22]]), rearTop: 26.5, frontTop: 20 });
+    for (const fy of [side * (span - 25), side * (span - 17)]) M.parts.push({ kind: "loft", piece: "frontWing", mat: "mattenavy", name: "frontWing.fence", F: YF, A: fence, B: fence, s0: fy - 0.35, s1: fy + 0.35, label: "vane" });
+  }
   // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
   // a small turning vane inside, and the flap adjuster brackets with their bolts.
   const top = curve([[T - 51, 26], [T - 40, 28], [T - 24, 26], [T - 10, 20], [T - 1, 14]]);

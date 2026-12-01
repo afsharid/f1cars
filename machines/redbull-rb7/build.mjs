@@ -307,6 +307,19 @@ const CAP = sym([
 // The nose's length from its root to the tip section, and its underside there (it rises 14 on the way).
 const NOSE_L = CAR.noseTip - 5 - CAR.noseRoot;
 const noseUnder = (x) => 20 + (14 * (x - CAR.noseRoot)) / NOSE_L;
+// A livery field painted on a planar face, after the 3D model's paint bands: `face(x, v)` maps face coordinates to
+// world, the field runs from x0 to x1 between v = lo(x) and v = hi(x), and takes the face's own light band
+// (outward normal `n`; nothing when the face looks away), drawn in `mat` with a fine edge where the colours meet.
+function paintOn(mat, face, n, x0, x1, lo, hi, steps = 12) {
+  if (G.dot3(n, V) <= 1e-6) return "";
+  const xs = Array.from({ length: steps + 1 }, (_, i) => x0 + ((x1 - x0) * i) / steps);
+  const pts = [...xs.map((x) => face(x, lo(x))), ...[...xs].reverse().map((x) => face(x, Math.max(lo(x), hi(x))))];
+  const d = k.pathOf(pts.map(at), true);
+  const band = G.toneOf(n, P);
+  const shades = ["", "", "", ""];
+  if (band < 4) shades[band] = d;
+  return wrap(mat, S({ fill: d, outline: d, crease: "", top: band === 4 ? d : "", shades }, { tone: "lo" }));
+}
 // A closed rounded rectangle on a planar face: `face(u, v)` maps face coordinates to world.
 function panelOn(face, u0, v0, w, h, r = 1.2, n = 4) {
   const pts = [];
@@ -429,7 +442,33 @@ const noseSide = (x, z) => [x, 21 - (12 * (x - CAR.noseRoot)) / NOSE_L + 0.05, z
 const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 37, 40, 6, 1.6);
 const noseLatches = Dots([10, 24, 38].map((d) => at(noseSide(CAR.noseRoot + d, 40))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
-loft("chassis", "mattenavy", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 5, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
+// The nose's front is yellow, as on the 3D model after photographs of the car: the yellow's rear edge is raked,
+// reaching further back over the top (x 250) than along the underside (x 266). Painted on the top, the upper
+// chamfers and the near side (FOOT to TIP: the top half-width 16 to 6, the side 21 to 9, the side's top
+// z 50 to 43 and its foot 23 to 36.5).
+const noseYellow = (() => {
+  const t = (x) => (x - CAR.noseRoot) / NOSE_L;
+  const zt = (x) => 58 - 12.5 * t(x);
+  const zc = (x) => (noseUnder(x) + zt(x)) / 2;
+  const hh = (x) => (zt(x) - noseUnder(x)) / 2;
+  const rake = (x, z) => 258 - (8 * (z - zc(x))) / hh(x);
+  const end = CAR.noseTip - 5;
+  const top = paintOn("paintyellow", noseTop, [12.5 / NOSE_L, 0, 1], 250, end, (x) => -(16 - 10 * t(x)), (x) => 16 - 10 * t(x));
+  // The chamfers: v runs 0 at the side's top edge to 1 at the top's edge; the rake crosses them between the
+  // x at each edge.
+  const chamfers = [1, -1].map((s) => {
+    const face = (x, v) => [x, s * ((21 - 12 * t(x)) * (1 - v) + (16 - 10 * t(x)) * v), (50 - 7 * t(x)) * (1 - v) + zt(x) * v];
+    const xm = 256;
+    const n = G.cross3(G.sub3(face(xm + 1, 0.5), face(xm, 0.5)), G.sub3(face(xm, 0.6), face(xm, 0.5)));
+    const out = G.dot3(n, [0, s, 1]) < 0 ? G.mul3(n, -1) : n;
+    const x0 = rake(xm, 50 - 7 * t(xm));
+    const x1 = rake(xm, zt(xm));
+    return paintOn("paintyellow", face, G.unit3(out), x1, end, (x) => Math.min(1, Math.max(0, (x0 - x) / (x0 - x1))), () => 1);
+  });
+  const side = paintOn("paintyellow", noseSide, [12 / NOSE_L, 1, 0], 252, end, (x) => Math.min(50 - 7 * t(x), Math.max(23 + 13.5 * t(x), zc(x) + (hh(x) * (258 - x)) / 8)), (x) => 50 - 7 * t(x));
+  return top + chamfers.join("") + side;
+})();
+loft("chassis", "mattenavy", XF, FOOT, TIP, CAR.noseRoot, CAR.noseTip - 5, { name: "chassis.nose", inner: noseYellow + Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}${nosePins}${noseLatches}` });
 loft("chassis", "paintyellow", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
 // Two keel plates under the bulkhead, close together, that carry the lower front wishbones (representative).
 for (const side of [1, -1]) boxAt("chassis", "carbon", [CAR.frontAxle - 24, side > 0 ? CAR.keelY - 3 : -CAR.keelY, CAR.keelZ], [CAR.frontAxle + 15, side > 0 ? CAR.keelY : -CAR.keelY + 3, 20], { name: "chassis.keel", r: 0.6, steps: 2, bevel: 0.3 });
@@ -782,7 +821,21 @@ const FW_FLAP = [
 ];
 // 2009 rules: front wing 1,800 mm wide, so its endplates stand just outboard of the front tyres.
 const SPAN_F = CAR.frontSpan;
-prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// Matte dark blue like the flaps and endplates, as on the 3D model after photographs of the car.
+prism("frontWing", "mattenavy", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
+// The cascades, after photographs of the car (the museum car in the gallery), as on the 3D model: a two-tier
+// stack of short winglets over the outboard main plane, ahead of the flaps and inboard of each endplate, each
+// tier carried between two upright fences standing on the main plane. Sizes estimated from the photographs.
+// Each tier runs between the fences' faces, not through them, so the drawing can order the pieces.
+const TIER1 = [[CAR.noseTip - 9, 19.3], [CAR.noseTip - 13.5, 19.9], [CAR.noseTip - 18, 21.4], [CAR.noseTip - 18, 22.4], [CAR.noseTip - 13.5, 21.1], [CAR.noseTip - 9, 20.2]];
+const TIER2 = [[CAR.noseTip - 15, 24.3], [CAR.noseTip - 19, 25.1], [CAR.noseTip - 23, 26.9], [CAR.noseTip - 23, 27.9], [CAR.noseTip - 19, 26.2], [CAR.noseTip - 15, 25.2]];
+const FENCE = [[CAR.noseTip - 7, 12.7], [CAR.noseTip - 23, 11.3], [CAR.noseTip - 23, 28.6], [CAR.noseTip - 16, 28.2], [CAR.noseTip - 7, 22.4]];
+for (const side of [1, -1]) {
+  const span = (a, b) => (side > 0 ? [a, b] : [-b, -a]);
+  for (const fy of [SPAN_F - 25, SPAN_F - 17]) prism("frontWing", "mattenavy", YF, FENCE, ...span(fy - 0.35, fy + 0.35), { name: "frontWing.fence" });
+  for (const [a, b] of [[SPAN_F - 24.65, SPAN_F - 17.35], [SPAN_F - 16.65, SPAN_F - 9]]) prism("frontWing", "mattenavy", YF, TIER1, ...span(a, b), { name: "frontWing.cascade" });
+  for (const [a, b] of [[SPAN_F - 20, SPAN_F - 17.35], [SPAN_F - 16.65, SPAN_F - 9]]) prism("frontWing", "mattenavy", YF, TIER2, ...span(a, b), { name: "frontWing.cascade" });
+}
 // The flap's top (z climbs 5.2 over 20) carries four hinge brackets; the far endplate's inner face, its fasteners.
 const fFlapTop = (x, y) => [x, y, 15.2 + ((CAR.noseTip - 24 - x) * 5.2) / 20 + 0.05];
 // The flaps run only outboard of the nose (the raised wing would meet its underside); the middle is the main plane alone.

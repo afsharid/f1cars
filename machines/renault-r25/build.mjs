@@ -538,6 +538,13 @@ function pod(side) {
 }
 pod(1);
 pod(-1);
+// Flip-up winglets ahead of the rear wheels, after photographs of the car (the R25 at the Museo Fernando Alonso: a tall blue vane reaching almost to the top of the rear tyre). Each stands on the floor's outer edge
+// and leans back, rising to about 400 mm above the floor just ahead of the tyre; it comes off with its sidepod.
+for (const side of [1, -1]) {
+  const piece = side > 0 ? "podN" : "podF";
+  const feet = side > 0 ? Dots([-90.5, -97].map((x) => at([x, 59.05, 7.6])), { size: 0.45, tone: "hi" }) : "";
+  prism(piece, "blue", YF, [[-88, FLOOR_Z], [-100, FLOOR_Z], [-119, 39], [-116.5, 43.5], [-110.5, 44.5], [-91, 12]], side > 0 ? 58 : -59, side > 0 ? 59 : -58, { name: `${piece}.flipup`, extra: feet });
+}
 
 // ---------- wheels ----------
 function wheel(piece, x, yc, width, side) {
@@ -893,11 +900,11 @@ mkdirSync(MODELS, { recursive: true });
 const MESH_JSON = JSON.stringify({
   unit: "10 mm",
   // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
+  // The wings, floor, diffuser and flip-ups come from the detailed aero module, and the engine, gearbox and steering
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(pod[NF]\.flipup|chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,

@@ -79,8 +79,10 @@ export const CAR = {
 };
 
 // The 2023 livery after photographs of the car: matt dark blue with the yellow and red of the bull (de.wikipedia),
-// the floor's edges and the wings dark.
-export const PAINT = { matteblue: "#1d2548", paintblack: "#141516", paintdark: "#1c1d20", matteyellow: "#f4bd1a", mattered: "#d3213d" };
+// the floor's edges and the wings dark. The wings are matt (satin carbon under the dark blue and the sponsors'
+// names), not lacquered: a lacquered black on their flat endplates mirrors the studio's light panels and reads as
+// light grey from the side, which the photographs never show.
+export const PAINT = { matteblue: "#1d2548", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#15171d", matteyellow: "#f4bd1a", mattered: "#d3213d" };
 // The wheel covers were black.
 export const RIM = "#1a1b1e";
 

@@ -33,8 +33,8 @@ export function frontWing(CAR, M = model()) {
     return lift * (t * t * (3 - 2 * t));
   };
   // Main plane: the rules' neutral section across the middle 500 mm, then sweeping down into a low spoon
-  // outboard (after photographs of the car).
-  wing(M, "frontWing", "carbon", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 30 - 3 * spoon(y, 1), z: 11.6 + UP - spoon(y, 3.2), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
+  // outboard (after photographs of the car); Petronas teal, as on the car.
+  wing(M, "frontWing", "paintteal", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 30 - 3 * spoon(y, 1), z: 11.6 + UP - spoon(y, 3.2), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
   // Two flaps outboard of the nose, each ending in a Gurney strip.
   for (const side of [1, -1]) {
     wing(M, "frontWing", "silver", "frontWing.flap", side * 26, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 13.4 + UP - spoon(y, 2.2), thickness: 0.07, incidence: 16 + spoon(y, 8) }), "fwflap");
@@ -57,6 +57,17 @@ export function frontWing(CAR, M = model()) {
       M.box("frontWing", "alu", [x - 1.2, Math.min(y, y - side * 2.5), 17], [x + 1.2, Math.max(y, y - side * 2.5), 23], { r: 0.3, name: "frontWing.adjuster", label: "adjuster" });
       M.bolt("frontWing", [x, y - side * 2.5, 20], [0, -side, 0], 0.7, 0.4);
     }
+  }
+  // Cascades: a pair of short raised elements over the outer main plane, just inside each endplate, held by a
+  // small fence at their inner end (the 2014-16 wings all carried them; after the photographs of the car).
+  for (const side of [1, -1]) {
+    const y0 = side * (span - 21);
+    const y1 = side * (span - 1.5);
+    wing(M, "frontWing", "silver", "frontWing.cascade", y0, y1, 2, () => ({ le: T - 7, chord: 11, z: 20.5 + UP, thickness: 0.08, incidence: 18 }), "fwflap2");
+    wing(M, "frontWing", "carbon", "frontWing.cascade", y0, y1, 2, () => ({ le: T - 19, chord: 9, z: 24 + UP, thickness: 0.08, incidence: 30 }), "fwflap2");
+    const fence = plate({ front: T - 5, rear: T - 30, zb: 10, top: curve([[T - 30, 29], [T - 18, 27], [T - 5, 22]]), rearTop: 29, frontTop: 21 });
+    const fy = side > 0 ? span - 21.6 : -span + 21;
+    M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.cascadefence", F: YF, A: fence, B: fence, s0: fy, s1: fy + 0.6, label: "fwflap2" });
   }
   // Two pylons from the underside of the nose down to the main plane.
   for (const side of [1, -1]) {
@@ -107,9 +118,9 @@ export function sidepodDetails(CAR, M = model()) {
     // Radiator core just inside the mouth: a dark matrix of thin fins.
     for (let i = 0; i < 9; i++) {
       const y = side * (45 + i * 2.2);
-      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 36], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
+      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 46], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
     }
-    for (let k = 0; k < 6; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
+    for (let k = 0; k < 8; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4.4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4.4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
     // No chimneys or flip-ups, as under the rules since 2009.
   }
   return M;

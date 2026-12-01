@@ -3,10 +3,10 @@
 import { prefixStates, springStates, uniformStates, reversalsOf } from "../../kit/kit/audit.mjs";
 
 export const CAR = {
-  // Mercedes published the MCL40's size (sources.md): under 5,505 mm long, 1,900 mm wide, 970 mm tall, a wheelbase of
-  // 3,400 mm (the 2026 rules' maximum, art. C2.3.3; the rules also cap the width at 1,900 mm, art. C2.3.1). The front
-  // wing may begin 1,250 mm ahead of the front axle (appendix C2 §22) and the rear wing's endplates end 750 mm behind
-  // the rear one (§31), so the drawing is about 5,400 mm long over the wings.
+  // The MCL40's size, as the W17's (sources.md; de.wikipedia gives 950 mm tall): under 5,505 mm long, 1,900 mm
+  // wide, 970 mm tall, a wheelbase of 3,400 mm (the 2026 rules' maximum, art. C2.3.3; the rules also cap the width
+  // at 1,900 mm, art. C2.3.1). The front wing may begin 1,250 mm ahead of the front axle (appendix C2 §22) and the
+  // rear wing's endplates end 750 mm behind the rear one (§31), so the drawing is about 5,400 mm long over the wings.
   length: 550,
   width: 190,
   height: 97,
@@ -27,8 +27,9 @@ export const CAR = {
   rearW: 37.5,
   slick: true,
   wheelCovers: true,
-  // A lip over each front tyre, on the brake drum (art. C3.14.3, optional); drawn small.
-  frontWinglets: true,
+  // No deflector over the front tyres: the 2022-25 brake-drum winglets were deleted for 2026 (FIA 2026 rules
+  // summary; PlanetF1, Formula1.com). The wheel wake control boards ahead of the sidepods take their job.
+  frontWinglets: false,
   floorZ: 6,
   tubZ: 6,
   tubRear: -40,
@@ -84,9 +85,11 @@ export const CAR = {
 };
 
 // The 2026 livery after photographs of the car: papaya and anthracite as before, with more papaya on the engine cover and
-// the front wing for the 2026 rule that at least 55% of the body be painted, and a dark green airbox and mirrors for
-// Allwyn (en.wikipedia). The body and wings papaya, the engine cover anthracite, the lower flanks black.
-export const PAINT = { paintorange: "#ff8000", paintblack: "#141516", paintdark: "#1c1d20", paintgreen: "#0e5a47" };
+// the front wing for the 2026 rule that at least 55% of the body be painted, and a dark teal airbox for Allwyn
+// (en.wikipedia; its shade after the gallery photographs). The nose's and tub's tops, the sidepods' fronts, the front
+// wing's endplates and the rear wing papaya; the engine cover anthracite crossed by a papaya diagonal ahead of the
+// rear wing; the lower flanks, the undercuts, the front wing's elements, the halo and the mirrors black.
+export const PAINT = { paintorange: "#ff8000", paintblack: "#141516", paintdark: "#1c1d20", paintgreen: "#145a62" };
 // The rims were black.
 export const RIM = "#1a1b1e";
 

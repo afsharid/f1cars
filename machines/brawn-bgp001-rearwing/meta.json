@@ -9,8 +9,8 @@
     "tr": "BGP 001 arka kanadı"
   },
   "summary": {
-    "en": "Narrow and tall, as the 2009 rules required: 750 mm wide and 950 mm high, two elements between louvred endplates, a beam wing below and one central pylon on the gearbox. The rules made it so to leave a cleaner wake for a car following behind.",
-    "tr": "2009 kurallarının istediği gibi dar ve yüksek: 750 mm genişlik ve 950 mm yükseklik; panjurlu uç plakaları arasında iki eleman, altta kiriş kanat ve şanzımanın üstünde tek orta direk. Kurallar onu, arkadan gelen araca daha temiz bir iz bırakmak için böyle yaptı."
+    "en": "Narrow and tall, as the 2009 rules required: 750 mm wide and 950 mm high, two elements between flat endplates, a beam wing below and one central pylon on the gearbox. The rules made it so to leave a cleaner wake for a car following behind.",
+    "tr": "2009 kurallarının istediği gibi dar ve yüksek: 750 mm genişlik ve 950 mm yükseklik; düz uç plakaları arasında iki eleman, altta kiriş kanat ve şanzımanın üstünde tek orta direk. Kurallar onu, arkadan gelen araca daha temiz bir iz bırakmak için böyle yaptı."
   },
   "specs": [
     {
@@ -49,8 +49,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, with louvres near the top rear",
-        "tr": "uzun, üst arka köşesinde panjurlar"
+        "en": "tall and flat, the lower front corner cut away in a curve, a row of small slits near the top front",
+        "tr": "uzun ve düz; alt ön köşesi kavisli olarak kesik, üst ön köşesinin yakınında bir sıra küçük yarık"
       }
     },
     {

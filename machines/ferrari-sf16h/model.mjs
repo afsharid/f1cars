@@ -25,13 +25,15 @@ export const CAR = {
   tubZ: 6,
   tubRear: -40,
   // The bulkhead runs 15 past the front axle; 2014 rules: its top at most 525 mm above the reference plane (the
-  // floor's underside, z = 4), and the nose's tip at most 185 mm above it. The SF16-H's nose falls to a long, thin
-  // tip that reaches the front wing's leading edge.
+  // floor's underside, z = 4), and the nose's tip at most 185 mm above it. The SF16-H's nose is short and blunt: on
+  // the side photograph its tip is about 1,110 mm ahead of the front axle, some 400 mm behind the front wing's
+  // leading edge (which stays where it was measured, 1,510 mm ahead of the axle).
   noseRoot: 195,
-  noseTip: 331,
+  noseTip: 300,
+  wingLE: 331,
   bulkTop: 56.5,
-  // The front wing's two pylons stand close together under the thin nose tip (representative).
-  pylonY: 2.6,
+  // The front wing's two pylons stand under the blunt nose tip (spacing representative).
+  pylonY: 5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).
   keelY: 9,

@@ -169,6 +169,32 @@ function loft(piece, mat, F, A0, B0, s0, s1, { name, inner = "", extra = "", bia
   return { id, paths };
 }
 const prism = (piece, mat, F, poly, s0, s1, options) => loft(piece, mat, F, poly, poly, s0, s1, options);
+// Livery: a colour field painted on one side face of a loft (the face from section vertex i to vertex j, before
+// ccw). `samples` are [u, t0, t1]: at u (within s0..s1) the field runs from fraction t0 to t1 of the way from i
+// to j. It is drawn in the face's own shade, in the paint's colours, and goes in the loft's `inner` so the panel
+// lines stay on top.
+function paintField(mat, F, A0, B0, s0, s1, i, j, samples) {
+  const sec = (u) => lerpPoly(A0, B0, (u - s0) / (s1 - s0));
+  const on = (u, t) => {
+    const q = sec(u);
+    return inFrame(F, u, [q[i][0] + (q[j][0] - q[i][0]) * t, q[i][1] + (q[j][1] - q[i][1]) * t]);
+  };
+  const lower = samples.map(([u, t0]) => on(u, t0));
+  const upper = samples.map(([u, , t1]) => on(u, t1));
+  const ring = [...lower, ...upper.reverse()];
+  const uMid = (samples[0][0] + samples[samples.length - 1][0]) / 2;
+  const mid = sec(uMid);
+  const c = inFrame(F, uMid, mid.reduce((sum, p) => [sum[0] + p[0] / mid.length, sum[1] + p[1] / mid.length], [0, 0]));
+  const face = G.mul3(ring.reduce((sum, p) => G.add3(sum, p), [0, 0, 0]), 1 / ring.length);
+  const [p0, p1] = [on(s0, 0), on(s1, 1)];
+  const [p2, p3] = [on(s1, 0), on(s0, 1)];
+  let n = G.unit3(G.cross3(G.sub3(p1, p0), G.sub3(p3, p2)));
+  if (G.dot3(n, G.sub3(face, c)) < 0) n = G.mul3(n, -1);
+  if (G.dot3(n, V) <= 1e-6) return "";
+  const band = G.bandOf(G.dot3(n, G.lightOf(P)));
+  const d = k.pathOf(ring.map(at), true);
+  return `<g class="m-${mat}">${band === 4 ? `<path class="iso-top" d="${d}"/>` : `<path class="iso-shade" data-shade="${band}" d="${d}"/>`}</g>`;
+}
 function boxAt(piece, mat, min, max, { name, extra = "", inner = "", bias = 0, owner, bevel = 0.4, steps = 2, r = 0.6 } = {}) {
   const id = nameFor(name ?? `${piece}.box`);
   const plan = { x: min[0], y: min[1], w: max[0] - min[0], d: max[1] - min[1], r };
@@ -593,7 +619,11 @@ function pod(side) {
   const tailSide = (x, z) => [x, side * (58 + (16 * (x - CAR.podRear)) / 34 + 0.05), z];
   const tailPanel = side > 0 ? Ln(panelOn(tailSide, -42, 14.5, 20, 7, 1.4), { tone: "lo" }) : "";
   const tailPins = side > 0 ? Dots([[-40.4, 16.1], [-23.6, 16.1], [-40.4, 19.9], [-23.6, 19.9]].map(([x, z]) => at(tailSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "metaltitanium", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
+  // The pod's tail in Audi Red, its front titanium (the livery's split behind the roll hoop, gallery photographs).
+  // The red begins at x -22, about 2.1 m behind the front axle, as in sculpt.mjs: the taper's first 8 ahead of that
+  // are titanium, a field over each of its faces.
+  const titanium = TAIL.map((_, i) => paintField("metaltitanium", XF, TAIL, MID, CAR.podRear, -14, i, (i + 1) % TAIL.length, [[-22, 0, 1], [-14, 0, 1]])).join("");
+  loft(piece, "paintred", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: titanium + tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
 }
 pod(1);
 pod(-1);
@@ -904,14 +934,15 @@ const fMainTop = (x, y) => [x, y, 10.6 + ((T0 - 6 - x) * 0.4) / 18 + 0.05];
 const hingeYs = [22, 48, -56, -30];
 const fwHinges = hingeYs.map((y) => panelOn(fMainTop, T0 - 22, y, 12, 8, 1.4)).join("");
 const hingePinsF = Dots(hingeYs.flatMap((y) => [T0 - 19, T0 - 13].map((x) => at(fMainTop(x, y + 4)))), { size: 0.45, tone: "hi" });
-prism("frontWing", "metaltitanium", YF, FW_MAIN, -FW_IN, FW_IN, { name: "frontWing.main", inner: Ln(fwHinges, { tone: "lo" }), extra: hingePinsF });
-prism("frontWing", "metaltitanium", YF, FW_FLAP, -FW_IN, FW_IN, { name: "frontWing.flap" });
+// The wings black carbon, as the car's (gallery photographs; the 3D view's aero3d.mjs paints them the same).
+prism("frontWing", "paintblack", YF, FW_MAIN, -FW_IN, FW_IN, { name: "frontWing.main", inner: Ln(fwHinges, { tone: "lo" }), extra: hingePinsF });
+prism("frontWing", "paintblack", YF, FW_FLAP, -FW_IN, FW_IN, { name: "frontWing.flap" });
 for (const side of [1, -1]) {
-  prism("frontWing", "metaltitanium", YF, FW_FLAP2, side > 0 ? 15 : -FW_IN, side > 0 ? FW_IN : -15, { name: "frontWing.flap2" });
+  prism("frontWing", "paintblack", YF, FW_FLAP2, side > 0 ? 15 : -FW_IN, side > 0 ? FW_IN : -15, { name: "frontWing.flap2" });
   // The tip: a filler between the elements' ends and the endplate, where the elements roll into the plate.
-  prism("frontWing", "metaltitanium", YF, [[T0 - 4, 8], [T0 - 42, 8], [T0 - 42, 18], [T0 - 24, 18], [T0 - 4, 11]], side > 0 ? FW_IN : -SPAN_F + 1.2, side > 0 ? SPAN_F - 1.2 : -FW_IN, { name: "frontWing.tip" });
+  prism("frontWing", "paintblack", YF, [[T0 - 4, 8], [T0 - 42, 8], [T0 - 42, 18], [T0 - 24, 18], [T0 - 4, 11]], side > 0 ? FW_IN : -SPAN_F + 1.2, side > 0 ? SPAN_F - 1.2 : -FW_IN, { name: "frontWing.tip" });
   // The nose stands on two pylons from the main plane (2026 rules, art. C3.10.7: within 50-150 mm of the centre line).
-  prism("frontWing", "metaltitanium", YF, [[T0 - 6, 10.6], [T0 - 14, 10.8], [T0 - 14, 13.95], [T0 - 6, 13.95]], side * 10 - 1.2, side * 10 + 1.2, { name: "frontWing.pylon" });
+  prism("frontWing", "paintblack", YF, [[T0 - 6, 10.6], [T0 - 14, 10.8], [T0 - 14, 13.95], [T0 - 6, 13.95]], side * 10 - 1.2, side * 10 + 1.2, { name: "frontWing.pylon" });
 }
 // The near endplate's outer face: the flap adjuster's slot and the fasteners of the wing's mounting brackets.
 const fwPlate = (x, z) => [x, SPAN_F + 0.05, z];
@@ -920,12 +951,12 @@ const fwPins = Dots([[T0 - 4, 9], [T0 - 14, 9], [T0 - 40, 21], [T0 - 47, 20]].ma
 for (const side of [1, -1]) {
   // Endplate (2026 rules): a plate curving up from a footplate to a top edge that falls toward the nose, its lower
   // rear corner carrying a small diveplane turned out (appendix C2 §23, §26).
-  prism("frontWing", "metaltitanium", YF, [[T0 - 0.5, 7], [T0 - 51, 7], [T0 - 51, 22], [T0 - 36, 26], [T0 - 14, 20], [T0 - 2, 12]], side > 0 ? SPAN_F - 1.2 : -SPAN_F, side > 0 ? SPAN_F : -SPAN_F + 1.2, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([T0 - d, -SPAN_F + 1.25, 21 - (45 - d) * 0.2])), { size: 0.45, tone: "hi" }) });
+  prism("frontWing", "paintblack", YF, [[T0 - 0.5, 7], [T0 - 51, 7], [T0 - 51, 22], [T0 - 36, 26], [T0 - 14, 20], [T0 - 2, 12]], side > 0 ? SPAN_F - 1.2 : -SPAN_F, side > 0 ? SPAN_F : -SPAN_F + 1.2, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([T0 - d, -SPAN_F + 1.25, 21 - (45 - d) * 0.2])), { size: 0.45, tone: "hi" }) });
   // Footplates: a flat plate along the endplate's foot, turned outboard to the wing's full 900 mm (appendix C2 §24) and
   // a shorter one inboard (§25).
   boxAt("frontWing", "carbon2", [T0 - 50, side > 0 ? SPAN_F - 4 : -FOOT_F, 6], [T0 - 1, side > 0 ? FOOT_F : -SPAN_F + 4, 7], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
   // The diveplane on the outer face.
-  boxAt("frontWing", "metaltitanium", [T0 - 46, side > 0 ? SPAN_F : -SPAN_F - 3, 17.5], [T0 - 32, side > 0 ? SPAN_F + 3 : -SPAN_F, 18.3], { name: "frontWing.diveplane", r: 0.8, steps: 2, bevel: 0.2 });
+  boxAt("frontWing", "paintblack", [T0 - 46, side > 0 ? SPAN_F : -SPAN_F - 3, 17.5], [T0 - 32, side > 0 ? SPAN_F + 3 : -SPAN_F, 18.3], { name: "frontWing.diveplane", r: 0.8, steps: 2, bevel: 0.2 });
   // Flap adjuster: a thumbwheel on the endplate's outer face at the flap's pivot, and the slot it rides in.
   const outer = side > 0 ? SPAN_F : -SPAN_F;
   const AF = G.frameOf([T0 - 30, outer, 17], [0, side, 0], [1, 0, 0], [0, 0, 1]);
@@ -965,9 +996,9 @@ const pylonPins = Dots([[-190.4, -4.4], [-180.6, -4.4], [-190.4, 4.4], [-180.6, 
 const hinges = [1, -1].map((s) => panelOn(flapTop, -200, s > 0 ? 36 : -44, 9, 8, 1.4)).join("");
 const hingePins = Dots([1, -1].flatMap((s) => [-198, -193].map((x) => at(flapTop(x, s * 40)))), { size: 0.45, tone: "hi" });
 const EP_T = 1.4;
-prism("rearWing", "metaltitanium", YF, RW_MAIN, -TIP_R, TIP_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
-prism("rearWing", "metaltitanium", YF, RW_FLAP, -TIP_R, TIP_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
-prism("rearWing", "metaltitanium", YF, RW_FLAP2, -TIP_R, TIP_R, { name: "rearWing.flap2" });
+prism("rearWing", "paintblack", YF, RW_MAIN, -TIP_R, TIP_R, { name: "rearWing.main", inner: Ln(pylonPlate, { tone: "lo" }), extra: pylonPins });
+prism("rearWing", "paintblack", YF, RW_FLAP, -TIP_R, TIP_R, { name: "rearWing.flap", inner: Ln(hinges, { tone: "lo" }), extra: hingePins });
+prism("rearWing", "paintblack", YF, RW_FLAP2, -TIP_R, TIP_R, { name: "rearWing.flap2" });
 // The brace: one slim stay between the endplates' feet, 310-350 mm up and 375-625 mm behind the rear axle
 // (appendix C2 §33.14), reaching 375 mm from the centre line, where the beam wing of 2022-25 was; the pylons split it.
 const BRACE = [
@@ -977,7 +1008,7 @@ const BRACE = [
   [-200, 34.4],
 ];
 const BRACE_Y = 37.5;
-for (const side of [1, -1]) prism("rearWing", "metaltitanium", YF, BRACE, side > 0 ? 6 : -BRACE_Y, side > 0 ? BRACE_Y : -6, { name: "rearWing.brace" });
+for (const side of [1, -1]) prism("rearWing", "paintblack", YF, BRACE, side > 0 ? 6 : -BRACE_Y, side > 0 ? BRACE_Y : -6, { name: "rearWing.brace" });
 for (const side of [1, -1]) {
   // Endplate (2026 rules, appendix C2 §31): from 250 mm up to the wing's top, its front edge swept back below the
   // main plane to clear the rear tyre, its rear edge cut forward below, a notch out of its top rear corner (§33.20).
@@ -986,7 +1017,7 @@ for (const side of [1, -1]) {
   const pins = side > 0 ? Dots([-176, -186, -196].map((x) => at([x, TIP_R + EP_T, TOP - 12])), { size: 0.5, tone: "hi" }) + Ln(seam, { tone: "lo" }) : "";
   // The far endplate shows its inner face: the bolts that hold the three elements and the brace.
   const innerBolts = side < 0 ? Dots([[-175, TOP - 10], [-184, TOP - 9.6], [-193, TOP - 5], [-205, TOP - 1.6], [-206, 33]].map(([x, z]) => at([x, -TIP_R + 0.05, z])), { size: 0.5, tone: "hi" }) : "";
-  prism("rearWing", "metaltitanium", YF, [[-172, 70], [-184, 60], [-191, 50], [-194, 40], [-196, 25], [-200, 25], [-230, 32.5], [-230, 62.5], [-218, 86], [-213.5, 84], [-213.5, TOP + 0.8], [-172, TOP + 0.8]], side > 0 ? TIP_R : -TIP_R - EP_T, side > 0 ? TIP_R + EP_T : -TIP_R, { name: "rearWing.endplate", extra: pins + innerBolts });
+  prism("rearWing", "paintblack", YF, [[-172, 70], [-184, 60], [-191, 50], [-194, 40], [-196, 25], [-200, 25], [-230, 32.5], [-230, 62.5], [-218, 86], [-213.5, 84], [-213.5, TOP + 0.8], [-172, TOP + 0.8]], side > 0 ? TIP_R : -TIP_R - EP_T, side > 0 ? TIP_R + EP_T : -TIP_R, { name: "rearWing.endplate", extra: pins + innerBolts });
 }
 // Two pylons from the gearbox up to the main plane, either side of the tailpipe (their form: representative).
 const pylonSide = (x, z) => [x, 6.05, z];
@@ -1023,7 +1054,7 @@ const COVER = [
   [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
   [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
 ];
-for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "metaltitanium", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
+for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "paintblack", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
 const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
 const STAGGER3D = ["cover", ...STAGGER];
 const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
