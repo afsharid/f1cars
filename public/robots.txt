@@ -4,6 +4,8 @@ License: https://paddock.ozan.ing/license.xml
 
 User-agent: *
 Allow: /
+Disallow: /mcp
+Disallow: /a2a
 
 User-agent: OAI-SearchBot
 Allow: /
