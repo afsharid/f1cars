@@ -4,7 +4,7 @@
 - [A frozen watershed — Autosport](https://www.autosport.com/general/news/a-frozen-watershed-5077344/5077344/) (via the research notes' search summary): the 2007 rules: 19,000 rpm, engines frozen at their late-2006 specification, Bridgestone the only tyre supplier.
 - Not published: tyre widths, the steering, the radiators, the V8's length (estimated about 100 mm shorter than the V10) and the exact shapes of the bodywork, nose and wings, which follow the photographs in the gallery below. The model keeps the 248 F1's body shapes on the longer wheelbase. The drawing's livery is a plain red inspired by the car, with no team or sponsor marks; the 3D model shows the season's first, brighter red.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. Marlboro is shown as the car carried it where tobacco branding was allowed in 2007 (Bahrain, Monaco and China), in white lettering; at other rounds a bar code stood in the same places.
 

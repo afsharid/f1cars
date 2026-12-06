@@ -2,7 +2,7 @@
 - [The new McLaren MP4-23 — grandprix.com](https://www.grandprix.com/ns/ns19958.html): the launch; Johnnie Walker moved from the barge boards to the rear-wing endplates, and the barge boards and front-wing endplates carried no sponsors.
 - Not published: the tracks (the model uses the same representative tracks as the site's Ferraris), tyre widths, the brakes' maker, the steering, the radiators, and the exact shapes of the bodywork, nose and wings. The model uses the site's representative shapes of the era on the published length and wheelbase, coloured after the photographs in the gallery below. The drawing's livery is a plain silver inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

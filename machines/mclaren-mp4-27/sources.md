@@ -5,7 +5,7 @@
 - [2012 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2012_Formula_One_World_Championship): the nose may be at most 55 cm high 150 mm ahead of the front bulkhead (62.5 cm before), which led to the "platypus" noses of teams keeping their 2011 chassis; strict limits on the tailpipes' position, so the exhausts left much higher than in 2011 and away from the diffuser, and blowing exhaust over the car to make downforce was banned; DRS disabled under yellow flags in its sector from the British Grand Prix. The French article measures the 550 mm from the reference plane, the English one from the ground; the model's nose stays below both.
 - Not published: length, width, height, wheelbase, tracks, rim and tyre sizes, the steering, and the exact shapes of the bodywork, nose and wings. The model's wheelbase (about 3,360 mm) and overhangs (about 1,180 mm ahead of the front axle and 500 mm behind the rear one, about 5,040 mm in all) are measured against the wheels' 660 mm diameter on a side photograph (the 2012 Canadian Grand Prix, in the gallery below); its tracks and tyre widths are estimated; shapes follow the gallery's photographs. The drawing's livery is a plain silver and red inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

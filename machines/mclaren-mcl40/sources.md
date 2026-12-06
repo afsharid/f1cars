@@ -4,7 +4,7 @@
 - [FIA 2026 Formula 1 Regulations, section C (technical), issue 17, 28 April 2026](https://api.fia.com/system/files/documents/fia_2026_f1_regulations_-_section_c_technical_-_iss_17_-_2026-04-28.pdf): the dimensions, masses, wings, floor, tailpipe and rims as cited for the W17.
 - Not published: the length, the tracks, the tyres' exact sizes, and the exact shapes of the bodywork, nose, floor and wings. The model's tracks are estimated; its floor follows the rules' limits; the sidepods' shallow channel and the engine cover's hump are representative, after the photographs. The drawing's livery is a plain papaya inspired by the car, with no team or sponsor marks; the 3D model's anthracite engine cover, black lower flanks and green airbox follow the photographs.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`): the 2026 Austrian, Chinese and Australian Grands Prix. The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

@@ -3,7 +3,7 @@
 - [2014 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship): the 2014 rules: 1.6-litre turbo V6 hybrid power units; front wing at most 1,650 mm wide; beam wing banned; nose tip at most 185 mm above the reference plane; one exhaust tailpipe, angled upward; minimum weight 691 kg; eight forward ratios fixed for the season.
 - Not published: the length, the wheelbase and the tracks. The drawing's proportions are measured on the side photograph in the gallery (Silverstone, 2017, Andrew & Alan Frost, CC BY 2.0), where both near-side tyres show at the same size, scaled by the tyres' 660 mm diameter: a wheelbase of about 3,430 mm, the front wing about 1,310 mm ahead of the front axle and the rear wing about 500 mm behind the rear one (about 5,240 mm in all). These are estimates, good to about ±100 mm. The tracks are estimated. The shapes of the bodywork, nose and wings, the suspension's pick-up points and the rear wing's pylons follow the photographs and are representative. The drawing's livery is a plain white inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after photographs of the car taken in 2014 (the British Grand Prix, a June 2014 show car and the São Paulo motor show; placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. The Martini stripes are painted as part of the livery.
 

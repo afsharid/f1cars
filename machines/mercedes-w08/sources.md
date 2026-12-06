@@ -7,7 +7,7 @@
 - The halo: compulsory from 2018 ([FIA 2018 Formula One Technical Regulations](https://www.fia.com/file/64927/download/20785)); the W08, like every 2017 car, raced with an open cockpit.
 - Not published: the exact length, the tracks, and the exact shapes of the bodywork, nose and wings. The model uses the English Wikipedia's 3,726 mm wheelbase (the German and French articles give 3,760 mm); its front overhang, about 1,150 mm, is measured on the side photograph from Silverstone in the gallery against the wheelbase (within the 1,225 mm the rules allow ahead of the front axle, [FIA 2021 Technical Regulations](https://www.fia.com/sites/default/files/2021_formula_1_technical_regulations_-_iss_9_-_2021-03-05.pdf), art. 3.2.3; the 2017-18 texts were not checked for it), and its rear overhang, about 800 mm, is carried over from the W05 Hybrid's drawing; so the drawing is about 5,670 mm long, which fits "over 5,000 mm". The tracks are estimated so that the wheels' outer faces stand just inside the 2,000 mm limit. Shapes follow the photographs in the gallery below; the 3D model shows the full fin and the T-wing the car raced with from the Singapore Grand Prix. The drawing's livery is a plain silver inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

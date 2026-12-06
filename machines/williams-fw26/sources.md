@@ -4,7 +4,7 @@
 - Estimated: the wheelbase and tracks. Williams did not publish them, and the period spec table at flyinglap.com.br that gives the F2004's has none for the FW26. One car database ([FastestLaps](https://fastestlaps.com/models/williams-fw26)) lists a 2,880 mm wheelbase with no source and no second source agrees, so the model uses an estimated 3,050 mm, the era's usual length. The tracks (1,480 mm front, 1,420 mm rear) are chosen so the width over the tyres is the published 1,800 mm.
 - Not published anywhere we found: the exact shapes of the bodywork, nose, tusks and wing profiles, which follow the photographs in the gallery below (launch specification with the walrus nose). The livery is a plain white and dark blue inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

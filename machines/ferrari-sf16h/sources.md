@@ -4,7 +4,7 @@
 - [2014 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2014_Formula_One_World_Championship): the turbo hybrid rules in force since 2014: front wing at most 1,650 mm wide, no beam wing, nose tip at most 185 mm above the reference plane, one tailpipe angled upward, eight forward ratios.
 - Not published: the length, the wheelbase and the tracks. The drawing's proportions are measured on the side photograph in the gallery (the 2016 British Grand Prix, with the halo prototype then being tested; the model leaves it off, as the car raced without it), scaled by the tyres' 660 mm diameter: a wheelbase of about 3,350 mm, the front wing about 1,510 mm ahead of the front axle and the rear wing 430 to 500 mm behind the rear one. These are estimates, good to about ±100 mm. The tracks are estimated; the shapes of the bodywork, nose and wings, the suspension's pick-up points, the rear wing's pylons and the turbocharger's position follow the photographs or are representative. The drawing's livery is a plain red inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after photographs of the car taken during the 2016 season (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. The artwork files are the same as on this site's 2018 SF71H where the marks are the same.
 

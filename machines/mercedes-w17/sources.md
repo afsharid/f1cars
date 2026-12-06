@@ -6,7 +6,7 @@
 - [McLaren MCL40 — Wikipedia (de)](https://de.wikipedia.org/wiki/McLaren_MCL40) and [Audi R26 — Wikipedia (de)](https://de.wikipedia.org/wiki/Audi_R26): the 2026 cars' tyres 280 mm wide at the front and 375 mm at the rear on 18 in wheels (Pirelli's own sizes were not fetched; the tyres' diameter is taken as 2022-25's 720 mm, estimated).
 - Not published: the tracks, the tyres' exact sizes, and the exact shapes of the bodywork, nose, floor and wings. The model's tracks are estimated so that the front wheels' outer faces stand just inside the 1,900 mm limit (which the tyres may exceed) and the rear ones a little outside it, clear of the rear wing's endplates; the floor's underside follows the rules' limits, not Mercedes' shapes; the engine cover's hump is representative. The drawing's livery is a plain black inspired by the car, with no team or sponsor marks; the 3D model's silver nose, black body and Petronas green line follow the photographs.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`): the 2026 Austrian and Chinese Grands Prix. The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

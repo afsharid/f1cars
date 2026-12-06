@@ -4,7 +4,7 @@
 - [2011 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2011_Formula_One_World_Championship): the diffuser's maximum height cut from 175 mm to 125 mm and double diffusers banned, with single exhaust-blown diffusers still allowed; off-throttle blowing banned by the FIA early in the season and the ban then repealed; the F-duct banned and the drag reduction system (DRS) introduced; KERS optional again, the minimum weight raised from 620 to 640 kg; Pirelli the sole tyre supplier.
 - Not published: length, width, height, wheelbase, tracks, rim and tyre sizes, the steering, and the exact shapes of the bodywork, nose and wings. The model's wheelbase (about 3,380 mm) and overhangs (about 990 mm ahead of the front axle and 500 mm behind the rear one, about 4,870 mm in all) are measured against the wheels' 660 mm diameter on a side photograph (the 2011 Malaysian Grand Prix, in the gallery below); its tracks and tyre widths are estimated; shapes follow the gallery's photographs. The drawing's livery is a plain dark blue and yellow inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. The car is shown as it raced in 2011.
 

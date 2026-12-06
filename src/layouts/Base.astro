@@ -42,9 +42,19 @@ const nav = [
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL("/og.png", site.url).toString()} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
     <meta property="og:site_name" content={site.name} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL("/og.png", site.url).toString()} />
     <meta name="agent:protocol" content="webmcp, agent-skills, ard-catalog" />
     <meta name="agent:skills" content="https://paddock.ozan.ing/.well-known/agent-skills/index.json" />
     <meta name="agent:catalog" content="https://paddock.ozan.ing/.well-known/ai-catalog.json" />
@@ -61,7 +71,7 @@ const nav = [
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
       "url": canonical,
-      "name": pageTitle,
+      "name": path ? title : site.name,
       "description": description,
       "inLanguage": ["en", "tr"],
       "isPartOf": { "@type": "WebSite", "url": "https://ozan.ing/", "name": "ozan.ing" },

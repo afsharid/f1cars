@@ -6,7 +6,7 @@
 - Length: one technical database ([F1Technical](https://www.f1technical.net/f1db/cars/887/renault-r25), via a search summary) gives 4,800 mm; the model uses the 4,600 mm that the English and French Wikipedia articles agree on.
 - Not published: rim maker and size beyond the 13 in rule, tyre widths, steering, and the exact shapes of the bodywork, nose and wings, which follow the photographs in the gallery below (the Mild Seven livery as on show at the Museo Fernando Alonso, 2017). The drawing's livery is a plain blue and yellow inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. The car is shown in its Mild Seven livery, tobacco branding included, as it raced at most 2005 Grands Prix.
 

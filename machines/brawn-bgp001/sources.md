@@ -4,7 +4,7 @@
 - [Brawn BGP 001 — Wikipedia (de)](https://de.wikipedia.org/wiki/Brawn_BGP_001): the 2009 wing rules: front wing 180 cm wide (from 140 cm) and lower, rear wing 75 cm wide (from 100 cm) and 95 cm high (from 80 cm); diffuser behind the rear axle, at most 175 mm high. The model's wings and diffuser follow these limits.
 - Not published: length and height, rim size beyond the 13 in rule, the steering, and the exact shapes of the bodywork, nose and wings. The model's overhangs (about 1,180 mm ahead of the front axle and 500 mm behind the rear one, about 4,860 mm in all) are measured against the wheels on a side photograph (the 2009 German Grand Prix, in the gallery below); shapes follow the gallery's photographs. The drawing's livery is a plain white inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. The car is shown as it raced in mid-2009, with its Virgin and MIG logos.
 

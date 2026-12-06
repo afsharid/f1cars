@@ -4,7 +4,8 @@ interface Props { value: string }
 const { value } = Astro.props;
 const chars = [...value];
 ---
-<span class="roll" data-roll aria-label={value}>
+<span class="roll" data-roll>
+  <span class="sr-only">{value}</span>
   {chars.map((c, i) => /\d/.test(c) ? (
     <span class="d" aria-hidden="true" style={`--n:${c};--i:${i}`}><span>{[0,1,2,3,4,5,6,7,8,9].map((n) => <span>{n}</span>)}</span></span>
   ) : <span aria-hidden="true">{c}</span>)}

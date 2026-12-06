@@ -9,7 +9,7 @@
 - [2018 Formula One World Championship — Wikipedia](https://en.wikipedia.org/wiki/2018_Formula_One_World_Championship): the halo introduced in 2018.
 - Not published: the length, the wheelbase, the tracks, the suspension's push- or pull-rod layout, and the exact shapes of the bodywork, nose and wings. The model's wheelbase (about 3,650 mm) and front overhang (about 1,220 mm) are measured on the side photograph from the 2021 Austrian Grand Prix in the gallery (Lukas Raich, CC BY-SA 4.0): the four edges of the two tyres along the car's side, with the tyres' 670 mm diameter, give about 3,660 mm by the cross-ratio (which perspective does not change) and about 3,620 mm by simple scaling. The rear overhang is carried over from the W08's drawing, so the drawing is about 5,670 mm long. The tracks are estimated so that the wheels' outer faces stand just inside the 2,000 mm limit; the suspension is shown with pushrods at the front and pull rods at the rear, as on the W08 and the SF71H. The car is drawn level, without its rake. The drawing's livery is a plain dark blue inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`): the 2021 Austrian Grand Prix, where Oracle and Tezos already sat on the car. The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

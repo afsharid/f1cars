@@ -3,9 +3,9 @@
 - 2004 FIA Formula One technical regulations: front wing at most 1,400 mm wide, rear wing at most 1,000 mm wide; nothing more than 150 mm behind the rear axle may stand over 800 mm above the reference plane (Article 3.10.1, checked against the [2005 text](https://www.formula1.it/news/1175/1/regolamento-tecnico-2005-inglese), which carries the same limit), so the rear wing's top sits at that height; grooved tyres, 13 in rims. The model's wing spans follow these limits.
 - [Ferrari F2004 — flyinglap.com.br, spec table](https://www.flyinglap.com.br/ferrari-f2004/): 3,050 mm wheelbase, 1,470 mm front and 1,405 mm rear track; BBS wheels; Sachs rotary dampers at the rear. The model uses these.
 - Not published anywhere we found: the exact shapes of the bodywork and wing profiles, which follow the photographs in the gallery below.
-- [Atlas F1 — Technical Analysis: Ferrari F2004 (Craig Scarborough, Jan 2004)](http://www.atlasf1.com/2004/jan28/scarborough.html): the lower beam wing has deep sections at its outer ends and a full-width Gurney; the gearbox case is cast titanium, mostly wrapped in a carbon-fibre skin. Both are shown in the 3D model.
+- [Atlas F1 — Technical Analysis: Ferrari F2004 (Craig Scarborough, Jan 2004)](https://www.atlasf1.com/2004/jan28/scarborough.html): the lower beam wing has deep sections at its outer ends and a full-width Gurney; the gearbox case is cast titanium, mostly wrapped in a carbon-fibre skin. Both are shown in the 3D model.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. Marlboro is shown as the car carried it where tobacco branding was allowed in 2004; at other rounds it raced with a white-and-red bar code in the same places.
 

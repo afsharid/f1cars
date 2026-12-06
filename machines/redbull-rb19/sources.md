@@ -8,7 +8,7 @@
 - [FIA accepted breach agreement, as reported](https://www.planetf1.com/news/fia-announce-red-bull-fine-and-10-reduction-in-car-development): for the 2022 cost-cap overspend, a US$7 million fine and 10% less aerodynamic testing time for 2023.
 - Not published: the length, the wheelbase, the height, the tracks, and the exact shapes of the bodywork, nose, floor and wings. The model's wheelbase is the rules' 3,600 mm maximum; its front overhang, about 1,250 mm to the front wing's leading edge, is the ratio to the wheelbase measured on the side photograph from the 2023 Austrian Grand Prix in the gallery (Lukas Raich, CC BY-SA 4.0); the rear wing's endplates end 680 mm behind the rear axle (the rules), so the drawing is about 5,530 mm long. The tracks are estimated so that the wheels' outer faces stand just inside the 2,000 mm limit. The tunnels under the floor follow the rules' limits, not Red Bull's shapes. The drawing's livery is a plain dark blue inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`): the 2023 Austrian Grand Prix. The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement.
 

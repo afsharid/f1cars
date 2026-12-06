@@ -7,7 +7,7 @@
 - [Honda RA806E — Honda](https://global.honda/en/POWEREDbyHONDA/2006_ra806e/): the 2006 engine rules: 90° vee, bore at most 98 mm, at least 95 kg.
 - Not published: tyre widths, the steering, the radiators, and the exact shapes of the bodywork, nose and wings, which follow the photographs in the gallery below (above all the #5 car at Turin and Schumacher's car at Monaco). The V8's length is estimated (about 100 mm shorter than the V10). The drawing's livery is a plain red inspired by the car, with no team or sponsor marks.
 
-## Logos on the 3D model
+**Logos on the 3D model**
 
 Placed as decals after period photographs of the car (placements in `logos.json`). The logos are trademarks of their owners and are shown for historical accuracy only; there is no sponsorship, partnership or endorsement. Marlboro is shown as the car carried it where tobacco branding was allowed in 2006 (Bahrain, Malaysia, Australia, Monaco, China and Japan); at other rounds it raced with a bar code in the same places. The 3D model's white fields (engine cover flanks, barge boards, front-wing planes, rear-wing endplates) follow the same photographs.
 
