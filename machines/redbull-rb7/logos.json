@@ -1,230 +1,73 @@
 {
-  "note": "Placements after photographs of the RB7 in its 2011 livery (the 2011 Malaysian Grand Prix and a 2011-livery show car, in the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the RB7 in its 2011 livery: Malaysia, Spa, Barcelona, Jerez, and the cars shown at a motor show and in a museum (sources.md). Model units (10 mm): x forward, y to the left, z up. livery-*, bull*, badge, rauch, singha, fxdd, siemens, renault, ring-e, number-1 and tyre-pzero are drawn by livery.mjs.",
   "placements": [
-    {
-      "logo": "redbull",
-      "part": "sculpt.podN",
-      "from": [
-        -16,
-        200,
-        22
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 62
-    },
-    {
-      "logo": "redbull",
-      "part": "sculpt.podF",
-      "from": [
-        -16,
-        -200,
-        22
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 62
-    },
-    {
-      "logo": "infiniti",
-      "part": "sculpt.tubnose",
-      "from": [
-        46,
-        200,
-        42
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 17,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "total",
-      "part": "sculpt.tubnose",
-      "from": [
-        2,
-        200,
-        57
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "renault",
-      "part": "sculpt.cover",
-      "from": [
-        -84,
-        200,
-        60
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 24,
-      "both": true
-    },
-    {
-      "logo": "pirelli",
-      "part": "sculpt.tubnose",
-      "from": [
-        222,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 10
-    },
-    {
-      "logo": "casio",
-      "part": "sculpt.tubnose",
-      "from": [
-        236,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 10,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "pepejeans",
-      "part": "sculpt.tubnose",
-      "from": [
-        248,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 9,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "total",
-      "part": "sculpt.tubnose",
-      "from": [
-        258,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 9,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "infiniti",
-      "part": "sculpt.tubnose",
-      "from": [
-        274,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 6.5
-    },
-    {
-      "logo": "total",
-      "part": "frontWing.endplate",
-      "from": [
-        256,
-        200,
-        16
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 20,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "total",
-      "part": "rearWing.endplate",
-      "from": [
-        -184,
-        200,
-        93
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 20,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "infiniti",
-      "part": "rearWing.endplate",
-      "from": [
-        -184,
-        200,
-        85
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "redbull",
-      "part": "rearWing.endplate",
-      "from": [
-        -184,
-        200,
-        70
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 20,
-      "both": true
-    }
+    {"logo": "livery-cover", "part": "sculpt.cover", "from": [-64, 156, 79], "dir": [0, -1, 0], "width": 172, "at": [-64, 6, 79], "depth": 44, "facing": 0.03, "px": 3072, "up": [0, 0, 1], "paint": "gloss"},
+    {"logo": "livery-cover", "part": "sculpt.cover", "from": [-64, -156, 79], "dir": [0, 1, 0], "width": 172, "at": [-64, -6, 79], "depth": 44, "facing": 0.03, "px": 3072, "up": [0, 0, 1], "paint": "gloss", "mirror": true},
+    {"logo": "livery-flank", "part": "sculpt.tubnose", "from": [169, 169, 48], "dir": [0, -1, 0], "width": 186, "at": [169, 19, 48], "depth": 20, "facing": 0.1, "px": 3072, "up": [0, 0, 1], "paint": "gloss"},
+    {"logo": "livery-flank", "part": "sculpt.tubnose", "from": [169, -169, 48], "dir": [0, 1, 0], "width": 186, "at": [169, -19, 48], "depth": 20, "facing": 0.1, "px": 3072, "up": [0, 0, 1], "paint": "gloss", "mirror": true},
+    {"logo": "livery-nose-side", "part": "sculpt.tubnose", "from": [259, 164, 44], "dir": [0, -1, 0], "width": 18, "at": [259, 14, 44], "depth": 16, "facing": 0.12, "px": 1024, "up": [0, 0, 1], "paint": "gloss"},
+    {"logo": "livery-nose-side", "part": "sculpt.tubnose", "from": [259, -164, 44], "dir": [0, 1, 0], "width": 18, "at": [259, -14, 44], "depth": 16, "facing": 0.12, "px": 1024, "up": [0, 0, 1], "paint": "gloss", "mirror": true},
+    {"logo": "livery-yellow", "part": "sculpt.tubnose", "from": [261.5, 0, 200], "dir": [0, 0, -1], "width": 36, "at": [261.5, 0, 52], "depth": 14, "facing": 0.12, "px": 512, "paint": "gloss"},
+    {"logo": "livery-pod-n", "part": "sculpt.podN", "from": [-37, 190, 38], "dir": [0, -1, 0], "width": 194, "at": [-37, 40, 38], "depth": 60, "facing": 0.06, "px": 4096, "up": [0, 0, 1], "paint": "gloss"},
+    {"logo": "livery-pod-f", "part": "sculpt.podF", "from": [-37, -190, 38], "dir": [0, 1, 0], "width": 194, "at": [-37, -40, 38], "depth": 60, "facing": 0.06, "px": 4096, "up": [0, 0, 1], "paint": "gloss"},
+    {"logo": "livery-podtop", "part": "sculpt.podN", "from": [8, 45, 208], "dir": [0, 0, -1], "width": 30, "at": [8, 45, 58], "depth": 30, "facing": 0.2, "px": 1024, "up": [1, 0, 0], "paint": "gloss", "mirror": true},
+    {"logo": "livery-podtop", "part": "sculpt.podF", "from": [8, -45, 208], "dir": [0, 0, -1], "width": 30, "at": [8, -45, 58], "depth": 30, "facing": 0.2, "px": 1024, "up": [1, 0, 0], "paint": "gloss"},
+    {"logo": "siemens", "part": "sculpt.podN", "from": [-54, 200, 29], "dir": [0, -1, 0], "width": 27.6, "at": [-54, 46, 29], "depth": 32, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "siemens", "part": "sculpt.podF", "from": [-42.4, -200, 29], "dir": [0, 1, 0], "width": 27.6, "at": [-42.4, -46, 29], "depth": 32, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "siemens", "part": "podN.shell", "from": [-54, 200, 29], "dir": [0, -1, 0], "width": 27.6, "at": [-54, 46, 29], "depth": 32, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "siemens", "part": "podF.shell", "from": [-42.4, -200, 29], "dir": [0, 1, 0], "width": 27.6, "at": [-42.4, -46, 29], "depth": 32, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "renault", "part": "sculpt.cover", "from": [-85.6, 166, 51], "dir": [0, -1, 0], "width": 37.6, "at": [-85.6, 16, 51], "depth": 24, "px": 1536, "up": [-0.1, 0, 1]},
+    {"logo": "renault", "part": "sculpt.cover", "from": [-85.6, -166, 51], "dir": [0, 1, 0], "width": 37.6, "at": [-85.6, -16, 51], "depth": 24, "px": 1536, "up": [-0.1, 0, 1]},
+    {"logo": "renault", "part": "sculpt.podN", "from": [-85.6, 170, 51], "dir": [0, -1, 0], "width": 37.6, "at": [-85.6, 20, 51], "depth": 16, "px": 1536, "up": [-0.1, 0, 1]},
+    {"logo": "renault", "part": "sculpt.podF", "from": [-85.6, -170, 51], "dir": [0, 1, 0], "width": 37.6, "at": [-85.6, -20, 51], "depth": 16, "px": 1536, "up": [-0.1, 0, 1]},
+    {"logo": "total", "part": "sculpt.collarN", "from": [25.5, 147.0, 155.6], "dir": [0, -0.8, -0.6], "width": 41, "at": [25.5, 27, 65.6], "depth": 16, "px": 1536, "tint": "#f1f3f5", "up": [0.06, 0, 1]},
+    {"logo": "total", "part": "sculpt.collarF", "from": [25.5, -147.0, 155.6], "dir": [0, 0.8, -0.6], "width": 41, "at": [25.5, -27, 65.6], "depth": 16, "px": 1536, "tint": "#f1f3f5", "up": [0.06, 0, 1]},
+    {"logo": "total", "part": "sculpt.podN", "from": [25.5, 147.0, 155.6], "dir": [0, -0.8, -0.6], "width": 41, "at": [25.5, 27, 65.6], "depth": 16, "px": 1536, "tint": "#f1f3f5", "up": [0.06, 0, 1]},
+    {"logo": "total", "part": "sculpt.podF", "from": [25.5, -147.0, 155.6], "dir": [0, 0.8, -0.6], "width": 41, "at": [25.5, -27, 65.6], "depth": 16, "px": 1536, "tint": "#f1f3f5", "up": [0.06, 0, 1]},
+    {"logo": "infiniti", "part": "sculpt.tubnose", "from": [93.5, 174, 49], "dir": [0, -1, 0], "width": 32, "at": [93.5, 24, 49], "depth": 10, "px": 1536, "tint": "#f1f3f5", "up": [0, 0, 1]},
+    {"logo": "infiniti", "part": "sculpt.tubnose", "from": [93.5, -174, 49], "dir": [0, 1, 0], "width": 32, "at": [93.5, -24, 49], "depth": 10, "px": 1536, "tint": "#f1f3f5", "up": [0, 0, 1]},
+    {"logo": "vane-number", "part": "podN.vane", "from": [70, 217, 49], "dir": [0, -1, 0], "width": 5.6, "at": [70, 67, 49], "depth": 8, "up": [0, 0, 1]},
+    {"logo": "vane-number", "part": "podF.vane", "from": [70, -217, 49], "dir": [0, 1, 0], "width": 5.6, "at": [70, -67, 49], "depth": 8, "up": [0, 0, 1]},
+    {"logo": "rauch", "part": "sculpt.bargeboardN", "from": [84.5, 195, 24.2], "dir": [0, -1, 0], "width": 24, "at": [84.5, 45, 24.2], "depth": 24, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "rauch", "part": "sculpt.bargeboardF", "from": [84.5, -195, 24.2], "dir": [0, 1, 0], "width": 24, "at": [84.5, -45, 24.2], "depth": 24, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "rauch", "part": "sculpt.mirrorN", "from": [244, 35, 73.2], "dir": [-1, 0, 0], "width": 8.6, "at": [94, 35, 73.2], "depth": 12, "up": [0, 0, 1]},
+    {"logo": "rauch", "part": "sculpt.mirrorF", "from": [244, -35, 73.2], "dir": [-1, 0, 0], "width": 8.6, "at": [94, -35, 73.2], "depth": 12, "up": [0, 0, 1]},
+    {"logo": "ring-e", "part": "sculpt.cover", "from": [-21, 141.4, 154.4], "dir": [0, -0.8, -0.6], "width": 11, "at": [-21, 21.4, 64.4], "depth": 8, "up": [0, 0, 1]},
+    {"logo": "ring-e", "part": "sculpt.cover", "from": [-21, -141.4, 154.4], "dir": [0, 0.8, -0.6], "width": 11, "at": [-21, -21.4, 64.4], "depth": 8, "up": [0, 0, 1]},
+    {"logo": "pepe-script", "part": "sculpt.podN", "from": [153.0, 41, 177.0], "dir": [-0.62, 0, -0.78], "width": 19, "at": [60, 41, 60], "depth": 16, "px": 1024, "up": [-0.78, 0, 0.62]},
+    {"logo": "pepe-script", "part": "sculpt.podF", "from": [153.0, -41, 177.0], "dir": [-0.62, 0, -0.78], "width": 19, "at": [60, -41, 60], "depth": 16, "px": 1024, "up": [-0.78, 0, 0.62]},
+    {"logo": "livery-pinstripes", "part": "sculpt.tubnose", "from": [195, 0, 200], "dir": [0, 0, -1], "width": 16, "at": [195, 0, 61], "depth": 14, "px": 1536, "paint": "gloss"},
+    {"logo": "badge", "part": "sculpt.plaque", "from": [178, 0, 70.6], "dir": [-1, 0, 0], "width": 7.4, "at": [28, 0, 70.6], "depth": 6, "px": 512, "up": [0, 0, 1]},
+    {"logo": "bulls", "part": "sculpt.tubnose", "from": [113, 0, 200], "dir": [0, 0, -1], "width": 35, "at": [113, 0, 65], "depth": 14, "px": 1024},
+    {"logo": "singha", "part": "sculpt.tubnose", "from": [149, 0, 200], "dir": [0, 0, -1], "width": 18, "at": [149, 0, 64], "depth": 14},
+    {"logo": "number-1", "part": "sculpt.tubnose", "from": [181, 0, 200], "dir": [0, 0, -1], "width": 14.6, "at": [181, 0, 63.6], "depth": 14},
+    {"logo": "pirelli-white", "part": "sculpt.tubnose", "from": [204.6, 0, 200], "dir": [0, 0, -1], "width": 18, "at": [204.6, 0, 62], "depth": 14},
+    {"logo": "fxdd", "part": "sculpt.tubnose", "from": [213.2, 0, 200], "dir": [0, 0, -1], "width": 13.6, "at": [213.2, 0, 61], "depth": 14},
+    {"logo": "casio", "part": "sculpt.tubnose", "from": [224.4, 0, 200], "dir": [0, 0, -1], "width": 14.6, "at": [224.4, 0, 60], "depth": 14, "tint": "#f1f3f5"},
+    {"logo": "pepe-script", "part": "sculpt.tubnose", "from": [235, 0, 200], "dir": [0, 0, -1], "width": 14.5, "at": [235, 0, 58], "depth": 14},
+    {"logo": "total", "part": "sculpt.tubnose", "from": [245.2, 0, 200], "dir": [0, 0, -1], "width": 12.7, "at": [245.2, 0, 56.6], "depth": 14, "tint": "#f1f3f5"},
+    {"logo": "infiniti-mark", "part": "sculpt.tubnose", "from": [277.5, 0, 200], "dir": [0, 0, -1], "width": 8, "at": [277.5, 0, 50], "depth": 14},
+    {"logo": "bull", "part": "sculpt.tubnose", "from": [251.6, 146.5, 123.6], "dir": [0, -0.87, -0.5], "width": 31, "at": [251.6, 16, 48.6], "depth": 22, "facing": 0.08, "px": 1536, "up": [0, 0, 1], "mirror": true},
+    {"logo": "bull", "part": "sculpt.tubnose", "from": [251.6, -146.5, 123.6], "dir": [0, 0.87, -0.5], "width": 31, "at": [251.6, -16, 48.6], "depth": 22, "facing": 0.08, "px": 1536, "up": [0, 0, 1]},
+    {"logo": "redbull-wing", "part": "frontWing.main", "from": [252, 55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, 55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-wing", "part": "frontWing.main", "from": [252, -55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, -55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-wing", "part": "frontWing.flap", "from": [252, 55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, 55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-wing", "part": "frontWing.flap", "from": [252, -55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, -55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-wing", "part": "frontWing.flap2", "from": [252, 55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, 55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-wing", "part": "frontWing.flap2", "from": [252, -55.5, 168], "dir": [0, 0, -1], "width": 58, "at": [252, -55.5, 18], "depth": 30, "facing": 0.2, "px": 2048},
+    {"logo": "redbull-cascade-n", "part": "frontWing.cascade", "from": [265, 68, 172], "dir": [0, 0, -1], "width": 20, "at": [265, 68, 22], "depth": 22, "facing": 0.2, "px": 1024},
+    {"logo": "redbull-cascade-f", "part": "frontWing.cascade", "from": [265, -68, 172], "dir": [0, 0, -1], "width": 20, "at": [265, -68, 22], "depth": 22, "facing": 0.2, "px": 1024},
+    {"logo": "total", "part": "frontWing.endplate", "from": [255, 237, 20], "dir": [0, -1, 0], "width": 42, "at": [255, 87, 20], "depth": 8, "px": 1536, "tint": "#f1f3f5", "up": [0, 0, 1]},
+    {"logo": "total", "part": "frontWing.endplate", "from": [255, -237, 20], "dir": [0, 1, 0], "width": 42, "at": [255, -87, 20], "depth": 8, "px": 1536, "tint": "#f1f3f5", "up": [0, 0, 1]},
+    {"logo": "livery-rearplate-n", "part": "rearWing.endplate", "from": [-181, 187.7, 75], "dir": [0, -1, 0], "width": 66, "at": [-181, 37.7, 75], "depth": 2, "px": 2048, "up": [0, 0, 1]},
+    {"logo": "livery-rearplate-f", "part": "rearWing.endplate", "from": [-181, -187.7, 75], "dir": [0, 1, 0], "width": 66, "at": [-181, -37.7, 75], "depth": 2, "px": 2048, "up": [0, 0, 1]},
+    {"logo": "rearplate-in", "part": "rearWing.endplatein", "from": [-193, -113.5, 76], "dir": [0, 1, 0], "width": 30, "at": [-193, 36.5, 76], "depth": 2, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "rearplate-in", "part": "rearWing.endplatein", "from": [-193, 113.5, 76], "dir": [0, -1, 0], "width": 30, "at": [-193, -36.5, 76], "depth": 2, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "redbull-outlined", "part": "rearWing.main", "from": [-164, 0, 200], "dir": [0, 0, -1], "width": 50, "at": [-164, 0, 90], "depth": 16, "px": 1536},
+    {"logo": "bulls", "part": "rearWing.flap", "from": [-108.6, 0, 228], "dir": [-0.5, 0, -0.86], "width": 36, "at": [-183.6, 0, 99], "depth": 16, "px": 1024},
+    {"logo": "tyre-pzero", "part": "frontN.tyre", "from": [183, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [183, 86.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-pzero", "part": "frontF.tyre", "from": [183, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [183, -86.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-pzero", "part": "rearN.tyre", "from": [-155, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [-155, 86.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "tyre-pzero", "part": "rearF.tyre", "from": [-155, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [-155, -86.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]}
   ]
 }

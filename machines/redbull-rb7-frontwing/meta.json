@@ -9,8 +9,8 @@
     "tr": "RB7 ön kanadı"
   },
   "summary": {
-    "en": "The 2009 rules' front wing, 1,800 mm wide and low, hung far below the RB7's high nose on two long pylons. Its main plane sweeps down outboard of the neutral middle section, under two flaps and tall endplates standing just outside the front tyres.",
-    "tr": "2009 kurallarının 1.800 mm genişliğindeki alçak ön kanadı; RB7'nin yüksek burnunun çok altına iki uzun direkle asılır. Ana kanat nötr orta bölümün dışında aşağı kıvrılır; üstünde iki flap, ön lastiklerin hemen dışında uzun uç plakaları durur."
+    "en": "The 2009 rules' front wing, 1,800 mm wide and low, hung far below the RB7's high nose on two long pylons. A flat neutral section runs under the nose; outboard, two flaps carry the team's name, a stack of small cascades stands above them, and the endplates curve outward round the front tyres.",
+    "tr": "2009 kurallarının 1.800 mm genişliğindeki alçak ön kanadı; RB7'nin yüksek burnunun çok altına iki uzun direkle asılır. Burnun altında düz, nötr bir bölüm uzanır; dışta iki flap takımın adını taşır, üstlerinde küçük kanatçıklar durur, uç plakaları ön lastiklerin çevresinden dışa kıvrılır."
   },
   "specs": [
     {
@@ -41,6 +41,16 @@
       "value": {
         "en": "two each side, outboard of the nose",
         "tr": "her yanda iki tane, burnun dışında"
+      }
+    },
+    {
+      "label": {
+        "en": "Cascades",
+        "tr": "Üst kanatçıklar"
+      },
+      "value": {
+        "en": "small wings and upright fences above the flaps on each side",
+        "tr": "her yanda, flapların üstünde küçük kanatlar ve dik plakalar"
       }
     },
     {
@@ -111,12 +121,12 @@
           "does": "1.800 mm'lik kanatta ön lastiğin hemen dışında durur; havayı tekerleğin etrafından çevirir, uç girdabını yönetir"
         },
         "footplate": {
-          "name": "Taban plakası",
-          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+          "name": "Ayak plakası",
+          "does": "uç plakasının altındaki düz plaka; uç girdabını yere yakın tutar"
         },
         "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+          "name": "Üst kanatçık ve plakalar",
+          "does": "flapların üstündeki küçük kanatlar ve yanlarındaki dik plakalar; havayı ön tekerleğin çevresinden yönlendirir"
         },
         "pylon": {
           "name": "Direk",
@@ -173,11 +183,11 @@
         },
         "footplate": {
           "name": "Footplate",
-          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+          "does": "the flat plate along the endplate's foot; keeps the tip vortex close to the ground"
         },
         "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
+          "name": "Cascade and fences",
+          "does": "the small wings above the flaps and the upright plates beside them; they turn the air round the front wheel"
         },
         "pylon": {
           "name": "Pylon",

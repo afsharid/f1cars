@@ -13,10 +13,10 @@ import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
-import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
+import { CAR, GROUPS, PAINT, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2004 } from "../../scripts/lib/assembly2004.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const META = readMeta(HERE);
@@ -900,8 +900,9 @@ const pylonSlot = panelOn(pylonSide, -182, 45, 4, 8, 2, 4);
 prism("rearWing", "carbon", YF, [[-173, 35.528], [-183, 33.583], [-195, 79.09], [-183, 80.09]], -1.2, 1.2, { name: "rearWing.pylon", extra: `<path class="f-void" d="${pylonSlot}"/>${Ln(pylonSlot, { tone: "lo" })}${Dots([[-177, 41], [-181, 57], [-185, 73]].map(([x, z]) => at(pylonSide(x, z))), { size: 0.45, tone: "hi" })}` });
 
 // ---------- assemble ----------
+const MESH_ONLY = process.argv.includes("--mesh");
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -930,48 +931,24 @@ const COVER = [
   [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
 ];
 for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "mattenavy", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Engine: its front face against the tub's rear bulkhead, its sump plate on the floor.
-    ...place(load("renault-rs27"), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("redbull-rb7-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("redbull-rb7-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
-  parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
-  ],
-  // The drawing's V10 is drawn wide for legibility; in 3D it is narrowed to the real engine's width (about 550 mm).
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+const MESH_JSON = JSON.stringify(assemble2004({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS: { ...MATS, ...PAINT, hv: "#f07818" }, parts: MESH.filter((part) => !/^(gearbox\.deck|chassis\.keel)$/.test(part.name)).map((part) => (/\.tyre$/.test(part.name) ? { ...part, slick: true } : part)), steering: [60, 0, 55], sculpt, aero: { frontWing, rearWing, floorDetails },
+  // The engine's own wide air tray and tailpipes give way to the ones the bodywork has room for (sculpt.mjs).
+  engine: { slug: "renault-rs27", skip: /^(airbox\.|exhaust[NF]\.(tailpipe|mouth))/ },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  // OZ magnesium wheels with ten straight spokes that widen where they meet the well.
+  wheel: { forks: 10, nut: "steel", metal: "mag", split: [0.72, 0.42] },
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,

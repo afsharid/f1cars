@@ -1,148 +1,114 @@
-// The RB7's aerodynamic parts in detail, for the car's 3D view and each part's own page. Shapes follow
-// photographs of the car; exact profiles and settings were never published. The rules set their size: the 2009
-// front wing (1,800 mm wide) and rear wing (750 mm wide, 950 mm high), with the 2011 drag reduction system (DRS)
-// opening the rear flap; a diffuser behind the rear axle cut to 125 mm in 2011, with no second deck; no chimneys
-// or flip-ups. Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip and front wing leading
-// edge at x = 282, rear axle at x = -155.
-import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
-import { aerofoil, curve, plate, range } from "./sculpt.mjs";
+// The RB7's wings and floor: outlines read on the car's own planes from photographs (sculpt.mjs says how), within the
+// rules: the 2009 front wing, 1,800 mm wide, its middle 500 mm neutral; a rear wing 750 mm wide and 950 mm high whose flap
+// the driver may open (the drag reduction system, new in 2011); a diffuser from the rear axle back, cut to 125 mm in 2011,
+// with no second deck. The wings' sections, the floor's underside, the diffuser's inner channels and the inside of the DRS
+// actuator were never published: representative.
+// Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip at x = 294, rear axle at x = -155.
+import { model } from "../../scripts/lib/model3d.mjs";
+import { between, curve, floor2004, range, rearWing2004, wing } from "../../scripts/lib/aero2004.mjs";
+import { XF, YF, board, both, ccw, pair, r3, roundPoly, rounded4, sheet, smooth01, superSection } from "../../scripts/lib/body2004.mjs";
+import { radiators } from "../../scripts/lib/inside2004.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
 
-const XF = frame([0, 0, 0], X, Y, Z);
-const YF = frame([0, 0, 0], Y, X, Z);
-const r3 = (v) => Math.round(v * 1000) / 1000;
-const roundPoly = (poly) => poly.map(([u, v]) => [r3(u), r3(v)]);
-
-// A spanwise sweep of aerofoil sections, y from y0 to y1, `at(y)` giving each section's parameters.
-function wing(M, piece, mat, name, y0, y1, step, at, label) {
-  const ys = range(y0, y1, step);
-  M.parts.push({ kind: "sweep", piece, mat, name, F: YF, caps: [mat, mat], stations: ys.map((y) => ({ s: r3(y), poly: roundPoly(aerofoil(at(y))) })), ...(label ? { label } : {}) });
-}
-// A Gurney strip: a thin plate standing on a trailing edge along the span.
-function gurney(M, piece, name, y0, y1, x, z, h = 0.9, label = "gurney") {
-  M.box(piece, "carbon2", [x - 0.18, Math.min(y0, y1), z], [x + 0.18, Math.max(y0, y1), z + h], { r: 0.05, name, label });
-}
+const NAVY = "paintnavy";
 
 // ---------- front wing ----------
+// Main plane, then two flaps from the nose's pylons outwards whose inner ends curl down to the neutral middle.
+const FRONT = {
+  span: 85.6,
+  lead: curve([[0, 281], [40, 281], [86, 279.6]]), zl: curve([[0, 11.4], [26, 11.2], [50, 9.8], [86, 9.4]]),
+  cut1: curve([[0, 262], [25, 262.4], [34, 266], [86, 266]]), z1: curve([[0, 12.4], [25, 12.4], [40, 12.2], [86, 11.8]]),
+  cut2: curve([[25, 258], [31, 252], [42, 246], [86, 245]]), z2: curve([[25, 13.8], [31, 16.4], [42, 19], [86, 19.4]]),
+  trail: curve([[25, 254.6], [30, 243], [38, 233], [50, 227], [66, 224], [86, 225]]), zt: curve([[25, 15], [30, 19.6], [38, 24], [50, 26.2], [86, 27]]),
+};
 export function frontWing(CAR, M = model()) {
-  // 1,800 mm wide, so its endplates stand just outboard of the front tyres; lower than the 2004-08 wings.
-  const span = CAR.frontSpan;
-  const T = CAR.noseTip;
-  const UP = -0.6;
-  const spoon = (y, lift) => {
-    const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
-    return lift * (t * t * (3 - 2 * t));
-  };
-  // Main plane: the rules' neutral section across the middle 500 mm, then sweeping down into a low spoon
-  // outboard (after photographs of the car).
-  wing(M, "frontWing", "mattenavy", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 30 - 3 * spoon(y, 1), z: 11.6 + UP - spoon(y, 3.2), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
-  // Two flaps outboard of the nose, each ending in a Gurney strip.
-  for (const side of [1, -1]) {
-    wing(M, "frontWing", "mattenavy", "frontWing.flap", side * 26, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 13.4 + UP - spoon(y, 2.2), thickness: 0.07, incidence: 16 + spoon(y, 8) }), "fwflap");
-    wing(M, "frontWing", "mattenavy", "frontWing.flap2", side * 34, side * span, 2, (y) => ({ le: T - 39, chord: 12, z: 18.5 + UP - spoon(y, 1.2), thickness: 0.07, incidence: 30 + spoon(y, 8) }), "fwflap2");
-    gurney(M, "frontWing", "frontWing.gurney", side * 34, side * (span - 1), T - 50.2, 24.8 + UP + 1.2);
+  const v = Math.abs, { span, lead, zl, cut1, z1, cut2, z2, trail, zt } = FRONT;
+  wing(M, "frontWing", NAVY, "frontWing.main", -span, span, 1.6, (y) => between([lead(v(y)), zl(v(y))], [cut1(v(y)), z1(v(y))], 0.12, 0.03), "fwmain", "carbon");
+  M.parts.push({ kind: "tube", piece: "frontWing", mat: "carbon2", name: "frontWing.lip", label: "fwmain", points: range(-span, span, 4).map((y) => [r3(lead(v(y)) - 0.1), r3(y), r3(zl(v(y)) - 0.4)]), r: 0.5 });
+  for (const s of [1, -1]) {
+    const flap = (name, label, y0, p, q) => wing(M, "frontWing", NAVY, name, s * y0, s * span, 1.4, (y) => between(p(v(y)), q(v(y)), 0.07, 0.07), label, "carbon");
+    flap("frontWing.flap", "fwflap", 26, (y) => [cut1(y) - 1.2, z1(y) + 1.3], (y) => [cut2(y), z2(y)]);
+    flap("frontWing.flap2", "fwflap2", 26.6, (y) => [cut2(y) - 1.2, z2(y) + 1.2], (y) => [trail(y), zt(y)]);
+    for (const [x, z] of [[(y) => cut1(y) + 0.3, (y) => z1(y) + 0.5], [(y) => cut2(y) + 0.3, (y) => z2(y) + 0.4]]) M.parts.push({ kind: "tube", piece: "frontWing", mat: "black", name: "frontWing.slot", label: "fwflap", points: range(28, 84, 4).map((y) => [r3(x(y)), r3(s * y), r3(z(y))]), r: 0.5 });
+    M.parts.push({ kind: "tube", piece: "frontWing", mat: "carbon2", name: "frontWing.gurney", label: "gurney", points: range(36, 84, 4).map((y) => [r3(trail(y)), r3(s * y), r3(zt(y) + 0.4)]), r: 0.26 });
+    for (const y of [36, 52, 70]) for (const [x, z] of [[cut1(y), z1(y)], [cut2(y), z2(y)]]) M.shape("frontWing", "alu", YF, ccw([[x + 1.6, z + 0.2], [x - 2, z + 1.4], [x - 2.2, z + 2.4], [x + 1.4, z + 1.2]]), s * y - 0.14, s * y + 0.14, { name: "frontWing.bracket", label: "adjuster" });
+    // The flap's adjuster: a curved arm over the slot with its screw.
+    M.parts.push({ kind: "tube", piece: "frontWing", mat: "black", name: "frontWing.adjuster", label: "adjuster", points: [[230, 46, 26.4], [238, 47, 25.8], [246, 48.4, 22.6], [251, 49, 18.8]].map(([x, y, z]) => [x, s * y, z]), r: 0.7 });
+    M.lathe("frontWing", "alu", { o: [230, s * 46, 25.8], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, [[0, 0.1], [0, 1], [1.6, 1], [1.8, 0.6], [1.8, 0.1]], { name: "frontWing.adjuster", label: "adjuster" });
+    // The nose's long pylons: thin blades that lean back and widen into the nose.
+    M.parts.push({ kind: "sweep", piece: "frontWing", mat: NAVY, name: "frontWing.pylon", label: "pylon", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [NAVY, NAVY], stations: range(11, 40, 1.45).map((z) => { const t = (z - 11) / 29, x0 = curve([[11, 254], [18, 253], [28, 250.6], [36, 247], [40, 244]])(z), x1 = curve([[11, 271], [18, 269], [28, 266], [34, 268], [40, 270]])(z); return { s: r3(z), poly: roundPoly(superSection({ a: (x1 - x0) / 2, zb: -0.55, zt: 0.55, nTop: 2.4, nBot: 2.4, N: 24 }).map(([u, w]) => [u + (x0 + x1) / 2, s * (12.4 + 1.4 * t) + w])) }; }) });
+    for (const [x, y] of [[272, 30], [272, 44], [272, 58], [272, 74]]) M.bolt("frontWing", [x, s * y, zl(y) + 1.7], [0, 0, 1], 0.4, 0.15);
   }
-  // The cascades, after photographs of the car (the museum car in the gallery): a two-tier stack of short
-  // winglets over the outboard main plane, ahead of the flaps and inboard of each endplate, each tier carried
-  // between two vertical fences. Sizes estimated from the photographs.
-  for (const side of [1, -1]) {
-    const y0 = side * (span - 25);
-    const y1 = side * (span - 9);
-    wing(M, "frontWing", "mattenavy", "frontWing.cascade", Math.min(y0, y1), Math.max(y0, y1), 2, () => ({ le: T - 9, chord: 9, z: 19.5, thickness: 0.09, incidence: 14, camber: 0.06 }), "fwflap2");
-    wing(M, "frontWing", "mattenavy", "frontWing.cascade", Math.min(y0, y1) + (side > 0 ? 5 : 0), Math.max(y0, y1) - (side > 0 ? 0 : 5), 2, () => ({ le: T - 15, chord: 8, z: 24.5, thickness: 0.09, incidence: 20, camber: 0.06 }), "fwflap2");
-    const fence = plate({ front: T - 7, rear: T - 26, zb: 9, top: curve([[T - 26, 27.5], [T - 16, 27.5], [T - 7, 22]]), rearTop: 26.5, frontTop: 20 });
-    for (const fy of [side * (span - 25), side * (span - 17)]) M.parts.push({ kind: "loft", piece: "frontWing", mat: "mattenavy", name: "frontWing.fence", F: YF, A: fence, B: fence, s0: fy - 0.35, s1: fy + 0.35, label: "vane" });
-  }
-  // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
-  // a small turning vane inside, and the flap adjuster brackets with their bolts.
-  const top = curve([[T - 51, 26], [T - 40, 28], [T - 24, 26], [T - 10, 20], [T - 1, 14]]);
-  const outline = plate({ front: T - 0.5, rear: T - 52, zb: 6, top, rearTop: 24, frontTop: 11 });
-  for (const side of [1, -1]) {
-    const s0 = side > 0 ? span : -span - 1.2;
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "mattenavy", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
-    M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 4 : -span, 6], [T - 0.5, side > 0 ? span : -span + 4, 6.8], { r: 0.4, name: "frontWing.footplate", label: "footplate" });
-    const vane = plate({ front: T - 6, rear: T - 30, zb: 8, top: curve([[T - 30, 17], [T - 18, 19], [T - 6, 15]]), rearTop: 16, frontTop: 13 });
-    const vy = side > 0 ? span - 9 : -span + 9 - 0.8;
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "paintred", name: "frontWing.vane", F: YF, A: vane, B: vane, s0: vy, s1: vy + 0.8, label: "vane" });
-    for (const x of [T - 36, T - 46]) {
-      const y = side * (span - 0.4);
-      M.box("frontWing", "alu", [x - 1.2, Math.min(y, y - side * 2.5), 17], [x + 1.2, Math.max(y, y - side * 2.5), 23], { r: 0.3, name: "frontWing.adjuster", label: "adjuster" });
-      M.bolt("frontWing", [x, y - side * 2.5, 20], [0, -side, 0], 0.7, 0.4);
-    }
-  }
-  // Two pylons from the underside of the nose down to the main plane.
-  for (const side of [1, -1]) {
-    // Long, since the RB7's nose stands high above the wing.
-    const pylon = [[T - 11, 12.6], [T - 23, 11.6], [T - 23, 32.8], [T - 11, 34.2]];
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.pylon", F: YF, A: pylon, B: pylon, s0: side * 7 - 0.6, s1: side * 7 + 0.6, label: "pylon" });
-  }
+  // Endplate: an upright plate, a little wider at the rear, on a rolled carbon footplate.
+  const top = curve([[227, 28], [236, 29.4], [250, 30.6], [270, 30.4], [280, 29], [283.4, 27]]), plan = curve([[227, 88.6], [236, 87], [250, 86], [283.4, 85.8]]);
+  M.parts.push(...both({ kind: "sweep", piece: "frontWing", mat: NAVY, name: "frontWing.endplate", label: "endplate", F: XF, caps: [NAVY, NAVY], stations: range(227, 283.4, 1.2).map((x) => { const y = plan(x), h = top(x); return { s: r3(x), poly: roundPoly(sheet(range(0, 1, 0.125).map((t) => [y, 9 + (h - 9) * t]), 0.8)) }; }) }));
+  M.parts.push(...both({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.footplate", label: "footplate", F: XF, caps: ["carbon", "carbon"], stations: range(227, 283, 1.4).map((x) => { const y = plan(x) - 0.4, o = 90; return { s: r3(x), poly: roundPoly(sheet([[y, 10.6], [y + (o - y) * 0.4, 11], [y + (o - y) * 0.8, 10.2], [o, 8.2], [o - 0.2, 7.2]], 0.6)) }; }) }));
+  M.parts.push(...pair({ kind: "shape", piece: "frontWing", mat: "carbon", name: "frontWing.skid", label: "footplate", F: XF, outline: ccw([[84.6, 7.4], [89.8, 7.4], [89.8, 8.1], [84.6, 8.1]]), s0: 230, s1: 282, bevel: 0.1 }).slice(0, 1).flatMap((p) => [p, { ...p, outline: ccw(p.outline.map(([y, z]) => [-y, z])) }]));
+  for (const [x, z] of [[232, 14], [246, 14], [262, 14], [276, 14]]) for (const s of [1, -1]) M.bolt("frontWing", [x, s * (plan(x) + 0.4), z], [0, s, 0], 0.5, 0.2);
+  // The stacked winglets over the main plane: a tall outer pair between two box plates, and a lower one further in.
+  const casc = (y0, y1, x0, z0, x1, z1, droop = 0) => M.parts.push(...both({ kind: "sweep", piece: "frontWing", mat: NAVY, name: "frontWing.cascade", label: "vane", F: YF, caps: [NAVY, NAVY], stations: range(y0, y1, (y1 - y0) / 14).map((y) => { const t = (y - y0) / (y1 - y0), d = droop * (1 - t) ** 2; return { s: r3(y), poly: roundPoly(ccw(sheet([[x0, z0 - d], [(x0 + x1) / 2 + 1, z0 - d + 0.3 * (z1 - z0)], [x1 + 1.6, z0 - d + 0.76 * (z1 - z0)], [x1, z1 - d]], 0.7))) }; }) }));
+  casc(58, 78, 276, 17.6, 264, 21.4);
+  casc(58, 78, 265.4, 22.4, 253, 28.4);
+  casc(65, 78, 280.6, 15.6, 273, 17.2);
+  casc(41, 57, 274, 16.4, 262, 20.6, 1.4);
+  const boxed = (y, o) => M.parts.push(...pair({ ...board("frontWing", NAVY, "frontWing.fence", o, y, 0.6), label: "vane" }));
+  boxed(58, [[279, 15], [276, 14.4], [262, 18], [251, 24.4], [251, 29], [262, 28.4], [272, 24], [279, 18.4]]);
+  boxed(78, [[279, 15], [276, 14.4], [262, 18], [251, 24.4], [251, 29], [262, 28.4], [272, 24], [279, 18.4]]);
+  boxed(41, [[276, 10.6], [262, 11.6], [260, 21], [264, 21.4], [272, 18.4], [276, 15.4]]);
+  boxed(68, [[272, 10.6], [264, 11.6], [264, 19.6], [272, 17.6]]);
   return M;
 }
 
 // ---------- rear wing ----------
+const REAR = {
+  y: 36.6,
+  mats: { wing: NAVY, plate: NAVY, inner: NAVY, under: "carbon", beam: "carbon" },
+  elements: [
+    [(y) => [-151.4, 86.6 + 1.4 * (y / 36.6) ** 4], () => [-177.6, 92.6], 0.13],
+    [() => [-175.4, 94.4], () => [-191.6, 104], 0.1],
+  ],
+  separators: [], separator: [[-168, 90], [-174.6, 92.6], [-178, 95.6], [-177, 96.4], [-170, 93.4]],
+  beam: [[-176, 42.6], [-196, 47.6]].map((p) => () => p),
+  plate: [[-148.4, 70], [-148.4, 103.6], [-149.4, 104.6], [-186, 104.6], [-189, 101.6], [-196, 100], [-213.4, 99.7], [-214, 15.8], [-203.6, 15.8], [-202, 26], [-196, 38], [-186, 48], [-172, 55.6], [-158, 60], [-151, 64]],
+  bolts: [[-153, 88], [-157, 89], [-171, 92], [-181, 98], [-200, 42], [-184, 52], [-208, 20], [-208, 28]],
+};
 export function rearWing(CAR, M = model()) {
-  // 2009 rules: 750 mm wide over the endplates and 950 mm high, so narrow and tall; the endplates end at
-  // x = -194.5.
-  const span = CAR.rearSpan;
-  const DZ = 16;
-  const el = (name, le, chord, z, incidence, mat, label, y0 = -span, y1 = span) =>
-    wing(M, "rearWing", mat, name, y0, y1, 2.5, () => ({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 }), label);
-  const BX = -CAR.rearWingBack;
-  el("rearWing.main", -163.5 + BX, 22, 63.8 + DZ, 8, "mattenavy", "rwmain");
-  el("rearWing.flap", -177.5 + BX, 15, 72.3 + DZ, 34, "paintblack", "rwflap");
-  gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -189.8 + BX, 80.4 + DZ, 1.2);
-  // Beam wing low down, split by the central pylon.
-  for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -175 + BX, 11, 41.5, 4, "carbon", "beam", a, b);
-  // Endplates with five louvre slots near the top rear, a footplate, and bolts along the main plane joint.
-  const top = curve([[-194.5 + BX, 97.8], [-184.5 + BX, 99], [-175 + BX, 97.3], [-169 + BX, 92.8]]);
-  const outline = plate({ front: -168 + BX, rear: -194.5 + BX, zb: 38, top, rearTop: 97.8, frontTop: 86.8 });
-  // Louvres near the top rear corner, after photographs of the car.
-  const slots = [0, 1, 2, 3, 4].map((i) => rounded([[-192 + BX, 76.8 + i * 3.4], [-180.5 + BX, 76.8 + i * 3.4], [-180.5 + BX, 78.4 + i * 3.4], [-192 + BX, 78.4 + i * 3.4]], 0.7, 3).reverse());
-  for (const side of [1, -1]) {
-    const s0 = side > 0 ? span : -span - 1.4;
-    M.shape("rearWing", "mattenavy", YF, outline, s0, s0 + 1.4, { holes: slots, bevel: 0.25, name: "rearWing.endplate", label: "rwendplate" });
-    M.box("rearWing", "carbon2", [-194.5 + BX, side > 0 ? span - 0.5 : -span - 1.9, 37.4], [-168 + BX, side > 0 ? span + 1.9 : -span + 0.5, 38.2], { r: 0.4, name: "rearWing.footplate", label: "rwendplate" });
-    for (const x of [-172.5, -178.5, -184.5, -190]) M.bolt("rearWing", [x + BX, side * (span + 1.4), 65.3 + DZ], [0, side, 0], 0.6, 0.3);
-  }
-  // DRS (new in 2011): an actuator in a fairing between the main plane and the flap, which the driver opens to
-  // shed drag on the straights in the zones the rules allow.
-  M.box("rearWing", "carbon", [-191, -1.4, 82.2], [-183, 1.4, 88.5], { r: 0.6, name: "rearWing.drs", label: "drs" });
-  M.cyl("rearWing", "steel", frameAlong([-188, 0, 88.5], Z), 0, 1.2, 0.35, { name: "rearWing.drsrod", label: "drs" });
-  // Central pylon from the gearbox to the main plane.
-  M.shape("rearWing", "carbon", YF, rounded([[-173, 35.53], [-183, 33.58], [-185 + BX, 63.09 + DZ], [-173 + BX, 64.09 + DZ]], 0.8, 3), -1.2, 1.2, { bevel: 0.3, name: "rearWing.pylon", label: "rwpylon" });
-  return M;
-}
-
-// ---------- sidepods: radiator cores ----------
-export function sidepodDetails(CAR, M = model()) {
-  for (const side of [1, -1]) {
-    const piece = side > 0 ? "podN" : "podF";
-    // Radiator core just inside the mouth: a dark matrix of thin fins.
-    for (let i = 0; i < 9; i++) {
-      const y = side * (45 + i * 2.2);
-      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 36], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
-    }
-    for (let k = 0; k < 6; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
-    // No chimneys or flip-ups: the 2009 rules removed such small bodywork appendages.
-  }
+  rearWing2004(CAR, REAR, M);
+  const Y0 = REAR.y;
+  M.parts.push({ kind: "tube", piece: "rearWing", mat: "black", name: "rearWing.slot", label: "rwflap", points: range(-Y0, Y0, 6.1).map((y) => [-175.8, r3(y), 93.4]), r: 0.6 });
+  // Five straight gills near each endplate's top front corner.
+  for (const s of [1, -1]) for (const out of [1.16, -0.16]) for (let i = 0; i < 5; i++) M.parts.push({ kind: "tube", piece: "rearWing", mat: "void", name: "rearWing.gill", label: "rwendplate", points: range(0, 1, 0.25).map((t) => [r3(-151 - 0.8 * i - (9.4 - 0.8 * i) * t), r3(s * (Y0 + out)), r3(102.6 - 1.7 * i - 1.2 * t * t)]), r: 0.32 });
+  // DRS (new in 2011): the actuator stands on the main plane in a slim fairing and turns the flap about its rear edge.
+  M.parts.push({ kind: "sweep", piece: "rearWing", mat: NAVY, name: "rearWing.drs", label: "drs", F: XF, caps: [NAVY, NAVY], stations: range(-186, -156, 1.5).map((x) => { const t = (x + 186) / 30, w = 1.9 * Math.sin(Math.PI * Math.min(1, Math.max(0.03, 1.02 - t))) ** 0.5 + 0.3, base = x < -176 ? 94.6 + (-176 - x) * 0.55 : 86.4 + (-151 - x) * 0.22, h = 4.6 * Math.sin(Math.PI * Math.min(0.97, Math.max(0.05, 1 - t * 0.94))) ** 0.6; return { s: r3(x), poly: roundPoly(superSection({ a: w, zb: base - 0.6, zt: base + h, nTop: 2.2, nBot: 5, N: 28 })) }; }) });
+  M.parts.push({ kind: "tube", piece: "rearWing", mat: "steel", name: "rearWing.drsrod", label: "drs", points: [[-172, 0, 94.6], [-182, 0, 101.6]], r: 0.5 });
+  for (const s of [1, -1]) M.cyl("rearWing", "alu", { o: [-189, s * (Y0 - 0.2), 103], a: [0, -s, 0], u: [1, 0, 0], v: [0, 0, 1] }, 0, 1.2, 0.9, { name: "rearWing.drspivot", label: "drs" });
   return M;
 }
 
 // ---------- floor and diffuser ----------
+const FLOOR = {
+  plank: 150,
+  step: [[77, 0], [77, 60], [73, 67], [58, 69], [-112, 69], [-120, 60], [-122, 50], [-155, 50], [-155, 0]],
+  ref: [[151, 0], [150, 11.2], [138, 15.6], [80, 22], [20, 25], [-60, 24], [-120, 18], [-152, 15.4], [-152, 0]],
+  refY: curve([[151, 10], [138, 15.6], [80, 22], [20, 25], [-60, 24], [-120, 18], [-152, 15.4]]),
+  // Channels [y0, y1, from, to, roof's height at the exit]; fences [y, from, to, foot, top].
+  channels: [[-16, 16, -150, -190, 16.4], [16.4, 50, -155, -190, 16.4]],
+  fences: [[16.4, -150, -190, 8, 16.8], [28, -156, -190, 8, 16.8], [39, -156, -190, 8.4, 16.8], [49.6, -155, -190, 8.4, 17.6]],
+};
 export function floorDetails(CAR, M = model()) {
-  const F = frame([0, 0, 0], Z, X, Y);
-  // Stepped floor: a wide outer plane and a raised central step under the tub.
-  M.shape("chassis", "carbon2", F, rounded([[96, -70], [96, 70], [-100, 70], [-100, 46], [-155, 46], [-155, -46], [-100, -46], [-100, -70]], 3, 4), 4, 6, { bevel: 0.3, name: "chassis.floor", label: "floor" });
-  // Plank under the centre with titanium skid blocks set into it.
-  M.box("chassis", "gold", [-60, -10, 3], [80, 10, 4], { r: 0.6, name: "chassis.plank", label: "plank" });
-  for (const x of [-40, 10, 60]) M.box("chassis", "ti", [x - 3, -6, 2.6], [x + 3, 6, 3], { r: 0.4, name: "chassis.skid", label: "plank" });
-  // Diffuser ramp with five channels between fences: from the rear axle line, at most 125 mm above the
-  // reference plane (2011 rules). The exhausts end on the floor just ahead of it, by the rear tyres, and blow its
-  // flanks (the tailpipes are the engine's).
-  const ramp = [[-155, 4], [-155, 6], [-190, CAR.diffuserTop], [-190, CAR.diffuserTop - 2]];
-  M.parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "chassis.diffuser", F: YF, A: ramp, B: ramp, s0: -40, s1: 40, label: "diffuser" });
-  for (const y of [-40, -24, -8, 8, 24, 40]) {
-    const fence = [[-155, 6], [-190, CAR.diffuserTop], [-190, CAR.diffuserTop + 2.5], [-159, 9]];
-    M.parts.push({ kind: "loft", piece: "chassis", mat: "carbon2", name: "chassis.fence", F: YF, A: fence, B: fence, s0: y - 0.5, s1: y + 0.5, label: "diffuser" });
+  floor2004(CAR, FLOOR, M);
+  // The Gurney along the exit, and the strip that turns the floor's edge up ahead of each rear tyre.
+  for (const s of [1, -1]) {
+    M.box("chassis", "carbon2", [-190.6, Math.min(s * 17, s * 50), 16.6], [-190.1, Math.max(s * 17, s * 50), 18], { r: 0.05, name: "chassis.gurney", label: "diffuser" });
+    M.parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.edgestrip", label: "floor", F: XF, caps: ["carbon", "carbon"], stations: range(-114, -84, 1.5).map((x) => { const h = 3 * Math.sin((Math.PI * (x + 114.6)) / 31.2) ** 0.6; return { s: r3(x), poly: roundPoly(ccw(sheet([[58, 10.6], [59, 10.8 + 0.5 * h], [59.4, 11 + h]], 0.5).map(([y, z]) => [s * y, z]))) }; }) });
   }
+  return M;
+}
+
+// The sidepods' own page: the pods with their radiators, vanes and exhaust shrouds, and the boards under the tub.
+export function sidepodDetails(CAR, M = model()) {
+  const label = (name) => (/barge|turningvane|boardstay/.test(name) ? "bargeboard" : /exhaust|tailpipe/.test(name) ? "chimney" : "pod");
+  M.parts.push(...sculpt(CAR).filter((p) => /^pod[NF]$/.test(p.piece) || /barge|turningvane|boardstay|podfoot|^pod[NF]\./.test(p.name)).map((p) => ({ ...p, label: p.label ?? label(p.name) })));
+  M.parts.push(...radiators(SHAPE).parts.filter((p) => p.piece === "chassis"));
   return M;
 }

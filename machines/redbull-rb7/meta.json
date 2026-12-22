@@ -128,8 +128,8 @@
         "tr": "Ölçüler"
       },
       "value": {
-        "en": "not published: the model's 3,380 mm wheelbase and 4,870 mm length are estimated from photographs; 1,800 mm wide over the front wing",
-        "tr": "açıklanmadı: modelin 3.380 mm dingil mesafesi ve 4.870 mm uzunluğu fotoğraflardan tahmindir; ön kanadın dışından 1.800 mm genişlik"
+        "en": "not published: the 3,380 mm wheelbase is estimated from photographs, and so is the 3D model's length of about 5,080 mm; 1,800 mm wide over the front wing",
+        "tr": "açıklanmadı: 3.380 mm dingil mesafesi ve 3B modelin yaklaşık 5.080 mm uzunluğu fotoğraflardan tahmindir; ön kanadın dışından 1.800 mm genişlik"
       }
     },
     {
@@ -219,8 +219,8 @@
       }
     ],
     "caption": {
-      "en": "Red Bull published no size for the RB7, so the drawing's 3,380 mm wheelbase and 4,870 mm length are measured on photographs against the wheels. It follows the 2011 rules: the 2009 wings (a front wing 1,800 mm wide, a rear wing 750 mm wide and 950 mm high, now with DRS), a diffuser cut to 125 mm with no second deck, slick tyres. The exhausts run low along the floor to blow the diffuser's flanks, and the rear suspension works through pull rods. The engine cover is left off so the V8 shows. The drawing keeps a plain dark blue and yellow livery; the 3D model above carries the car's 2011 team and sponsor logos, for historical accuracy.",
-      "tr": "Red Bull, RB7'nin ölçülerini açıklamadı; bu yüzden çizimin 3.380 mm dingil mesafesi ve 4.870 mm uzunluğu fotoğraflarda tekerleklere göre ölçüldü. 2011 kurallarına uyar: 2009 kanatları (1.800 mm genişliğinde ön kanat; 750 mm genişlik ve 950 mm yükseklikte, artık DRS'li arka kanat), ikinci katı olmayan, 125 mm'ye indirilmiş difüzör, slick lastikler. Egzozlar difüzörün yanlarına üflemek için tabanın üstünden alçaktan geçer, arka süspansiyon çekme çubuklarıyla çalışır. Motor kapağı V8 görünsün diye takılmadı. Çizim düz koyu mavi ve sarı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2011 takım ve sponsor logolarını taşır."
+      "en": "Red Bull published no size for the RB7, so the drawing's 3,380 mm wheelbase and 4,870 mm length are measured on a photograph against the wheels (the 3D model above, measured later on eight, is about 200 mm longer). It follows the 2011 rules: the 2009 wings (a front wing 1,800 mm wide, a rear wing 750 mm wide and 950 mm high, now with DRS), a diffuser cut to 125 mm with no second deck, slick tyres. The exhausts run low along the floor to blow the diffuser's flanks, and the rear suspension works through pull rods. The engine cover is left off so the V8 shows. The drawing keeps a plain dark blue and yellow livery; the 3D model above carries the car's 2011 team and sponsor logos, for historical accuracy.",
+      "tr": "Red Bull, RB7'nin ölçülerini açıklamadı; bu yüzden çizimin 3.380 mm dingil mesafesi ve 4.870 mm uzunluğu bir fotoğrafta tekerleklere göre ölçüldü (yukarıdaki 3B model sonradan sekiz fotoğraftan ölçüldü ve yaklaşık 200 mm daha uzundur). 2011 kurallarına uyar: 2009 kanatları (1.800 mm genişliğinde ön kanat; 750 mm genişlik ve 950 mm yükseklikte, artık DRS'li arka kanat), ikinci katı olmayan, 125 mm'ye indirilmiş difüzör, slick lastikler. Egzozlar difüzörün yanlarına üflemek için tabanın üstünden alçaktan geçer, arka süspansiyon çekme çubuklarıyla çalışır. Motor kapağı V8 görünsün diye takılmadı. Çizim düz koyu mavi ve sarı renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2011 takım ve sponsor logolarını taşır."
     },
     "live": {
       "en": {
@@ -240,7 +240,7 @@
           },
           "bodywork": {
             "name": "Sidepods",
-            "say": "sidepods · low, tightly undercut · a very narrow rear"
+            "say": "sidepods · low, tightly undercut, with tall upright vanes · a very narrow rear"
           },
           "front": {
             "name": "Front suspension",
@@ -262,6 +262,92 @@
             "name": "Chassis",
             "say": "monocoque · everything else comes off it"
           }
+        },
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "carbon, one a wheel, at most 278 mm across and 28 mm thick (the rules; the holes in its edge are representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "one a wheel, aluminium by rule, with at most six pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "carbon, pressed on both faces of the disc"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "one or two a wheel by rule, along the suspension: they hold the wheel to the car if the arms break"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "one each side of the chassis: cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "cools the engine's oil behind the water radiator (representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full (representative)"
+          },
+          "ecu": {
+            "name": "Engine electronics",
+            "does": "the FIA's standard control unit, made by McLaren Electronic Systems and the same on every 2011 car (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Power distribution box",
+            "does": "feeds the car's circuits (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with colour-coded plugs (representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "the engine bolts straight to the survival cell and carries the rear of the car (number and places representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder behind the driver, surrounded by the survival cell (the rules; its shape is representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "closes the bladder's opening with a bolted ring (the rules; its pattern is representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel lines",
+            "does": "with self-sealing breakaway valves by rule, so they close if they part (route representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel cell vent",
+            "does": "lets air in as the fuel runs down (representative)"
+          }
         }
       },
       "tr": {
@@ -281,7 +367,7 @@
           },
           "bodywork": {
             "name": "Yan kutular",
-            "say": "yan kutular · alçak, altı derin oyuk · çok dar arka"
+            "say": "yan kutular · alçak, altı derin oyuk, yüksek dik plakalı · çok dar arka"
           },
           "front": {
             "name": "Ön süspansiyon",
@@ -302,6 +388,92 @@
           "chassis": {
             "name": "Şasi",
             "say": "gövde · her şey ondan ayrılır"
+          }
+        },
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "karbon, tekerlek başına bir tane, en çok 278 mm çap ve 28 mm kalınlık (kurallar; kenarındaki delikler temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "her tekerlekte bir tane; kural gereği alüminyum, en çok altı pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "karbon, diskin iki yüzüne bastırılır"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerlek rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere taşır (güzergâhı temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "kural gereği tekerlek başına bir ya da iki tane, süspansiyon boyunca: kollar kırılırsa tekerleği araca bağlı tutar"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve bir cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "şasinin her yanında bir tane: motorun suyunu yan bölme girişinden gelen havayla soğutur (boyu ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır, burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "motor yağını su radyatörünün arkasında soğutur (temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu tutar (temsilî)"
+          },
+          "ecu": {
+            "name": "Motor elektroniği",
+            "does": "FIA'nın standart kontrol ünitesi; McLaren Electronic Systems üretti, 2011'de her araçta aynıydı (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Güç dağıtım kutusu",
+            "does": "aracın devrelerini besler (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora uzanan sarılı demetler, renk kodlu fişlerle (temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motor doğrudan hayatta kalma hücresine bağlanır ve aracın arkasını taşır (sayısı ve yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "sürücünün arkasında, hayatta kalma hücresiyle çevrili tek kauçuk torba (kurallar; biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbanın ağzını cıvatalı bir halkayla kapatır (kurallar; deseni temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "kural gereği koptuğunda kendini kapatan valfli (güzergâhı temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "yakıt azaldıkça içeri hava alır (temsilî)"
           }
         }
       }

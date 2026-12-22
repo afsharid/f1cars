@@ -1,4 +1,5 @@
-// Red Bull RB7 rear wing, 3D: main plane, flap with its DRS actuator (2011), louvred endplates, beam wing and pylon.
+// Red Bull RB7 rear wing, 3D: main plane, flap with its DRS actuator (2011), gilled endplates and beam wing.
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR, PAINT } from "../redbull-rb7/model.mjs";
@@ -7,18 +8,21 @@ import { rearWing } from "../redbull-rb7/aero3d.mjs";
 const parts = regroup(rearWing(CAR).parts, {
   rwmain: "main",
   rwflap: "flap",
-  gurney: "flap",
   drs: "flap",
+  gurney: "flap",
   rwendplate: side("endN", "endF"),
   beam: "beam",
-  rwpylon: "pylon",
   "*": (part, y) => (part.name === "rearWing.bolt" ? (y >= 0 ? "endN" : "endF") : "main"),
 });
+// The car's own livery and logos for these parts (machines/redbull-rb7/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../redbull-rb7/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/redbull-rb7/${logo}.svg`, ...p }));
 writeModel("redbull-rb7-rearwing", {
   parts,
+  logos,
   mats: PAINT,
-  pieces: { main: { move: [0, 0, 0] }, flap: { move: [-8, 0, 12] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, beam: { move: [0, 0, -14] }, pylon: { move: [12, 0, -10] } },
-  groups: { flap: ["flap"], endplates: ["endN", "endF"], beam: ["beam"], pylon: ["pylon"], main: ["flap", "endN", "endF", "beam", "pylon"] },
-  stagger: ["flap", "endN", "endF", "beam", "pylon", "main"],
+  pieces: { main: { move: [0, 0, 0] }, flap: { move: [-8, 0, 12] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, beam: { move: [0, 0, -14] } },
+  groups: { flap: ["flap"], endplates: ["endN", "endF"], beam: ["beam"], main: ["flap", "endN", "endF", "beam"] },
+  stagger: ["flap", "endN", "endF", "beam", "main"],
   stage: { auto: true, az: 145, el: 22, zoom: 1.7 },
 });

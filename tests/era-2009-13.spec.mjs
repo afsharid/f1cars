@@ -28,7 +28,7 @@ const CARS = [
     slug: "redbull-rb7",
     engine: "renault-rs27",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 21,
+    logos: 77,
     photos: 10,
     // The yellow of the nose and airbox against the dark blue.
     paint: (r, g, b) => r > 170 && g > 130 && b < 90,

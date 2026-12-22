@@ -1,5 +1,6 @@
 // Red Bull RB7 front wing, 3D: the same parts as on the car (the 2009 rules' 1,800 mm wing, low, on long pylons),
 // split into groups that come apart.
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR, PAINT } from "../redbull-rb7/model.mjs";
@@ -16,8 +17,12 @@ const parts = regroup(frontWing(CAR).parts, {
   vane: side("endN", "endF"),
   pylon: "pylons",
 });
+// The car's own livery and logos for these parts (machines/redbull-rb7/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../redbull-rb7/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/redbull-rb7/${logo}.svg`, ...p }));
 writeModel("redbull-rb7-frontwing", {
   parts,
+  logos,
   mats: PAINT,
   pieces: { main: { move: [0, 0, 0] }, flaps: { move: [0, 0, 14] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, pylons: { move: [-14, 0, 22] } },
   groups: { flaps: ["flaps"], endplates: ["endN", "endF"], pylons: ["pylons"], main: ["flaps", "endN", "endF", "pylons"] },

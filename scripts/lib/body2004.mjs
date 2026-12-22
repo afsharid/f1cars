@@ -30,6 +30,9 @@ export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox|ba
 export function body2004(S) {
   const { tub: TUB, pod: POD, cover: COVER } = S;
   const M = S.mats;
+  // How far ahead of the 2004-09 cars' place this car's cockpit sits, and a second colour on the tub (S.tubPaint: mat,
+  // at(x, y, z), fine: the stretch where its edge runs).
+  const CK = S.cockpit ?? 0, TP = S.tubPaint;
   const wellD = (x) => (TUB.zt(x) - S.well.floor) * smooth01((x - S.well.x0) / 3) * smooth01((S.well.x1 - x) / 5);
 
   // One near-side sidepod section, CCW from the foot: up the flank to the shoulder's edge, over the top to the seam, down
@@ -101,7 +104,9 @@ export function body2004(S) {
   // The tub's section with the cockpit sunk into its top: the skin outside the opening's edge at even steps, then the
   // edge, an upright wall and the floor, so the wall's top is one clean line from station to station.
   function tubSection(x) {
-    const fine = superSection({ a: TUB.a(x), zb: TUB.zb(x), zt: TUB.zt(x), nTop: S.nTop(x), nBot: S.nBot(x), taper: S.taper(x), N: 360 });
+    let fine = superSection({ a: TUB.a(x), zb: TUB.zb(x), zt: TUB.zt(x), nTop: S.nTop(x), nBot: S.nBot(x), taper: S.taper(x), N: 360 });
+    // Ridges along the top's edges (2010-13): S.crest(x, |y|) is how much higher the skin stands there.
+    if (S.crest) fine = fine.map(([y, z]) => [y, z > (TUB.zb(x) + TUB.zt(x)) / 2 ? z + S.crest(x, Math.abs(y)) : z]);
     const w = Math.min(S.well.w(x), TUB.a(x) * 0.6);
     const top = fine.slice(0, 181);
     const topZ = (y) => skinZ(top, y);
@@ -126,10 +131,11 @@ export function body2004(S) {
     const add = (...p) => parts.push(...p);
 
     // ---- monocoque and nose, one surface ----
-    const xs = [...range(CAR.tubRear, -14, 4), ...range(-13, 62, 1), ...range(64, S.tip - 14, 2.5), ...range(S.tip - 13, S.tip - 2, 1), ...range(S.tip - 1.6, S.tip, 0.4)];
+    let xs = [...range(CAR.tubRear, CK - 14, 4), ...range(CK - 13, CK + 62, 1), ...range(CK + 64, S.tip - 14, 2.5), ...range(S.tip - 13, S.tip - 2, 1), ...range(S.tip - 1.6, S.tip, 0.4)];
+    if (TP) xs = [...xs.filter((x) => x < TP.fine[0] - 0.2), ...range(TP.fine[0], TP.fine[1], 0.15), ...xs.filter((x) => x > TP.fine[1] + 0.2)];
     add({
-      kind: "sweep", piece: "chassis", mat: M.body, name: "sculpt.tubnose", F: XF, caps: [M.body, M.body], interior: "carbon2",
-      stations: xs.map((x) => ({ s: r3(x), ...tubSection(x) })),
+      kind: "sweep", piece: "chassis", mat: M.body, name: "sculpt.tubnose", F: XF, caps: [M.body, M.body], interior: "carbon2", ...(TP ? { paint: TP.mat } : {}),
+      stations: xs.map((x) => { const section = tubSection(x); return { s: r3(x), ...section, ...(TP ? { paint: section.poly.map(([y, z]) => (TP.at(x, y, z) ? 1 : 0)) } : {}) }; }),
     });
     // The keel that carries the lower front wishbones.
     if (S.keel) add({ kind: "sweep", piece: "chassis", mat: M.keel ?? M.body, name: "sculpt.keel", F: XF, caps: [M.keel ?? M.body, M.keel ?? M.body], stations: range(S.keel.x[0], S.keel.x[1], 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: S.keel.a(x), zb: S.keel.z(x), zt: TUB.zb(x) + 3, nTop: 6, nBot: 2.6, N: 28 })) })) });
@@ -141,10 +147,10 @@ export function body2004(S) {
     // ---- cockpit: windscreen lip, seat, belts, headrest ----
     if (S.screen) add({ kind: "sweep", piece: "chassis", mat: M.body, name: "sculpt.screen", F: XF, caps: [M.body, M.body], stations: range(S.screen[0], S.screen[1], 1).map((x) => { const t = (S.screen[1] - x) / (S.screen[1] - S.screen[0]); return { s: r3(x), poly: roundPoly(superSection({ a: 4 + 7 * t, zb: TUB.zt(x) - 1.6, zt: TUB.zt(x) + 0.1 + S.screen[2] * Math.sin(Math.min(1, t * 1.25) * Math.PI * 0.5), nTop: 2.6, nBot: 6, N: 32 })) }; }) });
     const f = S.well.floor;
-    add({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-6, -11, f], max: [24, 11, f + 3], r: 1.4 });
-    add({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-9, f], [-1, f], [-4.5, f + 20], [-9, f + 23]]), s0: -12, s1: 12, bevel: 0.9 });
-    add(...both({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-6, 11, f], max: [20, 15, f + 9], r: 1.8 }));
-    add(...both({ kind: "sweep", piece: "chassis", mat: M.belt ?? "suede", name: "sculpt.belt", F: YF, caps: [M.belt ?? "suede", M.belt ?? "suede"], stations: [3.4, 8].map((y) => ({ s: y, poly: roundPoly(ccw([[-5.6, f + 21], [-2.4, f + 19.4], [1.2, f + 4.4], [18, f + 3.8], [18, f + 3.2], [0.6, f + 3.6], [-3, f + 18.8], [-5.6, f + 20.2]])) })) }));
+    add({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [CK - 6, -11, f], max: [CK + 24, 11, f + 3], r: 1.4 });
+    add({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-9, f], [-1, f], [-4.5, f + 20], [-9, f + 23]].map(([x, z]) => [x + CK, z])), s0: -12, s1: 12, bevel: 0.9 });
+    add(...both({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [CK - 6, 11, f], max: [CK + 20, 15, f + 9], r: 1.8 }));
+    add(...both({ kind: "sweep", piece: "chassis", mat: M.belt ?? "suede", name: "sculpt.belt", F: YF, caps: [M.belt ?? "suede", M.belt ?? "suede"], stations: [3.4, 8].map((y) => ({ s: y, poly: roundPoly(ccw([[-5.6, f + 21], [-2.4, f + 19.4], [1.2, f + 4.4], [18, f + 3.8], [18, f + 3.2], [0.6, f + 3.6], [-3, f + 18.8], [-5.6, f + 20.2]].map(([x, z]) => [x + CK, z]))) })) }));
     // The removable headrest lines the opening's rear in a horseshoe.
     add(...both({ kind: "sweep", piece: "chassis", mat: M.pad ?? "pad", name: "sculpt.headrest", F: XF, caps: [M.pad ?? "pad", M.pad ?? "pad"], stations: range(S.well.x0 + 1.5, S.well.x0 + 28, 2).map((x) => { const y = S.well.w(x); return { s: r3(x), poly: roundPoly(rounded4(y - 2.6, TUB.zt(x) - 3.6, 4.4, 7.6, 1.5)) }; }) }));
     add({ kind: "box", piece: "chassis", mat: M.pad ?? "pad", name: "sculpt.headrest", min: [S.well.x0 + 0.6, -S.well.w(S.well.x0 + 2) + 2, TUB.zt(S.well.x0) - 8], max: [S.well.x0 + 5, S.well.w(S.well.x0 + 2) - 2, TUB.zt(S.well.x0) + 5], r: 2 });
@@ -153,9 +159,9 @@ export function body2004(S) {
     // The block behind the driver's head, the neck above it, and the box with its mouth: open 180 mm deep.
     if (S.hoop) add({ kind: "sweep", piece: "chassis", mat: M.hoop ?? M.airbox, name: "sculpt.hoop", F: XF, caps: [M.hoop ?? M.airbox, M.hoop ?? M.airbox], stations: S.hoop.map(([x, a, zb, zt, n]) => ({ s: x, poly: roundPoly(superSection({ a, zb, zt, nTop: n ?? 2.6, nBot: 6, N: 40 })) })) });
     const A = S.airbox;
-    const egg = (x, k = 1) => superSection({ a: A.a(x) * k, zb: A.zc + (A.zb(x) - A.zc) * k, zt: A.zc + (A.zt(x) - A.zc) * k, nTop: A.n?.[0] ?? 2.2, nBot: A.n?.[1] ?? 2.4, N: 56 }).map(([y, z]) => [y * (1 + ((A.wedge ?? 0) * (z - A.zc)) / (A.zt(x) - A.zc)), z]);
-    add({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "open"], stations: [...range(A.rear, A.front, 1.5).map((x) => ({ s: r3(x), poly: roundPoly(egg(x)) })), { s: r3(A.front + 0.7), poly: roundPoly(egg(A.front, 0.95)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88)) }] });
-    add({ kind: "sweep", piece: "chassis", mat: "black", name: "sculpt.throat", F: XF, caps: ["void", "open"], stations: [{ s: r3(A.front - 14), poly: roundPoly(egg(A.front, (A.lip ?? 0.88) * 0.86)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88)) }] });
+    const egg = (x, k = 1, w = 1) => superSection({ a: A.a(x) * k * w, zb: A.zc + (A.zb(x) - A.zc) * k, zt: A.zc + (A.zt(x) - A.zc) * k, nTop: A.n?.[0] ?? 2.2, nBot: A.n?.[1] ?? 2.4, N: 56 }).map(([y, z]) => [y * (1 + ((A.wedge ?? 0) * (z - A.zc)) / (A.zt(x) - A.zc)), z]);
+    add({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "open"], stations: [...range(A.rear, A.front, 1.5).map((x) => ({ s: r3(x), poly: roundPoly(egg(x)) })), { s: r3(A.front + 0.7), poly: roundPoly(egg(A.front, 0.95)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88, A.lipW)) }] });
+    add({ kind: "sweep", piece: "chassis", mat: "black", name: "sculpt.throat", F: XF, caps: ["void", "open"], stations: [{ s: r3(A.front - 14), poly: roundPoly(egg(A.front, (A.lip ?? 0.88) * 0.86, A.lipW)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88, A.lipW)) }] });
     // The neck, in the airbox's colour or in two from A.split upwards.
     const neck = (mat, rows) => add({ kind: "sweep", piece: "chassis", mat, name: "sculpt.neck", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [mat, mat], stations: rows.map(([z, x0, x1, w]) => ({ s: z, poly: roundPoly(superSection({ a: (x1 - x0) / 2, zb: -w, zt: w, nTop: A.neckN ?? 2.8, nBot: A.neckN ?? 2.8, N: 40 }).map(([u, v]) => [u + (x0 + x1) / 2, v])) })) });
     if (A.neck) for (const [mat, rows] of A.split ? [[M.hoop ?? M.airbox, A.neck.filter(([z]) => z <= A.split)], [M.airbox, A.neck.filter(([z]) => z >= A.split)]] : [[M.airbox, A.neck]]) neck(mat, rows);

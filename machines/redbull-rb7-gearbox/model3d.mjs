@@ -92,7 +92,11 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
 // ---------- rear crash structure and rain light ----------
 const CRASH = rounded([[-186, 23], [-186, 33], [-206, 31], [-206, 24.5]], 1.2, 4);
 M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+// The rain light stands on a post over the crash box's end, a tall block of small lamps (after a photograph from behind, at
+// Jerez in 2011; the number of lamps is representative).
+M.box("crash", "carbon", [-209.8, -2.2, 27], [-205, 2.2, 44.6], { r: 0.6, name: "crash.lightpost", label: "light" });
+M.box("crash", "black", [-211.4, -3.2, 33], [-209.6, 3.2, 46], { r: 0.5, name: "crash.lightbox", label: "light" });
+for (let i = 0; i < 7; i++) for (const y of [-1.9, 0, 1.9]) M.cyl("crash", "lamp", { o: [-211.4, y, 34.3 + i * 1.72], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, -0.1, 0.35, 0.68, { name: "crash.light", label: "light" });
 
 // ---------- rear suspension: pull rods to rockers low on the case's sides ----------
 // The rod comes down from the top of the upright to a rocker on the case's side; the rocker twists a torsion bar

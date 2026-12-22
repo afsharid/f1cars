@@ -47,8 +47,9 @@ export const CAR = {
   pullRear: true,
 };
 
-// The 2011 livery after photographs of the car: matte dark blue, a yellow nose tip and airbox, red accents.
-export const PAINT = { mattenavy: "#1d2442", paintyellow: "#f2c40c", paintred: "#d4122a", paintblack: "#151618" };
+// The 2011 livery after photographs of the car: dark blue, a yellow nose tip and airbox, red accents. The drawing's blue is
+// flat; the 3D view's (paintnavy) is glossy, as the photographs show it.
+export const PAINT = { mattenavy: "#1d2442", paintyellow: "#f2c40c", paintred: "#d4122a", paintblack: "#151618", tcam: "#e8371f", paintnavy: "#141b45" };
 // The OZ wheels were bare metal.
 export const RIM = null;
 
