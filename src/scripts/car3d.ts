@@ -843,6 +843,17 @@ function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3, least = 
   return out;
 }
 
+function areaOf(geometry: THREE.BufferGeometry) {
+  const pos = geometry.getAttribute("position");
+  const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+  let area = 0;
+  for (let i = 0; i < pos.count; i += 3) {
+    b.fromBufferAttribute(pos, i + 1);
+    area += c.fromBufferAttribute(pos, i + 2).sub(b).cross(a.fromBufferAttribute(pos, i).sub(b)).length() / 2;
+  }
+  return area;
+}
+
 // SVG artwork as a texture, rasterised at `px` on its long side; tint repaints it in one colour, knockout first
 // clears its white so the paint underneath shows through.
 const artworks = new Map<string, Promise<{ texture: THREE.Texture; aspect: number } | null>>();
@@ -901,13 +912,19 @@ function artwork(url: string, tint?: string, knockout = false, px = 1024) {
 // whole scaled model); each decal is added to it. Returns the number of decal meshes made.
 export async function addDecals(
   list: NonNullable<MeshData["logos"]>,
-  { targets, frame, material: register }: { targets: (part: string) => THREE.Mesh[]; frame: (mesh: THREE.Mesh) => THREE.Object3D; material?: (m: THREE.MeshPhysicalMaterial, frame: THREE.Object3D) => void },
+  { targets, frame, material: register, limit = 1024 }: { targets: (part: string) => THREE.Mesh[]; frame: (mesh: THREE.Mesh) => THREE.Object3D; material?: (m: THREE.MeshPhysicalMaterial, frame: THREE.Object3D) => void; limit?: number },
 ) {
   const ray = new THREE.Raycaster();
   let count = 0;
   const placements = list.flatMap((p): (typeof p & { flip?: boolean })[] => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir, up: p.up && ([p.up[0], -p.up[1], p.up[2]] as typeof p.dir), flip: p.mirror }] : [p]));
+  let since = performance.now();
   for (const p of placements) {
-    const look = await artwork(p.url, p.tint, p.knockout, p.px);
+    const look = await artwork(p.url, p.tint, p.knockout, Math.min(p.px ?? 1024, limit));
+    // Cutting decals is heavy: let the page scroll and draw between them.
+    if (performance.now() - since > 12) {
+      await new Promise((done) => setTimeout(done));
+      since = performance.now();
+    }
     const meshes = targets(p.part);
     if (!look || !meshes.length) continue;
     const space = frame(meshes[0]);
@@ -934,7 +951,11 @@ export async function addDecals(
     const inverse = space.matrixWorld.clone().invert();
     for (const target of meshes) {
       const geometry = facing(new DecalGeometry(target, centre, orientation, size), z, p.facing);
-      if (!geometry.getAttribute("position").count) continue;
+      // A box that only grazes a part leaves a needle triangle whose direction is rounding noise: no decal under 5 mm².
+      if (areaOf(geometry) < 0.05 * k * k) {
+        geometry.dispose();
+        continue;
+      }
       if (p.flip) {
         const uv = geometry.getAttribute("uv");
         for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
@@ -1094,6 +1115,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
         return out;
       },
       frame: (mesh) => pieces[mesh.userData.piece],
+      // Livery artwork is sharp enough for a close look on a desktop; a phone's screen shows half of that.
+      limit: Math.min(screen.width, screen.height) < 700 ? 1536 : 3072,
       material: (m, frame) => (pieceMaterials[frame.name] ??= []).push(m),
     }).then((count) => {
       root.dataset.logos = String(count);
