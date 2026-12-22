@@ -12,7 +12,7 @@ const SIDE = (y = 0) => frame([0, y, 0], Y, X, Z); // outlines in (x, z), thickn
 const ALONG = (y, z) => frame([0, y, z], X, Y, Z); // shafts along x
 
 // ---------- case: left half, a perimeter wall, and a removable right-hand cover ----------
-const CASE = rounded([[-96, 12], [-96, 40], [-150, 40], [-186, 33], [-186, 23], [-150, 22.5], [-118, 22.5]], 2.2, 6);
+const CASE = rounded([[-96, 12], [-96, 40], [-150, 40], [-184, 37], [-184, 25], [-150, 22.5], [-118, 22.5]], 2.2, 6);
 const inset = (poly, d) => {
   const cx = poly.reduce((s, p) => s + p[0], 0) / poly.length;
   const cz = poly.reduce((s, p) => s + p[1], 0) / poly.length;
@@ -23,11 +23,11 @@ const inset = (poly, d) => {
     return [x - (dx / l) * d, z - (dz / l) * d];
   });
 };
-M.shape("case", "mag", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
-M.shape("case", "mag", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
-M.shape("cover", "mag", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
+M.shape("case", "carbon2", SIDE(), CASE, -12, -0.5, { bevel: 0.6, name: "case.left" });
+M.shape("case", "carbon2", SIDE(), CASE, -0.5, 8.5, { holes: [inset(CASE, 1.6).reverse()], bevel: 0.3, name: "case.wall", label: "case" });
+M.shape("cover", "carbon2", SIDE(), CASE, 8.5, 12, { bevel: 0.5, name: "cover.plate", label: "cover" });
 // Stiffening ribs cast into the cover, and its ring of bolts.
-for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "mag", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
+for (const x of [-120, -132, -144, -160, -172]) M.box("cover", "carbon2", [x - 0.5, 12, 22], [x + 0.5, 12.7, 36], { r: 0.25, name: "cover.rib" });
 const coverBolts = inset(CASE, 0.9).filter((_, i) => i % 3 === 0);
 for (const [x, z] of coverBolts) M.bolt("cover", [x, 12, z], Y, 0.8, 0.45);
 for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.45);
@@ -35,7 +35,7 @@ for (const [x, z] of coverBolts) M.bolt("case", [x, -12, z], [0, -1, 0], 0.8, 0.
 // ---------- bellhousing flange that bolts to the engine ----------
 const BELL = frame([-96, 0, 0], [-1, 0, 0], Y, Z);
 const bell = rounded(rect(-20, 8, 20, 33), 4, 6);
-M.shape("case", "mag", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
+M.shape("case", "carbon2", BELL, bell, 0, 6, { holes: [circle(0, 22, 6.5, 32)], bevel: 0.6, name: "case.bell", label: "bell" });
 for (const [y, z] of [[-17, 11], [-17, 20], [-17, 30], [17, 11], [17, 20], [17, 30], [-8, 31], [8, 31], [-8, 10], [8, 10]]) M.bolt("case", [-102, y, z], [-1, 0, 0], 1, 0.6);
 // Input shaft spline showing in the bellhousing, where the clutch hub goes.
 M.cyl("internals", "gear", frameAlong([-91, 0, 22], X), -3, 0, 2.2, { name: "internals.input", label: "input" });
@@ -90,9 +90,15 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
 }
 
 // ---------- rear crash structure and rain light ----------
-const CRASH = rounded([[-186, 23], [-186, 33], [-206, 31], [-206, 24.5]], 1.2, 4);
-M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+// The carbon box runs back high above the diffuser and ends in a block of small lamps: the rain light (after a photograph
+// from behind, in a gallery; the count of its lamps is approximate).
+const CRASH = rounded([[-172, 29.5], [-172, 42.6], [-184, 44.6], [-211.4, 45.4], [-211.4, 30.6]], 1.2, 4);
+M.shape("crash", "carbon", SIDE(), CRASH, -6, 6, { bevel: 0.8, name: "crash.box", label: "crash" });
+M.box("crash", "black", [-213, -4.7, 30.6], [-210.8, 4.7, 46], { r: 0.5, name: "crash.lightbox", label: "light" });
+for (let i = 0; i < 5; i++) for (const y of [-3, 0, 3]) M.cyl("crash", "lamp", { o: [-213, y, 34.4 + i * 2.5], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, -0.1, 0.4, 0.95, { name: "crash.light", label: "light" });
+
+// The light's fluorescent lower edge.
+M.box("crash", "lime", [-213.3, -4.8, 29], [-210.9, 4.8, 32.2], { r: 0.9, name: "crash.lightfoot", label: "light" });
 
 // ---------- rear suspension: pull rods to rockers low on the case's sides ----------
 // The rod comes down from the top of the upright to a rocker on the case's side; the rocker twists a torsion bar
@@ -110,6 +116,7 @@ for (const side of [1, -1]) {
 
 writeModel("williams-fw36-gearbox", {
   parts: M.parts,
+  mats: { lime: "#c6e02c" },
   pieces: {
     case: { move: [0, 0, 0] },
     cover: { move: [0, 30, 0] },

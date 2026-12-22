@@ -212,8 +212,8 @@
       }
     ],
     "caption": {
-      "en": "Williams published no length, wheelbase or tracks, so the FW36 is drawn to the proportions measured on a side photograph of the car, scaled by its tyres: a wheelbase of about 3,430 mm, the front wing about 1,310 mm ahead of the front axle at the end of the long nose, and the rear wing about 500 mm behind the rear axle, so about 5,240 mm from wing to wing. It follows the 2014 rules: the front wing 1,650 mm wide, the nose falling to a thin tip at most 185 mm high, no beam wing, and one tailpipe on the centre line. The engine cover is left off so the Mercedes V6 shows, with the compressor at the front of the engine, the turbine at the rear and the MGU-H on the shaft between them, as in the W05. The drawing keeps a plain white livery; the 3D model above carries the car's 2014 Martini livery and logos, for historical accuracy.",
-      "tr": "Williams uzunluk, dingil mesafesi ve iz genişliklerini açıklamadı; FW36, aracın bir yan fotoğrafında lastiklerine göre ölçeklenerek ölçülen oranlarla çizildi: yaklaşık 3.430 mm dingil mesafesi; ön kanat, uzun burnun ucunda, ön aksın yaklaşık 1.310 mm önünde; arka kanat arka aksın yaklaşık 500 mm arkasında; böylece kanattan kanada yaklaşık 5.240 mm. Çizim 2014 kurallarına uyar: ön kanat 1.650 mm genişlikte, burun en çok 185 mm yükseklikteki ince bir uca iner, arka alt kanat yok, aracın ortasında tek egzoz çıkışı var. Mercedes V6 görünsün diye motor kapağı açık: W05'te olduğu gibi kompresör motorun önünde, türbin arkasında, MGU-H aralarındaki milde. Çizim düz beyaz renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2014 Martini renk düzenini ve logolarını taşır."
+      "en": "Williams published no length, wheelbase or tracks, so the FW36 is drawn to the proportions measured on a side photograph of the car, scaled by its tyres: a wheelbase of about 3,430 mm, the front wing about 1,310 mm ahead of the front axle at the end of the long nose, and the rear wing about 500 mm behind the rear axle, so about 5,240 mm from wing to wing. It follows the 2014 rules: the front wing 1,650 mm wide, the nose falling to a thin tip at most 185 mm high, no beam wing, and one tailpipe on the centre line. The engine cover is left off so the Mercedes V6 shows, with the compressor at the front of the engine, the turbine at the rear and the MGU-H on the shaft between them, as in the W05. The drawing keeps a plain white livery. The 3D model above is a newer and finer study: its bodywork, wings and Martini stripes were measured from photographs through their solved cameras, on the same wheelbase. It wears Felipe Massa's number 19 and the car's 2014 marks, for historical accuracy. What the team never showed (the inside, the wings' sections) is representative.",
+      "tr": "Williams uzunluk, dingil mesafesi ve iz genişliklerini açıklamadı; FW36, aracın bir yan fotoğrafında lastiklerine göre ölçeklenerek ölçülen oranlarla çizildi: yaklaşık 3.430 mm dingil mesafesi; ön kanat, uzun burnun ucunda, ön aksın yaklaşık 1.310 mm önünde; arka kanat arka aksın yaklaşık 500 mm arkasında; böylece kanattan kanada yaklaşık 5.240 mm. Çizim 2014 kurallarına uyar: ön kanat 1.650 mm genişlikte, burun en çok 185 mm yükseklikteki ince bir uca iner, arka alt kanat yok, aracın ortasında tek egzoz çıkışı var. Mercedes V6 görünsün diye motor kapağı açık: W05'te olduğu gibi kompresör motorun önünde, türbin arkasında, MGU-H aralarındaki milde. Çizim düz beyaz renktedir. Yukarıdaki 3B model daha yeni ve daha ince bir çalışmadır: gövdesi, kanatları ve Martini şeritleri, kameraları çözülen fotoğraflardan aynı dingil mesafesiyle ölçüldü. Tarihsel doğruluk için Felipe Massa'nın 19 numarasını ve aracın 2014 logolarını taşır. Takımın hiç göstermediği yerler (iç yapı, kanat kesitleri) temsilîdir."
     },
     "live": {
       "en": {
@@ -225,7 +225,7 @@
         "groups": {
           "frontWing": {
             "name": "Front wing",
-            "say": "front wing · 1,650 mm wide under the 2014 rules · on short pylons under the long, thin nose tip"
+            "say": "front wing · 1,650 mm wide under the 2014 rules · on two broad legs under the low nose"
           },
           "rearWing": {
             "name": "Rear wing",
@@ -255,6 +255,92 @@
             "name": "Chassis",
             "say": "monocoque · everything else comes off it"
           }
+        },
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "carbon, one a wheel, at most 278 mm across and 28 mm thick (the rules; the holes in its edge are representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "one a wheel, aluminium by rule, with at most six pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "carbon, pressed on both faces of the disc"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "two a wheel by rule, along the suspension: they hold the wheel to the car if the arms break"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "one each side of the chassis: cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "cools the engine's oil behind the water radiator (representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full (representative)"
+          },
+          "ecu": {
+            "name": "Engine electronics",
+            "does": "the FIA's standard control unit, made by McLaren Electronic Systems and the same on every 2014 car (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Power distribution box",
+            "does": "feeds the car's circuits (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with colour-coded plugs (representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "the engine bolts straight to the survival cell and carries the rear of the car (number and places representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder behind the driver, surrounded by the survival cell (the rules; its shape is representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "closes the bladder's opening with a bolted ring (the rules; its pattern is representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel lines",
+            "does": "with self-sealing breakaway valves by rule, so they close if they part (route representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel cell vent",
+            "does": "lets air in as the fuel runs down (representative)"
+          }
         }
       },
       "tr": {
@@ -266,7 +352,7 @@
         "groups": {
           "frontWing": {
             "name": "Ön kanat",
-            "say": "ön kanat · 2014 kurallarıyla 1.650 mm genişlik · uzun, ince burun ucunun altında kısa direklerde"
+            "say": "ön kanat · 2014 kurallarıyla 1.650 mm genişlik · alçak burnun altında iki geniş ayakta"
           },
           "rearWing": {
             "name": "Arka kanat",
@@ -295,6 +381,92 @@
           "chassis": {
             "name": "Şasi",
             "say": "gövde · her şey ondan ayrılır"
+          }
+        },
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "karbon, tekerlek başına bir tane, en çok 278 mm çap ve 28 mm kalınlık (kurallar; kenarındaki delikler temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "her tekerlekte bir tane; kural gereği alüminyum, en çok altı pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "karbon, diskin iki yüzüne bastırılır"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerlek rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere taşır (güzergâhı temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "kural gereği tekerlek başına iki tane, süspansiyon boyunca: kollar kırılırsa tekerleği araca bağlı tutar"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve bir cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "şasinin her yanında bir tane: motorun suyunu yan bölme girişinden gelen havayla soğutur (boyu ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır, burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "motor yağını su radyatörünün arkasında soğutur (temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu tutar (temsilî)"
+          },
+          "ecu": {
+            "name": "Motor elektroniği",
+            "does": "FIA'nın standart kontrol ünitesi; McLaren Electronic Systems üretti, 2014'de her araçta aynıydı (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Güç dağıtım kutusu",
+            "does": "aracın devrelerini besler (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora uzanan sarılı demetler, renk kodlu fişlerle (temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motor doğrudan hayatta kalma hücresine bağlanır ve aracın arkasını taşır (sayısı ve yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "sürücünün arkasında, hayatta kalma hücresiyle çevrili tek kauçuk torba (kurallar; biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbanın ağzını cıvatalı bir halkayla kapatır (kurallar; deseni temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "kural gereği koptuğunda kendini kapatan valfli (güzergâhı temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "yakıt azaldıkça içeri hava alır (temsilî)"
           }
         }
       }

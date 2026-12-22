@@ -12,9 +12,9 @@ export const CAR = {
   height: 95,
   frontAxle: 188,
   rearAxle: -155,
-  // Tracks not published: estimated from photographs.
-  frontY: 72.5,
-  rearY: 70,
+  // Tracks not published: the tyres reach the rules' 1,800 mm width, as in the photographs from above.
+  frontY: 77,
+  rearY: 73.4,
   // Pirelli P Zero slicks on 13 in wheels; 660 mm tyres, 245 mm front and 325 mm rear.
   tyreR: 33,
   rimR: 17,
@@ -62,9 +62,7 @@ export const CAR = {
 
 // The 2014 Martini livery after photographs of the car: white, with stripes of dark blue, light blue and red; black
 // wings.
-export const PAINT = { paintwhite: "#f2f3f5", paintnavy: "#0d2b5e", paintlight: "#3ea6dc", paintred: "#d3232b", paintblack: "#16181b" };
-// The wheels were bare metal.
-export const RIM = null;
+export const PAINT = { paintwhite: "#f2f3f5", paintnavy: "#0d2b5e", paintlight: "#3ea6dc", paintred: "#d3232b", paintblack: "#16181b", wheelgrey: "#63676c", beltblue: "#1b3f7d", lime: "#c6e02c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

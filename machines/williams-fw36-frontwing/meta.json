@@ -9,8 +9,8 @@
     "tr": "FW36 ön kanadı"
   },
   "summary": {
-    "en": "The 2014 rules cut the front wing from 1,800 to 1,650 mm wide, so its endplates now stand in front of the tyres rather than outside them. It hangs on two short pylons under the FW36's low nose; its main plane sweeps down outboard of the neutral middle section, under two flaps.",
-    "tr": "2014 kuralları ön kanadı 1.800 mm'den 1.650 mm genişliğe indirdi; uç plakaları artık lastiklerin dışında değil önünde durur. FW36'nın alçak burnunun altına iki kısa direkle asılır; ana kanat nötr orta bölümün dışında aşağı kıvrılır, üstünde iki flap durur."
+    "en": "The 2014 rules cut the front wing from 1,800 to 1,650 mm wide, so its endplates now stand in front of the tyres rather than outside them. Two broad legs under the FW36's low nose carry it, striped like the car. Outboard of the neutral middle section three broad elements stack over the main plane, under small cascades.",
+    "tr": "2014 kuralları ön kanadı 1.800 mm'den 1.650 mm genişliğe indirdi; uç plakaları artık lastiklerin dışında değil önünde durur. Kanadı, FW36'nın alçak burnunun altındaki, araç gibi şeritli iki geniş ayak taşır. Nötr orta bölümün dışında ana kanadın üstüne üç geniş eleman dizilir; üstlerinde küçük kademeler durur."
   },
   "specs": [
     {
@@ -39,8 +39,8 @@
         "tr": "Flaplar"
       },
       "value": {
-        "en": "two each side, outboard of the nose",
-        "tr": "her yanda iki tane, burnun dışında"
+        "en": "three more elements each side, outboard of the nose",
+        "tr": "her yanda, burnun dışında üç eleman daha"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "two short pylons under the low nose",
-        "tr": "alçak burnun altında iki kısa direk"
+        "en": "two broad legs, flush with the sides of the low nose",
+        "tr": "alçak burnun yanlarıyla aynı hizada iki geniş ayak"
       }
     },
     {
@@ -66,7 +66,7 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 3 grup",
       "groups": {
         "flaps": {
           "name": "Flap'ler",
@@ -75,10 +75,6 @@
         "endplates": {
           "name": "Uç plakaları",
           "say": "uç plakaları yanlara açılır"
-        },
-        "pylons": {
-          "name": "Direkler",
-          "say": "kanadı burna asan iki direk"
         },
         "main": {
           "name": "Ana yüzey",
@@ -91,12 +87,12 @@
           "does": "ön bastırma kuvvetinin çoğunu üretir; ortada nötr bir bölüm, dışta alçak bir kaşık"
         },
         "fwflap": {
-          "name": "Alt flap",
-          "does": "burnun dışında; açısı ön-arka dengeyi belirler"
+          "name": "Alt eleman",
+          "does": "ana kanadın üstündeki ilk eleman; aralarındaki yarık havayı yüzeyde tutar"
         },
         "fwflap2": {
-          "name": "Üst flap",
-          "does": "dışta ve daha dik; açısı garajda ayarlanır"
+          "name": "Üst elemanlar",
+          "does": "son iki, daha dik eleman; açıları ön-arka dengeyi belirler ve garajda ayarlanır"
         },
         "gurney": {
           "name": "Gurney şeridi",
@@ -115,19 +111,15 @@
           "does": "uç plakasının tabanındaki plaka; 1.650 mm sınırının içinde kalmak için içe döner"
         },
         "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
-        },
-        "pylon": {
-          "name": "Direk",
-          "does": "kanadı FW36'nın alçak burnuna asan iki kısa destekten biri"
+          "name": "Dik plaka ve kademe",
+          "does": "havayı ön tekerleğin çevresinden geçiren dik bir plaka ve küçük, üst üste kanatçıklar"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW36'nın fotoğraflarına (2014 yarışları ve sergi araçları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW36'nın fotoğraflarından (2014 yarışları ve sergi araçları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 3 groups",
       "groups": {
         "flaps": {
           "name": "Flaps",
@@ -136,10 +128,6 @@
         "endplates": {
           "name": "Endplates",
           "say": "the endplates come away sideways"
-        },
-        "pylons": {
-          "name": "Pylons",
-          "say": "the two pylons that hang it from the nose"
         },
         "main": {
           "name": "Main plane",
@@ -152,12 +140,12 @@
           "does": "makes most of the front downforce; a neutral middle section, then a low spoon outboard"
         },
         "fwflap": {
-          "name": "Lower flap",
-          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+          "name": "Lower element",
+          "does": "the first element over the main plane; the slot between them keeps the air attached"
         },
         "fwflap2": {
-          "name": "Upper flap",
-          "does": "outboard and steeper; its angle is set in the garage"
+          "name": "Upper elements",
+          "does": "the last two, steeper; their angle sets the front-to-rear balance and is set in the garage"
         },
         "gurney": {
           "name": "Gurney strip",
@@ -176,16 +164,12 @@
           "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,650 mm limit"
         },
         "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
-        },
-        "pylon": {
-          "name": "Pylon",
-          "does": "one of two short struts that hang the wing from the FW36's low nose"
+          "name": "Strake and cascade",
+          "does": "an upright strake and small stacked winglets that steer the air round the front wheel"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the FW36 (2014 races and show cars); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the FW36 (2014 races and show cars); profiles and angles were not published, so they are representative."
     }
   }
 }

@@ -169,8 +169,9 @@ test("FW36 3D: white with the Martini stripes, its 2014 logos, the PU106A in its
   await expect(view).toHaveAttribute("data-cutaway", "/en/mercedes-pu106a/");
   const canvas = view.locator("canvas");
   expect(await countPixels(canvas, "r > 200 && g > 200 && b > 200")).toBeGreaterThan(20);
+  // The stripes are part of the livery's artwork: they show once the logos are on.
+  await expect(view).toHaveAttribute("data-logos", "68", { timeout: 30000 });
   expect(await countPixels(canvas, "r > 150 && g < 80 && b < 80")).toBeGreaterThan(0);
-  await expect(view).toHaveAttribute("data-logos", "14", { timeout: 30000 });
   await expect(page.locator('main a[href="/en/mercedes-pu106a/"]').first()).toBeVisible();
   for (const slug of ["williams-fw36-gearbox", "williams-fw36-steering", "williams-fw36-frontwing", "williams-fw36-rearwing", "williams-fw36-sidepods", "williams-fw36-floor"]) await expect(page.locator(`main a[href="/en/${slug}/"]`).first()).toBeVisible();
 });
