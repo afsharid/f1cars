@@ -15,7 +15,7 @@ type Frame = { o: V3; a: V3; u: V3; v: V3 };
 export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
-  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; nut: string; tip?: string; collar?: string; band?: [number, string][] } }
+  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; forks?: undefined; nut: string; tip?: string; collar?: string; band?: [number, string][] } | { forks: number; nut: string; metal?: string; lip?: string } }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
@@ -523,6 +523,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     });
     return o;
   };
+  if (part.kind === "lathe" && part.wheel?.forks) return finish(forkedWheel(part, matFor));
   if (part.kind === "lathe" && part.wheel) return finish(dishedWheel(part, matFor));
   if (part.kind === "lathe" && part.name.endsWith(".rim")) return finish(wheelFace(part, matFor));
   if (part.kind === "lathe" && part.name.endsWith(".tyre")) {
@@ -730,6 +731,54 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
   return finish(mesh);
 }
 
+// A 13 in magnesium wheel after photographs of the 2000s' cars: a bare lip stepping down to the well, forked spokes set
+// back from the rim's edge, and the brake's dark drum showing between them.
+function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
+  const { forks, nut, metal = "rim", lip = "polish" } = part.wheel as { forks: number; nut: string; metal?: string; lip?: string };
+  const group = new THREE.Group();
+  const [s0, r] = part.profile[0];
+  const face = part.profile[part.profile.length - 1][0];
+  const out = Math.sign(face - s0) || 1;
+  const m = frameMatrix(part.F);
+  const lathe = (points: [number, number][], mat: string, crease = 30) => {
+    const g = new THREE.LatheGeometry(points.map(([a, s]) => new THREE.Vector2(a, face + s * out)), 96);
+    g.applyMatrix4(m);
+    group.add(new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad(crease)), matFor(part.piece, mat)));
+  };
+  // Lip: a rolled edge, a flat, and the step down into the well.
+  lathe([[r - 0.5, 0.2], [r + 0.5, 0.5], [r + 0.9, 0.9], [r + 0.5, 1.25], [r - 0.1, 1.1], [r - 0.6, 0.5], [r - 1.0, 0.3], [r - 1.2, -0.8], [r - 1.5, -1.2]], lip, 40);
+  lathe([[r - 1.5, -1.2], [r - 2.1, -1.4], [r - 2.3, -5.4], [r - 3, -6]], metal);
+  lathe([[r - 1.6, -9], [0.05, -9]], "black");
+  // Forked spokes: a stem from the hub that parts in two on its way to the well.
+  const hub = 4;
+  const end = r - 2;
+  const fork = hub + (end - hub) * 0.4;
+  const place = new THREE.Matrix4().copy(m);
+  const bar = (a0: number, r0: number, a1: number, r1: number, w: number) => {
+    const p = new THREE.Vector2(Math.cos(a0) * r0, Math.sin(a0) * r0);
+    const q = new THREE.Vector2(Math.cos(a1) * r1, Math.sin(a1) * r1);
+    const l = p.distanceTo(q);
+    const g = new RoundedBoxGeometry(l + 0.6, w, 1.5, 2, 0.28);
+    g.applyMatrix4(new THREE.Matrix4().makeTranslation((p.x + q.x) / 2, (p.y + q.y) / 2, face - 3.6 * out).multiply(new THREE.Matrix4().makeRotationZ(Math.atan2(q.y - p.y, q.x - p.x))));
+    // The lathe's frame turns about its y axis: x and y of the wheel's plane go to its x and z.
+    g.applyMatrix4(new THREE.Matrix4().set(1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1));
+    if (g.index) g.setIndex([...g.index.array].reverse());
+    g.applyMatrix4(place);
+    g.computeVertexNormals();
+    group.add(new THREE.Mesh(g, matFor(part.piece, metal)));
+  };
+  for (let i = 0; i < forks; i++) {
+    const a = (i / forks) * Math.PI * 2;
+    const d = Math.PI / forks / 2.1;
+    bar(a, hub - 0.6, a, fork, 1.15);
+    bar(a, fork, a - d, end, 0.8);
+    bar(a, fork, a + d, end, 0.8);
+  }
+  lathe([[hub, -4.4], [hub, -2.9], [hub - 0.5, -2.5], [3, -2.4], [2.9, -3.2], [2.2, -3.3]], metal);
+  lathe([[2.3, -3.6], [2.3, -1.4], [1.9, -1.1], [1.2, -1.1], [1.1, -2.2], [0.05, -2.2]], nut, 25);
+  return group;
+}
+
 // A BBS-style wheel face where the drawing has a flat rim disc: a dished face, ten spokes and a polished lip.
 function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
   const group = new THREE.Group();
@@ -772,7 +821,7 @@ function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: strin
 // ([degrees from the front, anticlockwise seen from outside on the left; colour]), `collar` the ring round the nut.
 function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
   const group = new THREE.Group();
-  const { spokes, nut, tip, collar, band } = part.wheel!;
+  const { spokes, nut, tip, collar, band } = part.wheel as { spokes: number; nut: string; tip?: string; collar?: string; band?: [number, string][] };
   const face = part.profile[part.profile.length - 1][0];
   const R = part.profile[0][1];
   const frame = frameMatrix(part.F);

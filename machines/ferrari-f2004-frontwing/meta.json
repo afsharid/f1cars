@@ -9,8 +9,8 @@
     "tr": "F2004 ön kanadı"
   },
   "summary": {
-    "en": "The first part to meet the air: a spoon-shaped main plane, two flaps, endplates with footplates and vanes. It makes front downforce and steers the air round the front wheels.",
-    "tr": "Havayla ilk karşılaşan parça: kaşık biçimli ana yüzey, iki flap, ayak plakalı ve kanatçıklı uç plakaları. Ön bastırma kuvveti üretir, havayı ön tekerleklerin çevresinden yönlendirir."
+    "en": "The first part to meet the air: a main plane that dips in the middle, two flaps, and endplates whose tops fold over into a curl and a long shelf. It makes front downforce and steers the air round the front wheels.",
+    "tr": "Havayla ilk karşılaşan parça: ortası alçalan ana yüzey, iki flap ve üst kenarı öne doğru kıvrılıp arkada uzun bir rafa dönüşen uç plakaları. Ön bastırma kuvveti üretir, havayı ön tekerleklerin çevresinden yönlendirir."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Ana yüzey"
       },
       "value": {
-        "en": "spoon-shaped: flat in the middle, drooping outboard",
-        "tr": "kaşık biçimli: ortada düz, dışa doğru alçalan"
+        "en": "about 50 mm lower in the middle 500 mm than outboard",
+        "tr": "ortadaki 500 mm'de dışa göre yaklaşık 50 mm daha alçak"
       }
     },
     {
@@ -29,8 +29,8 @@
         "tr": "Flap'ler"
       },
       "value": {
-        "en": "two, the upper one outboard only; angle adjusted for each circuit",
-        "tr": "iki tane, üstteki yalnız dışta; açısı piste göre ayarlanır"
+        "en": "two each side of the nose, both the full width of their half; the angle is set for each circuit",
+        "tr": "burnun her yanında iki tane, ikisi de yarı kanat boyunca; açısı piste göre ayarlanır"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, curved top, footplate turned out, inner vane",
-        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+        "en": "top folded over: a curl at the front, a rising shelf at the rear; footplate turned out",
+        "tr": "üst kenarı kıvrık: önde kıvrım, arkada yükselen raf; ayak plakası dışa dönük"
       }
     },
     {
@@ -86,7 +86,7 @@
         },
         "fwflap2": {
           "name": "Üst flap",
-          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+          "does": "ikisinin daha dik olanı; ön tekerleğe giden havayı yönlendirir"
         },
         "gurney": {
           "name": "Gurney şeridi",
@@ -103,10 +103,6 @@
         "footplate": {
           "name": "Ayak plakası",
           "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
-        },
-        "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
         },
         "pylon": {
           "name": "Direk",
@@ -147,7 +143,7 @@
         },
         "fwflap2": {
           "name": "Upper flap",
-          "does": "outboard and steeper; turns the air heading for the front wheel"
+          "does": "the steeper of the two; turns the air heading for the front wheel"
         },
         "gurney": {
           "name": "Gurney strip",
@@ -164,10 +160,6 @@
         "footplate": {
           "name": "Footplate",
           "does": "the plate turned out at the endplate's foot; keeps the vortex low"
-        },
-        "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
         },
         "pylon": {
           "name": "Pylon",

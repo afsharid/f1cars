@@ -1,4 +1,4 @@
-// Artwork every 2026 car's livery is drawn with (machines/<slug>/livery.mjs): outlines, hand-drawn letters and the tyre's
+// Artwork the cars' liveries are drawn with (machines/<slug>/livery.mjs): outlines, hand-drawn letters and the tyre's
 // sidewall. Model units, 1 = 10 mm; one SVG unit is one model unit.
 export const r2 = (v) => Math.round(v * 100) / 100;
 
@@ -39,6 +39,10 @@ export const GLYPHS = {
   2: [9, "M1.4 -7Q1.8 -8.8 4.4 -8.8Q7.4 -8.8 7.4 -6.6Q7.4 -5 5.2 -4L1.6 -1.2H7.8"], 7: [8.4, "M1 -8.8H7.4L3.4 0"],
   W: [12, "M0.8 -10L3.4 -1L6 -9L8.6 -1L11.2 -10"], L: [6.8, "M1.2 -10V-1.2H6.4"], F: [7.2, "M1.2 0V-8.8H6.6M1.2 -4.8H5.8"], Y: [8, "M0.6 -10L4 -4.6L7.4 -10M4 -4.6V0"],
   N: [9.2, "M1.2 0V-8.6L8 -1.4V-10"], k: [6.6, "M1.2 0V-10.4M6 -7L1.4 -3M2.8 -4.2L6.2 0"], e: [7.4, "M1.2 -3.8H6.2A2.6 2.8 0 1 0 5.6 -1.8"],
+  U: [9, "M1.2 -10V-4.4Q1.2 -1.2 4.5 -1.2Q7.8 -1.2 7.8 -4.4V-10"], V: [8.8, "M0.6 -10L4.4 -1L8.2 -10"], K: [8.4, "M1.2 0V-10M7.4 -10L1.6 -4.4M3.4 -6L7.8 0"],
+  B: [8.8, "M1.2 -5.2H4.6A1.9 1.8 0 0 0 4.6 -8.8H1.2V-1.2H4.9A2.1 2 0 0 0 4.9 -5.2"], G: [9.6, "M8 -7.4Q7 -8.8 4.8 -8.8A3.6 3.8 0 0 0 4.8 -1.2Q8.2 -1.2 8.2 -4.6H5"], C: [9, "M8 -7.4Q7 -8.8 4.8 -8.8A3.6 3.8 0 0 0 4.8 -1.2Q7 -1.2 8 -2.6"],
+  h: [7, "M1.2 0V-10.4M1.2 -4.6Q1.8 -6.2 3.6 -6.2Q5.8 -6.2 5.8 -4V0"], c: [6.6, "M5.8 -5.2Q5 -6.4 3.7 -6.4A2.6 2.8 0 0 0 3.7 -0.8Q5 -0.8 5.8 -2"], d: [7.6, "M6.4 -10.4V0M6.4 -3.6A2.7 2.8 0 1 1 1 -3.6A2.7 2.8 0 1 1 6.4 -3.6"], f: [4.8, "M4.8 -9.4Q2.2 -9.8 2.2 -7V0M0.4 -6.2H4.4"], "-": [5, "M0.8 -4.4H4.2"],
+  1: [6, "M1 -7L3.8 -8.8V0"], 4: [9, "M6.2 0V-8.8L1 -2.6H8.2"], 5: [9, "M7.2 -8.8H2.2L1.8 -5.2H4.8Q7.6 -5.2 7.6 -3.2Q7.6 -1.2 4.8 -1.2H1.2"], 8: [9, "M4.5 -5.2A1.9 1.8 0 1 1 4.5 -8.8A1.9 1.8 0 1 1 4.5 -5.2A2.4 2 0 1 0 4.5 -1.2A2.4 2 0 1 0 4.5 -5.2"], 9: [9, "M7.6 -5H3.8Q1.4 -5 1.4 -6.8Q1.4 -8.8 4 -8.8H5Q7.6 -8.8 7.6 -6.4V-3.8Q7.6 -1.2 5 -1.2H4.2Q2.1 -1.2 1.6 -2.6"], 0: [9, "M4.5 -8.8A3.1 3.8 0 0 1 4.5 -1.2A3.1 3.8 0 0 1 4.5 -8.8Z"],
 };
 export const widthOf = (text) => [...text].reduce((w, c) => w + GLYPHS[c][0], 0);
 export const line = (text, { colour, weight = 2.3, slant = -14 }) => {
@@ -46,6 +50,18 @@ export const line = (text, { colour, weight = 2.3, slant = -14 }) => {
   return [...text].map((c) => { const g = `<path transform="translate(${r2(x)} 0) skewX(${slant})" fill="none" stroke="${colour}" stroke-width="${weight}" stroke-linejoin="round" d="${GLYPHS[c][1]}"/>`; x += GLYPHS[c][0]; return g; }).join("");
 };
 // ---------- the tyre's sidewall ----------
+// Hand-drawn letters set round a ring 72 across: radius of the letters' middle, angle of the text's middle from the top.
+export const ringText = (text, r, mid, scale, colour, weight = 2.5) => {
+  const total = widthOf(text);
+  let x = -total / 2;
+  return [...text].map((c) => {
+    const [w, d] = GLYPHS[c];
+    const deg = mid + (((x + w / 2) * scale) / r) * (180 / Math.PI);
+    x += w;
+    const [px, py] = [36 + r * Math.sin((deg * Math.PI) / 180), 36 - r * Math.cos((deg * Math.PI) / 180)];
+    return `<path transform="translate(${r2(px)} ${r2(py)}) rotate(${r2(deg)}) scale(${scale}) translate(${-w / 2} 5) skewX(-10)" fill="none" stroke="${colour}" stroke-width="${weight}" stroke-linejoin="round" d="${d}"/>`;
+  }).join("");
+};
 // A ring 72 across: PIRELLI above, P ZERO below, a stripe breaking into chequers on each side.
 // `pirelli` is the text of Pirelli's mark (logos/pirelli.svg); yellow is the medium.
 export function tyreArt(pirelli, YELLOW = "#f3cf12") {
@@ -55,17 +71,6 @@ export function tyreArt(pirelli, YELLOW = "#f3cf12") {
     const arc = (r) => Array.from({ length: n + 1 }, (_, i) => polar(r, a0 + ((a1 - a0) * i) / n));
     return area([...arc(r1), ...arc(r0).reverse()], YELLOW);
   };
-  const ringText = (text, r, mid, scale) => {
-    const total = widthOf(text);
-    let x = -total / 2;
-    return [...text].map((c) => {
-      const [w, d] = GLYPHS[c];
-      const deg = mid + (((x + w / 2) * scale) / r) * (180 / Math.PI);
-      x += w;
-      const [px, py] = polar(r, deg);
-      return `<path transform="translate(${r2(px)} ${r2(py)}) rotate(${r2(deg)}) scale(${scale}) translate(${-w / 2} 5) skewX(-10)" fill="none" stroke="${YELLOW}" stroke-width="2.5" stroke-linejoin="round" d="${d}"/>`;
-    }).join("");
-  };
   const stripes = [90, 270].map((mid) => {
     const out = [sector(29.9, 31.1, mid - 40, mid + 8)];
     for (let i = 0; i < 13; i++) out.push(sector(28.9, 29.9, mid - 34 + i * 3.4, mid - 34 + i * 3.4 + 1.9 + i * 0.03));
@@ -73,5 +78,11 @@ export function tyreArt(pirelli, YELLOW = "#f3cf12") {
     return out.join("");
   });
   const mark = pirelli.replace(/<\?xml[^>]*>/, "").replace(/^[\s\S]*?<svg[^>]*>/, "").replace("</svg>", "");
-  return `${stripes.join("\n")}\n${ringText("P ZERO", 28.4, 180, 0.52)}\n<g fill="${YELLOW}" transform="translate(27.3 5) scale(0.092)">${mark}</g>`;
+  return `${stripes.join("\n")}\n${ringText("P ZERO", 28.4, 180, 0.52, YELLOW)}\n<g fill="${YELLOW}" transform="translate(27.3 5) scale(0.092)">${mark}</g>`;
 }
+
+// ---------- crops of the marks in a car's logos/ ----------
+// nest(name, [x, y, w, h] of the mark's own drawing, [x, y, w, h] here, fill): the mark's artwork as an inner <svg>;
+// `edit` may change its text first.
+export const nester = (read) => (from, box, [x, y, w, h], fill, edit = (t) => t) => edit(read(from).replace(/<\?xml[^>]*>|<!--[\s\S]*?-->|<!DOCTYPE[^>]*>/g, "").trim())
+  .replace(/<svg([^>]*)>/, (_, a) => `<svg${a.replace(/\s(id|width|height|viewBox|x|y|preserveAspectRatio|style)="[^"]*"/g, "")} x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${box.join(" ")}" preserveAspectRatio="none"${fill ? ` fill="${fill}"` : ""}>`);

@@ -1,4 +1,5 @@
-// Ferrari F2004 rear wing, 3D: main plane, flap, louvred endplates, beam wing and pylon.
+// Ferrari F2004 rear wing, 3D: main plane, flap, endplates, lower wing and pylon.
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR } from "../ferrari-f2004/model.mjs";
@@ -13,8 +14,12 @@ const parts = regroup(rearWing(CAR).parts, {
   rwpylon: "pylon",
   "*": (part, y) => (part.name === "rearWing.bolt" ? (y >= 0 ? "endN" : "endF") : "main"),
 });
+// The car's own livery and logos for these parts (machines/ferrari-f2004/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../ferrari-f2004/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/ferrari-f2004/${logo}.svg`, ...p }));
 writeModel("ferrari-f2004-rearwing", {
   parts,
+  logos,
   pieces: { main: { move: [0, 0, 0] }, flap: { move: [-8, 0, 12] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, beam: { move: [0, 0, -14] }, pylon: { move: [12, 0, -10] } },
   groups: { flap: ["flap"], endplates: ["endN", "endF"], beam: ["beam"], pylon: ["pylon"], main: ["flap", "endN", "endF", "beam", "pylon"] },
   stagger: ["flap", "endN", "endF", "beam", "pylon", "main"],

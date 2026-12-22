@@ -9,8 +9,8 @@
     "tr": "F2004 arka kanadı"
   },
   "summary": {
-    "en": "Two elements between big louvred endplates, a beam wing below and one central pylon. It makes the rear downforce that balances the car.",
-    "tr": "Panjurlu büyük uç plakaları arasında iki eleman, altta kiriş kanat ve tek orta direk. Aracı dengeleyen arka bastırma kuvvetini üretir."
+    "en": "Two elements between large plain endplates, a lower wing across the gearbox and one central pylon. It makes the rear downforce that balances the car.",
+    "tr": "Büyük, düz uç plakaları arasında iki eleman, şanzımanın üstünde bir alt kanat ve tek orta direk. Aracı dengeleyen arka bastırma kuvvetini üretir."
   },
   "specs": [
     {
@@ -29,8 +29,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "large, with five louvres near the top rear",
-        "tr": "büyük, üst arkada beş panjur"
+        "en": "large and closed, their upper front corner cut back",
+        "tr": "büyük ve kapalı, üst ön köşesi kesik"
       }
     },
     {
@@ -94,7 +94,7 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanat uçlarındaki basınç farkını ayırır; panjurlar girdabı zayıflatır"
+          "does": "kanat uçlarında yüksek ve alçak basıncı birbirinden ayırır"
         },
         "beam": {
           "name": "Kiriş kanat",
@@ -147,7 +147,7 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the tips; the louvres weaken the vortex"
+          "does": "keeps the high and low pressures apart at the wing's tips"
         },
         "beam": {
           "name": "Beam wing",
