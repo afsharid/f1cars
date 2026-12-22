@@ -23,7 +23,7 @@ export type Part =
   | { kind: "gear"; piece: string; mat: string; name: string; F: Frame; s0: number; s1: number; r: number; teeth: number; depth?: number; bore?: number }
   | { kind: "torus"; piece: string; mat: string; name: string; F: Frame; s: number; R: number; r: number }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
-  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; paint?: string; stations: { s: number; poly: [number, number][]; shade?: number[]; paint?: number[] }[] };
+  | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; paint?: string; stations: { s: number; poly: ([number, number] | [number, number, number])[]; shade?: number[]; paint?: number[] }[] };
 export interface MeshData {
   parts: Part[];
   mats: Record<string, string>;
@@ -373,7 +373,8 @@ function loftGeometry(part: Extract<Part, { kind: "loft" }>) {
 function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
   const { F, stations } = part;
   const n = stations[0].poly.length;
-  const at = (s: number, [x, y]: [number, number]) => v3(F.o).addScaledVector(v3(F.a), s).addScaledVector(v3(F.u), x).addScaledVector(v3(F.v), y);
+  // A point may carry a third number, its own offset along the axis: a section that leans (a sidepod's swept mouth).
+  const at = (s: number, [x, y, d = 0]: [number, number, number?]) => v3(F.o).addScaledVector(v3(F.a), s + d).addScaledVector(v3(F.u), x).addScaledVector(v3(F.v), y);
   const positions: number[] = [];
   const uvs: number[] = [];
   const colors: number[] = [];
@@ -420,7 +421,7 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
     let cx = 0;
     let cy = 0;
     st.poly.forEach(([x, y]) => ((cx += x / n), (cy += y / n)));
-    const c = at(st.s, [cx, cy]);
+    const c = at(st.s, [cx, cy, st.poly.reduce((sum, p) => sum + ((p as number[])[2] ?? 0) / n, 0)]);
     positions.push(c.x, c.y, c.z);
     uvs.push(0, 0);
     colors.push(1, 1, 1);
@@ -898,8 +899,9 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance", preserveDrawingBuffer: true });
   renderer.setPixelRatio(Math.min(1.75, window.devicePixelRatio));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.9;
+  // Neutral keeps a paint's own colour under bright reflections (ACES washed the reds out to pink).
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.toneMappingExposure = 0.85;
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
   canvasHost.appendChild(renderer.domElement);
@@ -1089,7 +1091,9 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   controls.update();
 
   // Ambient occlusion makes parts sit into each other the way they do in a photograph.
-  const composer = new EffectComposer(renderer);
+  // The composer draws into its own target, which the renderer's antialias flag does not reach: ask for samples here,
+  // or every edge is jagged.
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const ao = new GTAOPass(scene, camera, 1, 1);
   ao.updateGtaoMaterial({ radius: 12, distanceExponent: 1.6, thickness: 6, scale: 1.1, samples: 16 });

@@ -1052,7 +1052,9 @@ for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-172, 35.8], [-182
 
 // ---------- assemble ----------
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+// --mesh writes only the 3D view's part data: the drawing's depth sort is the slow step.
+const MESH_ONLY = process.argv.includes("--mesh");
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -1096,7 +1098,7 @@ function detailed() {
     // Gearbox: modelled in the car's own coordinates.
     ...place(load("mercedes-w17-gearbox"), { piece: "gearbox" }),
     // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("mercedes-w17-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
+    ...place(load("mercedes-w17-steering"), { turn: 180, at: [55, 0, 58], piece: "chassis" }),
     // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
     { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 44], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
     { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
@@ -1114,7 +1116,7 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^chassis\.(scuttle|bulkhead|nose|nosefront|nosetip)lo$/.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip)lo$/.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,
@@ -1127,6 +1129,7 @@ const MESH_JSON = JSON.stringify({
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,
