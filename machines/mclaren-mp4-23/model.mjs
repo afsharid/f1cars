@@ -82,3 +82,6 @@ export function groupStates() {
   frames.push(...springStates(STAGGER, { ...SPRING, reversals }), ...prefixStates(STAGGER));
   return { depth, frames };
 }
+
+// The 3D view's own paint: the livery's chrome silver and red-orange.
+export const PAINT = { silver: "#b9bfc5", orange: "#ec3a22" };

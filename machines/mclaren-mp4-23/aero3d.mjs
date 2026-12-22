@@ -1,154 +1,83 @@
-// The MP4-23's aerodynamic parts in detail, for the car's 3D view and each part's own page. Shapes follow
-// photographs of the car; exact profiles and settings were never published. The 2005 rules set where they sit:
-// the front wing 50 mm higher than in 2004, the rear wing 150 mm further forward, the diffuser at most 125 mm
-// high. Car coordinates: 10 mm units, x forward, y to the left side, z up; nose tip and front wing leading edge
-// at x = CAR.noseTip (262), rear axle at x = -155.
-import { X, Y, Z, frame, frameAlong, model, rounded } from "../../scripts/lib/model3d.mjs";
-import { aerofoil, curve, plate, range } from "./sculpt.mjs";
+// The MP4-23's wings and floor: outlines read on the car's own planes from photographs (sculpt.mjs says how); the rules'
+// figures and the builders are shared by the 2004-08 cars (scripts/lib/aero2004.mjs). The wings' sections, what lies
+// under the floor and the diffuser were never published: representative. Car coordinates: 10 mm units, x forward,
+// y to the left side, z up; nose tip at x = 250.6, rear axle at x = -155.
+import { model } from "../../scripts/lib/model3d.mjs";
+import { curve, floor2004, frontWing2004, range, rearWing2004 } from "../../scripts/lib/aero2004.mjs";
+import { YF, aerofoil, ccw, r3, roundPoly } from "../../scripts/lib/body2004.mjs";
+import { radiators } from "../../scripts/lib/inside2004.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
 
-const XF = frame([0, 0, 0], X, Y, Z);
-const YF = frame([0, 0, 0], Y, X, Z);
-const r3 = (v) => Math.round(v * 1000) / 1000;
-const roundPoly = (poly) => poly.map(([u, v]) => [r3(u), r3(v)]);
-
-// A spanwise sweep of aerofoil sections, y from y0 to y1, `at(y)` giving each section's parameters.
-function wing(M, piece, mat, name, y0, y1, step, at, label) {
-  const ys = range(y0, y1, step);
-  M.parts.push({ kind: "sweep", piece, mat, name, F: YF, caps: [mat, mat], stations: ys.map((y) => ({ s: r3(y), poly: roundPoly(aerofoil(at(y))) })), ...(label ? { label } : {}) });
-}
-// A Gurney strip: a thin plate standing on a trailing edge along the span.
-function gurney(M, piece, name, y0, y1, x, z, h = 0.9, label = "gurney") {
-  M.box(piece, "carbon2", [x - 0.18, Math.min(y0, y1), z], [x + 0.18, Math.max(y0, y1), z + h], { r: 0.05, name, label });
-}
-
-// ---------- front wing ----------
-// Livery after photographs of the car (the museum car at Goodwood and Silverstone, in the gallery): a chrome-silver
-// main plane and endplates, red-orange flaps, and the silver "bridge" element over the nose.
+// 2005-08 rules: the front wing 50 mm higher than in 2004, except in the middle, where it dips under the nose. A silver
+// main plane, one broad red flap behind it, and the silver bridge that crosses over the nose from endplate to endplate.
+const FRONT = {
+  span: 57.4, inner: 0,
+  mats: { main: "silver", flap: "orange", under: "carbon", pylon: "silver", plate: "silver" },
+  lead: curve([[0, 250], [10, 249.6], [20, 247], [40, 245], [60, 243]]),
+  cut1: curve([[0, 234], [12, 233.4], [22, 231], [40, 229], [60, 227]]),
+  trail: curve([[0, 214], [9, 210.6], [16, 207], [22, 202], [28, 193.4], [33, 190], [60, 188.4]]),
+  zl: curve([[0, 9.8], [8, 11], [13, 15], [18, 19], [26, 21.8], [38, 22], [47, 23.6], [60, 26.4]]),
+  z1: curve([[0, 16.6], [10, 17.4], [17, 21.6], [26, 24.4], [38, 25.2], [50, 27.4], [60, 29.4]]),
+  zt: curve([[0, 27], [9, 31.6], [16, 33.4], [22, 35.4], [28, 38.6], [34, 39.6], [48, 39.4], [60, 38]]),
+  brackets: [24, 42, 56],
+  adjuster: [206, 52, 36],
+  pylon: { y: 10.4, outline: [[238.6, 16.8], [222, 20.6], [213, 33.6], [231, 33.6], [237, 27]] },
+  plate: { y: 57.8, outline: [[247, 19.6], [245.6, 18.4], [190.4, 18.8], [189.6, 37.6], [191.6, 40.8], [204, 40.8], [226, 40.4], [243, 40], [247.4, 37.6]] },
+  folds: [
+    // The foot, bare carbon, turned out to the wing's full width.
+    { name: "frontWing.footplate", label: "footplate", mat: "carbon2", x: [191, 246], t: 0.7, line: (x) => { const o = curve([[191, 70], [236, 70], [243, 66], [246, 61]])(x); return [[56.6, 18.8], [58.8, 18.5], [62, 19.2], [(62 + o) / 2 + 1, 20.4], [o - 0.8, 19.2], [o, 16.8]]; } },
+    // The outer winglet half way up the plate.
+    { x: [203, 238], t: 0.7, line: (x) => { const o = curve([[203, 70], [226, 70], [238, 66]])(x), z = curve([[203, 34.6], [220, 31.4], [238, 29.6]])(x); return [[57.8, z - 0.4], [(57.8 + o) / 2, z], [o, z + 0.6]]; } },
+  ],
+  bolts: [[241, 21.4], [220, 21.4], [198, 21.4], [238, 37], [196, 37]],
+};
+// The bridge: full width, broad at the endplates and drawn in to a slim band over the nose.
+const BRIDGE = { lead: curve([[0, 235], [12, 236.4], [24, 240.4], [36, 242.8], [60, 243.2]]), trail: curve([[0, 227], [14, 226.4], [24, 224.4], [36, 222], [60, 219.6]]), zl: curve([[0, 41.4], [10, 41], [18, 39], [28, 35.6], [38, 34.4], [60, 35.4]]), zt: curve([[0, 43.4], [10, 42.8], [18, 40.8], [28, 38], [38, 37.6], [60, 40]]) };
 export function frontWing(CAR, M = model()) {
-  // At most 1,400 mm wide, so its endplates stand ahead of the front tyres; everything 50 mm (5 units) higher than
-  // on the 2004 cars.
-  const span = 68.8;
-  const T = CAR.noseTip;
-  const UP = 5;
-  const spoon = (y, lift) => {
-    const t = Math.min(1, Math.max(0, (Math.abs(y) - 12) / (span - 12)));
-    return lift * (t * t * (3 - 2 * t));
-  };
-  // Main plane: neutral in the middle 24 cm (the rules' flat section), drooping into a spoon outboard.
-  wing(M, "frontWing", "silver", "frontWing.main", -span, span, 2, (y) => ({ le: T - 1, chord: 29 - 3 * spoon(y, 1), z: 9.6 + UP + spoon(y, 3.6), thickness: 0.085, incidence: 4 + spoon(y, 5) }), "fwmain");
-  // Two flaps, both outboard of the nose (the middle is the main plane alone); each ends in a Gurney strip.
-  for (const side of [1, -1]) {
-    wing(M, "frontWing", "orange", "frontWing.flap", side * 14, side * span, 2, (y) => ({ le: T - 25, chord: 19, z: 14.6 + UP + spoon(y, 3.6), thickness: 0.07, incidence: 16 + spoon(y, 6) }), "fwflap");
-    wing(M, "frontWing", "orange", "frontWing.flap2", side * 22, side * span, 2, (y) => ({ le: T - 39, chord: 12, z: 20.5 + UP + spoon(y, 3.6), thickness: 0.07, incidence: 28 + spoon(y, 6) }), "fwflap2");
-    gurney(M, "frontWing", "frontWing.gurney", side * 22, side * (span - 1), T - 50.2, 26.8 + UP + 1.2);
-  }
-  // The bridge wing (McLaren's from Monaco 2007, kept on the MP4-23): a slim silver element across the full span
-  // near the leading edge, just under the nose tip, arching up outboard to meet the endplates, held up in the
-  // middle by two short struts on the main plane. After photographs of the car; sizes estimated.
-  wing(M, "frontWing", "silver", "frontWing.bridge", -span, span, 2, (y) => ({ le: T - 4, chord: 9, z: 21.2 + spoon(y, 5), thickness: 0.09, incidence: 8, camber: 0.05 }), "fwflap2");
-  for (const side of [1, -1]) {
-    const strut = [[T - 6, 14.2], [T - 11, 14.2], [T - 11, 21.6], [T - 6, 21.8]];
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "silver", name: "frontWing.bridgestrut", F: YF, A: strut, B: strut, s0: side * 11 - 0.4, s1: side * 11 + 0.4, label: "pylon" });
-  }
-  // Endplates: thin, tall at the back, a curved top falling to the nose; a footplate turned out at the foot,
-  // a small turning vane inside, and the flap adjuster brackets with their bolts.
-  const top = curve([[T - 51, 24 + UP], [T - 40, 27.5 + UP], [T - 24, 26 + UP], [T - 10, 21 + UP], [T - 1, 15 + UP]]);
-  const outline = plate({ front: T - 0.5, rear: T - 52, zb: 4.5 + UP, top, rearTop: 22 + UP, frontTop: 12 + UP });
-  for (const side of [1, -1]) {
-    const s0 = side > 0 ? span : -span - 1.2;
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "silver", name: "frontWing.endplate", F: YF, A: outline, B: outline, s0, s1: s0 + 1.2, label: "endplate" });
-    M.box("frontWing", "carbon2", [T - 50, side > 0 ? span - 1 : -span - 5.5, 4.5 + UP], [T - 0.5, side > 0 ? span + 5.5 : -span + 1, 5.3 + UP], { r: 0.5, name: "frontWing.footplate", label: "footplate" });
-    const vane = plate({ front: T - 6, rear: T - 30, zb: 5 + UP, top: curve([[T - 30, 15 + UP], [T - 18, 17 + UP], [T - 6, 13 + UP]]), rearTop: 14 + UP, frontTop: 11 + UP });
-    const vy = side > 0 ? span - 9 : -span + 9 - 0.8;
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.vane", F: YF, A: vane, B: vane, s0: vy, s1: vy + 0.8, label: "vane" });
-    for (const x of [T - 36, T - 46]) {
-      const y = side * (span - 0.4);
-      M.box("frontWing", "alu", [x - 1.2, Math.min(y, y - side * 2.5), 18 + UP], [x + 1.2, Math.max(y, y - side * 2.5), 24 + UP], { r: 0.3, name: "frontWing.adjuster", label: "adjuster" });
-      M.bolt("frontWing", [x, y - side * 2.5, 21 + UP], [0, -side, 0], 0.7, 0.4);
-    }
-  }
-  // Two pylons from the underside of the nose down to the main plane: short, since the 2005 wing sits higher.
-  for (const side of [1, -1]) {
-    const pylon = [[T - 11, 12.58 + UP], [T - 23, 11.58 + UP], [T - 23, 24], [T - 11, 25]];
-    M.parts.push({ kind: "loft", piece: "frontWing", mat: "carbon", name: "frontWing.pylon", F: YF, A: pylon, B: pylon, s0: side * 7 - 0.6, s1: side * 7 + 0.6, label: "pylon" });
-  }
+  frontWing2004(CAR, FRONT, M);
+  const at = (y) => { const v = Math.abs(y), x0 = BRIDGE.lead(v), x1 = BRIDGE.trail(v), z0 = BRIDGE.zl(v), z1 = BRIDGE.zt(v); return { le: x0, chord: Math.hypot(x0 - x1, z1 - z0), z: z0, incidence: (Math.atan2(z1 - z0, x0 - x1) * 180) / Math.PI, thickness: 0.08, camber: 0.05 }; };
+  M.parts.push({ kind: "sweep", piece: "frontWing", mat: "silver", name: "frontWing.bridge", label: "bridge", F: YF, caps: ["silver", "silver"], stations: range(-57.3, 57.3, 1.432).map((y) => ({ s: r3(y), poly: roundPoly(aerofoil(at(y))) })) });
+  // The black trim along the slot between main plane and flap, and the vane under the nose.
+  for (const side of [1, -1]) M.parts.push({ kind: "tube", piece: "frontWing", mat: "black", name: "frontWing.slot", label: "fwmain", points: range(0, 57.2, 2.2).map((y) => [r3(FRONT.cut1(y) + 0.5), r3(side * y), r3(FRONT.z1(y) + 0.7)]), r: 0.8 });
+  M.shape("frontWing", "alu", YF, ccw([[249, 9.6], [240, 11.6], [236, 21.6], [240, 21.8]]), -0.25, 0.25, { bevel: 0.1, name: "frontWing.vane", label: "pylon" });
   return M;
 }
 
-// ---------- rear wing ----------
+// 2005-08 rules: 150 mm further forward than in 2004; two elements above, one below, on two slim pylons.
+const REAR = {
+  y: 49.4,
+  mats: { wing: "orange", plate: "silver", inner: "carbon2", under: "orange", beam: "silver" },
+  elements: [
+    [(y) => [-151, 75.6 + 1.6 * (y / 49.4) ** 3], () => [-170, 78.6], 0.14],
+    [() => [-167.6, 80.2], () => [-186.4, 88], 0.12],
+  ],
+  separators: [-30, 0, 30], separator: [[-164.6, 78.4], [-169.6, 80.4], [-172, 82.6], [-171, 83.4], [-166, 81.4]],
+  beam: [[-172, 41], [-189, 45]].map((p) => () => p),
+  plate: [[-149.6, 74], [-149.6, 88], [-151, 89], [-186.6, 89], [-188.6, 85.4], [-192, 82.4], [-209, 81.8], [-209.8, 39], [-192.6, 39], [-184, 50.6], [-172, 60.4], [-156, 67.4], [-151.4, 70]],
+  louvres: [[-167, -152.6, 84.6, 1.2], [-167, -152.6, 81.4, 1.2]],
+  bolts: [[-153, 78], [-153, 74.6], [-158, 73.4], [-170, 79], [-176, 80], [-196, 42], [-206, 42]],
+};
 export function rearWing(CAR, M = model()) {
-  // 150 mm further forward than in 2004 (the 2005 rules), so the car's overall length comes to the published
-  // 4,545 mm from wing to wing (the rear endplates end at x = -194.5).
-  // Its top stops at 800 mm above the reference plane (the floor's underside, z = 4), the period's height limit
-  // for anything more than 150 mm behind the rear axle.
-  // 980 mm between the endplates: the wing now stands over the rear tyres' inner faces (y 51).
-  const span = 49;
-  const el = (name, le, chord, z, incidence, mat, label, y0 = -span, y1 = span) =>
-    wing(M, "rearWing", mat, name, y0, y1, 2.5, () => ({ le, chord, z, thickness: 0.1, incidence, camber: 0.05 }), label);
-  el("rearWing.main", -163.5, 22, 63.8, 8, "orange", "rwmain");
-  el("rearWing.flap", -177.5, 15, 72.3, 34, "orange", "rwflap");
-  gurney(M, "rearWing", "rearWing.gurney", -span + 1, span - 1, -189.8, 80.4, 1.2);
-  // Beam wing low down, split by the central pylon.
-  for (const [a, b] of [[-span, -1.4], [1.4, span]]) el("rearWing.beam", -175, 11, 41.5, 4, "carbon", "beam", a, b);
-  // Endplates (silver, as in photographs of the car) with five louvre slots near the top rear,
-  // a footplate, and bolts along the main plane joint.
-  const top = curve([[-194.5, 81.8], [-184.5, 83.8], [-175, 81.3], [-169, 76.8]]);
-  // Its front edge stops just behind the rear tyre.
-  const outline = plate({ front: -168, rear: -194.5, zb: 38, top, rearTop: 81.8, frontTop: 70.8 });
-  const slots = [0, 1, 2, 3, 4].map((i) => rounded([[-192, 46.8 + i * 3.4], [-176.5, 46.8 + i * 3.4], [-176.5, 48.4 + i * 3.4], [-192, 48.4 + i * 3.4]], 0.7, 3).reverse());
-  for (const side of [1, -1]) {
-    const s0 = side > 0 ? span : -span - 1.4;
-    M.shape("rearWing", "silver", YF, outline, s0, s0 + 1.4, { holes: slots, bevel: 0.25, name: "rearWing.endplate", label: "rwendplate" });
-    M.box("rearWing", "carbon2", [-194.5, side > 0 ? span - 0.5 : -span - 1.9, 37.4], [-168, side > 0 ? span + 1.9 : -span + 0.5, 38.2], { r: 0.4, name: "rearWing.footplate", label: "rwendplate" });
-    for (const x of [-172.5, -178.5, -184.5, -190]) M.bolt("rearWing", [x, side * (span + 1.4), 65.3], [0, side, 0], 0.6, 0.3);
-  }
-  // Central pylon from the gearbox to the main plane.
-  M.shape("rearWing", "carbon", YF, rounded([[-173, 35.53], [-183, 33.58], [-185, 63.09], [-173, 64.09]], 0.8, 3), -1.2, 1.2, { bevel: 0.3, name: "rearWing.pylon", label: "rwpylon" });
+  rearWing2004(CAR, REAR, M);
+  for (const y of [6.4, -6.4]) M.shape("rearWing", "carbon", YF, ccw([[-164, 36], [-175, 36], [-176, 56], [-168, 76], [-159, 75.2], [-165, 56]]), y - 0.5, y + 0.5, { bevel: 0.2, name: "rearWing.pylon", label: "rwpylon" });
   return M;
 }
 
-// ---------- sidepods: radiator cores, chimneys, flip-ups and barge boards ----------
+const FLOOR = {
+  step: [[42, 0], [42, 60], [34, 70], [-114, 70], [-121, 66], [-121, 48], [-152, 48], [-152, 0]],
+  ref: [[116, 0], [116, 9], [108, 15.4], [60, 22], [20, 25], [-60, 24], [-120, 18], [-152, 15.4], [-152, 0]],
+  refY: curve([[116, 9], [108, 15.4], [60, 22], [20, 25], [-60, 24], [-120, 18], [-152, 15.4]]),
+  // Channels [y0, y1, from, to, roof's height at the exit]; fences [y, from, to, foot, top]. The 2005-08 rules: the
+  // outer channels end 125 mm over the reference plane at the rear axle's line; the middle one runs on (representative).
+  channels: [[-16, 16, -134, -186, 25], [16.4, 48, -122, -155, 16.5]],
+  fences: [[16.4, -134, -186, 9, 40], [27, -130, -157, 9.8, 17.2], [38, -128, -161, 9.6, 17.2], [47.4, -126, -161, 9.4, 17.4]],
+};
+export const floorDetails = (CAR, M = model()) => floor2004(CAR, FLOOR, M);
+
+// The sidepods' own page: the pods with their radiators, blades, winglets, shells and exhaust cowls, and the barge boards.
 export function sidepodDetails(CAR, M = model()) {
-  for (const side of [1, -1]) {
-    const piece = side > 0 ? "podN" : "podF";
-    // Radiator core just inside the mouth: a dark matrix of thin fins.
-    for (let i = 0; i < 9; i++) {
-      const y = side * (45 + i * 2.2);
-      M.box(piece, "black", [CAR.podFront - 4.5, Math.min(y, y + side * 0.25), 11], [CAR.podFront - 1.5, Math.max(y, y + side * 0.25), 36], { r: 0.05, name: `${piece}.fin`, label: "radiator" });
-    }
-    for (let k = 0; k < 6; k++) M.box(piece, "steel", [CAR.podFront - 4.4, side > 0 ? 44 : -64, 12.5 + k * 4], [CAR.podFront - 1.6, side > 0 ? 64 : -44, 12.8 + k * 4], { r: 0.05, name: `${piece}.tube`, label: "radiator" });
-    // Chimney outlet on the pod top near the back: a raised cowl with a dark slot.
-    M.shape(piece, "silver", XF, rounded([[side * 49, 38], [side * 58, 38], [side * 57, 43], [side * 50, 43]].map((p) => p), 1, 3), -46, -34, { bevel: 0.5, name: `${piece}.chimney`, label: "chimney" });
-    M.box(piece, "void", [-46.2, side > 0 ? 50.5 : -56.5, 39], [-45.9, side > 0 ? 56.5 : -50.5, 42.4], { r: 0.3, name: `${piece}.outlet`, label: "chimney" });
-    // The "horn" winglets (2008): a tall curved fin rising from each sidepod's top just outboard of the cockpit,
-    // capped by a short horizontal winglet, after photographs of the car (the front view at Silverstone 2025 and
-    // the Goodwood car in the gallery). Sizes estimated from the photographs.
-    const horn = [[34, 46], [50, 46], [52, 62], [50, 72], [44, 72], [40, 62]];
-    const hy = side * 49;
-    M.parts.push({ kind: "loft", piece, mat: "silver", name: `${piece}.horn`, F: YF, A: roundPoly(horn), B: roundPoly(horn), s0: hy - 0.5, s1: hy + 0.5, label: "chimney" });
-    wing(M, piece, "silver", `${piece}.hornwing`, side > 0 ? 43 : -55, side > 0 ? 55 : -43, 2, () => ({ le: 52, chord: 9, z: 71.5, thickness: 0.12, incidence: 6, camber: 0.05 }), "chimney");
-    // Flip-up winglet ahead of the rear wheel, on the floor's edge.
-    const flip = [[-104, 7], [-118, 7], [-120, 22], [-110, 24]];
-    M.parts.push({ kind: "loft", piece, mat: "carbon", name: `${piece}.flipup`, F: YF, A: flip, B: flip, s0: side > 0 ? 58 : -59, s1: side > 0 ? 59 : -58, label: "flipup" });
-  }
-  return M;
-}
-
-// ---------- floor and diffuser ----------
-export function floorDetails(CAR, M = model()) {
-  const F = frame([0, 0, 0], Z, X, Y);
-  // Stepped floor: a wide outer plane and a raised central step under the tub.
-  M.shape("chassis", "carbon2", F, rounded([[96, -70], [96, 70], [-100, 70], [-100, 46], [-136, 46], [-136, -46], [-100, -46], [-100, -70]], 3, 4), 4, 6, { bevel: 0.3, name: "chassis.floor", label: "floor" });
-  // Plank under the centre with titanium skid blocks set into it.
-  M.box("chassis", "gold", [-60, -10, 3], [80, 10, 4], { r: 0.6, name: "chassis.plank", label: "plank" });
-  for (const x of [-40, 10, 60]) M.box("chassis", "ti", [x - 3, -6, 2.6], [x + 3, 6, 3], { r: 0.4, name: "chassis.skid", label: "plank" });
-  // Diffuser ramp with five channels between fences.
-  // 2005 rules: at most 125 mm above the reference plane.
-  const ramp = [[-136, 4], [-136, 6], [-200, CAR.diffuserTop], [-200, CAR.diffuserTop - 2]];
-  M.parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "chassis.diffuser", F: YF, A: ramp, B: ramp, s0: -40, s1: 40, label: "diffuser" });
-  for (const y of [-40, -24, -8, 8, 24, 40]) {
-    const fence = [[-136, 6], [-200, CAR.diffuserTop], [-200, CAR.diffuserTop + 4], [-140, 9]];
-    M.parts.push({ kind: "loft", piece: "chassis", mat: "carbon2", name: "chassis.fence", F: YF, A: fence, B: fence, s0: y - 0.5, s1: y + 0.5, label: "diffuser" });
-  }
+  const label = (name) => (/barge/.test(name) ? "bargeboard" : /heatshield|tailpipe|cowl/.test(name) ? "chimney" : "pod");
+  M.parts.push(...sculpt(CAR).filter((p) => /^pod[NF]$/.test(p.piece) || /barge/.test(p.name)).map((p) => ({ ...p, label: p.label ?? label(p.name) })));
+  M.parts.push(...radiators(SHAPE).parts.filter((p) => p.piece === "chassis"));
   return M;
 }

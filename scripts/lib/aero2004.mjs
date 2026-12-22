@@ -59,7 +59,7 @@ export function rearWing2004(CAR, S, M = model()) {
   // Slot-gap separators on the span.
   for (const y of S.separators) M.shape("rearWing", mats.wing, YF, ccw(S.separator).map((p) => p.map(r3)), y - 0.2, y + 0.2, { bevel: 0.06, name: "rearWing.separator", label: "rwflap" });
   // The lower wing across the gearbox.
-  for (const [a, b] of [[-Y0, -1.2], [1.2, Y0]]) wing(M, "rearWing", "carbon2", "rearWing.beam", a, b, 2.5, (y) => between(S.beam[0](Math.abs(y)), S.beam[1](Math.abs(y)), 0.12, 0.08), "beam");
+  for (const [a, b] of [[-Y0, -1.2], [1.2, Y0]]) wing(M, "rearWing", mats.beam ?? "carbon2", "rearWing.beam", a, b, 2.5, (y) => between(S.beam[0](Math.abs(y)), S.beam[1](Math.abs(y)), 0.12, 0.08), "beam");
   // Endplates: painted outside, bare carbon inside, louvred if the car's were.
   const holes = (S.louvres ?? []).map(([x0, x1, z, h]) => rounded([[x0, z], [x1, z], [x1, z + h], [x0, z + h]], h * 0.45, 3).reverse());
   M.parts.push(...pair({ kind: "shape", piece: "rearWing", mat: mats.plate, name: "rearWing.endplate", F: YF, outline: ccw(S.plate).map((p) => p.map(r3)), s0: Y0 + 0.5, s1: Y0 + 1.1, bevel: 0.2, label: "rwendplate", ...(holes.length ? { holes } : {}) }));

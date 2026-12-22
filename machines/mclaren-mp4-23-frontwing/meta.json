@@ -9,8 +9,8 @@
     "tr": "MP4-23 ön kanadı"
   },
   "summary": {
-    "en": "The MP4-23's front wing, raised 50 mm by the 2005 rules, which still held in 2008: a spoon-shaped main plane hung from the high nose on two short pylons, flaps outboard of the nose, endplates with footplates and vanes.",
-    "tr": "MP4-23'ün, 2008'de de geçerli 2005 kurallarıyla 50 mm yükselen ön kanadı: yüksek burna iki kısa direkle asılı kaşık biçimli ana yüzey, burnun dışında flap'ler, ayak plakalı ve kanatçıklı uç plakaları."
+    "en": "The MP4-23's front wing, raised 50 mm by the 2005 rules, which still held in 2008: a silver main plane that dips low under the nose, one broad red flap behind it, and a silver bridge that crosses over the nose from endplate to endplate.",
+    "tr": "MP4-23'ün, 2008'de de geçerli 2005 kurallarıyla 50 mm yükselen ön kanadı: burnun altında alçalan gümüş ana yüzey, arkasında tek geniş kırmızı flap ve bir uç plakasından ötekine burnun üstünden geçen gümüş köprü."
   },
   "specs": [
     {
@@ -19,18 +19,28 @@
         "tr": "Ana yüzey"
       },
       "value": {
-        "en": "spoon-shaped: flat in the middle, drooping outboard",
-        "tr": "kaşık biçimli: ortası düz, dışa doğru sarkık"
+        "en": "low in the middle, about 120 mm higher outboard (measured on photographs)",
+        "tr": "ortada alçak, dışa doğru yaklaşık 120 mm daha yüksek (fotoğraflardan ölçüldü)"
       }
     },
     {
       "label": {
-        "en": "Flaps",
-        "tr": "Flap'ler"
+        "en": "Flap",
+        "tr": "Flap"
       },
       "value": {
-        "en": "two each side, outboard of the nose; angle adjusted for each circuit",
-        "tr": "her yanda iki tane, burnun dışında; açısı piste göre ayarlanır"
+        "en": "one broad flap across the whole wing; angle adjusted for each circuit",
+        "tr": "bütün kanat boyunca tek geniş flap; açısı piste göre ayarlanır"
+      }
+    },
+    {
+      "label": {
+        "en": "Bridge",
+        "tr": "Köprü"
+      },
+      "value": {
+        "en": "an upper plane over the nose, broad at the endplates and slim in the middle",
+        "tr": "burnun üstünden geçen üst yüzey; uç plakalarında geniş, ortada ince"
       }
     },
     {
@@ -39,8 +49,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, curved top, footplate turned out, inner vane",
-        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+        "en": "flat plates with a turned-out foot in bare carbon and an outer winglet",
+        "tr": "çıplak karbon, dışa dönük ayaklı ve dışında kanatçık olan düz plakalar"
       }
     },
     {
@@ -49,8 +59,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "two short pylons under the long, high nose",
-        "tr": "uzun ve yüksek burnun altında iki kısa direk"
+        "en": "two short pylons under the nose",
+        "tr": "burnun altında iki kısa direk"
       }
     },
     {
@@ -76,11 +86,11 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 5 grup",
       "groups": {
         "flaps": {
-          "name": "Flap'ler",
-          "say": "flap'ler ve ayar braketleri kalkar"
+          "name": "Flap",
+          "say": "flap ve ayar braketleri kalkar"
         },
         "endplates": {
           "name": "Uç plakaları",
@@ -93,20 +103,20 @@
         "main": {
           "name": "Ana yüzey",
           "say": "her şey ana yüzeyden ayrılır"
+        },
+        "bridge": {
+          "name": "Köprü",
+          "say": "burnun üstündeki köprü kalkar"
         }
       },
       "labels": {
         "fwmain": {
           "name": "Ana yüzey",
-          "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
+          "does": "ön bastırmanın çoğunu üretir; kuralların izin verdiği orta bölümde aşağı iner"
         },
         "fwflap": {
-          "name": "Alt flap",
-          "does": "burnun dışında; açısı değiştirilerek ön-arka denge ayarlanır"
-        },
-        "fwflap2": {
-          "name": "Üst flap",
-          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+          "name": "Flap",
+          "does": "ana yüzeyin arkasında tek parça; açısı değiştirilerek ön-arka denge ayarlanır"
         },
         "gurney": {
           "name": "Gurney şeridi",
@@ -124,24 +134,24 @@
           "name": "Ayak plakası",
           "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
         },
-        "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
-        },
         "pylon": {
           "name": "Direk",
           "does": "kanadı burna asan iki kısa taşıyıcıdan biri; 2005 kanadı 50 mm daha yüksekte olduğu için kısa"
+        },
+        "bridge": {
+          "name": "Köprü",
+          "does": "bir uç plakasından ötekine burnun üstünden geçen üçüncü yüzey; dışta bastırma ekler, ön tekerleklere giden havayı yönlendirir"
         }
       },
       "controls": "Parçalar",
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-23'ün 2008 renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 5 groups",
       "groups": {
         "flaps": {
-          "name": "Flaps",
-          "say": "the flaps and adjusters lift off"
+          "name": "Flap",
+          "say": "the flap and its adjusters lift off"
         },
         "endplates": {
           "name": "Endplates",
@@ -154,20 +164,20 @@
         "main": {
           "name": "Main plane",
           "say": "everything comes off the main plane"
+        },
+        "bridge": {
+          "name": "Bridge",
+          "say": "the bridge over the nose lifts off"
         }
       },
       "labels": {
         "fwmain": {
           "name": "Main plane",
-          "does": "makes most of the front downforce; the middle is the flat section the rules require"
+          "does": "makes most of the front downforce; it dips in the middle, where the rules let it hang lower"
         },
         "fwflap": {
-          "name": "Lower flap",
-          "does": "outboard of the nose; its angle sets the front-to-rear balance"
-        },
-        "fwflap2": {
-          "name": "Upper flap",
-          "does": "outboard and steeper; turns the air heading for the front wheel"
+          "name": "Flap",
+          "does": "one piece behind the main plane; its angle sets the front-to-rear balance"
         },
         "gurney": {
           "name": "Gurney strip",
@@ -185,13 +195,13 @@
           "name": "Footplate",
           "does": "the plate turned out at the endplate's foot; keeps the vortex low"
         },
-        "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
-        },
         "pylon": {
           "name": "Pylon",
           "does": "one of two short struts that hang the wing from the nose; short because the 2005 wing sits 50 mm higher"
+        },
+        "bridge": {
+          "name": "Bridge",
+          "does": "a third plane over the nose from endplate to endplate; it adds downforce outboard and turns the air heading for the front wheels"
         }
       },
       "controls": "Parts",

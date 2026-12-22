@@ -72,7 +72,7 @@ export function inside2004(CAR, S, M = model()) {
     }
     boxes("chassis", "alu", "electronics.clip", F, [10, -4, -17].map((x) => [x, 48.4, 30.6, x + 0.7, 52.6, 32.8]), "loom");
     // A stay from the tub to the floor's edge.
-    M.parts.push({ ...blade("chassis", "carbon", "chassis.floorstay", [20, y(31), 30], [18, y(60), 10.6], 1.8, 0.7), label: "floorstay" });
+    M.parts.push({ ...blade("chassis", "carbon", "chassis.floorstay", [20, y(31), 30], [18, y(S.floorstay ?? 60), 10.6], 1.8, 0.7), label: "floorstay" });
   }
   // The coolant's header tank on the left, behind the radiator.
   const [hx, hy, hz] = S.header ?? [-32, 45, 31];
