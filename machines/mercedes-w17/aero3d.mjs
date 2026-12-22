@@ -65,7 +65,7 @@ export function frontWing(CAR, M = model()) {
     const gull = [[TIP + 0.6, 10.4], [66, 9.6], [70, 9.8], [74, 11.6], [78, 14.6], [81.6, 16.6], [84.6, 16.4], [87.2, 14.4], [89, 11.6], [90, 9.4]];
     const skin = [...gull, ...[...gull].reverse().map(([y, z], k) => [y - (k < 3 ? 0.5 : 0), z + 0.55])];
     const foot = (x) => { const poly = skin.map(([y, z]) => [r3(side * y), r3(z - 1.4 * smooth((x - 262) / 28)), r3(x > 270 ? -0.3 * (y - TIP) : 0)]); return side > 0 ? poly : poly.reverse(); };
-    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.footplate", F: XF, caps: ["carbon", "carbon"], stations: [...range(219, 270, 6), ...range(272, 287, 3)].map((x) => ({ s: r3(x), poly: foot(x) })), label: "footplate" });
+    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon2", name: "frontWing.footplate", F: XF, caps: ["carbon", "carbon"], stations: [...range(219, 270, 6), ...range(272, 287, 3)].map((x) => ({ s: r3(x), poly: foot(x) })), label: "footplate" });
     // The winglet high on the endplate's outer face: a thin plate, a point at its front and 150 mm wide behind, its
     // outer rear corner turned up; and the small fin on the footplate's rear (gallery photographs, Austria).
     const out = (x) => 1.2 + 15 * smooth((272 - x) / 22);
@@ -227,7 +227,7 @@ export function floorDetails(CAR, M = model()) {
   M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.shelf", F: XF, caps: ["carbon", "carbon"], stations: range(56, 113, 3).map((x) => ({ s: r3(x), poly: roundPoly([[shelf(x), 9.4], [by(x) + 2, 9], [by(x) + 2, 9.7], [shelf(x), 10.2]]) })), label: "edgewing" }));
   // The floor's rolled edge beside the pods and, ahead of the rear tyre, the upswept deflector and three slots.
   M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.edgewing", F: XF, caps: ["carbon", "carbon"], stations: range(-80, 48, 4).map((x) => { const h = half(x); const k = 1 - Math.abs((x + 16) / 64) ** 4; return { s: r3(x), poly: roundPoly([[h - 5, 10], [h + 0.5, 11 + 1.2 * k], [h + 0.7, 12 + 1.6 * k], [h - 5, 10.8]]) }; }), label: "edgewing" }));
-  M.parts.push(...both({ ...wall("chassis", "carbon", "chassis.deflector", range(-117, -78, 3), (x, top) => 60.5 - (top ? 3.5 * smooth((-84 - x) / 28) : 0) - Math.max(0, x + 90) * 0.25, () => 9.8, curve([[-117, 28], [-108, 27], [-96, 21], [-86, 13], [-78, 10.6]]), 0.6), label: "edgewing" }));
+  M.parts.push(...both({ ...wall("chassis", "pad", "chassis.deflector", range(-117, -78, 3), (x, top) => 60.5 - (top ? 3.5 * smooth((-84 - x) / 28) : 0) - Math.max(0, x + 90) * 0.25, () => 9.8, curve([[-117, 28], [-108, 27], [-96, 21], [-86, 13], [-78, 10.6]]), 0.6), label: "edgewing" }));
   for (let i = 0; i < 3; i++) M.parts.push(...both({ ...blade("chassis", "carbon", "chassis.floorslot", [-90 - i * 7, 60, 10.6], [-85 - i * 7, 64.6, 10.9], 2.4, 1.3), label: "edgewing" }));
   // Diffuser strakes at the exit: a vertical strake at each tunnel's outer wall and the channel's side.
   for (const side of [1, -1]) for (const y of [34.5, 44]) {

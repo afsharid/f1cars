@@ -29,19 +29,22 @@ function rounded(points, r = 0) {
 const area = (points, fill, r) => `<path fill="${fill}" d="${rounded(points, r)}"/>`;
 
 // ---------- from above: the sidepods' silver field and slanted stripes, the green sweep outside them ----------
+// As raced at the Austrian Grand Prix (its photograph from the side): the pod's front is bare carbon, the green starts
+// as a tongue on the shoulder and sweeps down into the side strip, and a darker silver follows it in five stripes. The
+// launch car carried that field on to the inlet.
 // The art's right is the car's left (y), its top the rear: x -115..105, y -90..90, both sides mirrored.
 const K = 0.989; // the shoulders stand nearer the camera than the axles
 const top = (side) => ([x, y]) => [90 + side * y * K, 32 + (x - 32) * K + 115];
 const SILVER = [
-  [[80, 16], [80, 42], [71, 43.5], [57, 64], [46, 73], [8, 72.5], [8, 71], [20, 56], [30, 43], [38, 30], [50, 24], [62, 18]],
+  [[42, 40], [40.4, 48], [35, 56.5], [27, 63], [17, 67.6], [9, 70], [8, 69], [20, 56], [30, 43], [36, 38]],
   [[26, 38], [4, 40], [0, 41], [-10, 52], [-19.5, 64], [-19, 66], [0, 69.5], [4, 68], [14, 54], [25, 40]],
   [[-5, 39.5], [-25, 39], [-30, 41], [-35, 50], [-41, 57], [-40, 59], [-27, 62.5], [-23, 61], [-16, 52]],
   [[-35, 37], [-48, 37], [-52, 41], [-59, 50], [-58, 53], [-48, 55.5], [-45, 54], [-40, 47], [-35, 39]],
   [[-53, 34.5], [-63, 32], [-66, 34], [-71, 41], [-75.5, 45], [-73, 47], [-68, 48.5], [-65, 47], [-58, 39]],
 ];
-const GREEN = [[84, 42.5], [80, 43], [72, 44], [66, 50], [58, 60], [50, 69], [42, 73.8], [16, 74.2], [10, 73.2], [-10, 69], [-30, 62], [-50, 55], [-70, 47], [-92, 39.5], [-92, 90], [84, 90]];
+const GREEN = [[45, 38.5], [43.6, 48.5], [37.6, 58.5], [29, 65.4], [18.6, 70], [8, 71.8], [-10, 69], [-30, 62], [-50, 55], [-70, 47], [-92, 39.5], [-92, 90], [31, 90], [34.5, 77], [40, 71], [47, 64], [53.5, 56], [58, 49], [63.5, 40.5]];
 const sides = (points, fill, r) => [1, -1].map((s) => area(points.map(top(s)), fill, r)).join("\n");
-save("livery-silver", 180, 220, SILVER.map((p, i) => sides(p, "#c3c6ca", i ? 2.4 : 1.2)).join("\n"));
+save("livery-silver", 180, 220, SILVER.map((p, i) => sides(p, "#8b9097", i ? 2.4 : 1.6)).join("\n"));
 save("livery-green", 180, 220, sides(GREEN, TEAL));
 
 // ---------- from the side: 230 wide, from x = 310 (the nose) or 100 (the pods), z 100..0 top to bottom ----------
@@ -73,7 +76,7 @@ const star = ([x, z], size) => {
     const l = i % 2 ? size * 0.12 : size;
     d.push([x + l * Math.sin(a), z - l * Math.cos(a)]);
   }
-  return area(d, "#c3c6ca");
+  return area(d, "#a3a8ae");
 };
 const STARS = [[-53, 83], [-62, 83, 1], [-63, 76], [-70, 78, 1], [-71, 71], [-80, 75, 1], [-63, 68], [-51, 67, 1], [-72, 62], [-80, 66], [-88, 70], [-63, 59], [-81, 59], [-89, 61], [-97, 64.5], [-75, 54, 1], [-87, 54, 1], [-98, 57], [-105, 59], [-113, 60, 1]];
 save("livery-stars", 230, 100, STARS.map(([x, z, small]) => star(spine([x, z]), small ? 2.7 : 3.8)).join("\n"));
