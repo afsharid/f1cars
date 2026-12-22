@@ -9,8 +9,8 @@
     "tr": "RB16B arka kanadı"
   },
   "summary": {
-    "en": "950 mm wide with its top 800 mm above the reference plane, the size of the 2017-21 rules, on two pylons either side of the tailpipe, with no beam wing below it and no fin or T-wing ahead of it (both banned from 2018). In 2021 it carried Honda's name across its upper flap. The drag reduction system (DRS) opens the flap on the straights.",
-    "tr": "2017-21 kurallarının ölçüsünde 950 mm genişlikte, üstü referans düzleminin 800 mm yukarısında; egzozun iki yanındaki iki direk üstünde, altında alt kanat, önünde yüzgeç ya da T-kanat yok (ikisi de 2018'den beri yasak). 2021'de üst flabında Honda adını taşıdı. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar."
+    "en": "1,050 mm wide with its top 870 mm above the reference plane, the size of the 2019-21 rules, with no beam wing below it. One hooked pylon climbs from the tailpipe's collar and holds it from above. Spoon-shaped: the main plane sinks in the middle. Each endplate is in two parts, a red-banded outer plate that folds in to a black lower one. In 2021 the wing carried Honda's name on both faces. The drag reduction system (DRS) opens the flap on the straights.",
+    "tr": "2019-21 kurallarının ölçüsünde: 1.050 mm genişlikte, üstü referans düzleminin 870 mm yukarısında; altında alt kanat yok. Egzozun bileziğinden yükselen tek bir kancalı direk onu üstten tutar. Kaşık biçimlidir: ana yüzey ortada alçalır. Her uç plakası iki parçalıdır; kırmızı bantlı dış plaka içe katlanıp siyah alt plakaya bağlanır. 2021'de kanat iki yüzünde de Honda adını taşıdı. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Genişlik ve yükseklik"
       },
       "value": {
-        "en": "950 mm wide, its top 800 mm above the reference plane; no beam wing",
-        "tr": "950 mm genişlik, üstü referans düzleminin 800 mm yukarısında; alt kanat yok"
+        "en": "1,050 mm wide, its top 870 mm above the reference plane; no beam wing",
+        "tr": "1.050 mm genişlik, üstü referans düzleminin 870 mm yukarısında; alt kanat yok"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "two pylons on the gearbox, either side of the tailpipe (their form representative)",
-        "tr": "şanzımanın üstünde, egzozun iki yanında iki direk (biçimi temsilî)"
+        "en": "one hooked pylon round the tailpipe, measured on photographs; its feet are representative",
+        "tr": "egzozun çevresinde tek bir kancalı direk, fotoğraflardan ölçüldü; ayakları temsilî"
       }
     }
   ],
@@ -68,7 +68,7 @@
       "labels": {
         "rwmain": {
           "name": "Ana kanat",
-          "does": "arka bastırma kuvvetinin temeli; 950 mm genişliğinde bir kanatta"
+          "does": "arka bastırma kuvvetinin temeli; 1.050 mm genişliğinde bir kanatta"
         },
         "rwflap": {
           "name": "Flap",
@@ -80,11 +80,11 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanadın uçlarında basınçları ayrı tutar; üst arka köşede panjurlar"
+          "does": "kanadın uçlarında basınçları ayrı tutar; kırmızı bantlı dış plaka içe katlanıp siyah alt plakaya bağlanır, birleştikleri yerde yarıklar var"
         },
         "rwpylon": {
           "name": "Direk",
-          "does": "şanzımandan ana kanada çıkan, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+          "does": "tek direk: egzozun bileziğinden kanadın önünde yükselir, üstten ana kanada kancalanır (ayakları temsilî)"
         },
         "drs": {
           "name": "DRS aktüatörü",
@@ -92,7 +92,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarından (2021 yarışları ve bir sergi aracı) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "rear wing · 4 groups",
@@ -117,7 +117,7 @@
       "labels": {
         "rwmain": {
           "name": "Main plane",
-          "does": "the base of the rear downforce, on a wing 950 mm wide"
+          "does": "the base of the rear downforce, on a wing 1,050 mm wide"
         },
         "rwflap": {
           "name": "Flap",
@@ -129,11 +129,11 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the wing's tips; louvres near the top rear"
+          "does": "keeps the pressures apart at the wing's tips; a red-banded outer plate folds in to a black lower one, with slits where they meet"
         },
         "rwpylon": {
           "name": "Pylon",
-          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+          "does": "the single pylon: from the tailpipe's collar it climbs ahead of the wing and hooks over onto its top (its feet are representative)"
         },
         "drs": {
           "name": "DRS actuator",
@@ -141,7 +141,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB16B (the 2021 races and a car on show); profiles and angles were not published, so they are representative."
     }
   }
 }

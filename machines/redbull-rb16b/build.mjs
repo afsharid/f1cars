@@ -1,6 +1,6 @@
 // Red Bull Racing RB16B (2021), whole car on a display plinth, engine cover off. Built from the SF71H's drawing
-// (2018), with a wheelbase (about 3,650 mm) and front overhang (about 1,220 mm) measured on a side photograph, the
-// 2017 sizes (2,000 mm wide on 305/405 mm tyres, a front wing 1,800 mm wide, a rear wing 950 mm wide and 800 mm high,
+// (2018), with a wheelbase (about 3,650 mm) and front overhang (about 1,240 mm) measured on photographs, the
+// 2021 sizes (2,000 mm wide on 305/405 mm tyres, a front wing 2,000 mm wide, a rear wing 1,050 mm wide and 870 mm high,
 // a 175 mm diffuser), the halo and the 2021 floor, trimmed ahead of the rear tyres. Red Bull published none of its
 // dimensions. The 1.6 V6 turbo hybrid power unit (Honda RA621H) splits its turbo between the front and the rear of the
 // engine; pull rods at the rear (representative).
@@ -15,10 +15,10 @@ import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
-import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
+import { CAR, GROUPS, PAINT, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2004 } from "../../scripts/lib/assembly2004.mjs";
 import { smoothPath } from "../../scripts/lib/model3d.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -33,7 +33,7 @@ const BASE_H = 10;
 const FOOT_H = 7;
 
 const P = k.fitProjection(
-  [...k.boxCorners(BASE, -BASE_H - FOOT_H, 0), [0, 0, 97], [-240, 0, 104], [-240, 40, 104], [-240, -40, 104], [CAR.noseTip + 4, 0, 30], [CAR.noseTip, 101, 26], [CAR.noseTip, -101, 26], [CAR.frontAxle, 101, 67], [CAR.rearAxle, 101, 67], [0, 0, 150]],
+  [...k.boxCorners(BASE, -BASE_H - FOOT_H, 0), [0, 0, 97], [-240, 0, 104], [-240, 40, 104], [-240, -40, 104], [CAR.wingLE + 4, 0, 30], [CAR.wingLE, 101, 26], [CAR.wingLE, -101, 26], [CAR.frontAxle, 101, 67], [CAR.rearAxle, 101, 67], [0, 0, 150]],
   W,
   H,
   { pad: 22, azimuth: AZ, elevation: EL },
@@ -878,13 +878,15 @@ turned("engine", "heat5", G.frameAlong([CAR.tailX, 0, CAR.tailZ], G.unit3(G.sub3
 // ---------- wings ----------
 // Front wing: a main plane and four flaps between two endplates, hung from the nose on two pylons.
 // As low as the 2009-13 wings, its endplates' feet about 50 mm off the ground.
+// The wing's leading edge stands about 220 mm ahead of the nose's tip.
+const WING_LE = CAR.wingLE;
 const FW_MAIN = [
-  [CAR.noseTip - 2, 10],
-  [CAR.noseTip - 30, 9],
-  [CAR.noseTip - 30, 11],
-  [CAR.noseTip - 6, 13],
+  [WING_LE - 2, 10],
+  [WING_LE - 30, 9],
+  [WING_LE - 30, 11],
+  [WING_LE - 6, 13],
 ];
-// 2017 rules: front wing 1,800 mm wide, so its endplates stand in front of the front tyres.
+// 2019 rules: front wing 2,000 mm wide, so its endplates stand in front of the front tyres.
 const SPAN_F = CAR.frontSpan;
 prism("frontWing", "carbon", YF, FW_MAIN, -SPAN_F, SPAN_F, { name: "frontWing.main" });
 // Four flaps, five elements in all, the most the 2019 rules allowed, stepping up toward the endplate, after
@@ -900,7 +902,7 @@ const FW_ELS = [
 ];
 const fwElement = (le, chord, inc, z0) => {
   const [c, sn] = [Math.cos((inc * Math.PI) / 180), Math.sin((inc * Math.PI) / 180)];
-  const x0 = CAR.noseTip - le;
+  const x0 = WING_LE - le;
   const x1 = x0 - chord * c;
   return [[x0, z0], [x1, z0 + chord * sn], [x1, z0 + chord * sn + 0.9], [x0 - 1.2, z0 + 1.3 + (1.2 * sn) / c]];
 };
@@ -908,7 +910,7 @@ const fwElement = (le, chord, inc, z0) => {
 const topOf = (poly, x) => poly[2][1] + ((x - poly[2][0]) * (poly[3][1] - poly[2][1])) / (poly[3][0] - poly[2][0]);
 let fwBelow = null;
 const FW_POLYS = FW_ELS.map((e) => {
-  const poly = fwElement(e.le, e.chord, e.inc, fwBelow ? topOf(fwBelow, CAR.noseTip - e.le) + 0.25 : e.z);
+  const poly = fwElement(e.le, e.chord, e.inc, fwBelow ? topOf(fwBelow, WING_LE - e.le) + 0.25 : e.z);
   fwBelow = poly;
   return poly;
 });
@@ -931,24 +933,24 @@ FW_ELS.forEach((e, i) => {
 });
 // The near endplate's outer face: the flap adjuster's slot and the fasteners of the wing's mounting brackets.
 const fwPlate = (x, z) => [x, SPAN_F + 1.25, z];
-const fwSlot = panelOn(fwPlate, CAR.noseTip - 31.2, 11.5, 2.4, 11, 1.1, 3);
-const fwPins = Dots([[CAR.noseTip - 4, 10], [CAR.noseTip - 16, 10], [CAR.noseTip - 40, 23], [CAR.noseTip - 46, 23]].map(([x, z]) => at(fwPlate(x, z))), { size: 0.45, tone: "hi" });
+const fwSlot = panelOn(fwPlate, WING_LE - 31.2, 11.5, 2.4, 11, 1.1, 3);
+const fwPins = Dots([[WING_LE - 4, 10], [WING_LE - 16, 10], [WING_LE - 40, 23], [WING_LE - 46, 23]].map(([x, z]) => at(fwPlate(x, z))), { size: 0.45, tone: "hi" });
 // Endplates: thin, tall at the back, the top falling toward the nose (after photographs of the car, as in the 3D
 // model).
-const FW_PLATE = [[0.5, 6], [50, 6], [50, 28.6], [40, 29], [24, 27.6], [10, 21.5], [0.5, 11]].map(([d, z]) => [CAR.noseTip - d, z]);
+const FW_PLATE = [[0.5, 6], [50, 6], [50, 28.6], [40, 29], [24, 27.6], [10, 21.5], [0.5, 11]].map(([d, z]) => [WING_LE - d, z]);
 // The 2019 rules cleared the endplate's inner face of turning vanes and cascades: what is left is a strake under
 // the main plane, inside each endplate (after photographs of the car), up against the main plane's underside.
-const fwMainUnder = (x) => 9 + (x - (CAR.noseTip - 30)) / 28;
-const FW_STRAKE = [[CAR.noseTip - 3, 6.6], [CAR.noseTip - 30, 6.2], [CAR.noseTip - 30, fwMainUnder(CAR.noseTip - 30)], [CAR.noseTip - 3, fwMainUnder(CAR.noseTip - 3)]];
+const fwMainUnder = (x) => 9 + (x - (WING_LE - 30)) / 28;
+const FW_STRAKE = [[WING_LE - 3, 6.6], [WING_LE - 30, 6.2], [WING_LE - 30, fwMainUnder(WING_LE - 30)], [WING_LE - 3, fwMainUnder(WING_LE - 3)]];
 for (const side of [1, -1]) {
-  prism("frontWing", "matteblue", YF, FW_PLATE, side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([CAR.noseTip - d, -SPAN_F + 0.05, 24.4])), { size: 0.45, tone: "hi" }) });
+  prism("frontWing", "matteblue", YF, FW_PLATE, side > 0 ? SPAN_F : -SPAN_F - 1.2, side > 0 ? SPAN_F + 1.2 : -SPAN_F, { name: "frontWing.endplate", extra: side > 0 ? `<path class="f-void" d="${fwSlot}"/>${Ln(fwSlot, { tone: "lo" })}${fwPins}` : Dots([45, 38, 31, 24, 17].map((d) => at([WING_LE - d, -SPAN_F + 0.05, 24.4])), { size: 0.45, tone: "hi" }) });
   prism("frontWing", "matteblue", YF, FW_STRAKE, side > 0 ? SPAN_F - 9 : -SPAN_F + 8.2, side > 0 ? SPAN_F - 8.2 : -SPAN_F + 9, { name: "frontWing.vane" });
-  prism("frontWing", "carbon", YF, [[CAR.noseTip - 11, 12 + 0.58], [CAR.noseTip - 23, 11 + 0.58], [CAR.noseTip - 23, noseUnder(CAR.noseTip - 23)], [CAR.noseTip - 11, noseUnder(CAR.noseTip - 11)]], side * 7 - 0.6, side * 7 + 0.6, { name: "frontWing.pylon" });
-  // Footplate: a flat plate along the endplate's foot, turned inboard (the 1,800 mm limit is at the endplate's outer face).
+  prism("frontWing", "carbon", YF, [[WING_LE - 11, 12 + 0.58], [WING_LE - 23, 11 + 0.58], [CAR.noseTip - 14, noseUnder(CAR.noseTip - 14)], [CAR.noseTip - 3, noseUnder(CAR.noseTip - 3)]], side * 7 - 0.6, side * 7 + 0.6, { name: "frontWing.pylon" });
+  // Footplate: a flat plate along the endplate's foot, turned inboard (the 2,000 mm limit is at the endplate's outer face).
   const outer = side > 0 ? SPAN_F + 1.2 : -SPAN_F - 1.2;
-  boxAt("frontWing", "carbon2", [CAR.noseTip - 50, side > 0 ? SPAN_F - 3 : -SPAN_F, 6], [CAR.noseTip - 0.5, side > 0 ? SPAN_F : -SPAN_F + 3, 7], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
+  boxAt("frontWing", "carbon2", [WING_LE - 50, side > 0 ? SPAN_F - 3 : -SPAN_F, 6], [WING_LE - 0.5, side > 0 ? SPAN_F : -SPAN_F + 3, 7], { name: "frontWing.footplate", r: 0.6, steps: 2, bevel: 0.2 });
   // Flap adjuster: a thumbwheel on the endplate's outer face at the flap's pivot, and the slot it rides in.
-  const AF = G.frameOf([CAR.noseTip - 30, outer, 17], [0, side, 0], [1, 0, 0], [0, 0, 1]);
+  const AF = G.frameOf([WING_LE - 30, outer, 17], [0, side, 0], [1, 0, 0], [0, 0, 1]);
   discAt("frontWing", "polish", AF, 0, 1.4, 2.2, { name: "frontWing.adjuster", extra: side > 0 ? Dots(G.dotsOf(AF, 1.4, 1.2, 6, P, { all: true }), { size: 0.35, tone: "hi" }) : "" });
 }
 // Rear wing, 2017 rules: 950 mm wide and 800 mm high, lower and wider than before; no beam wing (banned since 2014). Two elements between tall endplates, on
@@ -995,8 +997,9 @@ const pylonSlot = panelOn(pylonSide, -204, 56, 4, 8, 2, 4);
 for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-176, 34.944], [-186, 33], [-225, 79.09 + DZ], [-213, 80.09 + DZ]], side > 0 ? 3.8 : -5, side > 0 ? 5 : -3.8, { name: "rearWing.pylon", extra: side > 0 ? `<path class="f-void" d="${pylonSlot}"/>${Ln(pylonSlot, { tone: "lo" })}${Dots([[-191, 45], [-200, 54], [-209, 62]].map(([x, z]) => at(pylonSide(x, z))), { size: 0.45, tone: "hi" })}` : "" });
 
 // ---------- assemble ----------
+const MESH_ONLY = process.argv.includes("--mesh");
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -1013,64 +1016,44 @@ const CSS = readFileSync(join(HERE, "rb16b.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
 
-// The engine cover exists only in the 3D view (the drawing is cover-off): a hump from the airbox to the
-// gearbox that lifts away first whenever the sidepods or the engine come off.
-const COVER = [
-  [-38, [[42, 8], [42, 44], [24, 72], [8, 94]]],
-  [-60, [[42, 8], [42, 44], [34, 62], [12, 72]]],
-  [-90, [[42, 8], [42, 44], [34, 62], [12, 68]]],
-  [-110, [[44, 8], [44, 44], [30, 58], [9, 63]]],
-  [-130, [[44, 10], [44, 40], [22, 50], [6, 54]]],
-  [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
-  [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
-];
-for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "matteblue", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Power unit: the compressor's face against the tub's rear bulkhead, its sump plate on the floor. The energy
-    // store and control electronics sit inside the tub, out of sight, and the short tailpipe stub is replaced by
-    // the full pipe to its mouth under the rear wing.
-    ...place(load("honda-ra621h").filter((part) => !/^(es|tail)\./.test(part.name)), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("redbull-rb16b-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("redbull-rb16b-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-    // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
-    { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 46.5], [-150, 0, 49], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.07], u: [0, 1, 0], v: [0.07, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
+// The single tailpipe's mouth in the 3D view, where the photographs show it.
+const TAIL3D = { o: [-187, 0, 69.6], a: [-0.997, 0, 0.078], u: [0, 1, 0], v: [0.078, 0, 0.997] };
+const MESH_JSON = JSON.stringify(assemble2004({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS: { ...MATS, ...PAINT, hv: "#f07818" },
   parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
+    ...MESH.filter((part) => !/^(gearbox\.deck|chassis\.(keel|bargevane|bargeouter|bargepanel|halo.*)|pod[NF]\.(vane|sidewing))$/.test(part.name)).flatMap((part) => {
+      if (/\.tyre$/.test(part.name)) return [{ ...part, slick: true }];
+      if (!/^(front|rear)[NF]\.nut$/.test(part.name)) return [part];
+      // The hub's black end; in front it carries the red ring round its open middle.
+      const front = /^front/.test(part.name), [s0, s1] = [part.profile[0][0] - 1, part.profile[1][0] - (front ? 2.4 : 1)];
+      return [{ ...part, mat: "black", profile: [[s0, 4.4], [s0 + 0.5, 4.4], [s0 + 0.8, 3.7], [s1 - 0.6, 3.6], [s1 - 0.5, 0.01]] }, { ...part, mat: "black", name: part.name.replace("nut", "nutcap"), profile: [[s1 - 0.6, 3.5], [s1 + 1, 3.3], [s1 + 1.3, 2.9], [s1 + 1, 2.4], [s1 - 0.55, 2.3]] }];
+    }),
+    // The single tailpipe from the turbine back over the gearbox, bare metal to its mouth, and the wastegates' small
+    // pipe right under it.
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 44], [-99, 0, 46], [-114, 0, 57.6], [-136, 0, 66.4], [-178, 0, 69.2]], 8), r: 5 },
+    { kind: "lathe", piece: "engine", mat: "metalheat", name: "gearbox.tailmouth3d", F: TAIL3D, profile: [[-14, 5.4], [-13.6, 5.9], [-9, 5.9], [-8.6, 5.6], [0, 5.7], [0, 5.2], [-3, 5.1]] },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.tailbore3d", F: TAIL3D, profile: [[-2, 0.01], [-1.96, 5.16], [-2.2, 5.2]] },
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.wastegate3d", points: smoothPath([[-94, 6, 40], [-108, 4, 48], [-134, 0, 57.6], [-184, 0, 60.8]], 8), r: 1.9 },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.wastegatebore3d", F: { o: [-184, 0, 60.8], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, profile: [[0.02, 0.01], [0.04, 1.6], [0, 1.65]] },
   ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  steering: [102, 0, 57], sculpt, aero: { frontWing, rearWing, floorDetails },
+  // The power unit: its energy store and control electronics sit inside the tub, out of sight, and its short tailpipe stub
+  // gives way to the full pipe.
+  engine: { slug: "honda-ra621h", skip: /^(es|tail)\.|wgpipe/ },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  // Dark wheels: nine thin spokes from a small hub to a bright machined rim; deeper in the dish at the rear.
+  wheel: { forks: 9, nut: "black", metal: "wheeldark", lip: "alu", broad: 1.1, split: [0.5, 0.2], rear: { split: [0.5, 0.2], deep: 6, broad: 1.1 } },
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,

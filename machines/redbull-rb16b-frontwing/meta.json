@@ -9,8 +9,8 @@
     "tr": "RB16B ön kanadı"
   },
   "summary": {
-    "en": "1,800 mm wide over the endplates, its outer ends swept back towards the wide front tyres, at the end of a long nose, about 1,220 mm ahead of the front axle on a side photograph. It hangs on two short pylons; its main plane sweeps down outboard of the neutral middle section, under four flaps: five elements, the most the 2019 rules allowed.",
-    "tr": "Uç plakaları üzerinden 1.800 mm genişlikte, dış uçları geniş ön lastiklere doğru geriye kıvrık; bir yan fotoğrafa göre ön aksın yaklaşık 1.220 mm önünde biten uzun bir burnun ucunda. İki kısa direğe asılıdır; ana düzlemi nötr orta bölümün dışında, dört flabın altında aşağı iner: 2019 kurallarının izin verdiği en çok beş eleman."
+    "en": "2,000 mm wide over the endplates since the 2019 rules, its outer ends swept back towards the wide front tyres, about 1,240 mm ahead of the front axle on photographs. Two legs under the nose's yellow tip carry it. Outboard of the neutral middle section four flaps stand over the main plane: five elements, the most the 2019 rules allowed. They drop towards the plain endplates, and a rod across them sets the angle of the last two.",
+    "tr": "2019 kurallarından beri uç plakaları üzerinden 2.000 mm genişlikte; dış uçları geniş ön lastiklere doğru geriye kıvrık, fotoğraflara göre ön aksın yaklaşık 1.240 mm önünde. Kanadı burnun sarı ucunun altındaki iki ayak taşır. Nötr orta bölümün dışında ana kanadın üstünde dört flap durur: 2019 kurallarının izin verdiği en çok beş eleman. Flaplar sade uç plakalarına doğru alçalır; üstlerinden geçen bir çubuk son ikisinin açısını ayarlar."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Genişlik"
       },
       "value": {
-        "en": "1,800 mm over the endplates",
-        "tr": "uç plakaları üzerinden 1.800 mm"
+        "en": "2,000 mm over the endplates (2019 rules)",
+        "tr": "uç plakaları üzerinden 2.000 mm (2019 kuralları)"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Konum"
       },
       "value": {
-        "en": "about 1,220 mm ahead of the front axle, measured on a side photograph (the 2021 rules allow 1,225 mm)",
-        "tr": "ön aksın yaklaşık 1.220 mm önünde, bir yan fotoğrafta ölçüldü (2021 kuralları 1.225 mm'ye izin verir)"
+        "en": "about 1,240 mm ahead of the front axle, measured on photographs (the 2021 rules allow 1,225 mm)",
+        "tr": "ön aksın yaklaşık 1.240 mm önünde, fotoğraflarda ölçüldü (2021 kuralları 1.225 mm'ye izin verir)"
       }
     },
     {
@@ -56,7 +56,7 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 3 grup",
       "groups": {
         "flaps": {
           "name": "Flap'ler",
@@ -65,10 +65,6 @@
         "endplates": {
           "name": "Uç plakaları",
           "say": "uç plakaları yanlara açılır"
-        },
-        "pylons": {
-          "name": "Direkler",
-          "say": "kanadı burna asan iki direk"
         },
         "main": {
           "name": "Ana yüzey",
@@ -98,26 +94,22 @@
         },
         "endplate": {
           "name": "Uç plakası",
-          "does": "1.800 mm'lik kanatta ön lastiğin önünde durur; havayı geniş lastiğin etrafından çevirir, uç girdabını yönetir"
+          "does": "2.000 mm'lik kanatta ön lastiğin önünde durur; havayı geniş lastiğin etrafından çevirir, uç girdabını yönetir"
         },
         "footplate": {
           "name": "Taban plakası",
-          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+          "does": "uç plakasının tabanındaki plaka; 2.000 mm sınırının içinde kalmak için içe döner"
         },
         "vane": {
           "name": "Kanat altı şeridi",
           "does": "uç plakasının içinde, ana kanadın altında bir şerit; 2019 kuralları uç plakasındaki eski kanatçıkları ve kaskadları kaldırdı"
-        },
-        "pylon": {
-          "name": "Direk",
-          "does": "kanadı RB16B'in alçak burnuna asan iki kısa destekten biri"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarından (2021 yarışları ve bir sergi aracı) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 3 groups",
       "groups": {
         "flaps": {
           "name": "Flaps",
@@ -126,10 +118,6 @@
         "endplates": {
           "name": "Endplates",
           "say": "the endplates come away sideways"
-        },
-        "pylons": {
-          "name": "Pylons",
-          "say": "the two pylons that hang it from the nose"
         },
         "main": {
           "name": "Main plane",
@@ -159,23 +147,19 @@
         },
         "endplate": {
           "name": "Endplate",
-          "does": "stands in front of the front tyre on the 1,800 mm wing; turns the air round the wide tyre and manages the tip vortex"
+          "does": "stands in front of the front tyre on the 2,000 mm wing; turns the air round the wide tyre and manages the tip vortex"
         },
         "footplate": {
           "name": "Footplate",
-          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+          "does": "the plate along the endplate's foot, turned inboard to stay inside the 2,000 mm limit"
         },
         "vane": {
           "name": "Under-wing strake",
           "does": "a strake under the main plane inside the endplate; the 2019 rules cleared the endplate of its earlier vanes and cascades"
-        },
-        "pylon": {
-          "name": "Pylon",
-          "does": "one of two short struts that hang the wing from the RB16B's low nose"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB16B (the 2021 races and a car on show); profiles and angles were not published, so they are representative."
     }
   }
 }

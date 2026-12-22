@@ -90,9 +90,14 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
 }
 
 // ---------- rear crash structure and rain light ----------
-const CRASH = rounded([[-186, 23], [-186, 33], [-206, 31], [-206, 24.5]], 1.2, 4);
-M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+// The carbon box runs back high above the diffuser and ends in the rain light: three by five small lamps in a bright
+// yellow-green frame (after photographs from behind).
+const CRASH = rounded([[-172, 30], [-172, 42.4], [-184, 45.6], [-214, 50], [-214, 41], [-196, 34]], 1.2, 4);
+M.shape("crash", "carbon", SIDE(), CRASH, -5, 5, { bevel: 0.8, name: "crash.box", label: "crash" });
+M.box("crash", "black", [-216.8, -5, 41], [-213.6, 5, 53], { r: 0.6, name: "crash.lightbox", label: "light" });
+for (const y of [-5.4, 5.4]) M.box("crash", "limeframe", [-217.6, y - 0.5, 40.6], [-214.6, y + 0.5, 53.2], { r: 0.2, name: "crash.lightframe", label: "light" });
+M.box("crash", "limeframe", [-217.6, -5.9, 40], [-214.6, 5.9, 41], { r: 0.2, name: "crash.lightframe", label: "light" });
+for (let i = 0; i < 5; i++) for (const y of [-2.7, 0, 2.7]) M.cyl("crash", "lamp", { o: [-216.8, y, 42.6 + i * 2.2], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, -0.1, 0.4, 0.9, { name: "crash.light", label: "light" });
 
 // ---------- rear suspension: pull rods to rockers low on the case's sides ----------
 // The rod comes down from the top of the upright to a rocker on the case's side; the rocker twists a torsion bar

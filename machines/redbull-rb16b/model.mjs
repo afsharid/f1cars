@@ -4,7 +4,7 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // Red Bull published no length, wheelbase or tracks: they are measured on a side photograph (sources.md).
-  length: 567,
+  length: 564,
   // 2017 rules: the car 2,000 mm wide (1,800 mm before).
   width: 200,
   height: 95,
@@ -25,9 +25,10 @@ export const CAR = {
   tubRear: -40,
   // The bulkhead runs 15 past the front axle; its top at most 525 mm above the reference plane (the floor's
   // underside, z = 4) and the nose's tip low, just above the front wing (rules since 2014).
-  // About 1,220 mm from the front axle to the front wing's leading edge, measured on the same photograph.
   noseRoot: 225,
-  noseTip: 332,
+  noseTip: 312,
+  // The front wing's leading edge, about 1,240 mm ahead of the front axle.
+  wingLE: 334,
   bulkTop: 56.5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).
@@ -48,15 +49,15 @@ export const CAR = {
   floorFront: 118,
   diffuserTop: 21.5,
   diffuserStart: -137.5,
-  // 2017 rules: the front wing 1,800 mm wide, its tips swept back; the rear wing 950 mm wide over the endplates and
-  // its top 800 mm above the reference plane, 150 mm lower than before; no beam wing (banned since 2014).
-  frontSpan: 88.8,
+  // 2019 rules: the front wing 2,000 mm wide, its tips swept back; the rear wing 1,050 mm wide over the endplates and
+  // its top 870 mm above the reference plane; no beam wing (banned since 2014).
+  frontSpan: 98.8,
   frontSweep: 12,
-  rearSpan: 46.1,
+  rearSpan: 51.1,
   rearWingBack: 40,
-  rearWingTop: 84,
+  rearWingTop: 91,
   // The rear wing's elements sit this much lower than on the 2014 car the drawing was built from.
-  rearWingDrop: -15,
+  rearWingDrop: -8,
   // One central tailpipe behind the rear axle, angled up, with the two wastegate pipes beside it.
   tailX: -178,
   tailZ: 50,
@@ -68,9 +69,7 @@ export const CAR = {
 };
 
 // The 2021 livery after photographs of the car: matt dark blue, red and yellow (de.wikipedia: matt dark blue and yellow).
-export const PAINT = { matteblue: "#1d2548", mattered: "#d3213d", matteyellow: "#f4bd1a", paintblack: "#141516" };
-// The wheels were dark.
-export const RIM = "#2b2d33";
+export const PAINT = { matteblue: "#181d33", mattered: "#d3213d", matteyellow: "#f4bd1a", paintblack: "#141516", metalheat: "#9c948c", wheeldark: "#5f6268", limeframe: "#b9e61c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

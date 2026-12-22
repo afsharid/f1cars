@@ -9,8 +9,8 @@
     "tr": "RB16B yan kutuları ve bargeboard'ları"
   },
   "summary": {
-    "en": "Tightly undercut sidepods carrying the radiators that cool the Honda power unit, its charge air and the hybrid system, behind the barge boards of 2021, the last year the rules left them so free: from 2022 the new floor-based rules took them away. They turn the wide front tyres' wake away from the floor.",
-    "tr": "Honda güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutan radyatörleri taşıyan, alttan sıkıca oyulmuş yan kutular; önlerinde 2021'in bargeboard'ları durur. Kurallar onları bu kadar serbest bıraktığı son yıl buydu: 2022'den itibaren tabana dayalı yeni kurallar onları kaldırdı. Geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
+    "en": "Tightly undercut sidepods carrying the radiators that cool the Honda power unit, its charge air and the hybrid system, behind the barge boards of 2021, the last year the rules left them so free: from 2022 the new floor-based rules took them away. A flat shelf runs over each high, narrow inlet, with a second one below it and an upright panel at their end. Ahead stand the boards: a long curved blade behind the front wheel, a blue fence and a ladder of small slats. They turn the wide front tyres' wake away from the floor.",
+    "tr": "Honda güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutan radyatörleri taşıyan, alttan sıkıca oyulmuş yan kutular; önlerinde 2021'in bargeboard'ları durur. Kurallar onları bu kadar serbest bıraktığı son yıl buydu: 2022'den itibaren tabana dayalı yeni kurallar onları kaldırdı. Her yüksek, dar girişin üstünden düz bir raf geçer; altında ikinci bir raf, uçlarında dik bir panel durur. Önlerinde plakalar sıralanır: ön tekerleğin arkasında uzun, kavisli bir bıçak, mavi bir perde ve merdiven gibi küçük kanatçıklar. Geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
   },
   "specs": [
     {
@@ -39,14 +39,14 @@
         "tr": "Bargeboard'lar"
       },
       "value": {
-        "en": "free under the 2017-21 rules, gone from 2022; simplified in the model",
-        "tr": "2017-21 kurallarında serbest, 2022'de kalktı; modelde sadeleştirildi"
+        "en": "free under the 2017-21 rules, gone from 2022; the outer ones measured on photographs, the inner ones representative",
+        "tr": "2017-21 kurallarında serbest, 2022'de kalktı; dıştakiler fotoğraflardan ölçüldü, içtekiler temsilî"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "yan kutular · 4 grup",
+      "rest": "yan kutular · 5 grup",
       "groups": {
         "pods": {
           "name": "Bölmeler",
@@ -63,6 +63,10 @@
         "all": {
           "name": "Hepsi",
           "say": "her şey ayrılır"
+        },
+        "vanes": {
+          "name": "Dik plakalar",
+          "say": "yan kutuların önündeki raflar ve panel ayrılır"
         }
       },
       "labels": {
@@ -76,22 +80,26 @@
         },
         "bargeboard": {
           "name": "Bargeboard",
-          "does": "ön tekerleğin arkasındaki yarıklı ana plaka: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
+          "does": "ön tekerleğin arkasındaki plakalar: uzun, kavisli bir bıçak, mavi bir perde ve sıra sıra kanatçıklar lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
         },
-        "bargevane": {
-          "name": "Dik kanatçık",
-          "does": "plakanın önünde, tabanın üstündeki üç küçük kanatçıktan biri; her biri tabanın kenarını kapatan bir girdap yaratır (temsilî)"
+        "winglet": {
+          "name": "Raflar ve panel",
+          "does": "girişteki iki düz raf ve uçlarındaki dik panel; ön tekerleğin iz havasını yan kutunun çevresinden geçirirler"
         },
-        "bargeouter": {
-          "name": "Dış plaka",
-          "does": "ana plaka ile yan kutu arasında, tabanın kenarı boyunca alçak, yarıklı bir plaka"
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarından (2021 yarışları ve bir sergi aracı) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "sidepods · 4 groups",
+      "rest": "sidepods · 5 groups",
       "groups": {
         "pods": {
           "name": "Pods",
@@ -108,6 +116,10 @@
         "all": {
           "name": "All",
           "say": "everything comes apart"
+        },
+        "vanes": {
+          "name": "Vanes",
+          "say": "the shelves and the panel ahead of the pods come away"
         }
       },
       "labels": {
@@ -121,19 +133,23 @@
         },
         "bargeboard": {
           "name": "Barge board",
-          "does": "the slotted main board behind the front wheel: it turns the tyre's turbulent wake away from the floor and round the pod"
+          "does": "the boards behind the front wheel: a long curved blade, a blue fence and a ladder of slats turn the tyre's turbulent wake away from the floor and round the pod"
         },
-        "bargevane": {
-          "name": "Upright vane",
-          "does": "one of three small vanes on the floor ahead of the board; each makes a vortex that seals the floor's edge (representative)"
+        "winglet": {
+          "name": "Shelves and panel",
+          "does": "two flat shelves at the inlet and the upright panel at their end; they steer the front wheel's wake round the pod"
         },
-        "bargeouter": {
-          "name": "Outer board",
-          "does": "a low, slotted board along the floor's edge between the main board and the sidepod"
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB16B (the 2021 races and a car on show); profiles and angles were not published, so they are representative."
     }
   }
 }

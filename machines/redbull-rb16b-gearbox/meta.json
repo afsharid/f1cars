@@ -9,8 +9,8 @@
     "tr": "RB16B şanzımanı"
   },
   "summary": {
-    "en": "Red Bull Racing's own eight-speed sequential gearbox with reverse, longitudinal behind the Honda power unit and shifted hydraulically; its case was reshaped for 2021 with the development tokens the rules allowed. It carries the rear wing's pylons and the rear suspension, redesigned for 2021. Take the cover off to see the gear cluster; point at any part to see what it does.",
-    "tr": "Red Bull Racing'in kendi 8 ileri ve geri vitesli sıralı şanzımanı: Honda güç ünitesinin arkasında boyuna, hidrolikle vites değiştirir; gövdesi 2021 için kuralların izin verdiği geliştirme jetonlarıyla yeniden biçimlendirildi. Arka kanadın direklerini ve 2021 için yeniden tasarlanan arka süspansiyonu taşır. Dişli takımını görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
+    "en": "Red Bull Racing's own eight-speed sequential gearbox with reverse, longitudinal behind the Honda power unit and shifted hydraulically; its case was reshaped for 2021 with the development tokens the rules allowed. It carries the rear wing's pylon and the rear suspension, redesigned for 2021. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "Red Bull Racing'in kendi 8 ileri ve geri vitesli sıralı şanzımanı: Honda güç ünitesinin arkasında boyuna, hidrolikle vites değiştirir; gövdesi 2021 için kuralların izin verdiği geliştirme jetonlarıyla yeniden biçimlendirildi. Arka kanadın direğini ve 2021 için yeniden tasarlanan arka süspansiyonu taşır. Dişli takımını görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -128,7 +128,7 @@
         },
         "g3": {
           "name": "3. vites",
-          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+          "does": "dişli çifti; 2014 kurallarıyla sekiz oran sezon boyunca sabitti"
         },
         "g4": {
           "name": "4. vites",
@@ -172,7 +172,7 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "sarı-yeşil çerçevesi içindeki kırmızı arka ışık; yağmurda ve düşük görüşte yanar (lambaları temsilî)"
         },
         "rocker": {
           "name": "Kol",
@@ -196,7 +196,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarına (2021 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB16B'nin fotoğraflarından (2021 yarışları ve bir sergi aracı) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "8 forward + reverse · 6 groups",
@@ -261,7 +261,7 @@
         },
         "g3": {
           "name": "3rd gear",
-          "does": "a gear pair; ratios were changed for each circuit"
+          "does": "a gear pair; the eight ratios were fixed for the season by the 2014 rules"
         },
         "g4": {
           "name": "4th gear",
@@ -305,7 +305,7 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the red rear light in its yellow-green frame, used in rain and low visibility (its lamps representative)"
         },
         "rocker": {
           "name": "Rocker",
@@ -329,7 +329,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB16B (the 2021 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB16B (the 2021 races and a car on show); profiles and angles were not published, so they are representative."
     }
   }
 }
