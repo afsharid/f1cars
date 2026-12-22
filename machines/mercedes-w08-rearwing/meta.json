@@ -9,8 +9,8 @@
     "tr": "W08 EQ Power+ arka kanadı"
   },
   "summary": {
-    "en": "Lower and wider from 2017: 950 mm wide (750 mm before) with its top 800 mm above the reference plane (950 mm before), on two pylons either side of the tailpipe, and still alone, as the 2014 rules had banned the beam wing below it. Ahead of it, on top of the shark fin, the W08 carried a T-wing, a small extra wing allowed for 2017 only. The drag reduction system (DRS) opens the flap on the straights.",
-    "tr": "2017'den beri daha alçak ve geniş: 950 mm genişlikte (önce 750 mm), üstü referans düzleminin 800 mm yukarısında (önce 950 mm); egzozun iki yanındaki iki direk üstünde ve yine tek başına, çünkü 2014 kuralları altındaki alt kanadı yasakladı. Önünde, köpekbalığı yüzgecinin üstünde W08 bir T-kanat taşıdı: yalnız 2017'de izin verilen küçük ek bir kanat. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar."
+    "en": "Lower and wider from 2017: 950 mm wide (750 mm before) with its top 800 mm above the reference plane (950 mm before), on one slim pylon that passes the tailpipe, and still alone, as the 2014 rules had banned the beam wing below it. Ahead of it, on top of the shark fin, the W08 carried a T-wing, a small extra wing allowed for 2017 only. The drag reduction system (DRS) opens the flap on the straights.",
+    "tr": "2017'den beri daha alçak ve geniş: 950 mm genişlikte (önce 750 mm), üstü referans düzleminin 800 mm yukarısında (önce 950 mm); egzozun yanından geçen tek ince direk üstünde ve yine tek başına, çünkü 2014 kuralları altındaki alt kanadı yasakladı. Önünde, köpekbalığı yüzgecinin üstünde W08 bir T-kanat taşıdı: yalnız 2017'de izin verilen küçük ek bir kanat. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar."
   },
   "specs": [
     {
@@ -45,12 +45,12 @@
     },
     {
       "label": {
-        "en": "Mounting",
-        "tr": "Bağlantı"
+        "en": "Pylon",
+        "tr": "Direk"
       },
       "value": {
-        "en": "two pylons on the gearbox, either side of the tailpipe (their form representative)",
-        "tr": "şanzımanın üstünde, egzozun iki yanında iki direk (biçimi temsilî)"
+        "en": "one, on the centre line, from the gearbox up to the DRS actuator (measured on photographs)",
+        "tr": "orta çizgide tek direk, şanzımandan DRS eyleyicisine dek (fotoğraflardan ölçüldü)"
       }
     }
   ],
@@ -67,8 +67,8 @@
           "say": "uç plakaları yanlara açılır"
         },
         "pylon": {
-          "name": "Direk",
-          "say": "orta direk ayrılır"
+          "name": "Direk ve kanatçık",
+          "say": "direk ve egzoz çıkışının üstündeki küçük kemerli kanatçık ayrılır"
         },
         "main": {
           "name": "Ana yüzey",
@@ -90,11 +90,11 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanadın uçlarında basınçları ayrı tutar; üst arka köşede panjurlar"
+          "does": "kanat uçlarında basınçları ayırır; ön üstte turkuaz dudaklı beş açık yarık taşır, aşağıda içe kıvrılır"
         },
         "rwpylon": {
-          "name": "Direk",
-          "does": "şanzımandan ana kanada çıkan, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+          "name": "Direk ve kanatçık",
+          "does": "şanzımandan kanada tek ince direk ve egzoz çıkışının üstünde küçük, kemerli bir kanatçık"
         },
         "drs": {
           "name": "DRS aktüatörü",
@@ -102,7 +102,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W08 EQ Power+'ın fotoğraflarına (sergi araçları ve 2017 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler W08 EQ Power+'ın fotoğraflarından (2017 yarışları ve bir sergi aracı) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "rear wing · 4 groups",
@@ -116,8 +116,8 @@
           "say": "the endplates come away"
         },
         "pylon": {
-          "name": "Pylon",
-          "say": "the central pylon comes away"
+          "name": "Pylon and winglet",
+          "say": "the pylon and the small arched winglet over the tailpipe come away"
         },
         "main": {
           "name": "Main plane",
@@ -139,11 +139,11 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the wing's tips; louvres near the top rear"
+          "does": "keeps the pressures apart at the wing's tips; five open slots with teal lips near the top front, tucked in lower down"
         },
         "rwpylon": {
-          "name": "Pylon",
-          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+          "name": "Pylon and winglet",
+          "does": "one slim pylon from the gearbox to the wing, and a small arched winglet over the tailpipe"
         },
         "drs": {
           "name": "DRS actuator",
@@ -151,7 +151,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the W08 EQ Power+ (show cars and 2017 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the W08 EQ Power+ (2017 races and a show car); profiles and angles were not published, so they are representative."
     }
   }
 }

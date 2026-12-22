@@ -4,7 +4,7 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // Mercedes published no length, wheelbase or tracks for the W08: see sources.md for what is measured and what is estimated.
-  length: 540,
+  length: 563,
   // 2017 rules: the car 2,000 mm wide (1,800 mm before).
   width: 200,
   height: 95,
@@ -25,7 +25,9 @@ export const CAR = {
   // The bulkhead runs 15 past the front axle; its top at most 525 mm above the reference plane (the floor's
   // underside, z = 4) and the nose's tip low, just above the front wing (rules since 2014).
   noseRoot: 232.6,
-  noseTip: 332.6,
+  noseTip: 327.4,
+  // The front wing's leading edge stands about 100 mm ahead of the nose's tip (measured).
+  wingLE: 337.5,
   bulkTop: 56.5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).
@@ -63,9 +65,7 @@ export const CAR = {
 };
 
 // The 2017 livery after photographs of the car: metallic silver, Petronas teal along the flanks, black low down.
-export const PAINT = { silver: "#c9ced4", paintteal: "#00a19a", paintblack: "#16181b" };
-// The Advanti wheels were bare metal with a teal rim edge (the edge is left out).
-export const RIM = null;
+export const PAINT = { silver: "#c3c8cd", finsilver: "#dedcd6", paintteal: "#00a19a", paintblack: "#16181b", wheelgrey: "#8b8e92", metalheat: "#9c948c", lime: "#c6e02c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

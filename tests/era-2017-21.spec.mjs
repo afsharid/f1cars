@@ -17,7 +17,7 @@ const CARS = [
     slug: "mercedes-w08",
     engine: "mercedes-m08",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 25,
+    logos: 76,
     photos: 12,
     // The Petronas teal against the silver.
     paint: (r, g, b) => g > 120 && b > 110 && r < 90,
@@ -175,8 +175,8 @@ test("W08: the 2017 barge boards and T-wing explain themselves on their pages", 
   let view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });
-  await view.locator('[data-label="bargevane"]').hover();
-  await expect(view.locator("[data-readout3d]")).toContainText("seals the floor's edge");
+  await view.locator('[data-label="bargeboard"]').hover();
+  await expect(view.locator("[data-readout3d]")).toContainText("with a serrated wing below");
   await page.goto("/tr/mercedes-w08-rearwing/");
   await expect(page.locator("main")).toContainText("T-kanat");
 });

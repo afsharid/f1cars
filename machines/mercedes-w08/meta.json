@@ -118,8 +118,8 @@
         "tr": "Uzunluk × genişlik × yükseklik"
       },
       "value": {
-        "en": "over 5,000 × 2,000 × 950 mm as published; the drawing is about 5,670 mm from wing to wing",
-        "tr": "açıklandığı gibi 5.000 mm'nin üstü × 2.000 × 950 mm; çizimde kanattan kanada yaklaşık 5.670 mm"
+        "en": "over 5,000 × 2,000 × 950 mm as published; measured on photographs, about 5,630 mm from wing to wing",
+        "tr": "açıklandığı gibi 5.000 mm'nin üstü × 2.000 × 950 mm; fotoğraflarda ölçülen kanattan kanada uzunluk yaklaşık 5.630 mm"
       }
     },
     {
@@ -239,8 +239,8 @@
       }
     ],
     "caption": {
-      "en": "The W08 is drawn with the 3,726 mm wheelbase given by the English Wikipedia (the German and French ones give 3,760 mm; Mercedes published neither) and the 2017 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, and a diffuser 175 mm high that starts 175 mm ahead of the rear axle. The tracks are estimated and the overhangs measured on a side photograph (about 1,150 mm ahead of the front axle, within the 1,225 mm the 2021 rules allow), so the drawing is about 5,670 mm long; Mercedes said only \"over 5,000 mm\". The cockpit is open: the halo came in 2018. The engine cover is left off so the V6 shows: the compressor at the front of the engine, the turbine at the rear, and the shaft between them through the vee. The drawing keeps a plain silver livery; the 3D model above carries the car's 2017 team and sponsor logos, for historical accuracy.",
-      "tr": "W08, İngilizce Wikipedia'nın verdiği 3.726 mm dingil mesafesiyle (Almanca ve Fransızca maddeler 3.760 mm der; Mercedes ikisini de açıklamadı) ve 2017 kurallarının ölçüleriyle çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat ve arka aksın 175 mm önünden başlayan 175 mm yüksekliğinde difüzör. İzler tahminî, çıkıntılar bir yan fotoğrafta ölçüldü (ön aksın yaklaşık 1.150 mm önü, 2021 kurallarının izin verdiği 1.225 mm'nin içinde); bu yüzden çizim yaklaşık 5.670 mm uzunlukta. Mercedes yalnızca \"5.000 mm'nin üstü\" dedi. Kokpit açık: halo 2018'de geldi. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, türbin arkada, aralarındaki mil V'nin içinden geçer. Çizim düz gümüş renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2017 takım ve sponsor logolarını taşır."
+      "en": "The W08 is drawn with the 3,726 mm wheelbase given by the English Wikipedia (the German and French ones give 3,760 mm; Mercedes published neither) and the 2017 rules' sizes: 2,000 mm wide, on tyres 305 mm wide at the front and 405 mm at the rear, the front wing 1,800 mm wide, the rear wing 950 mm wide with its top 800 mm above the reference plane, and a diffuser 175 mm high that starts 175 mm ahead of the rear axle. The tracks are estimated and the overhangs measured on photographs of the car solved together (the front wing about 1,200 mm ahead of the front axle, within the 1,225 mm the 2021 rules allow; the rear wing about 700 mm behind the rear axle), so the drawing is about 5,630 mm long; Mercedes said only \"over 5,000 mm\". The cockpit is open: the halo came in 2018. The engine cover is left off so the V6 shows: the compressor at the front of the engine, the turbine at the rear, and the shaft between them through the vee. The drawing keeps a plain silver livery. The 3D model above is a newer and finer study: its bodywork, wings and teal flanks were measured from photographs through their solved cameras. It wears Lewis Hamilton's number 44 and the car's 2017 marks, for historical accuracy, as raced from Malaysia to the United States. What the team never showed (the inside, the wings' sections) is representative.",
+      "tr": "W08, İngilizce Wikipedia'nın verdiği 3.726 mm dingil mesafesiyle (Almanca ve Fransızca maddeler 3.760 mm der; Mercedes ikisini de açıklamadı) ve 2017 kurallarının ölçüleriyle çizildi: 2.000 mm genişlik, önde 305, arkada 405 mm genişliğinde lastikler, 1.800 mm genişliğinde ön kanat, üstü referans düzleminin 800 mm yukarısında 950 mm genişliğinde arka kanat ve arka aksın 175 mm önünden başlayan 175 mm yüksekliğinde difüzör. İzler tahminî, çıkıntılar aracın birlikte çözülen fotoğraflarında ölçüldü (ön kanat ön aksın yaklaşık 1.200 mm önünde, 2021 kurallarının izin verdiği 1.225 mm'nin içinde; arka kanat arka aksın yaklaşık 700 mm arkasında); bu yüzden çizim yaklaşık 5.630 mm uzunlukta. Mercedes yalnızca \"5.000 mm'nin üstü\" dedi. Kokpit açık: halo 2018'de geldi. V6 görünsün diye motor kapağı açık: kompresör motorun önünde, türbin arkada, aralarındaki mil V'nin içinden geçer. Çizim düz gümüş renktedir. Yukarıdaki 3B model daha yeni ve daha ince bir çalışmadır: gövdesi, kanatları ve turkuaz yanları, kameraları çözülen fotoğraflardan ölçüldü. Tarihsel doğruluk için Lewis Hamilton'ın 44 numarasını ve aracın 2017 logolarını taşır; Malezya'dan Amerika'ya kadarki yarışlardaki hâlidir. Takımın hiç göstermediği yerler (iç yapı, kanat kesitleri) temsilîdir."
     },
     "live": {
       "en": {
@@ -252,7 +252,7 @@
         "groups": {
           "frontWing": {
             "name": "Front wing",
-            "say": "front wing · 1,800 mm wide under the 2017 rules · on short pylons under the low nose"
+            "say": "front wing · 1,800 mm wide under the 2017 rules · on two short legs under the low nose"
           },
           "rearWing": {
             "name": "Rear wing",
@@ -282,6 +282,92 @@
             "name": "Chassis",
             "say": "monocoque · everything else comes off it"
           }
+        },
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "carbon, one a wheel, at most 278 mm across and 28 mm thick (the rules; the holes in its edge are representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "one a wheel, aluminium by rule, with at most six pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "carbon, pressed on both faces of the disc"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "two a wheel by rule, along the suspension: they hold the wheel to the car if the arms break"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "one each side of the chassis: cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "cools the engine's oil behind the water radiator (representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full (representative)"
+          },
+          "ecu": {
+            "name": "Engine electronics",
+            "does": "the FIA's standard control unit, made by a McLaren company and the same on every 2017 car (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Power distribution box",
+            "does": "feeds the car's circuits (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with colour-coded plugs (representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "the engine bolts straight to the survival cell and carries the rear of the car (number and places representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder behind the driver, surrounded by the survival cell (the rules; its shape is representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "closes the bladder's opening with a bolted ring (the rules; its pattern is representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel lines",
+            "does": "with self-sealing breakaway valves by rule, so they close if they part (route representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel cell vent",
+            "does": "lets air in as the fuel runs down (representative)"
+          }
         }
       },
       "tr": {
@@ -293,7 +379,7 @@
         "groups": {
           "frontWing": {
             "name": "Ön kanat",
-            "say": "ön kanat · 2017 kurallarıyla 1.800 mm genişlik · alçak burnun altında kısa direklerde"
+            "say": "ön kanat · 2017 kurallarıyla 1.800 mm genişlik · alçak burnun altında iki kısa ayakta"
           },
           "rearWing": {
             "name": "Arka kanat",
@@ -322,6 +408,92 @@
           "chassis": {
             "name": "Şasi",
             "say": "gövde · her şey ondan ayrılır"
+          }
+        },
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "karbon, tekerlek başına bir tane, en çok 278 mm çap ve 28 mm kalınlık (kurallar; kenarındaki delikler temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "her tekerlekte bir tane; kural gereği alüminyum, en çok altı pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "karbon, diskin iki yüzüne bastırılır"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerlek rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere taşır (güzergâhı temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "kural gereği tekerlek başına iki tane, süspansiyon boyunca: kollar kırılırsa tekerleği araca bağlı tutar"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve bir cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "şasinin her yanında bir tane: motorun suyunu yan bölme girişinden gelen havayla soğutur (boyu ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır, burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "motor yağını su radyatörünün arkasında soğutur (temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu tutar (temsilî)"
+          },
+          "ecu": {
+            "name": "Motor elektroniği",
+            "does": "FIA'nın standart kontrol ünitesi; bir McLaren şirketi üretti, 2017'da her araçta aynıydı (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Güç dağıtım kutusu",
+            "does": "aracın devrelerini besler (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora uzanan sarılı demetler, renk kodlu fişlerle (temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motor doğrudan hayatta kalma hücresine bağlanır ve aracın arkasını taşır (sayısı ve yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "sürücünün arkasında, hayatta kalma hücresiyle çevrili tek kauçuk torba (kurallar; biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbanın ağzını cıvatalı bir halkayla kapatır (kurallar; deseni temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "kural gereği koptuğunda kendini kapatan valfli (güzergâhı temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "yakıt azaldıkça içeri hava alır (temsilî)"
           }
         }
       }
