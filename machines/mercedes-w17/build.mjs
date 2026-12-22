@@ -18,9 +18,9 @@ import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
+import { SCULPTED, SHAPE, sculpt } from "./sculpt.mjs";
 import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d } from "./aero3d.mjs";
-import { inside } from "./inside.mjs";
+import { inside } from "../../scripts/lib/inside2026.mjs";
 import { place } from "../../scripts/lib/transform.mjs";
 import { smoothPath } from "../../scripts/lib/model3d.mjs";
 
@@ -1154,7 +1154,7 @@ const MESH_JSON = JSON.stringify({
     ...from("mercedes-w17-frontwing", frontWing3d(CAR).parts),
     ...from("mercedes-w17-rearwing", rearWing3d(CAR).parts),
     ...from("mercedes-w17-floor", floorDetails(CAR).parts),
-    ...inside(CAR).parts,
+    ...inside(CAR, SHAPE).parts,
   ],
   merge: true, glow: "#06090a", scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818", metalnut: "#b88a1c", paintlime: "#d3e80f" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).

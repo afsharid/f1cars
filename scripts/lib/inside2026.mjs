@@ -1,21 +1,21 @@
-// What stands under the W17's bodywork, for the car's 3D view: the corners (brake, caliper, upright, axle), the coolers
-// and their pipes, the electronics and looms, the side impact structures, the fuel cell and the energy store. Mercedes
-// has published none of it: shapes and places are representative, their sizes and limits from the FIA 2026 Formula 1
+// What stands under a 2026 car's bodywork, for the car's 3D view: the corners (brake, caliper, upright, axle), the coolers
+// and their pipes, the electronics and looms, the side impact structures, the fuel cell and the energy store. The teams
+// have published none of it: shapes and places are representative, their sizes and limits from the FIA 2026 Formula 1
 // Regulations, section C, issue 17 (28 April 2026): discs at most 34 mm thick, 325-345 mm across at the front and
 // 260-280 mm at the rear, holes of at least 2.5 mm (C11.3); one aluminium caliper a wheel, at most four pairs of
 // pistons (C11.2); three tethers a wheel (C14.4.1); two side impact structures a side (C13.5.1); six M12 studs between
 // the survival cell and the engine (C5.4.17); one rubber fuel bladder ahead of the engine, within 450 mm of the centre
 // line (C6.1); the energy store in one enclosure of at least 35 kg under it (C5.17); a header tank (C5.22.1).
 // Car coordinates (sculpt.mjs): 10 mm units, x forward, y left, z up.
-import { X, Y, Z, frame, frameAlong, model, rounded, rect, circle, slot } from "../../scripts/lib/model3d.mjs";
-import { blade } from "./sculpt.mjs";
+import { X, Y, Z, frame, frameAlong, model, rounded, rect, circle, slot } from "./model3d.mjs";
+import { blade } from "./body2026.mjs";
 
 const XF = frame([0, 0, 0], X, Y, Z);
 const unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 const deg = Math.PI / 180;
 
-export function inside(CAR, M = model()) {
+export function inside(CAR, S, M = model()) {
   // Many small copies as one mesh: studs are short cylinders [centre, axis], boxes are [u0, v0, s0, u1, v1, s1] in a frame.
   const studs = (piece, mat, name, list, r, h, label, sides = 6) => M.parts.push({ kind: "studs", piece, mat, name, list, r, h, sides, ...(label ? { label } : {}) });
   const boxes = (piece, mat, name, F, list, label) => M.parts.push({ kind: "boxes", piece, mat, name, F, list, ...(label ? { label } : {}) });
@@ -71,7 +71,8 @@ export function inside(CAR, M = model()) {
       M.cyl(piece, "anod_red", frameAlong([x - 5, side * inner, 40], [0, -side, -0.1]), 0, 1.5, 0.45, { name: name("brakefitting"), label: "brakeline" });
     }
   // Wishbone pick-ups on the tub and the gearbox, each with its bolt; the tethers' loops stay in the wishbones' inner ends.
-  const PICK = [["front", 188, 16.6, 58], ["front", 147, 20, 55], ["front", 196, 15.4, 30.5], ["front", 150, 18.6, 31], ["front", 200, 15, 36.5], ["rear", -126, 20, 45.5], ["rear", -124, 13, 24], ["rear", -178, 10, 19], ["rear", -178, 10, 31]];
+  const inner = (end, names) => names.map((name) => [end, ...S.members[end].find((m) => m[0] === name)[2]]);
+  const PICK = [...inner("front", ["uwbfront", "uwbrear", "lwbfront", "lwbrear", "steer"]), ...inner("rear", ["uwbfront", "lwbfront", "lwbrear", "toe"])];
   for (const side of [1, -1]) {
     const tag = side > 0 ? "N" : "F";
     for (const [end, x, y, z] of PICK) {
@@ -124,7 +125,7 @@ export function inside(CAR, M = model()) {
       for (const z of [27, 20.5]) hose("engine", "alu", [[-48.4, y(11), z === 27 ? 18 : 14.5], [-47.4, y(18), z === 27 ? 20 : 15.5], [-46, y(26), z - 1.6], [-43.8, y(33), z]], 1.5, "engine.waterpipe", "waterhose");
     }
     // Side impact structures: one high behind the inlet, one low in the floor.
-    for (const [x, z, w, h, end] of [[57, 53, 10, 5.6, 59], [47, 15.5, 11, 5, 55]]) {
+    for (const [x, z, w, h, end] of S.sis) {
       const F = { o: [x, 0, z], a: [0, side, 0], u: [1, 0, 0], v: [0, 0, 1] };
       M.sweep("chassis", "carbon2", F, [[29, 1], [34, 1], [44, 0.94], [54 * (end / 59), 0.84], [end - 0.5, 0.78], [end, 0.68]].map(([s, k]) => ({ s, poly: rounded(rect((-w / 2) * k, (-h / 2) * k, (w / 2) * k, (h / 2) * k), 1.6 * k, 4) })), { name: "chassis.sis" });
       M.parts.at(-1).label = "sis";
@@ -190,7 +191,7 @@ export function inside(CAR, M = model()) {
   // ---------- mirrors: the lateral safety light in the outer half of the housing's front ----------
   for (const side of [1, -1]) {
     const n = unit([1, side * 0.32, 0]);
-    const F = { o: [81.5 - 14 * 0.32 - 3 + 4.72, side * 63, 73], a: n, u: unit([-n[1] * side, n[0] * side, 0]), v: Z };
+    const F = { o: [S.mirror.x - 14 * 0.32 - 3 + 4.72, side * (S.mirror.y0 + 14.5), S.mirror.z], a: n, u: unit([-n[1] * side, n[0] * side, 0]), v: Z };
     shape("chassis", "polish", F, slot(0, 0, 5, 2.5), -0.4, 0.16, 0.08, "sculpt.mirrorlight", "safetylight");
     shape("chassis", "lens", F, slot(0, 0, 4.2, 1.7), -0.3, 0.26, 0.08, "sculpt.mirrorlens", "safetylight");
   }
