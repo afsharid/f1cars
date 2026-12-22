@@ -231,16 +231,17 @@ export function body2026(S) {
     // Cooling slot for the driver in the nose's top ahead of the halo, and the raised hatch in front of it.
     if (S.hatch) parts.push({ kind: "sweep", piece: "chassis", mat: M.top, name: "sculpt.hatch", F: XF, caps: ["void", M.top], stations: range(S.hatch[0], S.hatch[1], 1.5).map((x) => { const t = smooth01((S.hatch[1] - x) / 14); return { s: r3(x), poly: roundPoly(superSection({ a: 3.2 + 1.8 * t, zb: TUB.zt(x) - 1.2, zt: TUB.zt(x) + 0.05 + 1.7 * t, nTop: 2.6, nBot: 6, N: 28 })) }; }) });
     // The pitot mast and the two telemetry aerials.
-    parts.push({ kind: "box", piece: "chassis", mat: "carbon", name: "sculpt.pitot", min: [S.pitot[0], -0.25, S.pitot[1]], max: [S.pitot[0] + 1.2, 0.25, S.pitot[1] + 14.5], r: 0.2 });
-    for (const z of [r3(S.pitot[1] + 10.2), r3(S.pitot[1] + 13.6)]) parts.push({ kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[r3(S.pitot[0] + 0.8), 0, z], [r3(S.pitot[0] + 3.4), 0, z], [r3(S.pitot[0] + 6.4), 0, z - 0.4]], r: 0.16 });
-    for (const x of S.aerials) parts.push({ kind: "tube", piece: "chassis", mat: "black", name: "sculpt.aerial", points: [[x, 4, TUB.zt(x) - 0.5], [x, 4, TUB.zt(x) + 3.5], [x, 4, TUB.zt(x) + 7]], r: 0.12 });
+    if (S.pitot[2]) parts.push(blade("chassis", M.halo, "sculpt.pitot", [S.pitot[0], 0, S.pitot[1]], [S.pitot[0] + S.pitot[2], 0, S.pitot[1] + 17], 4.6, 0.6), { kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[S.pitot[0] + S.pitot[2] - 1, 0, S.pitot[1] + 17], [S.pitot[0] + S.pitot[2] + 9, 0, S.pitot[1] + 15.6]], r: 0.3 });
+    else parts.push({ kind: "box", piece: "chassis", mat: "carbon", name: "sculpt.pitot", min: [S.pitot[0], -0.25, S.pitot[1]], max: [S.pitot[0] + 1.2, 0.25, S.pitot[1] + 14.5], r: 0.2 });
+    if (!S.pitot[2]) for (const z of [r3(S.pitot[1] + 10.2), r3(S.pitot[1] + 13.6)]) parts.push({ kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[r3(S.pitot[0] + 0.8), 0, z], [r3(S.pitot[0] + 3.4), 0, z], [r3(S.pitot[0] + 6.4), 0, z - 0.4]], r: 0.16 });
+    for (const x of S.aerials) parts.push({ kind: "tube", piece: "chassis", mat: "black", name: "sculpt.aerial", points: [[x, 4, TUB.zt(x) - 0.5], [x, 4, TUB.zt(x) + 3.5], [x, 4, TUB.zt(x) + (S.aerialH ?? 7)]], r: 0.12 });
     // The two camera housings the rules put on the nose's flanks.
     parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.nosecam", F: YF, caps: ["carbon", "carbon"], stations: S.nosecam.y.map(([y, k]) => ({ s: y, poly: roundPoly(ccw(rounded4(S.nosecam.x, S.nosecam.z, 17 * k, 4 * k, 1.6 * k))) })) }));
 
     // ---- halo ----
     const ring = S.ring;
     for (const side of [1, -1]) {
-      parts.push({ kind: "tube", piece: "chassis", mat: M.halo, name: "sculpt.halo", points: ring.map(([x, y, z]) => [x, side * y, z]), r: 2.35 });
+      parts.push({ kind: "tube", piece: "chassis", mat: M.halo, name: "sculpt.halo", points: ring.map(([x, y, z]) => [x, side * y, z]), r: S.haloR ?? 2.35 });
       // The fairing's trailing lip over the tube's top.
       parts.push({ kind: "tube", piece: "chassis", mat: M.halolip, name: "sculpt.halolip", points: ring.slice(5).map(([x, y, z]) => [x - 0.6, side * y * 0.97, z + 1.6]), r: 1.1 });
       parts.push({ kind: "tube", piece: "chassis", mat: "carbon", name: "sculpt.halolip", points: ring.slice(3, 6).map(([x, y, z]) => [x - 0.6, side * y * 0.98, z + 1.7]), r: 0.9 });
@@ -271,11 +272,17 @@ export function body2026(S) {
     // The mouth is an upright oval; the box flies clear of the headrest on the hoop's two legs, so daylight
     // shows under it.
     const { a: abA, b: abB, t: abT, front: ax, zc: az } = S.airbox;
-    const mouth = (x, k = 1) => superSection({ a: abA(x) * k, zb: az + (abB(x) - az) * k, zt: az + (abT(x) - az) * k, nTop: 2.3, nBot: 2.6, N: 48 });
-    parts.push({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "void"], stations: [...range(S.airbox.rear, ax, 2).map((x) => ({ s: r3(x), poly: roundPoly(mouth(x)) })), { s: r3(ax + 0.7), poly: roundPoly(mouth(ax, 0.95)) }, { s: r3(ax + 0.3), poly: roundPoly(mouth(ax, 0.89)) }, { s: r3(ax - 8.7), poly: roundPoly(mouth(ax, 0.82)) }] });
-    parts.push({ kind: "tube", piece: "chassis", mat: M.lip, name: "sculpt.airboxline", points: [...mouth(ax, 0.985), mouth(ax, 0.985)[0]].map(([y, z]) => [r3(ax + 0.3), r3(y), r3(z)]), r: 0.28 });
-    // Struts across the mouth, some cars' way of stiffening the roll hoop.
-    if (S.airbox.struts) for (const side of [1, -1]) parts.push(blade("chassis", "carbon", "sculpt.airboxstrut", [ax - 5, side * S.airbox.struts[0], abB(ax) + 0.4], [ax - 5, side * S.airbox.struts[1], abT(ax) - 0.4], 5, 0.7));
+    const mouth = (x, k = 1) => superSection({ a: abA(x) * k, zb: az + (abB(x) - az) * k, zt: az + (abT(x) - az) * k, nTop: 2.3, nBot: 2.6, N: 48 }).map(([y, z]) => (S.airbox.wedge ? [y * (1 + (S.airbox.wedge * (z - az)) / (abT(x) - az)), z] : [y, z]));
+    const skin = [...range(S.airbox.rear, ax, 2).map((x) => ({ s: r3(x), poly: roundPoly(mouth(x)) })), { s: r3(ax + 0.7), poly: roundPoly(mouth(ax, 0.95)) }];
+    const throat = [{ s: r3(ax + 0.3), poly: roundPoly(mouth(ax, 0.89)) }, { s: r3(ax - 8.7), poly: roundPoly(mouth(ax, 0.82)) }];
+    // The duct inside the mouth has the airbox's colour or, on some cars, one of its own.
+    if (M.throat) {
+      parts.push({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "open"], stations: skin });
+      parts.push({ kind: "sweep", piece: "chassis", mat: M.throat, name: "sculpt.throat", F: XF, caps: ["open", "void"], stations: [{ s: r3(ax + 0.68), poly: roundPoly(mouth(ax, 0.95)) }, ...throat] });
+    } else parts.push({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "void"], stations: [...skin, ...throat] });
+    parts.push({ kind: "tube", piece: "chassis", mat: M.lip, name: "sculpt.airboxline", points: [...mouth(ax, 0.985), mouth(ax, 0.985)[0]].map(([y, z]) => [r3(ax + 0.3), r3(y), r3(z)]), r: S.airbox.lipR ?? 0.28 });
+    // `wedge` narrows the mouth towards its foot. Struts across the mouth, some cars' way of stiffening the roll hoop.
+    if (S.airbox.struts) for (const side of [1, -1]) parts.push(blade("chassis", S.airbox.strutMat ?? "carbon", "sculpt.airboxstrut", [ax - 5, side * S.airbox.struts[0], abB(ax) + 0.4], [ax - 5, side * S.airbox.struts[1], abT(ax) - 0.4], 5, S.airbox.struts[2] ?? 0.7));
     parts.push(...both({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.hoopleg", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [M.airbox, M.airbox], stations: S.airbox.legs.map(([z, y]) => ({ s: z, poly: roundPoly(rounded4(ax - 12.7, y, 9, 2.2, 0.9)) })) }));
     // The camera bar on the airbox: 240 mm wide on a short stalk.
     parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcamstalk", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["carbon", "carbon"], stations: S.tcam.stalk.map(([z, c]) => ({ s: z, poly: roundPoly(rounded4(S.tcam.x + 0.5, 0, c, 2.6, 1.2)) })) });
@@ -283,7 +290,7 @@ export function body2026(S) {
 
     // ---- engine cover, a shell from seam to seam, and its fin ----
     const cover = range(COVER.rear, COVER.front, 2);
-    parts.push({ kind: "sweep", piece: "cover", mat: M.cover, name: "sculpt.cover", F: XF, caps: [M.cover, M.cover], stations: cover.map((x) => ({ s: r3(x), poly: roundPoly(coverOutline(x).poly) })) });
+    parts.push({ kind: "sweep", piece: "cover", mat: M.cover, name: "sculpt.cover", F: XF, caps: [M.cover, M.coverFront ?? M.cover], stations: cover.map((x) => ({ s: r3(x), poly: roundPoly(coverOutline(x).poly) })) });
     if (S.fin) parts.push({ kind: "shape", piece: "cover", mat: M.cover, name: "sculpt.fin", F: YF, outline: ccw([...S.fin.top, ...range(S.fin.foot[0], S.fin.foot[1], 6).map((x) => [x, COVER.zt(x) - 1.2])]), s0: -0.45, s1: 0.45, bevel: 0.2 });
 
     // ---- sidepods ----
@@ -311,6 +318,20 @@ export function body2026(S) {
   }
 
   return { sculpt, podOutline, coverOutline };
+}
+
+// The strut widens into the halo's ring under a pair of fillets, where a car's title mark sits.
+export function haloFlare(mat) {
+  const fillet = Array.from({ length: 9 }, (_, i) => { const t = (i / 8) * (Math.PI / 2); return [1.4 + 8 * (1 - Math.cos(t)), 9 - 8 * Math.sin(t)]; });
+  const outline = [...fillet, [9.4, -1.6], [-9.4, -1.6], ...[...fillet].reverse().map(([y, d]) => [-y, d])].map((p) => p.map(r3));
+  return { kind: "shape", piece: "chassis", mat, name: "sculpt.haloflare", F: { o: [82.6, 0, 90.6], a: [0.72, 0, 0.694], u: [0, 1, 0], v: [0.694, 0, -0.72] }, outline, s0: -0.9, s1: 1.7, bevel: 0.5 };
+}
+// The padding beside the driver's head fills the cockpit's sides, its front faces flat.
+export function headPads(top) {
+  const [y0, y1, z0, z1] = [12.4, 21.6, 60, top];
+  const [cy, cz, r] = [(y0 + y1) / 2, (z0 + z1) / 2, 1.6];
+  const at = (k) => { const [w, h] = [((y1 - y0) / 2) * k, ((z1 - z0) / 2) * k]; return [[-1, -1, 180], [1, -1, 270], [1, 1, 0], [-1, 1, 90]].flatMap(([a, b, d]) => [0, 30, 60, 90].map((e) => { const t = ((d + e) * Math.PI) / 180; return [r3(cy + a * (w - r) + r * Math.cos(t)), r3(cz + b * (h - r) + r * Math.sin(t))]; })); };
+  return both({ kind: "sweep", piece: "chassis", mat: "pad", name: "sculpt.headpadN", F: XF, caps: ["pad", "pad"], stations: [[12, 0.94], [14, 1], [38, 1], [43, 0.97], [45.6, 0.86]].map(([x, k]) => ({ s: x, poly: at(k) })) });
 }
 
 // A rounded rectangle centred on (cu, cv), CCW, 20 points.

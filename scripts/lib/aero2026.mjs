@@ -49,7 +49,7 @@ export function frontWing2026(CAR, S, M = model()) {
     const skin = [...gull, ...[...gull].reverse().map(([y, z], k) => [y - (k < 3 ? 0.5 : 0), z + 0.55])];
     const [f0, f1, f2] = S.foot;
     const foot = (x) => { const poly = skin.map(([y, z]) => [r3(side * y), r3(z - 1.4 * smooth((x - f2 + 25) / 28)), r3(x > f1 ? -0.3 * (y - TIP) : 0)]); return side > 0 ? poly : poly.reverse(); };
-    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon2", name: "frontWing.footplate", F: XF, caps: ["carbon", "carbon"], stations: [...range(f0, f1, 6), ...range(f1 + 2, f2, 3)].map((x) => ({ s: r3(x), poly: foot(x) })), label: "footplate" });
+    M.parts.push({ kind: "sweep", piece: "frontWing", mat: mats.foot ?? "carbon2", name: "frontWing.footplate", F: XF, caps: ["carbon", "carbon"], stations: [...range(f0, f1, 6), ...range(f1 + 2, f2, 3)].map((x) => ({ s: r3(x), poly: foot(x) })), label: "footplate" });
     // The winglet high on the endplate's outer face: a thin plate, a point at its front and 150 mm wide behind, its
     // outer rear corner turned up; and the small fin on the footplate's rear (gallery photographs, Austria).
     const [d0, d1, dz, dw] = S.dive;
@@ -62,7 +62,7 @@ export function frontWing2026(CAR, S, M = model()) {
       const poly = [...line, ...[...line].reverse().map(([y, d], k) => [y - (k ? 0 : 0.6), d + 0.7])].map(([y, d]) => [r3(side * y), r3(z + d)]);
       return side > 0 ? poly : poly.reverse();
     };
-    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.diveplane", F: XF, caps: ["carbon", "carbon"], stations: range(d0, d1, 2).map((x) => ({ s: x, poly: dive(x) })), label: "diveplane" });
+    M.parts.push({ kind: "sweep", piece: "frontWing", mat: mats.dive ?? "carbon", name: "frontWing.diveplane", F: XF, caps: ["carbon", "carbon"], stations: range(d0, d1, 2).map((x) => ({ s: x, poly: dive(x) })), label: "diveplane" });
     M.parts.push({ ...wall("frontWing", "carbon", "frontWing.footfin", range(f0 + 1, f0 + 13, 2), () => side * 81, () => 16.4, curve([[f0 + 1, 22.6], [f0 + 10, 22], [f0 + 13, 18]]), 0.6), label: "footplate" });
     // The end strip of the flaps by the endplate, and the flap's pivot fairing.
     if (mats.tip) wing(M, "frontWing", mats.tip, "frontWing.tip", side * 57.6, side * 61.2, 0.9, (y) => between([cut2(v(y)) + 1, z2(v(y)) + 2.35], [trail(v(y)) + 0.6, zt(v(y)) + 0.35], 0.03, 0.08), "tip");
@@ -93,7 +93,10 @@ export function rearWing2026(CAR, S, M = model()) {
   const ZF = { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] };
   for (const side of [1, -1]) {
     const at = (z) => { const y = yOut(z); const [f, r] = [xf(z), xr(z)]; const pts = range(0, 1, 1 / 10); const outer = pts.map((t) => [f + (r - f) * t, y]); const inner = [...pts].reverse().map((t) => [f + (r - f) * t, y - 1.1 * Math.min(1, 0.45 + 8 * t * (1 - t))]); const poly = [...outer, ...inner].map(([x, q]) => [x, side * q]); return ccw(poly); };
-    M.parts.push({ kind: "sweep", piece: "rearWing", mat: S.mats.plate, name: "rearWing.endplate", F: ZF, caps: [S.mats.plate, S.mats.plate], stations: range(29.5, 91.8, 2.4).map((z) => ({ s: r3(z), poly: roundPoly(at(z)) })), label: "rwendplate" });
+    M.parts.push({ kind: "sweep", piece: "rearWing", mat: S.mats.plate, name: "rearWing.endplate", F: ZF, caps: [S.mats.plate, S.mats.plate], stations: range(S.z0 ?? 29.5, 91.8, 2.4).map((z) => ({ s: r3(z), poly: roundPoly(at(z)) })), label: "rwendplate" });
+    // Its rear light, a strip down the trailing edge between 700 and 870 mm up (C14.3.3); its outline is representative.
+    const strip = (z) => ccw([[0.3, 0.15], [0.3, -0.95], [-0.45, -0.95], [-0.45, 0.15]].map(([x, y]) => [r3(xr(z) + x), r3(side * (yOut(z) + y))]));
+    M.parts.push({ kind: "sweep", piece: "rearWing", mat: "lamp", name: "rearWing.light", F: ZF, caps: ["lamp", "lamp"], stations: range(73, 86, 1).map((z) => ({ s: z, poly: strip(z) })), label: "rwendplate" });
     for (const [x, z] of [[-178, 80], [-190, 81.5], [-202, 85], [-215, 89]]) M.bolt("rearWing", [x, side * tip, z], [0, side, 0], 0.7, 0.3);
     // A coloured flash at the flap's end.
     if (S.mats.flash) wing(M, "rearWing", S.mats.flash, "rearWing.flash", side * 51, side * (TIP - 0.4), 1, (y) => between([-211, 87.6 - bow(y)], [-222.6, 92.2 - bow(y)], 0.02, 0.06), "rwflap2");
@@ -189,7 +192,7 @@ export function floor2026(CAR, S, M = model()) {
   M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.shelf", F: XF, caps: ["carbon", "carbon"], stations: range(56, 113, 3).map((x) => ({ s: r3(x), poly: roundPoly([[shelf(x), 9.4], [by(x) + 2, 9], [by(x) + 2, 9.7], [shelf(x), 10.2]]) })), label: "edgewing" }));
   // The floor's rolled edge beside the pods and, ahead of the rear tyre, the upswept deflector and three slots.
   M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.edgewing", F: XF, caps: ["carbon", "carbon"], stations: range(-80, 48, 4).map((x) => { const h = half(x); const k = 1 - Math.abs((x + 16) / 64) ** 4; return { s: r3(x), poly: roundPoly([[h - 5, 10], [h + 0.5, 11 + 1.2 * k], [h + 0.7, 12 + 1.6 * k], [h - 5, 10.8]]) }; }), label: "edgewing" }));
-  M.parts.push(...both({ ...wall("chassis", "pad", "chassis.deflector", range(-117, -78, 3), (x, top) => 60.5 - (top ? 3.5 * smooth((-84 - x) / 28) : 0) - Math.max(0, x + 90) * 0.25, () => 9.8, curve([[-117, 28], [-108, 27], [-96, 21], [-86, 13], [-78, 10.6]]), 0.6), label: "edgewing" }));
+  M.parts.push(...both({ ...wall("chassis", "pad", "chassis.deflector", range(-117, -78, 3), (x, top) => 60.5 - (top ? 3.5 * smooth((-84 - x) / 28) : 0) - Math.max(0, x + 90) * 0.25, () => 9.8, curve(S.deflector ?? [[-117, 28], [-108, 27], [-96, 21], [-86, 13], [-78, 10.6]]), 0.6), label: "edgewing" }));
   for (let i = 0; i < 3; i++) M.parts.push(...both({ ...blade("chassis", "carbon", "chassis.floorslot", [-90 - i * 7, 60, 10.6], [-85 - i * 7, 64.6, 10.9], 2.4, 1.3), label: "edgewing" }));
   // Diffuser strakes at the exit: a vertical strake at each tunnel's outer wall and the channel's side.
   for (const side of [1, -1]) for (const y of [34.5, 44]) {

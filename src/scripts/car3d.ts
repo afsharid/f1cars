@@ -52,7 +52,7 @@ export interface MeshData {
   // `mirror` turns the artwork round: on the `both` side of a pair (a painted field is a mirror image there, a name is
   // not), or a placement of its own;
   // `paint` marks painted-on artwork: it lies under the logos, as gloss or metallic paint, or matt on rubber.
-  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; mirror?: boolean; paint?: "gloss" | "metal" | "matt" }[];
+  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; mirror?: boolean; paint?: "gloss" | "satin" | "metal" | "matt" }[];
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -154,10 +154,13 @@ export function makeMaterials(colors: Record<string, string>) {
   // The MP4-23's chrome silver (a metallic paint under lacquer) and its red-orange.
   physical("silver", { color: color("silver"), roughness: 0.22, metalness: 0.85, clearcoat: 1, clearcoatRoughness: 0.03 });
   physical("orange", { color: color("orange"), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
-  // Livery paints of later cars: any colour the model names paint* is lacquered the same way.
-  for (const name of Object.keys(colors).filter((key) => key.startsWith("paint"))) physical(name, { color: color(name), roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04 });
-  // Metallic livery paints (the 2012 McLaren's chrome silver): any colour the model names metal* is a lacquered metal.
-  for (const name of Object.keys(colors).filter((key) => key.startsWith("metal"))) physical(name, { color: color(name), roughness: 0.16, metalness: 0.9, clearcoat: 1, clearcoatRoughness: 0.03 });
+  // Livery paints of later cars: any colour the model names paint* is lacquered the same way, or, with `finish: "satin"`
+  // among its colours, wears the half-matt wrap of the 2020s.
+  const coat = colors.finish === "satin" ? { roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.42 } : { roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.04 };
+  for (const name of Object.keys(colors).filter((key) => key.startsWith("paint"))) physical(name, { color: color(name), metalness: 0, ...coat });
+  // Metallic livery paints (the 2012 McLaren's chrome silver): any colour the model names metal* is a lacquered metal, or a
+  // half-matt one with `finish: "satin"` (the R26's Titanium).
+  for (const name of Object.keys(colors).filter((key) => key.startsWith("metal"))) physical(name, { color: color(name), ...(colors.finish === "satin" ? { roughness: 0.4, metalness: 0.72, clearcoat: 0.3, clearcoatRoughness: 0.35 } : { roughness: 0.16, metalness: 0.9, clearcoat: 1, clearcoatRoughness: 0.03 }) });
   const carbon = carbonTexture();
   physical("carbon", { color: new THREE.Color("#3c4048"), map: carbon, bumpMap: carbon, bumpScale: 0.6, roughness: 0.38, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.12 });
   physical("carbon2", { color: new THREE.Color("#2e3238"), map: carbon, bumpMap: carbon, bumpScale: 0.5, roughness: 0.5, metalness: 0.1, clearcoat: 0.6, clearcoatRoughness: 0.25 });
@@ -933,6 +936,49 @@ function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3, least = 
   return out;
 }
 
+// The triangles of `target` that can take a decal: those the projector's box touches and that face it. Cutting a decal
+// copies and clips every triangle it is given, and most of a car's body lies outside any one logo.
+function nearBox(target: THREE.Mesh, centre: THREE.Vector3, basis: THREE.Matrix4, size: THREE.Vector3, least = 0.15) {
+  const source = target.geometry as THREE.BufferGeometry;
+  const pos = source.getAttribute("position");
+  const normal = source.getAttribute("normal");
+  const index = source.index;
+  const m = basis.clone().setPosition(centre).invert().multiply(target.matrixWorld).elements;
+  const [hx, hy, hz] = [size.x / 2, size.y / 2, size.z / 2];
+  const local = new Float32Array(pos.count * 3);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < pos.count; i++) {
+    v.fromBufferAttribute(pos, i);
+    local[i * 3] = m[0] * v.x + m[4] * v.y + m[8] * v.z + m[12];
+    local[i * 3 + 1] = m[1] * v.x + m[5] * v.y + m[9] * v.z + m[13];
+    local[i * 3 + 2] = m[2] * v.x + m[6] * v.y + m[10] * v.z + m[14];
+  }
+  const keep: number[] = [];
+  const count = index ? index.count : pos.count;
+  const outside = (a: number, b: number, c: number, h: number) => (local[a] > h && local[b] > h && local[c] > h) || (local[a] < -h && local[b] < -h && local[c] < -h);
+  for (let i = 0; i < count; i += 3) {
+    const [a, b, c] = index ? [index.getX(i), index.getX(i + 1), index.getX(i + 2)] : [i, i + 1, i + 2];
+    const [p, q, r] = [a * 3, b * 3, c * 3];
+    if (outside(p, q, r, hx) || outside(p + 1, q + 1, r + 1, hy) || outside(p + 2, q + 2, r + 2, hz)) continue;
+    // The same test as `facing`, a little looser: clipping rounds the corners.
+    const [ux, uy, uz] = [local[r] - local[q], local[r + 1] - local[q + 1], local[r + 2] - local[q + 2]];
+    const [wx, wy, wz] = [local[p] - local[q], local[p + 1] - local[q + 1], local[p + 2] - local[q + 2]];
+    const [nx, ny, nz] = [uy * wz - uz * wy, uz * wx - ux * wz, ux * wy - uy * wx];
+    if (nz < (least - 0.02) * Math.hypot(nx, ny, nz)) continue;
+    keep.push(a, b, c);
+  }
+  const out = new THREE.BufferGeometry();
+  for (const [name, src] of [["position", pos], ["normal", normal]] as const) {
+    if (!src) continue;
+    const data = new Float32Array(keep.length * 3);
+    keep.forEach((a, k) => data.set([src.getX(a), src.getY(a), src.getZ(a)], k * 3));
+    out.setAttribute(name, new THREE.BufferAttribute(data, 3));
+  }
+  const mesh = new THREE.Mesh(out);
+  mesh.matrixWorld.copy(target.matrixWorld);
+  return mesh;
+}
+
 function areaOf(geometry: THREE.BufferGeometry) {
   const pos = geometry.getAttribute("position");
   const [a, b, c] = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
@@ -1039,18 +1085,23 @@ export async function addDecals(
     const z = dir.clone().negate();
     const x = up.clone().cross(z).normalize();
     const y = z.clone().cross(x);
-    const orientation = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
+    const basis = new THREE.Matrix4().makeBasis(x, y, z);
+    const orientation = new THREE.Euler().setFromRotationMatrix(basis);
     // Sizes are in model units; the frame's scale (a scale model) carries over to world units.
     const k = new THREE.Vector3().setFromMatrixScale(space.matrixWorld).x;
     const size = new THREE.Vector3(p.width, p.width / look.aspect, p.depth ?? Math.max(6, p.width * 0.6)).multiplyScalar(k);
     const material = new THREE.MeshPhysicalMaterial({ map: look.texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: p.paint ? -2 : -4, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.08 });
     if (p.paint === "gloss") material.setValues({ roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.04 });
+    if (p.paint === "satin") material.setValues({ roughness: 0.55, clearcoat: 0.3, clearcoatRoughness: 0.42 });
     if (p.paint === "metal") material.setValues({ roughness: 0.38, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.05 });
     if (p.paint === "matt") material.setValues({ roughness: 0.85, clearcoat: 0 });
     register?.(material, space);
     const inverse = space.matrixWorld.clone().invert();
     for (const target of meshes) {
-      const geometry = facing(new DecalGeometry(target, centre, orientation, size), z, p.facing);
+      const near = nearBox(target, centre, basis, size, p.facing);
+      if (!near.geometry.getAttribute("position").count) continue;
+      const geometry = facing(new DecalGeometry(near, centre, orientation, size), z, p.facing);
+      near.geometry.dispose();
       // A box that only grazes a part leaves a needle triangle whose direction is rounding noise: no decal under 5 mm².
       if (areaOf(geometry) < 0.05 * k * k) {
         geometry.dispose();
@@ -1120,6 +1171,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   key.shadow.mapSize.set(2048, 2048);
   key.shadow.radius = 6;
   key.shadow.bias = -0.0004;
+  // Off the surface by a few texels, or curved paint speckles itself with its own softened shadow.
+  key.shadow.normalBias = 1;
   const sc = key.shadow.camera as THREE.OrthographicCamera;
   sc.left = -320; sc.right = 320; sc.top = 260; sc.bottom = -260; sc.near = 50; sc.far = 1500;
   scene.add(key);
