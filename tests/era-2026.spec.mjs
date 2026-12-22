@@ -18,7 +18,7 @@ const CARS = [
     slug: "mercedes-w17",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 38,
+    logos: 102,
     photos: 12,
     // The Petronas green line and the silver nose on the black car: count the silver.
     paint: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.abs(r - b) < 25 && r < 235,

@@ -216,15 +216,15 @@ export function floorDetails(CAR, M = model()) {
   // curve that runs in towards the car; a stay across to the tub.
   const by = curve([[48, 73], [62, 75.6], [80, 80.4], [104, 86.8], [119, 86.4]]);
   const wallN = (name, x0, x1, z0, z1, dy, t = 0.6) => M.parts.push(...both({ ...wall("chassis", "carbon", name, range(x0, x1, 3), (x, top) => by(x) + dy - (top ? 1.2 : 0), z0, z1, t), label: "edgewing" }));
-  wallN("chassis.board", 50, 119, curve([[50, 25.2], [66, 24.4], [74, 24], [119, 24]]), curve([[50, 25.9], [73, 36], [119, 36.2]]), 0);
-  wallN("chassis.slat", 58, 119, () => 17, curve([[58, 21], [70, 23], [119, 23]]), 0.8);
-  wallN("chassis.slat", 52, 119, () => 13.6, () => 16, 1.8);
-  wallN("chassis.slat", 50, 126, () => 9.6, curve([[50, 11.4], [108, 12.6], [126, 11]]), 2.8);
+  wallN("chassis.board", 50, 113, curve([[50, 25.2], [66, 24.4], [74, 24], [119, 24]]), curve([[50, 25.9], [73, 36], [119, 36.2]]), 0);
+  wallN("chassis.slat", 58, 113, () => 17, curve([[58, 21], [70, 23], [119, 23]]), 0.8);
+  wallN("chassis.slat", 52, 113, () => 13.6, () => 16, 1.8);
+  wallN("chassis.slat", 50, 119, () => 9.6, curve([[50, 11.4], [108, 12.6], [119, 11]]), 2.8);
   for (const x of [76, 92, 108]) M.parts.push(...both({ ...wall("chassis", "carbon2", "chassis.slatpost", range(x, x + 1.2, 0.6), (q, top) => by(q) + (top ? 0.2 : 2.4), () => 10, () => 25, 1.2), label: "edgewing" }));
   M.parts.push(...both({ ...blade("chassis", "carbon", "chassis.boardstay", [107, 23, 34], [107, 86, 33], 4, 1), label: "edgewing" }));
   // The board's foot: a flat shelf inboard of it, low over the ground, that joins the floor's leading edge.
   const shelf = curve([[60, 64], [84, 66], [112, 67.5], [119, 70]]);
-  M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.shelf", F: XF, caps: ["carbon", "carbon"], stations: range(56, 119, 3).map((x) => ({ s: r3(x), poly: roundPoly([[shelf(x), 9.4], [by(x) + 2, 9], [by(x) + 2, 9.7], [shelf(x), 10.2]]) })), label: "edgewing" }));
+  M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.shelf", F: XF, caps: ["carbon", "carbon"], stations: range(56, 113, 3).map((x) => ({ s: r3(x), poly: roundPoly([[shelf(x), 9.4], [by(x) + 2, 9], [by(x) + 2, 9.7], [shelf(x), 10.2]]) })), label: "edgewing" }));
   // The floor's rolled edge beside the pods and, ahead of the rear tyre, the upswept deflector and three slots.
   M.parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "chassis.edgewing", F: XF, caps: ["carbon", "carbon"], stations: range(-80, 48, 4).map((x) => { const h = half(x); const k = 1 - Math.abs((x + 16) / 64) ** 4; return { s: r3(x), poly: roundPoly([[h - 5, 10], [h + 0.5, 11 + 1.2 * k], [h + 0.7, 12 + 1.6 * k], [h - 5, 10.8]]) }; }), label: "edgewing" }));
   M.parts.push(...both({ ...wall("chassis", "carbon", "chassis.deflector", range(-117, -78, 3), (x, top) => 60.5 - (top ? 3.5 * smooth((-84 - x) / 28) : 0) - Math.max(0, x + 90) * 0.25, () => 9.8, curve([[-117, 28], [-108, 27], [-96, 21], [-86, 13], [-78, 10.6]]), 0.6), label: "edgewing" }));

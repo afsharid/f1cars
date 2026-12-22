@@ -311,8 +311,8 @@ export function sculpt(CAR) {
   parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.airboxline", points: [...mouth(5.7, 0.985), mouth(5.7, 0.985)[0]].map(([y, z]) => [6, r3(y), r3(z)]), r: 0.28 });
   parts.push(...both({ kind: "sweep", piece: "chassis", mat: "paintblack", name: "sculpt.hoopleg", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["paintblack", "paintblack"], stations: [[75, 7], [79, 5.4], [84.5, 5]].map(([z, y]) => ({ s: z, poly: roundPoly(rounded4(-7, y, 9, 2.2, 0.9)) })) }));
   // The camera bar on the airbox: 240 mm wide on a short stalk.
-  parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcamstalk", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["carbon", "carbon"], stations: [[98, 14], [101, 12], [105.5, 11]].map(([z, c]) => ({ s: z, poly: roundPoly(rounded4(-11, 0, c, 2.6, 1.2)) })) });
-  parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcam", F: YF, caps: ["void", "void"], stations: [[-12, 0.9], [-11.4, 1], [11.4, 1], [12, 0.9]].map(([y, k]) => ({ s: y, poly: roundPoly(ccw(rounded4(-12, 106.8, 12.5 * k, 3.6 * k, 1.3 * k))) })) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcamstalk", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["carbon", "carbon"], stations: [[98, 14], [101, 12], [105.5, 11]].map(([z, c]) => ({ s: z, poly: roundPoly(rounded4(-8.5, 0, c, 2.6, 1.2)) })) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcam", F: YF, caps: ["void", "void"], stations: [[-12, 0.9], [-11.4, 1], [11.4, 1], [12, 0.9]].map(([y, k]) => ({ s: y, poly: roundPoly(ccw(rounded4(-9, 106.8, 12.5 * k, 3.6 * k, 1.3 * k))) })) });
 
   // ---- engine cover, a shell from seam to seam, and its fin ----
   const cover = range(COVER.rear, COVER.front, 2);

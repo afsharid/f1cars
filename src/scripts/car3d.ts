@@ -108,7 +108,7 @@ export function studioEquirect() {
       let r = 0.16, g = 0.165, b = 0.18; // room
       if (v > 0.5) (r = 0.09), (g = 0.09), (b = 0.095); // floor
       const add = (k: number, c: [number, number, number]) => ((r += k * c[0]), (g += k * c[1]), (b += k * c[2]));
-      add(box(u, v, 0, 1, 0, 0.13, 0.03) * 5.5, [1, 1, 1]); // overhead softbox
+      add(box(u, v, 0, 1, 0, 0.13, 0.03) * 3.8, [1, 1, 1]); // overhead softbox
       add(box(u, v, 0.2, 0.3, 0.2, 0.47) * 6, [1, 0.96, 0.9]); // warm strip
       add(box(u, v, 0.7, 0.8, 0.2, 0.47) * 5, [0.92, 0.96, 1]); // cool strip
       add(box(u, v, 0.45, 0.55, 0.3, 0.46) * 3, [0.85, 0.9, 1]); // rim panel behind

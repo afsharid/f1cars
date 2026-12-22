@@ -43,7 +43,7 @@ export const CAR = {
   // Lower front wishbones on a keel under the bulkhead (representative).
   keelY: 9,
   keelZ: 14,
-  podFront: 42,
+  podFront: 60,
   podRear: -48,
   // The M17 (drawn split, the compressor against the tub at x = -40, the turbine behind the block, representative):
   // the block from -51 to -85, the gearbox from -96. Lengths not published: representative.
