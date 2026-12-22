@@ -1,10 +1,10 @@
 {
   "note": "Placements after photographs of the W17 in its 2026 livery (the team's launch, the Austrian Grand Prix; sources.md). Model units (10 mm): x forward, y to the left, z up. livery-*, tyre-*, syntium, primax and number-63 are drawn by livery.mjs.",
   "placements": [
-    { "logo": "livery-green", "part": "sculpt.podN", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "gloss" },
+    { "logo": "livery-green", "part": "sculpt.podN", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 56], "depth": 32, "facing": 0.01, "width": 180, "px": 3072, "paint": "gloss" },
     { "logo": "livery-silver", "part": "sculpt.podN", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "metal" },
     { "logo": "livery-silver", "part": "sculpt.louvreN", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "metal" },
-    { "logo": "livery-green", "part": "sculpt.podF", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "gloss" },
+    { "logo": "livery-green", "part": "sculpt.podF", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 56], "depth": 32, "facing": 0.01, "width": 180, "px": 3072, "paint": "gloss" },
     { "logo": "livery-silver", "part": "sculpt.podF", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "metal" },
     { "logo": "livery-silver", "part": "sculpt.louvreF", "from": [0, 0, 200], "dir": [0, 0, -1], "at": [0, 0, 59], "depth": 25, "width": 180, "px": 3072, "paint": "metal" },
     { "logo": "livery-podside", "part": "sculpt.podN", "from": [0, 200, 50], "dir": [0, -1, 0], "at": [-15, 50, 50], "depth": 100, "width": 230, "px": 3072, "paint": "gloss" },
@@ -21,7 +21,7 @@
     { "logo": "amg", "part": "sculpt.tubnose", "from": [115, 200, 54.6], "dir": [0, -1, 0], "width": 30, "both": true, "tint": "#101214" },
     { "logo": "snapdragon", "part": "sculpt.tubnose", "from": [112, 200, 46.5], "dir": [0, -1, 0], "width": 24, "both": true, "tint": "#f2f4f5" },
     { "logo": "einhell-word", "part": "sculpt.tubnose", "from": [258, 200, 34], "dir": [0, -1, 0], "width": 20, "both": true, "tint": "#f2f4f5" },
-    { "logo": "amd", "part": "sculpt.halo", "from": [31, 200, 77.8], "dir": [0, -1, 0], "width": 11, "both": true, "tint": "#f2f4f5" },
+    { "logo": "amd", "part": "sculpt.halo", "from": [31, 200, 77.8], "dir": [0, -1, 0], "up": [-0.375, 0, 0.927], "width": 10, "both": true, "tint": "#f2f4f5" },
     { "logo": "crowdstrike", "part": "sculpt.halo", "from": [55, 200, 85.2], "dir": [0, -1, 0], "width": 12.5, "both": true, "tint": "#f2f4f5" },
     { "logo": "nu", "part": "sculpt.halostrut", "from": [96, 200, 74], "dir": [0, -1, 0], "width": 8, "both": true, "tint": "#f2f4f5" },
     { "logo": "signify", "part": "chassis.board", "from": [92, 200, 30], "dir": [0, -1, 0], "width": 34, "both": true, "tint": "#f2f4f5" },

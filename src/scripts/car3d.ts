@@ -912,7 +912,7 @@ function artwork(url: string, tint?: string, knockout = false, px = 1024) {
 // whole scaled model); each decal is added to it. Returns the number of decal meshes made.
 export async function addDecals(
   list: NonNullable<MeshData["logos"]>,
-  { targets, frame, material: register, limit = 1024 }: { targets: (part: string) => THREE.Mesh[]; frame: (mesh: THREE.Mesh) => THREE.Object3D; material?: (m: THREE.MeshPhysicalMaterial, frame: THREE.Object3D) => void; limit?: number },
+  { targets, frame, material: register, limit = 1024, apart = false }: { targets: (part: string) => THREE.Mesh[]; frame: (mesh: THREE.Mesh) => THREE.Object3D; material?: (m: THREE.MeshPhysicalMaterial, frame: THREE.Object3D) => void; limit?: number; apart?: boolean },
 ) {
   const ray = new THREE.Raycaster();
   let count = 0;
@@ -928,12 +928,22 @@ export async function addDecals(
     const meshes = targets(p.part);
     if (!look || !meshes.length) continue;
     const space = frame(meshes[0]);
+    // A model that turns on a stand is cut apart from it, so every visit cuts the same triangles.
+    const stand = apart ? space.parent : null;
+    stand?.remove(space);
+    count += cut(p, look, meshes, space);
+    stand?.add(space);
+  }
+  return count;
+
+  function cut(p: (typeof placements)[number], look: NonNullable<Awaited<ReturnType<typeof artwork>>>, meshes: THREE.Mesh[], space: THREE.Object3D) {
+    let count = 0;
     space.updateWorldMatrix(true, true);
     const from = space.localToWorld(v3(p.from));
     const dir = v3(p.dir).transformDirection(space.matrixWorld);
     ray.set(from, dir);
     const centre = p.at ? space.localToWorld(v3(p.at)) : ray.intersectObjects(meshes, false)[0]?.point;
-    if (!centre) continue;
+    if (!centre) return 0;
     const up = v3(p.up ?? (Math.abs(p.dir[2]) > 0.7 ? [-1, 0, 0] : [0, 0, 1])).transformDirection(space.matrixWorld);
     // The decal's z points out of the surface, towards the viewer; its y is the artwork's top.
     const z = dir.clone().negate();
@@ -967,8 +977,8 @@ export async function addDecals(
       space.add(decal);
       count++;
     }
+    return count;
   }
-  return count;
 }
 
 export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: string) {

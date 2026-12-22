@@ -65,7 +65,7 @@ save("livery-band", 230, 100, [
   `<path fill="none" stroke="#0f1114" stroke-width="1.1" d="M${BAND.map(nose).map((p) => p.map(r2).join(" ")).join("L")}"/>`,
 ].join("\n"));
 // The sidepods: black below the green strip's lower edge, so the paint ends in one clean line.
-const EDGE = [[86, 58], [78, 57], [68, 52.5], [58, 49], [44, 47.2], [20, 46.6], [-20, 46.4], [-60, 47.2], [-96, 50.5]];
+const EDGE = [[86, 60], [62, 60], [52, 57.6], [44, 54.2], [37, 50.6], [30, 48.2], [21, 47], [8, 46.6], [-20, 46.4], [-48, 46.9], [-64, 48.6], [-78, 52], [-96, 58]];
 save("livery-podside", 230, 100, area([...EDGE, [-96, 30], [86, 30]].map(pod), "#0f1114"));
 
 // ---------- the engine cover's stars ----------

@@ -108,6 +108,7 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
           return out;
         },
         frame: () => model,
+        apart: true,
       }).then((count) => {
         model.traverse((o) => (o.userData.index = index));
         root.dataset.logos = String(Number(root.dataset.logos ?? 0) + count);
