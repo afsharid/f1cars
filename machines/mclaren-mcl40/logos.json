@@ -1,466 +1,75 @@
 {
-  "note": "Placements after photographs of the MCL40 in its 2026 livery (the Austrian, Chinese and Australian Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the MCL40 in its 2026 livery (the Austrian and Japanese Grands Prix; sources.md). Model units (10 mm): x forward, y to the left, z up. livery-*, tyre-*, allwyn, etihad, groq, speedmark and number-1 are drawn by livery.mjs; gemini-*, dpworld-*, dewalt-word, dell-word, mastercard-tall and richardmille-wide are crops it makes.",
   "placements": [
-    {
-      "logo": "okx",
-      "part": "sculpt.podN",
-      "from": [
-        -2,
-        200,
-        30
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 26,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "sculpt.podF",
-      "from": [
-        -2,
-        -200,
-        30
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 26,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "mastercard",
-      "part": "sculpt.podN",
-      "from": [
-        20,
-        200,
-        24
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 9
-    },
-    {
-      "logo": "mastercard",
-      "part": "sculpt.podF",
-      "from": [
-        20,
-        -200,
-        24
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 9
-    },
-    {
-      "logo": "avolta",
-      "part": "sculpt.podN",
-      "from": [
-        28,
-        200,
-        38
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "avolta",
-      "part": "sculpt.podF",
-      "from": [
-        28,
-        -200,
-        38
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 16,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "gemini",
-      "part": "sculpt.cover",
-      "from": [
-        -60,
-        200,
-        60
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 30,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "delltech",
-      "part": "sculpt.cover",
-      "from": [
-        -118,
-        200,
-        42
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "cisco",
-      "part": "sculpt.tubnose",
-      "from": [
-        4,
-        200,
-        52
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "richardmille",
-      "part": "sculpt.tubnose",
-      "from": [
-        44,
-        200,
-        48
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "dpworld",
-      "part": "sculpt.tubnose",
-      "from": [
-        50,
-        200,
-        36
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okta",
-      "part": "sculpt.tubnose",
-      "from": [
-        -2,
-        200,
-        60
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 7,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "ecolab",
-      "part": "sculpt.tubnose",
-      "from": [
-        86,
-        200,
-        42
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 9,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "android",
-      "part": "sculpt.tubnose",
-      "from": [
-        238,
-        200,
-        25
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "dewalt",
-      "part": "sculpt.tubnose",
-      "from": [
-        262,
-        200,
-        19
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 9,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "deloitte",
-      "part": "sculpt.tubnose",
-      "from": [
-        284,
-        200,
-        16.5
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 10,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "google",
-      "part": "sculpt.tubnose",
-      "from": [
-        296,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 9,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "intel",
-      "part": "chassis.board",
-      "from": [
-        92,
-        200,
-        20
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "workday",
-      "part": "frontWing.endplate",
-      "from": [
-        280,
-        200,
-        18
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "arrow",
-      "part": "frontWing.endplate",
-      "from": [
-        278,
-        200,
-        11
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 11,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "frontWing.flap",
-      "from": [
-        286,
-        40,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 20,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "dropbox",
-      "part": "rearWing.endplate",
-      "from": [
-        -204,
-        200,
-        56
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "rearWing.flap",
-      "from": [
-        -194,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 56,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "mastercard",
-      "part": "rearWing.endplate",
-      "from": [
-        -214,
-        200,
-        40
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 7,
-      "both": true
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontN.tyre",
-      "from": [
-        185,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 13,
-      "tint": "#f4d21d"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontF.tyre",
-      "from": [
-        185,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 13,
-      "tint": "#f4d21d"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearN.tyre",
-      "from": [
-        -155,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 13,
-      "tint": "#f4d21d"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearF.tyre",
-      "from": [
-        -155,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 13,
-      "tint": "#f4d21d"
-    }
+    {"logo": "livery-fwmain", "part": "frontWing.main", "from": [292, 0, 200], "dir": [0, 0, -1], "at": [292, 0, 11], "depth": 20, "width": 140, "px": 2048, "paint": "satin"},
+    {"logo": "livery-cheek", "part": "sculpt.podF", "from": [200, -61, 55], "dir": [-1, 0, 0], "at": [73, -61, 55], "depth": 16, "facing": 0.05, "width": 30, "px": 1024, "paint": "satin"},
+    {"logo": "livery-cheek", "part": "sculpt.podN", "from": [200, 61, 55], "dir": [-1, 0, 0], "at": [73, 61, 55], "depth": 16, "facing": 0.05, "width": 30, "px": 1024, "paint": "satin", "mirror": true},
+    {"logo": "livery-podtop", "part": "sculpt.podF", "from": [41, -52, 200], "dir": [0, 0, -1], "at": [41, -52, 63], "depth": 14, "facing": 0.5, "width": 40, "px": 512, "paint": "satin"},
+    {"logo": "livery-podtop", "part": "sculpt.podN", "from": [41, 52, 200], "dir": [0, 0, -1], "at": [41, 52, 63], "depth": 14, "facing": 0.5, "width": 40, "px": 512, "paint": "satin"},
+    {"logo": "livery-pod", "part": "sculpt.podN", "from": [-30, 200, 55], "dir": [0, -1, 0], "at": [-30, 50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin"},
+    {"logo": "livery-pod", "part": "sculpt.podF", "from": [-30, -200, 55], "dir": [0, 1, 0], "at": [-30, -50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin", "mirror": true},
+    {"logo": "livery-pod", "part": "sculpt.louvreN", "from": [-30, 200, 55], "dir": [0, -1, 0], "at": [-30, 50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin"},
+    {"logo": "livery-pod", "part": "sculpt.louvreF", "from": [-30, -200, 55], "dir": [0, 1, 0], "at": [-30, -50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin", "mirror": true},
+    {"logo": "livery-nose", "part": "sculpt.tubnose", "from": [197, 200, 55], "dir": [0, -1, 0], "at": [197, 50, 55], "depth": 100, "facing": 0.02, "width": 230, "px": 3072, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-rim", "part": "sculpt.tubnose", "from": [32, 0, 200], "dir": [0, 0, -1], "at": [32, 0, 71], "depth": 24, "facing": 0.12, "width": 64, "px": 1024, "paint": "satin"},
+    {"logo": "livery-rim", "part": "sculpt.cover", "from": [32, 0, 200], "dir": [0, 0, -1], "at": [32, 0, 71], "depth": 24, "facing": 0.12, "width": 64, "px": 1024, "paint": "satin"},
+    {"logo": "livery-tub", "part": "sculpt.tubnose", "from": [29, 200, 55], "dir": [0, -1, 0], "at": [29, 50, 55], "depth": 100, "facing": 0.02, "width": 142, "px": 3072, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-cover", "part": "sculpt.cover", "from": [-30, 200, 55], "dir": [0, -1, 0], "at": [-30, 50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-cover", "part": "sculpt.fin", "from": [-30, 200, 55], "dir": [0, -1, 0], "at": [-30, 50, 55], "depth": 100, "facing": 0.02, "width": 260, "px": 3072, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-fwplate", "part": "frontWing.endplate", "from": [259.4, 200, 22.5], "dir": [0, -1, 0], "at": [259.4, 62, 22.5], "depth": 30, "facing": 0.02, "width": 70, "px": 1024, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-rwplate", "part": "rearWing.endplate", "from": [-200, 200, 60], "dir": [0, -1, 0], "at": [-200, 53, 60], "depth": 30, "facing": 0.02, "width": 70, "px": 1024, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-rwinner", "part": "rearWing.endplate", "from": [-200, 0, 60], "dir": [0, -1, 0], "at": [-200, -53, 60], "depth": 30, "facing": 0.02, "width": 70, "px": 1024, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "okx", "from": [10.6, 200, 46.4], "dir": [0, -1, 0], "width": 27.5, "depth": 60, "tint": "#f2f4f5", "part": "sculpt.podN"},
+    {"logo": "okx", "from": [10.6, -200, 46.4], "dir": [0, 1, 0], "width": 27.5, "depth": 60, "tint": "#f2f4f5", "part": "sculpt.podF"},
+    {"logo": "mastercard", "from": [-19.4, 200, 38], "dir": [0, -1, 0], "width": 20, "depth": 60, "part": "sculpt.podN"},
+    {"logo": "mastercard", "from": [-19.4, -200, 38], "dir": [0, 1, 0], "width": 20, "depth": 60, "part": "sculpt.podF"},
+    {"logo": "avolta", "from": [46, 200, 56.4], "dir": [0, -1, 0], "width": 29, "depth": 60, "tint": "#1b1a24", "part": "sculpt.podN"},
+    {"logo": "gemini-word", "part": "sculpt.cover", "from": [-71, 200, 77.5], "dir": [0, -1, 0], "width": 42, "both": true, "depth": 60, "tint": "#f2f4f5"},
+    {"logo": "gemini-star", "part": "sculpt.cover", "from": [-40, 200, 78.6], "dir": [0, -1, 0], "width": 11.6, "depth": 60, "facing": 0.35},
+    {"logo": "gemini-star", "part": "sculpt.cover", "from": [-99.6, -200, 78.6], "dir": [0, 1, 0], "width": 11.6, "depth": 60, "facing": 0.35, "at": [-99.6, -1, 78.6]},
+    {"logo": "gemini-star", "part": "sculpt.fin", "from": [-99.6, -200, 78.6], "dir": [0, 1, 0], "width": 11.6, "depth": 60, "facing": 0.35, "at": [-99.6, -1, 78.6]},
+    {"logo": "cisco", "part": "sculpt.cover", "from": [16, 200, 68.4], "dir": [0, -1, 0], "at": [16, 33, 68.4], "width": 22, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "cisco", "part": "sculpt.tubnose", "from": [16, 200, 68.4], "dir": [0, -1, 0], "width": 22, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "dell-word", "part": "sculpt.cover", "from": [-97, 200, 48], "dir": [0, -1, 0], "width": 22, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "dell-technologies", "part": "sculpt.cover", "from": [-98, 200, 42.6], "dir": [0, -1, 0], "width": 22, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "allwyn", "part": "sculpt.airbox", "from": [-18.5, 200, 94], "dir": [0, -1, 0], "width": 40, "both": true, "depth": 40},
+    {"logo": "richardmille-wide", "part": "sculpt.tubnose", "from": [122.6, 200, 62.2], "dir": [0, -1, 0], "width": 45, "both": true, "depth": 40, "tint": "#1b1a24"},
+    {"logo": "dpworld-emblem", "part": "sculpt.tubnose", "from": [150.6, 200, 51.8], "dir": [0, -1, 0], "width": 8.6, "depth": 40},
+    {"logo": "dpworld-emblem", "part": "sculpt.tubnose", "from": [108.6, -200, 51.8], "dir": [0, 1, 0], "width": 8.6, "depth": 40},
+    {"logo": "dpworld-word", "part": "sculpt.tubnose", "from": [129.6, 200, 51.6], "dir": [0, -1, 0], "width": 31, "depth": 40, "tint": "#f2f4f5"},
+    {"logo": "dpworld-word", "part": "sculpt.tubnose", "from": [129.6, -200, 51.6], "dir": [0, 1, 0], "width": 31, "depth": 40, "tint": "#f2f4f5"},
+    {"logo": "okta", "part": "sculpt.halo", "from": [23, 200, 76], "dir": [0, -1, 0], "width": 10, "both": true, "depth": 20, "up": [-0.2, 0, 0.98], "tint": "#f2f4f5"},
+    {"logo": "ecolab", "part": "sculpt.halo", "from": [45, 200, 80.4], "dir": [0, -1, 0], "width": 9, "both": true, "depth": 20, "up": [-0.3, 0, 0.95], "tint": "#f2f4f5"},
+    {"logo": "mastercard", "part": "sculpt.haloflare", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 12, "depth": 16},
+    {"logo": "mastercard", "part": "sculpt.halostrut", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 12, "depth": 16},
+    {"logo": "mastercard", "part": "sculpt.halo", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 12, "depth": 16},
+    {"logo": "intel", "part": "chassis.board", "from": [86, 200, 29], "dir": [0, -1, 0], "width": 22, "depth": 60, "tint": "#f2f4f5"},
+    {"logo": "speedmark", "part": "chassis.board", "from": [84, -200, 30], "dir": [0, 1, 0], "width": 13, "depth": 60},
+    {"logo": "workday", "part": "frontWing.endplate", "from": [264.4, 200, 23.4], "dir": [0, -1, 0], "width": 20.5, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "dropbox", "part": "rearWing.endplate", "from": [-200.6, 200, 79], "dir": [0, -1, 0], "width": 43, "both": true, "depth": 60, "tint": "#1b1a24"},
+    {"logo": "groq", "part": "rearWing.endplate", "from": [-204.6, 200, 50], "dir": [0, -1, 0], "width": 19, "both": true, "depth": 60},
+    {"logo": "allwyn", "part": "sculpt.mirrorN", "from": [200, 93.4, 72.8], "dir": [-1, -0.32, 0], "width": 10},
+    {"logo": "allwyn", "part": "sculpt.mirrorF", "from": [200, -93.4, 72.8], "dir": [-1, 0.32, 0], "width": 10},
+    {"logo": "dell-word", "part": "sculpt.tubnose", "from": [215.6, 0, 200], "dir": [0, 0, -1], "width": 17, "tint": "#1b1a24"},
+    {"logo": "dell-technologies", "part": "sculpt.tubnose", "from": [221.6, 0, 200], "dir": [0, 0, -1], "width": 16, "tint": "#1b1a24"},
+    {"logo": "deloitte", "part": "sculpt.tubnose", "from": [229.5, 0, 200], "dir": [0, 0, -1], "width": 15, "tint": "#1b1a24"},
+    {"logo": "cisco", "part": "sculpt.tubnose", "from": [243.4, 0, 200], "dir": [0, 0, -1], "width": 14, "tint": "#1b1a24"},
+    {"logo": "dewalt-word", "part": "sculpt.tubnose", "from": [269.5, 0, 200], "dir": [0, 0, -1], "width": 12.6, "tint": "#1b1a24"},
+    {"logo": "pirelli", "part": "sculpt.tubnose", "from": [280.6, 0, 200], "dir": [0, 0, -1], "width": 12, "tint": "#1b1a24"},
+    {"logo": "number-1", "part": "sculpt.tubnose", "from": [187, 0, 200], "dir": [0, 0, -1], "width": 12},
+    {"logo": "gemini-star", "part": "sculpt.tubnose", "from": [297.7, 0, 200], "dir": [0, 0, -1], "width": 8},
+    {"logo": "mastercard-tall", "part": "frontWing.flap", "from": [270, 37, 200], "dir": [0, 0, -1], "width": 26, "both": true, "up": [-0.92, -0.4, 0], "depth": 20},
+    {"logo": "mastercard-tall", "part": "frontWing.flap2", "from": [270, 37, 200], "dir": [0, 0, -1], "width": 26, "both": true, "up": [-0.92, -0.4, 0], "depth": 20},
+    {"logo": "livery-flap", "part": "rearWing.flap", "from": [-209, 0, 200], "dir": [0, 0, -1], "at": [-209, 0, 86], "width": 114, "depth": 30, "px": 3072, "paint": "satin"},
+    {"logo": "livery-flap", "part": "rearWing.flap2", "from": [-209, 0, 200], "dir": [0, 0, -1], "at": [-209, 0, 86], "width": 114, "depth": 30, "px": 3072, "paint": "satin"},
+    {"logo": "tyre-medium", "part": "frontN.tyre", "from": [185, 200, 36], "dir": [0, -1, 0], "at": [185, 94, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-medium", "part": "frontF.tyre", "from": [185, -200, 36], "dir": [0, 1, 0], "at": [185, -94, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-medium", "part": "rearN.tyre", "from": [-155, 200, 36], "dir": [0, -1, 0], "at": [-155, 96.75, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "tyre-medium", "part": "rearF.tyre", "from": [-155, -200, 36], "dir": [0, 1, 0], "at": [-155, -96.75, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "speedmark", "part": "sculpt.tubnose", "from": [305.6, 0, 200], "dir": [0, 0, -1], "width": 5.6},
+    {"logo": "etihad", "part": "rearWing.flap2", "from": [-400, 0, 86.6], "dir": [1, 0, 0], "width": 52, "depth": 16},
+    {"logo": "mark-e", "part": "sculpt.cover", "from": [-15, 200, 84], "dir": [0, -1, 0], "width": 10, "both": true, "depth": 60},
+    {"logo": "gemini-star", "part": "sculpt.headpadN", "from": [200, 17, 69.6], "dir": [-1, 0, 0], "width": 7, "depth": 8, "facing": 0.6},
+    {"logo": "gemini-star", "part": "sculpt.headpadF", "from": [200, -17, 69.6], "dir": [-1, 0, 0], "width": 7, "depth": 8, "facing": 0.6}
   ]
 }

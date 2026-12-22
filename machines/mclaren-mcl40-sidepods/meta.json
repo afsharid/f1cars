@@ -9,8 +9,8 @@
     "tr": "MCL40 yan kutuları"
   },
   "summary": {
-    "en": "Downwash sidepods on a narrower car, in papaya with OKX and Mastercard's circles along them: inlets at mid height over an undercut, wide shoulders and tops that ramp down to the floor with a shallow channel along them, the last of the deep \"waterslide\" the MCL38 and MCL39 carried. The 2026 rules took 100 mm out of the car's width and most of a metre out of its length, so the radiators that cool the engine, its charge air and the bigger hybrid system have less room than before: packaging them and the electrical boxes was the hardest problem, chief designer Rob Marshall said. Inside, the radiator cores.",
-    "tr": "Daha dar bir araçta aşağı akış yan kutuları, papaya renginde, üstlerinde OKX ve Mastercard'ın daireleri: alt kesiğin üstünde orta yükseklikte girişler, geniş omuzlar ve tabana doğru alçalan, üstlerinde sığ bir oluk olan üstler; MCL38 ve MCL39'un taşıdığı derin \"su kaydırağı\"nın son hâli. 2026 kuralları aracın genişliğinden 100 mm, uzunluğundan neredeyse bir metre aldı; motoru, basınçlı havasını ve büyüyen hibrit sistemi soğutan radyatörlere öncekinden az yer kaldı: baş tasarımcı Rob Marshall onları ve elektronik kutularını yerleştirmenin en zor sorun olduğunu söyledi. İçeride radyatör peteği."
+    "en": "Downwash sidepods on a narrower car, in papaya and black with OKX and Mastercard's circles along them: inlets at mid height over an undercut, wide shoulders and a sharp crease with cooling louvres that falls to the floor, in place of the deep \"waterslide\" the MCL38 and MCL39 carried. The 2026 rules took 100 mm out of the car's width and most of a metre out of its length, so the radiators that cool the engine, its charge air and the bigger hybrid system have less room than before: packaging them and the electrical boxes was the hardest problem, chief designer Rob Marshall said. Inside, the radiator cores.",
+    "tr": "Daha dar bir araçta aşağı akış yan kutuları, papaya ve siyah, üstlerinde OKX ve Mastercard'ın daireleri: alt kesiğin üstünde orta yükseklikte girişler, geniş omuzlar ve üstünde soğutma panjurlarıyla tabana inen keskin bir kırım çizgisi; MCL38 ve MCL39'un derin \"su kaydırağı\"nın yerinde. 2026 kuralları aracın genişliğinden 100 mm, uzunluğundan neredeyse bir metre aldı; motoru, basınçlı havasını ve büyüyen hibrit sistemi soğutan radyatörlere öncekinden az yer kaldı: baş tasarımcı Rob Marshall onları ve elektronik kutularını yerleştirmenin en zor sorun olduğunu söyledi. İçeride radyatör peteği."
   },
   "specs": [
     {
@@ -29,8 +29,8 @@
         "tr": "Üstler"
       },
       "value": {
-        "en": "downwash ramps falling to the floor, with a shallow channel along them after the MCL38's \"waterslide\" (photographs; representative)",
-        "tr": "tabana alçalan aşağı akış rampaları, üstlerinde MCL38'in \"su kaydırağı\"ndan kalma sığ bir oluk (fotoğraflar; temsilî)"
+        "en": "downwash ramps: a crease with cooling louvres along it falls from the inlet's shoulder to the floor (measured on photographs)",
+        "tr": "aşağı akış rampaları: üstünde soğutma panjurları olan bir kırım çizgisi girişin omzundan tabana iner (fotoğraflardan ölçüldü)"
       }
     },
     {
@@ -84,7 +84,7 @@
       "labels": {
         "pod": {
           "name": "Sidepod",
-          "does": "the pod's skin, after photographs of the car: an inlet at mid height over the undercut, a top ramping down to the floor with a shallow channel along it"
+          "does": "the pod's skin, after photographs of the car: an inlet at mid height over the undercut, a crease with cooling louvres falling to the floor"
         },
         "radiator": {
           "name": "Radiator",
@@ -111,7 +111,7 @@
       "labels": {
         "pod": {
           "name": "Yan kutu",
-          "does": "aracın fotoğraflarına göre kutunun kabuğu: alt kesiğin üstünde orta yükseklikte giriş, tabana alçalan ve üstünde sığ bir oluk olan bir üst"
+          "does": "aracın fotoğraflarına göre kutunun kabuğu: alt kesiğin üstünde orta yükseklikte giriş, tabana inen, panjurlu bir kırım çizgisi"
         },
         "radiator": {
           "name": "Radyatör",
