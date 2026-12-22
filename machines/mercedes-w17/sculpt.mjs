@@ -338,7 +338,7 @@ export function sculpt(CAR) {
     parts.push(...both({ kind: "sweep", piece: "podN", mat: "paintblack", name: "sculpt.louvreN", F: XF, caps: ["void", "paintblack"], stations: [{ s: r3(x - 1.8), poly: roundPoly(lip(1.05)) }, { s: r3(x), poly: roundPoly(lip(0.75)) }, { s: r3(x + 1.6), poly: roundPoly(lip(0.05)) }] }));
   }
 
-  parts.push(...suspension());
+  parts.push(...suspension(), ...brakes(CAR));
   return parts;
 }
 
@@ -378,5 +378,22 @@ function suspension() {
   ];
 }
 
+// The carbon brake drums that fill the wheels' inner sides, their middle dished round the upright, with the cooling
+// scoop standing at the leading edge (gallery photographs; its section estimated).
+function brakes(car) {
+  const parts = [];
+  for (const [end, x, yc, width] of [["front", car.frontAxle, car.frontY, car.frontW], ["rear", car.rearAxle, car.rearY, car.rearW]])
+    for (const [tag, side] of [["N", 1], ["F", -1]]) {
+      const inner = yc - width / 2;
+      const F = { o: [x, side * inner, car.tyreR], a: [0, side, 0], u: [1, 0, 0], v: [0, 0, 1] };
+      parts.push({ kind: "lathe", piece: `${end}${tag}`, mat: "carbon", name: `${end}${tag}.drum`, F, profile: [[1.5, 23.2], [-0.8, 22.4], [-2.2, 20.6], [-2.6, 18], [-1.6, 15.6], [1.2, 13.8], [2.6, 12.4], [2.8, 0.2]] });
+      parts.push({ kind: "lathe", piece: `${end}${tag}`, mat: "ti", name: `${end}${tag}.hub`, F, profile: [[2.8, 7.2], [-3.2, 6.2], [-6, 4.6], [-6.4, 0.2]] });
+      const z = car.tyreR + 2;
+      const mouth = (k) => rounded4(z, (inner - 5.4), 15 * k, 6.4 * k, 2.4 * k).map(([a, b]) => [side * b, a]);
+      parts.push({ kind: "sweep", piece: `${end}${tag}`, mat: "carbon", name: `${end}${tag}.scoop`, F: XF, caps: ["carbon", "void"], stations: [[-4, 0.55], [3, 0.8], [9, 0.95], [15, 1], [15.5, 0.95], [15.3, 0.84], [10, 0.72]].map(([d, k]) => ({ s: x + d, poly: ccw(mouth(k)) })) });
+    }
+  return parts;
+}
+
 // The drawing's parts that the sculpted surfaces replace in the 3D view.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox|headrest|rimpad|keel|board|tcam|tcamstalk|halo.*|bracket|mirror|mirrorpost)|pod[NF]\.(inlet|body|taper)|cover\.engine|(front|rear)[NF]\.(leg|pushrod|trackrod|balljoint|innerball|pushball|rockerball|trackball|rackball)|gearbox\.(tailpipe|tailtip)[NF])$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox|headrest|rimpad|keel|board|tcam|tcamstalk|halo.*|bracket|mirror|mirrorpost)|pod[NF]\.(inlet|body|taper)|cover\.engine|(front|rear)[NF]\.(leg|pushrod|trackrod|balljoint|innerball|pushball|rockerball|trackball|rackball|nut|cover|brake|upright|caliper|brakeduct)|gearbox\.(tailpipe|tailtip)[NF])$/;

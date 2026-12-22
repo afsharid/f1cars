@@ -1116,14 +1116,14 @@ const MESH_JSON = JSON.stringify({
   // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
   parts: [
     ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip)lo$/.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
+    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip)lo$/.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) ? { ...part, slick: true, bore: CAR.rimR - 0.8 } : /\.rim$/.test(part.name) ? { ...part, wheel: { spokes: 7, nut: "metalnut", tip: "paintlime" } } : part)),
     ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
     ...frontWing3d(CAR).parts,
     ...rearWing3d(CAR).parts,
     ...sidepodDetails(CAR).parts,
     ...floorDetails(CAR).parts,
   ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818", metalnut: "#b88a1c", paintlime: "#d3e80f" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
   logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);

@@ -15,7 +15,7 @@ type Frame = { o: V3; a: V3; u: V3; v: V3 };
 export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
-  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][] }
+  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; nut: string; tip?: string } }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
@@ -41,7 +41,10 @@ export interface MeshData {
   // the part named `part`; the artwork is projected there, `width` wide, its top towards `up`; `both` repeats it
   // on the other side (y mirrored); `tint` repaints the artwork in one colour, as the car carried it.
   // `knockout` first clears the artwork's white, so the paint underneath shows through it (a white logo on red).
-  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean }[];
+  // `at` sets the artwork's centre itself (a livery field or a tyre's ring, whose middle is not on the part), with
+  // `depth` the reach of its projection; `px` its raster size; `facing` how squarely a surface must face it (0.15);
+  // `paint` marks painted-on artwork: it lies under the logos, as gloss or metallic paint, or matt on rubber.
+  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; paint?: "gloss" | "metal" | "matt" }[];
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -97,7 +100,8 @@ export function studioEquirect() {
     return f(du) * f(dv);
   };
   for (let j = 0; j < H; j++) {
-    const v = j / (H - 1); // 0 top (up) .. 1 bottom
+    // Row 0 of a data texture is the bottom of the map (straight down), so v runs from 1 there to 0 straight up.
+    const v = 1 - j / (H - 1);
     for (let i = 0; i < W; i++) {
       const u = i / (W - 1); // azimuth 0..1
       let r = 0.16, g = 0.165, b = 0.18; // room
@@ -495,12 +499,13 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     });
     return o;
   };
+  if (part.kind === "lathe" && part.wheel) return finish(dishedWheel(part, matFor));
   if (part.kind === "lathe" && part.name.endsWith(".rim")) return finish(wheelFace(part, matFor));
   if (part.kind === "lathe" && part.name.endsWith(".tyre")) {
     const group = new THREE.Group();
     // In 3D the tyre is a ring round a 13 in rim barrel, so the dished wheel face shows inside it.
     const prof = part.profile;
-    const rim = 17;
+    const rim = part.bore ?? 17;
     const ring = [new THREE.Vector2(rim, prof[0][0]), ...prof.map(([s, r]) => new THREE.Vector2(r, s)), new THREE.Vector2(rim, prof[prof.length - 1][0]), new THREE.Vector2(rim, prof[0][0])];
     const tyre = new THREE.LatheGeometry(ring, 96);
     tyre.applyMatrix4(frameMatrix(part.F));
@@ -719,6 +724,52 @@ function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: strin
   return group;
 }
 
+// A 2026 wheel after photographs of the car: a carbon ring closes the outer face down to the spokes' roots, dished
+// inward; the spokes stand back inside it, flared at both ends, in front of the dark brake drum, round a deep-ribbed
+// centre-lock nut in its anodised colour.
+function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
+  const group = new THREE.Group();
+  const { spokes, nut, tip } = part.wheel!;
+  const face = part.profile[part.profile.length - 1][0];
+  const R = part.profile[0][1];
+  const frame = frameMatrix(part.F);
+  const turn = (points: [number, number][], name: string, crease = 35, steps = 96) => {
+    const geometry = new THREE.LatheGeometry(points.map(([r, s]) => new THREE.Vector2(r, face + s)), steps);
+    geometry.applyMatrix4(frame);
+    group.add(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(crease)), matFor(part.piece, name)));
+  };
+  turn([[R - 0.2, -2.5], [R, -0.5], [R - 0.7, 0], [R - 1.6, -0.2], [R - 2, -1], [R - 3.4, -1.2]], "rim");
+  turn([[R - 3.4, -1.2], [R - 3.9, -0.6], [R - 4.6, -0.5], [R - 6.6, -1.2], [R - 8.6, -2.6], [R - 9.4, -3.6], [R - 9.6, -4.4], [R - 9.6, -10]], "carbon");
+  turn([[R - 9.6, -9.6], [6, -8.6], [0.01, -8.6]], "void");
+  const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize());
+  const rOut = R - 8.9;
+  // One spoke along +x: broad at the hub, waisted, flared into the ring.
+  const half = (r: number) => 1.05 + 1.5 * Math.max(0, (7.5 - r) / 3.5) ** 2 + 1.9 * Math.max(0, (r - 10.5) / (rOut - 10.5)) ** 2.2;
+  const rs = Array.from({ length: 15 }, (_, i) => 4 + ((rOut - 4) * i) / 14);
+  const shape = new THREE.Shape([...rs.map((r) => new THREE.Vector2(r, -half(r))), ...rs.map((r) => new THREE.Vector2(r, half(r))).reverse()]);
+  for (let i = 0; i < spokes; i++) {
+    const spoke = new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.45, bevelSegments: 3 });
+    const pos = spoke.getAttribute("position");
+    // The spokes lean: their outer ends stand nearer the face than the hub.
+    for (let j = 0; j < pos.count; j++) pos.setZ(j, pos.getZ(j) + face - 6.6 + 0.16 * (Math.hypot(pos.getX(j), pos.getY(j)) - 4));
+    spoke.applyMatrix4(new THREE.Matrix4().makeRotationZ(((i + 0.25) / spokes) * Math.PI * 2));
+    applyBasis(spoke, basis);
+    spoke.translate(part.F.o[0], part.F.o[1], part.F.o[2]);
+    group.add(new THREE.Mesh(toCreasedNormals(spoke, THREE.MathUtils.degToRad(40)), matFor(part.piece, "rim")));
+  }
+  turn([[5.6, -7], [5.3, -4.9], [4.5, -4.6]], "rim");
+  // The nut: a ribbed crown and its safety pin.
+  const crown = new THREE.Shape(Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * Math.PI * 2; const r = i % 4 < 2 ? 4.1 : 3.5; return new THREE.Vector2(r * Math.cos(a), r * Math.sin(a)); }));
+  const ribbed = new THREE.ExtrudeGeometry(crown, { depth: 2, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.3, bevelSegments: 2 });
+  ribbed.translate(0, 0, face - 5.4);
+  applyBasis(ribbed, basis);
+  ribbed.translate(part.F.o[0], part.F.o[1], part.F.o[2]);
+  group.add(new THREE.Mesh(toCreasedNormals(ribbed, THREE.MathUtils.degToRad(35)), matFor(part.piece, nut)));
+  turn([[2.5, -3.2], [2.3, -2.2], [1.6, -1.9], [1.5, -1.7]], "black", 35, 32);
+  turn([[1.4, -2], [1.3, -1.3], [0.7, -1], [0.01, -1]], tip ?? "black", 60, 24);
+  return group;
+}
+
 // ---------- the view ----------
 // A model made in Blender (machines/<slug>/blender): load its GLB. Shown by default where one exists; ?gltf=0 or a
 // failed load falls back to the part data.
@@ -765,7 +816,7 @@ function addGltf(scene: THREE.Object3D, pieces: Record<string, THREE.Group>, mat
 // ---------- logos as decals ----------
 // A decal's box reaches through thin parts (a wing endplate) to their far face, where the artwork would read
 // mirrored: keep only the triangles that face the way the artwork was projected from.
-function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3) {
+function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3, least = 0.15) {
   const pos = geometry.getAttribute("position");
   const keep: number[] = [];
   const a = new THREE.Vector3();
@@ -775,7 +826,7 @@ function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3) {
     a.fromBufferAttribute(pos, i);
     b.fromBufferAttribute(pos, i + 1);
     c.fromBufferAttribute(pos, i + 2);
-    if (c.sub(b).cross(a.sub(b)).normalize().dot(towards) > 0.15) keep.push(i, i + 1, i + 2);
+    if (c.sub(b).cross(a.sub(b)).normalize().dot(towards) > least) keep.push(i, i + 1, i + 2);
   }
   const out = new THREE.BufferGeometry();
   for (const name of Object.keys(geometry.attributes)) {
@@ -790,11 +841,11 @@ function facing(geometry: THREE.BufferGeometry, towards: THREE.Vector3) {
   return out;
 }
 
-// SVG artwork as a texture, rasterised at 1024 px on its long side; tint repaints it in one colour, knockout first
+// SVG artwork as a texture, rasterised at `px` on its long side; tint repaints it in one colour, knockout first
 // clears its white so the paint underneath shows through.
 const artworks = new Map<string, Promise<{ texture: THREE.Texture; aspect: number } | null>>();
-function artwork(url: string, tint?: string, knockout = false) {
-  const key = `${url}|${tint ?? ""}|${knockout}`;
+function artwork(url: string, tint?: string, knockout = false, px = 1024) {
+  const key = `${url}|${tint ?? ""}|${knockout}|${px}`;
   if (!artworks.has(key))
     artworks.set(
       key,
@@ -808,7 +859,7 @@ function artwork(url: string, tint?: string, knockout = false) {
           const h = box.length === 4 ? box[3] : parseFloat(svg.getAttribute("height") ?? "100");
           // Without a viewBox the drawing would not scale with the new size.
           if (box.length !== 4) svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
-          const scale = 1024 / Math.max(w, h);
+          const scale = px / Math.max(w, h);
           svg.setAttribute("width", String(Math.round(w * scale)));
           svg.setAttribute("height", String(Math.round(h * scale)));
           const blob = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type: "image/svg+xml" }));
@@ -852,9 +903,9 @@ export async function addDecals(
 ) {
   const ray = new THREE.Raycaster();
   let count = 0;
-  const placements = list.flatMap((p) => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir }] : [p]));
+  const placements = list.flatMap((p) => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir }] : [p]));
   for (const p of placements) {
-    const look = await artwork(p.url, p.tint, p.knockout);
+    const look = await artwork(p.url, p.tint, p.knockout, p.px);
     const meshes = targets(p.part);
     if (!look || !meshes.length) continue;
     const space = frame(meshes[0]);
@@ -862,8 +913,8 @@ export async function addDecals(
     const from = space.localToWorld(v3(p.from));
     const dir = v3(p.dir).transformDirection(space.matrixWorld);
     ray.set(from, dir);
-    const hit = ray.intersectObjects(meshes, false)[0];
-    if (!hit) continue;
+    const centre = p.at ? space.localToWorld(v3(p.at)) : ray.intersectObjects(meshes, false)[0]?.point;
+    if (!centre) continue;
     const up = v3(p.up ?? (Math.abs(p.dir[2]) > 0.7 ? [-1, 0, 0] : [0, 0, 1])).transformDirection(space.matrixWorld);
     // The decal's z points out of the surface, towards the viewer; its y is the artwork's top.
     const z = dir.clone().negate();
@@ -872,17 +923,20 @@ export async function addDecals(
     const orientation = new THREE.Euler().setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, z));
     // Sizes are in model units; the frame's scale (a scale model) carries over to world units.
     const k = new THREE.Vector3().setFromMatrixScale(space.matrixWorld).x;
-    const size = new THREE.Vector3(p.width, p.width / look.aspect, Math.max(6, p.width * 0.6)).multiplyScalar(k);
-    const material = new THREE.MeshPhysicalMaterial({ map: look.texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.08 });
+    const size = new THREE.Vector3(p.width, p.width / look.aspect, p.depth ?? Math.max(6, p.width * 0.6)).multiplyScalar(k);
+    const material = new THREE.MeshPhysicalMaterial({ map: look.texture, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: p.paint ? -2 : -4, roughness: 0.32, clearcoat: 0.6, clearcoatRoughness: 0.08 });
+    if (p.paint === "gloss") material.setValues({ roughness: 0.45, clearcoat: 1, clearcoatRoughness: 0.04 });
+    if (p.paint === "metal") material.setValues({ roughness: 0.38, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.05 });
+    if (p.paint === "matt") material.setValues({ roughness: 0.85, clearcoat: 0 });
     register?.(material, space);
     const inverse = space.matrixWorld.clone().invert();
     for (const target of meshes) {
-      const geometry = facing(new DecalGeometry(target, hit.point, orientation, size), z);
+      const geometry = facing(new DecalGeometry(target, centre, orientation, size), z, p.facing);
       if (!geometry.getAttribute("position").count) continue;
       geometry.applyMatrix4(inverse);
       const decal = new THREE.Mesh(geometry, material);
       decal.userData = { ...target.userData, part: undefined, label: undefined, logo: p.url };
-      decal.renderOrder = 2;
+      decal.renderOrder = p.paint ? 1 : 2;
       space.add(decal);
       count++;
     }
@@ -1047,12 +1101,12 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   const centre = box.getCenter(new THREE.Vector3());
   const size = box.getSize(new THREE.Vector3());
   const span = auto ? Math.max(size.x, size.y, size.z) : 600;
-  const plinthW = auto ? size.x * 1.35 + span * 0.1 : 560;
+  const plinthW = auto ? size.x * 1.35 + span * 0.1 : Math.max(560, size.x + 36);
   const plinthD = auto ? size.z * 1.35 + span * 0.1 : 240;
   const plinthH = auto ? span * 0.025 : 10;
   const plinth = new THREE.Mesh(new RoundedBoxGeometry(plinthW, plinthD, plinthH, 4, plinthH * 0.4), new THREE.MeshPhysicalMaterial({ color: "#2b2f35", roughness: 0.42, metalness: 0.5, clearcoat: 0.4, clearcoatRoughness: 0.4 }));
   // root3 turns z up into y up: a plinth in world (x, y) under the model.
-  plinth.position.set(auto ? centre.x : 0, auto ? -centre.z : 0, auto ? box.min.y - plinthH / 2 - span * 0.02 : -5);
+  plinth.position.set(centre.x, auto ? -centre.z : 0, auto ? box.min.y - plinthH / 2 - span * 0.02 : -5);
   plinth.receiveShadow = true;
   root3.add(plinth);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(span * 8, span * 8), new THREE.ShadowMaterial({ opacity: 0.12 }));
@@ -1070,7 +1124,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   }
 
   // Camera: the car on the drawing's azimuth and elevation; a system at its own framing.
-  const target = auto ? centre.clone() : new THREE.Vector3(-10, 22, 0);
+  const target = auto ? centre.clone() : new THREE.Vector3(centre.x, 26, 0);
   // ?view=az,el[,zoom] fixes the camera (and stops the idle tour), so a shot can be repeated against a photograph.
   const view = (new URLSearchParams(window.location.search).get("view") ?? "").split(",").map(Number).filter((n) => Number.isFinite(n));
   const az = THREE.MathUtils.degToRad(view.length >= 2 ? view[0] : data.stage?.az ?? 57);
