@@ -2,6 +2,9 @@
 // Units: 1 = 10 mm. Sources in sources.md.
 import { prefixStates, springStates, uniformStates, reversalsOf } from "../../kit/kit/audit.mjs";
 
+// The livery's blue, yellow and dark blue, read from photographs; the car and its systems' own pages share them.
+export const PAINT = { blue: "#1b7fd9", yellow: "#ffd000", navy: "#141c50" };
+
 export const CAR = {
   // Published: 4,600 mm long, 1,800 mm wide, 950 mm tall (one technical database gives 4,800 mm; the model
   // uses Wikipedia's 4,600 mm, from the front wing's endplates to the rear wing's).

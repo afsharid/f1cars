@@ -9,8 +9,8 @@
     "tr": "R25 ön kanadı"
   },
   "summary": {
-    "en": "The R25's front wing, raised 50 mm by the 2005 rules: a spoon-shaped main plane hung from the long nose on two short pylons, flaps outboard of the nose, endplates with footplates and vanes.",
-    "tr": "R25'in 2005 kurallarıyla 50 mm yükselen ön kanadı: uzun burna iki kısa direkle asılı kaşık biçimli ana yüzey, burnun dışında flap'ler, ayak plakalı ve kanatçıklı uç plakaları."
+    "en": "The R25's front wing, raised 50 mm by the 2005 rules: a main plane that dips in the middle and climbs outboard, one flap behind it, and an upper plane on each side that rolls into the endplate. Two plates hang it from the long nose.",
+    "tr": "R25'in 2005 kurallarıyla 50 mm yükselen ön kanadı: ortası alçalan, dışa doğru yükselen ana yüzey, arkasında tek flap ve iki yanda uç plakasına kıvrılan birer üst yüzey. Kanadı uzun burna iki plaka asar."
   },
   "specs": [
     {
@@ -19,18 +19,18 @@
         "tr": "Ana yüzey"
       },
       "value": {
-        "en": "spoon-shaped: flat in the middle, drooping outboard",
-        "tr": "kaşık biçimli: ortası düz, dışa doğru sarkık"
+        "en": "low in the middle, climbing outboard",
+        "tr": "ortası alçak, dışa doğru yükselir"
       }
     },
     {
       "label": {
-        "en": "Flaps",
-        "tr": "Flap'ler"
+        "en": "Flap",
+        "tr": "Flap"
       },
       "value": {
-        "en": "two each side, outboard of the nose; angle adjusted for each circuit",
-        "tr": "her yanda iki tane, burnun dışında; açısı piste göre ayarlanır"
+        "en": "one, deep outboard of the pylons; angle adjusted for each circuit",
+        "tr": "tek flap, direklerin dışında geniş; açısı piste göre ayarlanır"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, curved top, footplate turned out, inner vane",
-        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+        "en": "stepped top edge, footplate turned out; the upper planes roll into them",
+        "tr": "üst kenarı basamaklı, ayak plakası dışa dönük; üst yüzeyler onlara kıvrılır"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "two short pylons under the long, high nose",
-        "tr": "uzun ve yüksek burnun altında iki kısa direk"
+        "en": "two thin plates under the long, high nose",
+        "tr": "uzun ve yüksek burnun altında iki ince plaka"
       }
     },
     {
@@ -76,11 +76,15 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 5 grup",
       "groups": {
         "flaps": {
-          "name": "Flap'ler",
-          "say": "flap'ler ve ayar braketleri kalkar"
+          "name": "Flap",
+          "say": "flap ve ayar parçaları kalkar"
+        },
+        "shelf": {
+          "name": "Üst yüzeyler",
+          "say": "ana yüzeyin üstündeki iki yüzey kalkar"
         },
         "endplates": {
           "name": "Uç plakaları",
@@ -101,12 +105,12 @@
           "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
         },
         "fwflap": {
-          "name": "Alt flap",
-          "does": "burnun dışında; açısı değiştirilerek ön-arka denge ayarlanır"
+          "name": "Flap",
+          "does": "ana yüzeyin arkasında tek parça; açısıyla ön-arka denge ayarlanır"
         },
-        "fwflap2": {
-          "name": "Üst flap",
-          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+        "fwshelf": {
+          "name": "Üst yüzey",
+          "does": "ana yüzeyin üstünden bir çitten uç plakasına uzanır: aynı genişlikte daha çok kanat"
         },
         "gurney": {
           "name": "Gurney şeridi",
@@ -124,10 +128,6 @@
           "name": "Ayak plakası",
           "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
         },
-        "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
-        },
         "pylon": {
           "name": "Direk",
           "does": "kanadı burna asan iki kısa taşıyıcıdan biri; 2005 kanadı 50 mm daha yüksekte olduğu için kısa"
@@ -137,11 +137,15 @@
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler R25'in 2005 Mild Seven renklerindeki fotoğraflarına göre çizildi; gerçek profiller ve ayarlar açıklanmadı."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 5 groups",
       "groups": {
         "flaps": {
-          "name": "Flaps",
-          "say": "the flaps and adjusters lift off"
+          "name": "Flap",
+          "say": "the flap and its adjusters lift off"
+        },
+        "shelf": {
+          "name": "Upper planes",
+          "say": "the two planes over the main plane lift off"
         },
         "endplates": {
           "name": "Endplates",
@@ -162,12 +166,12 @@
           "does": "makes most of the front downforce; the middle is the flat section the rules require"
         },
         "fwflap": {
-          "name": "Lower flap",
-          "does": "outboard of the nose; its angle sets the front-to-rear balance"
+          "name": "Flap",
+          "does": "one piece behind the main plane; its angle sets the front-to-rear balance"
         },
-        "fwflap2": {
-          "name": "Upper flap",
-          "does": "outboard and steeper; turns the air heading for the front wheel"
+        "fwshelf": {
+          "name": "Upper plane",
+          "does": "bridges the main plane from a fence to the endplate: more wing in the same width"
         },
         "gurney": {
           "name": "Gurney strip",
@@ -184,10 +188,6 @@
         "footplate": {
           "name": "Footplate",
           "does": "the plate turned out at the endplate's foot; keeps the vortex low"
-        },
-        "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
         },
         "pylon": {
           "name": "Pylon",

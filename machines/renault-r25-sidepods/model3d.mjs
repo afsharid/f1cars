@@ -1,21 +1,28 @@
-// Renault R25 sidepods and barge boards, 3D: undercut pods with radiator cores, chimneys and flip-ups,
-// and the curved barge boards ahead of them.
+// Renault R25 sidepods and barge boards, 3D: the pods measured on the photographs (sculpt.mjs) with
+// their radiators, louvres, horns, winglets, chimneys and exhaust cowls, and the vanes ahead of them.
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
-import { CAR } from "../renault-r25/model.mjs";
+import { CAR, PAINT } from "../renault-r25/model.mjs";
 import { sidepodDetails } from "../renault-r25/aero3d.mjs";
-import { sculpt } from "../renault-r25/sculpt.mjs";
 
-const pods = sculpt(CAR).filter((p) => /^sculpt\.(pod[NF]|bargeboard)$/.test(p.name)).map((p) => ({ ...p, label: p.name.includes("bargeboard") ? "bargeboard" : "pod" }));
-const parts = regroup([...pods, ...sidepodDetails(CAR).parts], {
+const parts = regroup(sidepodDetails(CAR).parts, {
   pod: side("podN", "podF"),
   chimney: side("podN", "podF"),
   flipup: side("flipN", "flipF"),
+  winglet: side("flipN", "flipF"),
   radiator: side("radN", "radF"),
+  waterhose: side("radN", "radF"),
+  oilcooler: side("radN", "radF"),
   bargeboard: side("bbN", "bbF"),
 });
+// The car's own livery and logos for these parts (machines/renault-r25/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../renault-r25/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/renault-r25/${logo}.svg`, ...p }));
 writeModel("renault-r25-sidepods", {
   parts,
+  mats: PAINT,
+  logos,
   pieces: { podN: { move: [0, 30, 0] }, podF: { move: [0, -30, 0] }, radN: { move: [24, 12, 0] }, radF: { move: [24, -12, 0] }, bbN: { move: [20, 26, 0] }, bbF: { move: [20, -26, 0] }, flipN: { move: [-14, 18, 0] }, flipF: { move: [-14, -18, 0] } },
   groups: { pods: ["podN", "podF"], radiators: ["podN", "podF", "radN", "radF"], bargeboards: ["bbN", "bbF"], flipups: ["flipN", "flipF"], all: ["podN", "podF", "radN", "radF", "bbN", "bbF", "flipN", "flipF"] },
   stagger: ["bbN", "bbF", "flipN", "flipF", "podN", "podF", "radN", "radF"],

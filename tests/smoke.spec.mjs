@@ -311,7 +311,7 @@ test("BMW P84: the Blender model loads, a group comes off, a part explains itsel
 });
 
 // Logos as decals on the 3D cars; ?logos=0 leaves them off.
-for (const [car, count] of [["ferrari-f2004", 69], ["williams-fw26", 64], ["renault-r25", 16], ["ferrari-248f1", 22], ["ferrari-f2007", 23], ["mclaren-mp4-23", 15]]) {
+for (const [car, count] of [["ferrari-f2004", 69], ["williams-fw26", 64], ["renault-r25", 75], ["ferrari-248f1", 22], ["ferrari-f2007", 23], ["mclaren-mp4-23", 15]]) {
   test(`${car}: its season's logos sit on the 3D model as decals`, async ({ page }) => {
     await page.goto(`/en/${car}/`);
     const view = page.locator("[data-car3d]");
@@ -339,7 +339,7 @@ test("home showcase: the cars carry their logos too", async ({ page }) => {
   await page.goto("/en/");
   const show = page.locator("[data-showcase]");
   await show.scrollIntoViewIfNeeded();
-  await expect(show).toHaveAttribute("data-logos", "806", { timeout: 30000 });
+  await expect(show).toHaveAttribute("data-logos", "865", { timeout: 30000 });
 });
 
 test("R25: the drawing renders, a click takes the front wing off, Esc puts it back", async ({ page }) => {

@@ -1,177 +1,58 @@
 {
-  "note": "Placements after photographs of the R25 in its Mild Seven livery (Museo Fernando Alonso, 2017, and the gallery's 2005 photographs). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the R25 in its Mild Seven livery: the Museo Fernando Alonso's car and the gallery's 2005 photographs (sources.md). Car number 5, as on the photographs. Model units (10 mm): x forward, y to the left, z up. elf, hanjin, renault-diamond and telefonica are published artwork, partly recoloured; the rest is drawn by livery.mjs.",
   "placements": [
-    {
-      "logo": "mildseven",
-      "part": "sculpt.tubnose",
-      "from": [
-        240,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 15
-    },
-    {
-      "logo": "renault-diamond",
-      "part": "sculpt.tubnose",
-      "from": [
-        206,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 7
-    },
-    {
-      "logo": "hanjin",
-      "part": "sculpt.tubnose",
-      "from": [
-        24,
-        200,
-        55
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 30,
-      "both": true,
-      "tint": "#1c3f94"
-    },
-    {
-      "logo": "elf",
-      "part": "sculpt.tubnose",
-      "from": [
-        72,
-        200,
-        44
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 13,
-      "both": true
-    },
-    {
-      "logo": "mildseven",
-      "part": "sculpt.podN",
-      "from": [
-        -34,
-        200,
-        28
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 44
-    },
-    {
-      "logo": "mildseven",
-      "part": "sculpt.podF",
-      "from": [
-        -34,
-        -200,
-        28
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 44
-    },
-    {
-      "logo": "renault-diamond",
-      "part": "sculpt.cover",
-      "from": [
-        -62,
-        200,
-        72
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 8,
-      "both": true
-    },
-    {
-      "logo": "telefonica",
-      "part": "frontWing.endplate",
-      "from": [
-        238,
-        200,
-        19
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 32,
-      "both": true
-    },
-    {
-      "logo": "telefonica",
-      "part": "rearWing.main",
-      "from": [
-        -171,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 46
-    },
-    {
-      "logo": "mildseven",
-      "part": "rearWing.flap",
-      "from": [
-        -182,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 44
-    },
-    {
-      "logo": "michelin",
-      "part": "rearWing.endplate",
-      "from": [
-        -181,
-        200,
-        74
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true,
-      "tint": "#ffffff"
-    }
+    {"logo": "livery-tub", "part": "sculpt.tubnose", "from": [104, 200, 39], "dir": [0, -1, 0], "width": 292, "at": [104, 20, 39], "depth": 40, "both": true, "facing": 0.02, "px": 2048, "paint": "gloss", "mirror": true},
+    {"logo": "livery-tubtop", "part": "sculpt.tubnose", "from": [104, 0, 200], "dir": [0, 0, -1], "width": 72, "at": [104, 0, 48], "depth": 64, "facing": 0.3, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-rim", "part": "sculpt.collarN", "from": [5, 200, 63], "dir": [0, -1, 0], "width": 94, "at": [5, 27, 63], "depth": 14, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-rim", "part": "sculpt.collarF", "from": [5, -200, 63], "dir": [0, 1, 0], "width": 94, "at": [5, -27, 63], "depth": 14, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-cover", "part": "sculpt.cover", "from": [-96, 200, 71], "dir": [0, -1, 0], "width": 140, "at": [-96, 8, 71], "depth": 40, "both": true, "facing": 0.02, "px": 2048, "paint": "gloss", "mirror": true},
+    {"logo": "elf-mark", "part": "sculpt.tubnose", "from": [66, 200, 50.5], "dir": [0, -1, 0], "width": 40, "at": [66, 30, 50.5], "depth": 20, "both": true, "px": 1024},
+    {"logo": "hanjin-mark", "part": "sculpt.tubnose", "from": [116, 200, 51.4], "dir": [0, -1, 0], "width": 54, "at": [116, 25, 51.4], "depth": 20, "both": true, "px": 1536},
+    {"logo": "elf-mark", "part": "sculpt.tubnose", "from": [194, 200, 45.5], "dir": [0, -1, 0], "width": 22, "at": [194, 16, 45.5], "depth": 20, "both": true, "px": 1024},
+    {"logo": "guru", "part": "sculpt.tubnose", "from": [216, 200, 39.5], "dir": [0, -1, 0], "width": 22, "at": [216, 13, 39.5], "depth": 12, "both": true, "px": 1024},
+    {"logo": "mildseven", "part": "sculpt.tubnose", "from": [126, 0, 200], "dir": [0, 0, -1], "width": 86, "at": [126, 0, 68], "depth": 40, "px": 2048, "up": [0, 1, 0]},
+    {"logo": "number-5", "part": "sculpt.tubnose", "from": [203, 0, 200], "dir": [0, 0, -1], "width": 9, "at": [203, 0, 50], "depth": 10},
+    {"logo": "diamond", "part": "sculpt.tubnose", "from": [215, 0, 200], "dir": [0, 0, -1], "width": 9, "at": [215, 0, 46], "depth": 10},
+    {"logo": "magneti", "part": "sculpt.tubnose", "from": [225, 0, 200], "dir": [0, 0, -1], "width": 12, "at": [225, 0, 40], "depth": 10},
+    {"logo": "imode", "part": "sculpt.tubnose", "from": [314, 0, 163], "dir": [-0.5, 0, -0.866], "width": 8, "at": [239, 0, 33.6], "depth": 6, "px": 512},
+    {"logo": "mildseven-mark", "part": "sculpt.cover", "from": [-60, 200, 90], "dir": [0, -1, 0], "width": 26, "at": [-60, 8, 90], "depth": 30, "both": true, "px": 1024},
+    {"logo": "mildseven", "part": "sculpt.cover", "from": [-80, 200, 71.6], "dir": [0, -1, 0], "width": 73, "at": [-80, 6, 71.6], "depth": 30, "both": true, "px": 2048},
+    {"logo": "renault-name", "part": "sculpt.cover", "from": [-82, 200, 57.2], "dir": [0, -1, 0], "width": 40, "at": [-82, 20, 57.2], "depth": 30, "both": true, "px": 1024},
+    {"logo": "elf-mark", "part": "sculpt.cover", "from": [-46, 200, 59.4], "dir": [0, -1, 0], "width": 24, "at": [-46, 23, 59.4], "depth": 30, "both": true, "px": 1024},
+    {"logo": "mildseven-flank", "part": "sculpt.podN", "from": [7, 200, 31], "dir": [0, -1, 0], "width": 64, "at": [7, 70, 31], "depth": 20, "px": 2048, "facing": 0.3},
+    {"logo": "mildseven-flank", "part": "sculpt.podF", "from": [7, -200, 31], "dir": [0, 1, 0], "width": 64, "at": [7, -70, 31], "depth": 20, "px": 2048, "facing": 0.3},
+    {"logo": "chronotech", "part": "sculpt.collarN", "from": [-10, 200, 67.6], "dir": [0, -1, 0], "width": 9, "at": [-10, 27, 67.6], "depth": 8, "px": 512},
+    {"logo": "chronotech", "part": "sculpt.collarF", "from": [-10, -200, 67.6], "dir": [0, 1, 0], "width": 9, "at": [-10, -27, 67.6], "depth": 8, "px": 512},
+    {"logo": "navy", "part": "sculpt.tubnose", "from": [400, 0, 28], "dir": [-1, 0, 0], "width": 12, "at": [248, 0, 28], "depth": 4},
+    {"logo": "puma", "part": "sculpt.hoop", "from": [-20, 200, 70], "dir": [0, -1, 0], "width": 9, "at": [-20, 14, 70], "depth": 8, "both": true, "px": 512},
+    {"logo": "chronotech-white", "part": "podN.flipup", "from": [-142, 200, 64], "dir": [0, -1, 0], "width": 14, "at": [-142, 59, 64], "depth": 4, "px": 512},
+    {"logo": "chronotech-white", "part": "podF.flipup", "from": [-142, -200, 64], "dir": [0, 1, 0], "width": 14, "at": [-142, -59, 64], "depth": 4, "px": 512},
+    {"logo": "michelin-bar", "part": "sculpt.podN", "from": [8, 200, 18.6], "dir": [0, -1, 0], "width": 21, "at": [8, 70, 18.6], "depth": 20},
+    {"logo": "michelin-bar", "part": "sculpt.podF", "from": [8, -200, 18.6], "dir": [0, 1, 0], "width": 21, "at": [8, -70, 18.6], "depth": 20},
+    {"logo": "mildseven-plain", "part": "sculpt.podN", "from": [150, 54, 61], "dir": [-0.94, 0, -0.34], "width": 19, "at": [42, 54, 55], "depth": 16, "px": 1024},
+    {"logo": "mildseven-mark", "part": "sculpt.podN", "from": [15, 46, 200], "dir": [0, 0, -1], "width": 30, "at": [15, 46, 58], "depth": 16, "px": 1024, "up": [0, -1, 0]},
+    {"logo": "elf-mirror", "part": "sculpt.mirrorN", "from": [194, 33.3, 69.4], "dir": [-1, 0, 0], "width": 11, "at": [42, 33.3, 69.4], "depth": 8},
+    {"logo": "michelin-arm", "part": "frontN.leg", "from": [171, 36, 200], "dir": [0, 0, -1], "width": 24, "at": [171, 36, 46.8], "depth": 3, "up": [-0.86, -0.5, 0], "facing": 0.3},
+    {"logo": "tyre-michelin", "part": "frontN.tyre", "from": [155, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [155, 89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.4, 0, 1]},
+    {"logo": "tyre-michelin", "part": "rearN.tyre", "from": [-155, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [-155, 89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "mildseven-plain", "part": "sculpt.podF", "from": [150, -54, 61], "dir": [-0.94, 0, -0.34], "width": 19, "at": [42, -54, 55], "depth": 16, "px": 1024},
+    {"logo": "mildseven-mark", "part": "sculpt.podF", "from": [15, -46, 200], "dir": [0, 0, -1], "width": 30, "at": [15, -46, 58], "depth": 16, "px": 1024, "up": [0, 1, 0]},
+    {"logo": "elf-mirror", "part": "sculpt.mirrorF", "from": [194, -33.3, 69.4], "dir": [-1, 0, 0], "width": 11, "at": [42, -33.3, 69.4], "depth": 8},
+    {"logo": "michelin-arm", "part": "frontF.leg", "from": [171, -36, 200], "dir": [0, 0, -1], "width": 24, "at": [171, -36, 46.8], "depth": 3, "up": [-0.86, 0.5, 0], "facing": 0.3},
+    {"logo": "tyre-michelin", "part": "frontF.tyre", "from": [155, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [155, -89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.4, 0, 1]},
+    {"logo": "tyre-michelin", "part": "rearF.tyre", "from": [-155, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [-155, -89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "imode", "part": "sculpt.bargeboardN", "from": [80, 200, 24], "dir": [0, -1, 0], "width": 13, "at": [80, 43, 24], "depth": 14, "px": 512, "facing": 0.4},
+    {"logo": "imode", "part": "sculpt.bargeboardF", "from": [80, -200, 24], "dir": [0, 1, 0], "width": 13, "at": [80, -43, 24], "depth": 14, "px": 512, "facing": 0.4},
+    {"logo": "mildseven-flap", "part": "frontWing.flap", "from": [206, 38, 200], "dir": [0, 0, -1], "width": 32, "at": [206, 38, 30], "depth": 16, "px": 1024, "both": true},
+    {"logo": "imode-wide", "part": "frontWing.shelfN", "from": [234, 46, 200], "dir": [0, 0, -1], "width": 25, "at": [234, 46, 32], "depth": 8},
+    {"logo": "imode-wide", "part": "frontWing.shelfF", "from": [234, -46, 200], "dir": [0, 0, -1], "width": 25, "at": [234, -46, 32], "depth": 8},
+    {"logo": "imode-wide", "part": "frontWing.main", "from": [233.6, 0, 200], "dir": [0, 0, -1], "width": 23, "at": [233.6, 0, 12], "depth": 12},
+    {"logo": "imode-wide", "part": "frontWing.main", "from": [233.6, 44, 200], "dir": [0, 0, -1], "width": 23, "at": [233.6, 44, 24], "depth": 14, "both": true},
+    {"logo": "telefonica-lime", "part": "frontWing.endplate", "from": [219, 200, 21.4], "dir": [0, -1, 0], "width": 45, "at": [219, 66.6, 21.4], "depth": 4, "both": true, "px": 1024},
+    {"logo": "mildseven-rear", "part": "rearWing.flap", "from": [-320, 0, 87], "dir": [1, 0, 0], "width": 92, "at": [-184, 0, 87], "depth": 20, "facing": 0.03, "px": 2048},
+    {"logo": "telefonica-lime", "part": "rearWing.flap", "from": [100, 0, 83.4], "dir": [-1, 0, 0], "width": 61, "at": [-175, 0, 83.4], "depth": 24, "px": 2048, "facing": 0.03},
+    {"logo": "telefonica-lime", "part": "rearWing.main", "from": [100, 0, 83.4], "dir": [-1, 0, 0], "width": 61, "at": [-175, 0, 83.4], "depth": 24, "px": 2048, "facing": 0.03},
+    {"logo": "michelin-plate", "part": "rearWing.endplate", "from": [-183, 200, 77.4], "dir": [0, -1, 0], "width": 60, "at": [-183, 49, 77.4], "depth": 6, "both": true, "px": 1024},
+    {"logo": "imode", "part": "rearWing.endplate", "from": [-190, 200, 56.6], "dir": [0, -1, 0], "width": 17, "at": [-190, 49, 56.6], "depth": 6, "both": true, "px": 1024}
   ]
 }

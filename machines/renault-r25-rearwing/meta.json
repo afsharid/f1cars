@@ -9,8 +9,8 @@
     "tr": "R25 arka kanadı"
   },
   "summary": {
-    "en": "Two elements between big louvred endplates, a beam wing below and one central pylon on the gearbox, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
-    "tr": "Büyük panjurlu uç plakaları arasında iki eleman, altta bir kiriş kanat ve şanzımanın üstünde tek orta direk; 2005 kurallarıyla hepsi 2004'e göre 150 mm daha önde. Aracı dengeleyen arka bastırmayı üretir."
+    "en": "Two elements between big plain endplates, a beam wing below and one central pylon on the gearbox, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
+    "tr": "Sade, büyük uç plakaları arasında iki eleman, altta bir kiriş kanat ve şanzımanın üstünde tek orta direk; 2005 kurallarıyla hepsi 2004'e göre 150 mm daha önde. Aracı dengeleyen arka bastırmayı üretir."
   },
   "specs": [
     {
@@ -29,8 +29,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "large, with five louvres near the top rear",
-        "tr": "büyük, üst arkada beş panjurlu"
+        "en": "large and plain, stepped down behind the wing, carbon inside",
+        "tr": "büyük ve sade, kanadın arkasında basamakla alçalır, iç yüzü karbon"
       }
     },
     {
@@ -114,7 +114,7 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanat uçlarındaki basınç farkını ayırır; panjurlar girdabı zayıflatır"
+          "does": "kanat uçlarında üst ve alt yüzün basıncını birbirinden ayırır"
         },
         "beam": {
           "name": "Kiriş kanat",
@@ -122,7 +122,7 @@
         },
         "rwpylon": {
           "name": "Orta direk",
-          "does": "kanadı şanzımanna bağlar"
+          "does": "kanadı şanzımana bağlar"
         }
       },
       "controls": "Parçalar",
@@ -167,7 +167,7 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the tips; the louvres weaken the vortex"
+          "does": "keeps the pressures above and below the wing apart at its tips"
         },
         "beam": {
           "name": "Beam wing",

@@ -272,6 +272,92 @@
             "name": "Chassis",
             "say": "monocoque · everything else comes off it"
           }
+        },
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "Hitco carbon, one a wheel, at most 278 mm across and 28 mm thick (the rules; the holes in its edge are representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "AP Racing, one a wheel, aluminium by rule, with at most six pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "Hitco carbon, pressed on both faces of the disc"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "one or two a wheel by rule, along the suspension: they hold the wheel to the car if the arms break"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "one each side of the chassis: cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "one each side of the chassis, beside the water radiator (size and place representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full (representative)"
+          },
+          "ecu": {
+            "name": "Engine electronics",
+            "does": "Magneti Marelli's Step 11, for ignition, injection and the driver's controls (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Power distribution box",
+            "does": "feeds the car's circuits (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with colour-coded plugs (representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "the engine bolts straight to the survival cell and carries the rear of the car (number and places representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder behind the driver, surrounded by the survival cell (the rules; its shape is representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "closes the bladder's opening with a bolted ring (the rules; its pattern is representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel lines",
+            "does": "with self-sealing breakaway valves by rule, so they close if they part (route representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel cell vent",
+            "does": "lets air in as the fuel runs down (representative)"
+          }
         }
       },
       "tr": {
@@ -312,6 +398,92 @@
           "chassis": {
             "name": "Şasi",
             "say": "monokok · her şey ondan ayrılır"
+          }
+        },
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "Hitco karbon, tekerlek başına bir tane, en çok 278 mm çap ve 28 mm kalınlık (kurallar; kenarındaki delikler temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "AP Racing, tekerlek başına bir tane, kural gereği alüminyum, en çok altı pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "Hitco karbon, diskin iki yüzüne bastırılır"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerlek rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere taşır (güzergâhı temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "kural gereği tekerlek başına bir ya da iki tane, süspansiyon boyunca: kollar kırılırsa tekerleği araca bağlı tutar"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve bir cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "şasinin her yanında bir tane: motorun suyunu yan bölme girişinden gelen havayla soğutur (boyu ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır, burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "şasinin her yanında bir tane, su radyatörünün yanında (boyu ve yeri temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu tutar (temsilî)"
+          },
+          "ecu": {
+            "name": "Motor elektroniği",
+            "does": "Magneti Marelli Step 11: ateşleme, püskürtme ve sürücü kumandaları (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Güç dağıtım kutusu",
+            "does": "aracın devrelerini besler (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora uzanan sarılı demetler, renk kodlu fişlerle (temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motor doğrudan hayatta kalma hücresine bağlanır ve aracın arkasını taşır (sayısı ve yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "sürücünün arkasında, hayatta kalma hücresiyle çevrili tek kauçuk torba (kurallar; biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbanın ağzını cıvatalı bir halkayla kapatır (kurallar; deseni temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "kural gereği koptuğunda kendini kapatan valfli (güzergâhı temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "yakıt azaldıkça içeri hava alır (temsilî)"
           }
         }
       }
