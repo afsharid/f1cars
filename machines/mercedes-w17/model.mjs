@@ -87,7 +87,7 @@ export const CAR = {
 // The 2026 livery after photographs of the car: black over most of the body, Mercedes silver over the nose and the
 // chassis ahead of the cockpit. The 3D view adds the painted fields (the green sweep, the silver stripes, the stars)
 // as artwork (livery.mjs, logos.json); the drawing stays plain. The silver is a mid metallic grey, as it photographs.
-export const PAINT = { paintblack: "#0f1114", paintsilver: "#a2a7ad", paintteal: "#00a19a", paintdark: "#1c1d20" };
+export const PAINT = { paintblack: "#0f1114", paintsilver: "#70757c", paintteal: "#00a19a", paintdark: "#1c1d20" };
 // The rims were black, their annular discs black.
 export const RIM = "#1a1b1e";
 

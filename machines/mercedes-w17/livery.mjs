@@ -5,6 +5,7 @@
 // are drawn by hand after the photographs. Model units, 1 = 10 mm; one SVG unit is one model unit.
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { PAINT } from "./model.mjs";
 
 const OUT = join(import.meta.dirname, "logos");
 const r2 = (v) => Math.round(v * 100) / 100;
@@ -56,17 +57,23 @@ const side = (y, x0) => {
 const nose = side(14, 310);
 const pod = side(70, 100);
 const spine = side(12, 100);
-// The nose: silver flank, a black line, the green band above it up to the nose's edge.
+// The nose: graphite flank, a black line, the green line above it, hair-thin at the tip and broadening to the cockpit.
+const NOSE = PAINT.paintsilver;
 const BAND = [[283, 30.5], [270, 35], [260, 38.8], [250, 41.2], [230, 46.3], [215, 50], [150, 60.5], [130, 61.3], [108, 61], [95, 60.5]];
 const up = (points, dz) => points.map(([x, z]) => [x, z + dz]);
-save("livery-flank", 230, 100, area([...up(BAND.slice(2), -1.1), [96, 60], [88, 51.2], [120, 52], [150, 52.5], [215, 46], [230, 44], [250, 40], [262, 38.3]].map(nose), "#c3c6ca"));
+save("livery-flank", 230, 100, area([...up(BAND.slice(2), -1.1), [96, 60], [88, 51.2], [120, 52], [150, 52.5], [215, 46], [230, 44], [250, 40], [262, 38.3]].map(nose), NOSE));
 save("livery-band", 230, 100, [
-  area([...up(BAND, 0), [95, 61], [103, 65], [110, 66.2], ...up(BAND.slice(0, 8), 4.6).reverse()].map(nose), TEAL),
+  area([...up(BAND, 0), [95, 61], [103, 65], [110, 66.2], ...BAND.slice(0, 8).map(([x, z], i) => [x, z + [1.3, 1.5, 1.7, 1.9, 2.2, 2.5, 3.6, 4.4][i]]).reverse()].map(nose), TEAL),
   `<path fill="none" stroke="#0f1114" stroke-width="1.1" d="M${BAND.map(nose).map((p) => p.map(r2).join(" ")).join("L")}"/>`,
 ].join("\n"));
 // The sidepods: black below the green strip's lower edge, so the paint ends in one clean line.
 const EDGE = [[86, 60], [62, 60], [52, 57.6], [44, 54.2], [37, 50.6], [30, 48.2], [21, 47], [8, 46.6], [-20, 46.4], [-48, 46.9], [-64, 48.6], [-78, 52], [-96, 58]];
 save("livery-podside", 230, 100, area([...EDGE, [-96, 30], [86, 30]].map(pod), "#0f1114"));
+
+// ---------- the rear wing's endplates: a black panel inside a border of bare carbon ----------
+// 70 wide round x -198, z 61; the edges are the endplate's own (aero3d.mjs), drawn in by the border's width.
+const PANEL = [[-171.4, 90], [-172, 80], [-174.6, 70], [-180, 62], [-187.8, 50], [-193.6, 38.6], [-197.6, 33.4], [-204.4, 33.4], [-207.2, 38], [-212.6, 52], [-218.6, 62], [-223.6, 70], [-224.8, 80], [-224.8, 90]];
+save("livery-endplate", 70, 70, area(PANEL.map(([x, z]) => [-198 + 35 - x, 61 + 35 - z]), "#0f1114", 1.2));
 
 // ---------- the engine cover's stars ----------
 const star = ([x, z], size) => {
@@ -103,7 +110,7 @@ const line = (text, { colour, weight = 2.3, slant = -14 }) => {
 save("syntium", 51, 14, `<g transform="translate(1 11)">${line("Syntium", { colour: "#101214", weight: 2 })}</g>`);
 save("primax", 53, 11, `<g transform="translate(1 10.4)">${line("PRIMAX", { colour: "#ffffff", weight: 2.4 })}</g>`);
 // The car number of the Austrian Grand Prix photograph (Russell's 63): black outline digits.
-save("number-63", 21, 12, `<g transform="translate(1.6 11)">${line("63", { colour: "#101214", weight: 2.9, slant: 0 })}${line("63", { colour: "#c3c6ca", weight: 1.3, slant: 0 })}</g>`);
+save("number-63", 21, 12, `<g transform="translate(1.6 11)">${line("63", { colour: "#101214", weight: 2.9, slant: 0 })}${line("63", { colour: NOSE, weight: 1.3, slant: 0 })}</g>`);
 
 // ---------- the tyre's sidewall ----------
 // A ring 72 across: PIRELLI above, P ZERO below, a stripe breaking into chequers on each side.
@@ -138,7 +145,7 @@ save("tyre-medium", 72, 72, `${stripes.join("\n")}\n${ringText("P ZERO", 28.4, 1
 // Microsoft's four squares keep their colours on the car; the name beside them is white.
 writeFileSync(join(OUT, "microsoft-white.svg"), readFileSync(join(OUT, "microsoft.svg"), "utf8").replace(/#737373/gi, "#ffffff"));
 // SAP's shape is black on the silver nose, its letters the paint showing through.
-writeFileSync(join(OUT, "sap-black.svg"), readFileSync(join(OUT, "sap.svg"), "utf8").replace("url(#linear-gradient)", "#101214").replace("fill:#fff", "fill:#c3c6ca"));
+writeFileSync(join(OUT, "sap-black.svg"), readFileSync(join(OUT, "sap.svg"), "utf8").replace("url(#linear-gradient)", "#101214").replace("fill:#fff", `fill:${NOSE}`));
 // IWC's initials alone, as on the front wing's endplates; the endplate carries no "Schaffhausen".
 writeFileSync(join(OUT, "iwc-initials.svg"), readFileSync(join(OUT, "iwc.svg"), "utf8").replace(/viewBox="[^"]*"/, 'viewBox="0 7 133 32"').replace(/ (width|height)="[\d.]+(px)?"(?=[^>]*viewBox)/g, ""));
 // Einhell's name without its square, slanted as on the nose.

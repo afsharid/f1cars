@@ -24,6 +24,8 @@ const sources = Object.entries(import.meta.glob("../../../machines/*/sources.md"
 const Sources = sources?.Content;
 // 3D view text: a car's comes from its figure; a system's from its own model3d block.
 const live = (m as any).model3d?.[lang] ?? (m as any).figure?.live?.[lang];
+// A car's view also explains its systems' parts, in their own pages' words (their ids carry the system's slug).
+const systemLabels = Object.fromEntries(children.flatMap((c) => Object.entries(((c as any).model3d?.[lang]?.labels ?? {}) as Record<string, { name: string; does: string }>).map(([id, l]) => [`${c.slug}:${id}`, l])));
 const kindLabel = m.kind === "car" ? t.car : m.kind === "engine" ? t.engine : t.system;
 const words = {
   tr: { drawing: "Teknik çizim", model: "3B model", drawingNote: "Sabit kameralı izometrik çizim; her parça denetimden geçer." },
@@ -38,7 +40,7 @@ const words = {
   {hasModel(slug) && live && (
     <>
       <div class="section-h"><h2>{words.model}</h2><span class="mono muted">WebGL · PBR</span></div>
-      <Car3D slug={slug} lang={lang} groups={live.groups} order={Object.keys(live.groups)} rest={live.rest} openEngine={live.openEngine ?? ""} labels={live.labels} controls={live.controls} controlsNote={live.controlsNote} cutaway={engine ? href(lang, engine.slug) : undefined} />
+      <Car3D slug={slug} lang={lang} groups={live.groups} order={Object.keys(live.groups)} rest={live.rest} openEngine={live.openEngine ?? ""} labels={live.labels} systemLabels={m.kind === "car" && live.labels ? systemLabels : undefined} controls={live.controls} controlsNote={live.controlsNote} cutaway={engine ? href(lang, engine.slug) : undefined} />
     </>
   )}
 

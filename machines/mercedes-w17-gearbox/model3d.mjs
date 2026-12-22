@@ -88,10 +88,18 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
   M.tube("actuator", "steel", smoothPath([[-128 - i * 5, y, 45.2], [-128 - i * 5, y, 48], [-108, y - 4, 49], [-100, y - 8, 46]], 6), 0.45, { name: "actuator.hose" });
 }
 
-// ---------- rear crash structure and rain light ----------
-const CRASH = rounded([[-186, 23], [-186, 33], [-206, 31], [-206, 24.5]], 1.2, 4);
-M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+// ---------- rear crash structure and rear light ----------
+// The light's rear face stands on the centre line at least 750 mm behind the final drive, its centre 295-305 mm above
+// the reference plane (2026 rules, C14.3.2). Photographs from behind show a square-cut box closed by a lime frame round
+// a tall oval lens; its length between is estimated.
+const REARWARD = frame([0, 0, 0], X, Y, Z);
+const crashAt = (y, z0, z1) => rounded([[-y, z0], [y, z0], [y, z1], [-y, z1]], 1.2, 4);
+M.sweep("crash", "carbon", REARWARD, [[-229.4, crashAt(4.6, 27.4, 38.4)], [-206, crashAt(5.8, 25.4, 36.6)], [-186, crashAt(8, 23, 34)]].map(([s, poly]) => ({ s, poly })), { name: "crash.box" });
+M.parts.at(-1).label = "crash";
+M.shape("crash", "paintlime", frame([-229.4, 0, 0], [-1, 0, 0], Y, Z), crashAt(4.6, 27.4, 38.4), 0, 1, { bevel: 0.25, name: "crash.lightframe", label: "light" });
+const lens = (w, h) => Array.from({ length: 40 }, (_, i) => [w * Math.cos((i / 40) * Math.PI * 2), 33 + h * Math.sin((i / 40) * Math.PI * 2)]);
+M.shape("crash", "polish", frame([-230.4, 0, 0], [-1, 0, 0], Y, Z), lens(3.1, 4.1), 0, 0.3, { bevel: 0.08, name: "crash.lightring", label: "light" });
+M.shape("crash", "lamp", frame([-230.7, 0, 0], [-1, 0, 0], Y, Z), lens(2.2, 3.1), 0, 0.15, { name: "crash.light", label: "light" });
 
 // ---------- rear suspension: pull rods to rockers low on the case's sides ----------
 // The rod comes down from the top of the upright to a rocker on the case's side; the rocker twists a torsion bar
@@ -119,5 +127,6 @@ writeModel("mercedes-w17-gearbox", {
   },
   groups: { cover: ["cover"], internals: ["cover", "internals"], diff: ["diff"], actuator: ["actuator"], crash: ["crash"], case: ["cover", "internals", "diff", "actuator", "crash"] },
   stagger: ["cover", "actuator", "crash", "internals", "diff", "case"],
+  mats: { paintlime: "#d3e80f" },
   stage: { auto: true, az: 62, el: 26, zoom: 1.8 },
 });

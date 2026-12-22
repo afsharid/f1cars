@@ -23,7 +23,7 @@ const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ l
 writeModel("mercedes-w17-rearwing", {
   parts,
   logos,
-  mats: PAINT,
+  mats: { ...PAINT, paintlime: "#d3e80f" },
   pieces: { main: { move: [0, 0, 0] }, flap: { move: [-8, 0, 12] }, brace: { move: [0, 0, -14] }, endN: { move: [0, 22, 0] }, endF: { move: [0, -22, 0] }, pylon: { move: [12, 0, -10] } },
   groups: { flap: ["flap"], brace: ["brace"], endplates: ["endN", "endF"], pylon: ["pylon"], main: ["flap", "brace", "endN", "endF", "pylon"] },
   stagger: ["flap", "brace", "endN", "endF", "pylon", "main"],

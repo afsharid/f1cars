@@ -111,10 +111,13 @@ export function rearWing(CAR, M = model()) {
   const ZF = { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] };
   for (const side of [1, -1]) {
     const at = (z) => { const y = yOut(z); const [f, r] = [xf(z), xr(z)]; const pts = range(0, 1, 1 / 10); const outer = pts.map((t) => [f + (r - f) * t, y]); const inner = [...pts].reverse().map((t) => [f + (r - f) * t, y - 1.1 * Math.min(1, 0.45 + 8 * t * (1 - t))]); const poly = [...outer, ...inner].map(([x, q]) => [x, side * q]); return ccw(poly); };
-    M.parts.push({ kind: "sweep", piece: "rearWing", mat: "paintblack", name: "rearWing.endplate", F: ZF, caps: ["paintblack", "paintblack"], stations: range(29.5, 91.8, 2.4).map((z) => ({ s: r3(z), poly: roundPoly(at(z)) })), label: "rwendplate" });
+    M.parts.push({ kind: "sweep", piece: "rearWing", mat: "carbon2", name: "rearWing.endplate", F: ZF, caps: ["carbon2", "carbon2"], stations: range(29.5, 91.8, 2.4).map((z) => ({ s: r3(z), poly: roundPoly(at(z)) })), label: "rwendplate" });
     for (const [x, z] of [[-178, 80], [-190, 81.5], [-202, 85], [-215, 89]]) M.bolt("rearWing", [x, side * tip, z], [0, side, 0], 0.7, 0.3);
     // The teal flash at the flap's end.
     wing(M, "rearWing", "paintteal", "rearWing.flash", side * 51, side * (TIP - 0.4), 1, (y) => between([-211, 87.6 - bow(y)], [-222.6, 92.2 - bow(y)], 0.02, 0.06), "rwflap2");
+    // Its fasteners at the endplate, ringed in lime for the crew.
+    M.parts.push({ kind: "studs", piece: "rearWing", mat: "paintlime", name: "rearWing.fastener", list: [[-197.6, 82.7], [-201.4, 83.7], [-205.4, 84.8], [-212, 88.2], [-215.6, 89.8]].flatMap(([x, z]) => [[[x, side * 54.4, z - bow(54)], [0.27, 0, 0.963]]]), r: 0.75, h: 0.55, sides: 20, label: "rwflap" });
+    M.parts.push({ kind: "studs", piece: "rearWing", mat: "black", name: "rearWing.fastener", list: [[-197.6, 82.7], [-201.4, 83.7], [-205.4, 84.8], [-212, 88.2], [-215.6, 89.8]].flatMap(([x, z]) => [[[x, side * 54.4, z - bow(54)], [0.27, 0, 0.963]]]), r: 0.4, h: 0.62, sides: 6, label: "rwflap" });
   }
   // The brace between the endplates' feet, 310-350 mm up (§33.14), where the beam wing was.
   wing(M, "rearWing", "carbon", "rearWing.brace", -43, 43, 2.5, () => between([-193, 33.4], [-206, 35.2], 0.1, 0.03), "brace");

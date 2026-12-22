@@ -4,7 +4,7 @@ import * as THREE from "three";
 import { DecalGeometry } from "three/examples/jsm/geometries/DecalGeometry.js";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
-import { toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
+import { mergeGeometries, toCreasedNormals } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
@@ -22,6 +22,8 @@ export type Part =
   | { kind: "ring"; piece: string; mat: string; name: string; F: Frame; points: [number, number][]; segments?: number }
   | { kind: "gear"; piece: string; mat: string; name: string; F: Frame; s0: number; s1: number; r: number; teeth: number; depth?: number; bore?: number }
   | { kind: "torus"; piece: string; mat: string; name: string; F: Frame; s: number; R: number; r: number }
+  | { kind: "studs"; piece: string; mat: string; name: string; list: [V3, V3][]; r: number; h: number; sides: number }
+  | { kind: "boxes"; piece: string; mat: string; name: string; F: Frame; list: [number, number, number, number, number, number][] }
   | { kind: "helmet"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "sweep"; piece: string; mat: string; name: string; F: Frame; caps: [string | null, string | null]; interior?: string; paint?: string; stations: { s: number; poly: ([number, number] | [number, number, number])[]; shade?: number[]; paint?: number[] }[] };
 export interface MeshData {
@@ -29,6 +31,10 @@ export interface MeshData {
   mats: Record<string, string>;
   pieces: Record<string, { move: V3 }>;
   groups: Record<string, string[]>;
+  // Join small meshes of one material (cars of very many parts).
+  merge?: boolean;
+  // The glow of a chosen system; the default is a dark red, which turns black bodywork maroon.
+  glow?: string;
   stagger: string[];
   spring: { stagger: number; stiffness: number; damping: number; substeps: number };
   car: Record<string, number>;
@@ -190,6 +196,17 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("chrome", { color: new THREE.Color("#f2f4f7"), roughness: 0.05, metalness: 1 });
   physical("gear", { color: new THREE.Color("#8d949c"), roughness: 0.25, metalness: 1 });
   physical("green", { color: new THREE.Color("#1f8a5a"), roughness: 0.5, metalness: 0.2 });
+  // Under the bodywork: calipers, cooler fins, hoses, looms, the fuel bladder; and a 2026 wheel's matt spokes.
+  physical("spoke", { color: new THREE.Color("#1b1c1f"), roughness: 0.62, metalness: 0.25, clearcoat: 0.25, clearcoatRoughness: 0.5 });
+  physical("caliper", { color: new THREE.Color("#b7ab94"), roughness: 0.34, roughnessMap: grain, metalness: 0.95 });
+  physical("anod_gold", { color: new THREE.Color("#c08a1e"), roughness: 0.3, metalness: 0.85 });
+  physical("fins", { color: new THREE.Color("#7d848c"), roughness: 0.5, metalness: 0.9 });
+  physical("hose", { color: new THREE.Color("#33363b"), roughness: 0.75, metalness: 0.2 });
+  physical("loom", { color: new THREE.Color("#17181b"), roughness: 0.7, metalness: 0 });
+  physical("tether", { color: new THREE.Color("#c9b071"), roughness: 0.85, metalness: 0 });
+  physical("bladder", { color: new THREE.Color("#1d1f22"), roughness: 0.7, metalness: 0, sheen: 0.5, sheenRoughness: 0.6 });
+  physical("strap", { color: new THREE.Color("#4a4e55"), roughness: 0.85, metalness: 0 });
+  physical("lens", { color: new THREE.Color("#dfe6ea"), roughness: 0.12, metalness: 0.2, clearcoat: 1, clearcoatRoughness: 0.05 });
   // Heat-tinted exhaust: blued and straw-coloured stainless.
   for (let i = 0; i < 6; i++) physical(`heat${i}`, { color: color(`heat${i}`), roughness: 0.3, metalness: 1, iridescence: 0.35, iridescenceIOR: 1.6 });
   return (name: string) => {
@@ -568,6 +585,24 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
     torus.position.copy(v3(part.F.o).addScaledVector(v3(part.F.a), part.s));
     return finish(torus);
   }
+  if (part.kind === "studs") {
+    // Many short cylinders (bolts, holes, pegs) as one mesh: each stands on its centre along its axis.
+    const all = part.list.map(([c, a]) => {
+      const one = new THREE.CylinderGeometry(part.r, part.r, part.h, part.sides).toNonIndexed();
+      one.translate(0, part.h / 2, 0);
+      one.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), v3(a).normalize()));
+      return one.translate(c[0], c[1], c[2]);
+    });
+    return finish(new THREE.Mesh(toCreasedNormals(mergeGeometries(all)!, THREE.MathUtils.degToRad(40)), matFor(part.piece, part.mat)));
+  }
+  if (part.kind === "boxes") {
+    // Many small boxes in one frame (fins, tubes, clips) as one mesh.
+    const all = part.list.map(([u0, v0, s0, u1, v1, s1]) => new THREE.BoxGeometry(u1 - u0, v1 - v0, s1 - s0).translate((u0 + u1) / 2, (v0 + v1) / 2, (s0 + s1) / 2));
+    const geometry = mergeGeometries(all)!;
+    applyBasis(geometry, new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize()));
+    geometry.translate(part.F.o[0], part.F.o[1], part.F.o[2]);
+    return finish(new THREE.Mesh(geometry, matFor(part.piece, part.mat)));
+  }
   if (part.kind === "helmet") {
     // Generic helmet: shell, a red band round it, a dark visor facing forward (+x).
     const group = new THREE.Group();
@@ -740,26 +775,27 @@ function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
     geometry.applyMatrix4(frame);
     group.add(new THREE.Mesh(toCreasedNormals(geometry, THREE.MathUtils.degToRad(crease)), matFor(part.piece, name)));
   };
-  turn([[R - 0.2, -2.5], [R, -0.5], [R - 0.7, 0], [R - 1.6, -0.2], [R - 2, -1], [R - 3.4, -1.2]], "rim");
-  turn([[R - 3.4, -1.2], [R - 3.9, -0.6], [R - 4.6, -0.5], [R - 6.6, -1.2], [R - 8.6, -2.6], [R - 9.4, -3.6], [R - 9.6, -4.4], [R - 9.6, -10]], "carbon");
-  turn([[R - 9.6, -9.6], [6, -8.6], [0.01, -8.6]], "void");
+  turn([[R - 0.2, -2.5], [R, -0.5], [R - 0.7, 0], [R - 1.6, -0.2], [R - 2, -1], [R - 3.4, -1.2]], "spoke");
+  turn([[R - 3.4, -1.2], [R - 3.9, -0.6], [R - 4.6, -0.5], [R - 5.8, -1.1], [R - 7, -2.2], [R - 7.6, -3.2], [R - 7.8, -4.2]], "carbon");
+  turn([[R - 7.8, -4.2], [R - 7.8, -10]], "pad");
+  turn([[R - 7.8, -9.6], [6, -8.6], [0.01, -8.6]], "void");
   const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize());
-  const rOut = R - 8.9;
-  // One spoke along +x: broad at the hub, waisted, flared into the ring.
-  const half = (r: number) => 1.05 + 1.5 * Math.max(0, (7.5 - r) / 3.5) ** 2 + 1.9 * Math.max(0, (r - 10.5) / (rOut - 10.5)) ** 2.2;
+  const rOut = R - 7.1;
+  // One spoke along +x: a broad flat blade, widest where it meets the hub and the ring.
+  const half = (r: number) => 1.75 + 0.8 * Math.max(0, (8 - r) / 4) ** 2 + 1.5 * Math.max(0, (r - 11) / (rOut - 11)) ** 2;
   const rs = Array.from({ length: 15 }, (_, i) => 4 + ((rOut - 4) * i) / 14);
   const shape = new THREE.Shape([...rs.map((r) => new THREE.Vector2(r, -half(r))), ...rs.map((r) => new THREE.Vector2(r, half(r))).reverse()]);
   for (let i = 0; i < spokes; i++) {
-    const spoke = new THREE.ExtrudeGeometry(shape, { depth: 1, bevelEnabled: true, bevelThickness: 0.5, bevelSize: 0.45, bevelSegments: 3 });
+    const spoke = new THREE.ExtrudeGeometry(shape, { depth: 0.8, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.35, bevelSegments: 3 });
     const pos = spoke.getAttribute("position");
     // The spokes lean: their outer ends stand nearer the face than the hub.
     for (let j = 0; j < pos.count; j++) pos.setZ(j, pos.getZ(j) + face - 6.6 + 0.16 * (Math.hypot(pos.getX(j), pos.getY(j)) - 4));
     spoke.applyMatrix4(new THREE.Matrix4().makeRotationZ(((i + 0.25) / spokes) * Math.PI * 2));
     applyBasis(spoke, basis);
     spoke.translate(part.F.o[0], part.F.o[1], part.F.o[2]);
-    group.add(new THREE.Mesh(toCreasedNormals(spoke, THREE.MathUtils.degToRad(40)), matFor(part.piece, "rim")));
+    group.add(new THREE.Mesh(toCreasedNormals(spoke, THREE.MathUtils.degToRad(40)), matFor(part.piece, "spoke")));
   }
-  turn([[5.6, -7], [5.3, -4.9], [4.5, -4.6]], "rim");
+  turn([[5.6, -7], [5.3, -4.9], [4.5, -4.6]], "spoke");
   // The nut: a ribbed crown and its safety pin.
   const crown = new THREE.Shape(Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * Math.PI * 2; const r = i % 4 < 2 ? 4.1 : 3.5; return new THREE.Vector2(r * Math.cos(a), r * Math.sin(a)); }));
   const ribbed = new THREE.ExtrudeGeometry(crown, { depth: 2, bevelEnabled: true, bevelThickness: 0.35, bevelSize: 0.3, bevelSegments: 2 });
@@ -770,6 +806,36 @@ function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
   turn([[2.5, -3.2], [2.3, -2.2], [1.6, -1.9], [1.5, -1.7]], "black", 35, 32);
   turn([[1.4, -2], [1.3, -1.3], [0.7, -1], [0.01, -1]], tip ?? "black", 60, 24);
   return group;
+}
+
+// Fewer draw calls for a car of many small parts: within an assembly, the meshes of one material and one label become
+// one mesh. Parts that carry a decal stay whole (the decal is cut on that part alone).
+function mergeMeshes(pieces: Record<string, THREE.Group>, keep: Set<string>) {
+  for (const group of Object.values(pieces)) {
+    group.updateMatrixWorld(true);
+    const sets = new Map<string, THREE.Mesh[]>();
+    group.traverse((o) => {
+      const mesh = o as THREE.Mesh;
+      if (!mesh.isMesh || Array.isArray(mesh.material) || keep.has(mesh.userData.part) || mesh.geometry.attributes.color || !mesh.geometry.attributes.uv) return;
+      const key = `${mesh.material.name}|${mesh.userData.label ?? ""}`;
+      (sets.get(key) ?? sets.set(key, []).get(key)!).push(mesh);
+    });
+    for (const meshes of sets.values()) {
+      if (meshes.length < 2) continue;
+      const geometries = meshes.map((mesh) => {
+        const geometry = mesh.geometry.index ? mesh.geometry.toNonIndexed() : mesh.geometry.clone();
+        for (const name of Object.keys(geometry.attributes)) if (!["position", "normal", "uv"].includes(name)) geometry.deleteAttribute(name);
+        applyBasis(geometry, mesh.matrixWorld);
+        return geometry;
+      });
+      const one = new THREE.Mesh(mergeGeometries(geometries)!, meshes[0].material);
+      one.castShadow = one.receiveShadow = true;
+      one.userData = { ...meshes[0].userData };
+      for (const mesh of meshes) (mesh.removeFromParent(), mesh.geometry.dispose());
+      for (const geometry of geometries) geometry.dispose();
+      group.add(one);
+    }
+  }
 }
 
 // ---------- the view ----------
@@ -1062,6 +1128,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
       const group = (pieces[part.piece] ??= Object.assign(new THREE.Group(), { name: part.piece }));
       group.add(buildPart(part, matFor));
     }
+  if (data.merge) mergeMeshes(pieces, new Set((data.logos ?? []).map((p) => p.part)));
   // Controls with a label (steering-wheel switches and the like): light up and explain on hover.
   const labelled = new Map<string, THREE.Mesh[]>();
   for (const group of Object.values(pieces))
@@ -1233,7 +1300,7 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
       const hot = !on && hovered && (hovered === "chassis" ? piece === "chassis" : data.groups[hovered].includes(piece));
       for (const m of list) {
         if (m.name === "lamp" || m.emissiveIntensity > 1) continue;
-        m.emissive.set(on ? "#160404" : hot ? "#1c1c1c" : "#000000");
+        m.emissive.set(on ? (data.glow ?? "#160404") : hot ? "#1c1c1c" : "#000000");
       }
       void g;
     }

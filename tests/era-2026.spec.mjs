@@ -18,7 +18,7 @@ const CARS = [
     slug: "mercedes-w17",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 102,
+    logos: 108,
     photos: 12,
     // The Petronas green line and the silver nose on the black car: count the silver.
     paint: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.abs(r - b) < 25 && r < 235,
@@ -201,4 +201,26 @@ test("MCL40 and R26: the customer M17, Audi's first unit and the legal page's Au
   await expect(page.locator("main")).toContainText("omuzlardan geriye Audi Kırmızısı");
   await page.goto("/en/legal/");
   await expect(page.locator("main")).toContainText("Audi AG");
+});
+
+test("W17: the parts under the bodywork are listed, light up and say they are representative, in both languages", async ({ page }) => {
+  for (const [lang, name, word] of [["en", "Brake disc", "representative"], ["tr", "Fren diski", "temsilî"]]) {
+    await page.goto(`/${lang}/mercedes-w17/`);
+    await page.locator(".car3d-canvas").scrollIntoViewIfNeeded();
+    await page.waitForSelector('[data-ready="1"]', { timeout: 40000 });
+    const rows = page.locator(".car3d-legend [data-label]");
+    await expect(rows).toHaveCount(28);
+    const disc = page.locator('.car3d-legend [data-label="disc"]');
+    await expect(disc.locator("b")).toHaveText(name);
+    await disc.focus();
+    await expect(disc).toHaveAttribute("data-on", "");
+    await expect(page.locator("[data-readout3d]")).toContainText(word);
+    // Every listed part exists in the model.
+    const model = await (await page.request.get("/models/mercedes-w17.mesh.json")).json();
+    const labels = new Set(model.parts.map((part) => part.label));
+    for (const id of await rows.evaluateAll((list) => list.map((el) => el.dataset.label))) expect(labels.has(id), id).toBe(true);
+    // And every labelled part has its words on the page.
+    const text = JSON.parse(await page.locator("[data-car3d] [data-text]").textContent());
+    for (const id of labels) if (id) expect(text.labels[id], id).toBeTruthy();
+  }
 });
