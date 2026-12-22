@@ -75,12 +75,12 @@
           "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
         },
         "radiator": {
-          "name": "Radyatör",
-          "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
+          "name": "Su radyatörü",
+          "does": "motorun suyunu soğutan ince kanatçıklı çekirdek (boyu ve yeri temsilî)"
         },
         "chimney": {
-          "name": "Baca",
-          "does": "sıcak havayı bölmenin üstünden atar"
+          "name": "Baca ve egzoz çıkışı",
+          "does": "baca sıcak havayı bölmeden atar; egzoz arkasındaki yuvadan çıkar"
         },
         "flipup": {
           "name": "Kanatçık",
@@ -89,6 +89,18 @@
         "bargeboard": {
           "name": "Barge board",
           "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        },
+        "winglet": {
+          "name": "Küçük kanat",
+          "does": "arka tekerleğin önünde, bölmenin üstünde bastırma için küçük kanat"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "her yanda bir tane, su radyatörünün yanında; motor yağını soğutur (temsilî)"
         }
       },
       "controls": "Parçalar",
@@ -124,12 +136,12 @@
           "does": "houses the radiators; the undercut feeds air to the diffuser"
         },
         "radiator": {
-          "name": "Radiator",
-          "does": "the finned core that cools water and oil"
+          "name": "Water radiator",
+          "does": "the finned core that cools the engine's water (size and place representative)"
         },
         "chimney": {
-          "name": "Chimney",
-          "does": "lets hot air out through the top of the pod"
+          "name": "Chimney and exhaust outlet",
+          "does": "the chimney lets hot air out of the pod; the exhaust leaves through the cowl behind it"
         },
         "flipup": {
           "name": "Flip-up",
@@ -138,6 +150,18 @@
         "bargeboard": {
           "name": "Barge board",
           "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        },
+        "winglet": {
+          "name": "Winglet",
+          "does": "a small wing on the pod ahead of the rear wheel, for downforce"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "one each side, beside the water radiator; cools the engine's oil (representative)"
         }
       },
       "controls": "Parts",

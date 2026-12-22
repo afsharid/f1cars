@@ -83,6 +83,6 @@ export function inside2004(CAR, S, M = model()) {
   M.parts.push(blade("chassis", "carbon2", "cooling.headerbracket", [hx, 31, hz + 5], [hx, hy - 3, hz + 5], 2.4, 0.8));
   hose("chassis", "pad", [[hx, hy, hz + 0.4], [hx, hy + 0.2, hz - 5], [hx - 3, hy - 2, hz - 11], [-43, 41, 19]], 0.6, "cooling.headerhose", "header");
 
-  fuelbay(M);
+  fuelbay(M, S.bayLow);
   return M;
 }

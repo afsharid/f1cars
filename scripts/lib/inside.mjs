@@ -85,14 +85,15 @@ export function corners(M, CAR, { front, rear, thick = 3.4, rows = 4, pistons = 
 }
 
 // The survival cell's rear opening with its engine studs, and the fuel cell that stands in it.
-export function fuelbay(M) {
+// `low` lowers the frame's upper corners and pulls them in, for tubs that end low under the engine cover.
+export function fuelbay(M, low = 0) {
   const { studs, shape, tube } = tools(M);
   // ---------- behind the tub: the opening the fuel cell (and a hybrid's energy store) sits in ----------
   // In the view it slides out into the engine's bay once the engine is off.
-  const opening = rounded([[-28, 7.4], [28, 7.4], [28, 50], [22, 62.4], [-22, 62.4], [-28, 50]], 3, 5);
+  const opening = rounded([[-28, 7.4], [28, 7.4], [28, 50 - low], [22 - low * 0.6, 62.4 - low], [-22 + low * 0.6, 62.4 - low], [-28, 50 - low]], 3, 5);
   shape("chassis", "void", XF, opening, -40.12, -40.02, 0, "chassis.bay");
-  shape("chassis", "carbon2", XF, rounded([[-30.4, 6.4], [30.4, 6.4], [30.4, 51], [23.4, 64.8], [-23.4, 64.8], [-30.4, 51]], 3.4, 5), -40.6, -40, 0.15, "chassis.bayframe", "enginestud", [opening]);
-  for (const [y0, z0] of [[-29.2, 9.6], [29.2, 9.6], [-29.2, 30], [29.2, 30], [-18, 63.6], [18, 63.6]]) {
+  shape("chassis", "carbon2", XF, rounded([[-30.4, 6.4], [30.4, 6.4], [30.4, 51 - low], [23.4 - low * 0.6, 64.8 - low], [-23.4 + low * 0.6, 64.8 - low], [-30.4, 51 - low]], 3.4, 5), -40.6, -40, 0.15, "chassis.bayframe", "enginestud", [opening]);
+  for (const [y0, z0] of [[-29.2, 9.6], [29.2, 9.6], [-29.2, 30], [29.2, 30], [-18 + low * 0.6, 63.6 - low], [18 - low * 0.6, 63.6 - low]]) {
     M.cyl("chassis", "alu", frameAlong([-40.4, y0, z0], [-1, 0, 0]), 0, 0.7, 1.35, { name: "chassis.enginestud", label: "enginestud" });
     M.cyl("chassis", "steel", frameAlong([-40.4, y0, z0], [-1, 0, 0]), 0, 3.4, 0.6, { name: "chassis.enginestud", label: "enginestud" });
   }

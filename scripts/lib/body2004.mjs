@@ -135,7 +135,7 @@ export function body2004(S) {
     if (S.keel) add({ kind: "sweep", piece: "chassis", mat: M.keel ?? M.body, name: "sculpt.keel", F: XF, caps: [M.keel ?? M.body, M.keel ?? M.body], stations: range(S.keel.x[0], S.keel.x[1], 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: S.keel.a(x), zb: S.keel.z(x), zt: TUB.zb(x) + 3, nTop: 6, nBot: 2.6, N: 28 })) })) });
     // Pitot mast and telemetry aerials on the nose.
     const [px, ph] = S.pitot;
-    add(blade("chassis", M.body, "sculpt.pitot", [px, 0, TUB.zt(px) - 0.6], [px - 0.8, 0, TUB.zt(px) + ph], 2.6, 0.5), { kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[px - 1.4, 0, TUB.zt(px) + ph], [px + 5, 0, TUB.zt(px) + ph + 0.4]], r: 0.22 });
+    add(blade("chassis", M.mast ?? M.body, "sculpt.pitot", [px, 0, TUB.zt(px) - 0.6], [px - 0.8, 0, TUB.zt(px) + ph], 2.6, 0.5), { kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[px - 1.4, 0, TUB.zt(px) + ph], [px + 5, 0, TUB.zt(px) + ph + 0.4]], r: 0.22 });
     for (const [x, h] of S.aerials) add({ kind: "tube", piece: "chassis", mat: "black", name: "sculpt.aerial", points: [[x, 0, TUB.zt(x) - 0.5], [x, 0, TUB.zt(x) + h / 2], [x, 0, TUB.zt(x) + h]], r: 0.14 });
 
     // ---- cockpit: windscreen lip, seat, belts, headrest ----
@@ -151,12 +151,14 @@ export function body2004(S) {
 
     // ---- roll structure and airbox ----
     // The block behind the driver's head, the neck above it, and the box with its mouth: open 180 mm deep.
-    if (S.hoop) add({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.hoop", F: XF, caps: [M.airbox, M.airbox], stations: S.hoop.map(([x, a, zb, zt, n]) => ({ s: x, poly: roundPoly(superSection({ a, zb, zt, nTop: n ?? 2.6, nBot: 6, N: 40 })) })) });
+    if (S.hoop) add({ kind: "sweep", piece: "chassis", mat: M.hoop ?? M.airbox, name: "sculpt.hoop", F: XF, caps: [M.hoop ?? M.airbox, M.hoop ?? M.airbox], stations: S.hoop.map(([x, a, zb, zt, n]) => ({ s: x, poly: roundPoly(superSection({ a, zb, zt, nTop: n ?? 2.6, nBot: 6, N: 40 })) })) });
     const A = S.airbox;
     const egg = (x, k = 1) => superSection({ a: A.a(x) * k, zb: A.zc + (A.zb(x) - A.zc) * k, zt: A.zc + (A.zt(x) - A.zc) * k, nTop: A.n?.[0] ?? 2.2, nBot: A.n?.[1] ?? 2.4, N: 56 }).map(([y, z]) => [y * (1 + ((A.wedge ?? 0) * (z - A.zc)) / (A.zt(x) - A.zc)), z]);
     add({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "open"], stations: [...range(A.rear, A.front, 1.5).map((x) => ({ s: r3(x), poly: roundPoly(egg(x)) })), { s: r3(A.front + 0.7), poly: roundPoly(egg(A.front, 0.95)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88)) }] });
     add({ kind: "sweep", piece: "chassis", mat: "black", name: "sculpt.throat", F: XF, caps: ["void", "open"], stations: [{ s: r3(A.front - 14), poly: roundPoly(egg(A.front, (A.lip ?? 0.88) * 0.86)) }, { s: r3(A.front + 0.6), poly: roundPoly(egg(A.front, A.lip ?? 0.88)) }] });
-    if (A.neck) add({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.neck", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [M.airbox, M.airbox], stations: A.neck.map(([z, x0, x1, w]) => ({ s: z, poly: roundPoly(superSection({ a: (x1 - x0) / 2, zb: -w, zt: w, nTop: 2.8, nBot: 2.8, N: 40 }).map(([u, v]) => [u + (x0 + x1) / 2, v])) })) });
+    // The neck, in the airbox's colour or in two from A.split upwards.
+    const neck = (mat, rows) => add({ kind: "sweep", piece: "chassis", mat, name: "sculpt.neck", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [mat, mat], stations: rows.map(([z, x0, x1, w]) => ({ s: z, poly: roundPoly(superSection({ a: (x1 - x0) / 2, zb: -w, zt: w, nTop: 2.8, nBot: 2.8, N: 40 }).map(([u, v]) => [u + (x0 + x1) / 2, v])) })) });
+    if (A.neck) for (const [mat, rows] of A.split ? [[M.hoop ?? M.airbox, A.neck.filter(([z]) => z <= A.split)], [M.airbox, A.neck.filter(([z]) => z >= A.split)]] : [[M.airbox, A.neck]]) neck(mat, rows);
     // The camera housing on the airbox and the blades beside it.
     if (S.tcam) {
       const { x, z, half, chord = 9, mat = "carbon", foot } = S.tcam;

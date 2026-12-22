@@ -2,6 +2,9 @@
 // Units: 1 = 10 mm. Sources in sources.md.
 import { prefixStates, springStates, uniformStates, reversalsOf } from "../../kit/kit/audit.mjs";
 
+// The dark blue of the bodywork, read from photographs; the car and its systems' own pages share it.
+export const PAINT = { navy: "#16225c" };
+
 export const CAR = {
   // Published: over 4,600 mm long, 1,800 mm wide, 950 mm tall (the model is 4,600 mm from the front wing's
   // endplates to the rear wing's).

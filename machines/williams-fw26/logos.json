@@ -1,179 +1,46 @@
 {
-  "note": "Placements after period photographs of the FW26 (Donington Grand Prix Collection, the gallery's race photographs). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the FW26 with its first nose: Regent Street and Indianapolis 2004 and the Donington collection's car (sources.md). Car number 3, as on the photographs. Model units (10 mm): x forward, y to the left, z up. allianz, bmw, castrol, fedex, hp, petrobras and reuters are published artwork; the rest is drawn by livery.mjs.",
   "placements": [
-    {
-      "logo": "bmw",
-      "part": "sculpt.tubnose",
-      "from": [
-        204,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 7
-    },
-    {
-      "logo": "reuters",
-      "part": "sculpt.tubnose",
-      "from": [
-        176,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 17
-    },
-    {
-      "logo": "hp",
-      "part": "sculpt.cover",
-      "from": [
-        -92,
-        200,
-        58
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true
-    },
-    {
-      "logo": "accenture",
-      "part": "sculpt.cover",
-      "from": [
-        -128,
-        200,
-        52
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "both": true
-    },
-    {
-      "logo": "castrol",
-      "part": "sculpt.podN",
-      "from": [
-        4,
-        200,
-        29
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 34
-    },
-    {
-      "logo": "castrol",
-      "part": "sculpt.podF",
-      "from": [
-        4,
-        -200,
-        29
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 34
-    },
-    {
-      "logo": "petrobras",
-      "part": "sculpt.mirror",
-      "from": [
-        39,
-        31,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 10,
-      "both": true
-    },
-    {
-      "logo": "fedex",
-      "part": "frontWing.main",
-      "from": [
-        236,
-        42,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 24,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "michelin",
-      "part": "frontWing.endplate",
-      "from": [
-        224,
-        200,
-        9
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "allianz",
-      "part": "rearWing.endplate",
-      "from": [
-        -196,
-        200,
-        60
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true
-    },
-    {
-      "logo": "hp",
-      "part": "rearWing.endplate",
-      "from": [
-        -196,
-        200,
-        74
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 9,
-      "both": true
-    }
+    {"logo": "livery-tub", "part": "sculpt.tubnose", "from": [79, 200, 39], "dir": [0, -1, 0], "width": 242, "at": [79, 20, 39], "depth": 40, "facing": 0.02, "px": 2048, "paint": "gloss", "both": true, "mirror": true},
+    {"logo": "livery-tubtop", "part": "sculpt.tubnose", "from": [6, 0, 200], "dir": [0, 0, -1], "width": 68, "at": [6, 0, 60], "depth": 30, "facing": 0.05, "paint": "gloss"},
+    {"logo": "livery-nose", "part": "sculpt.tubnose", "from": [130.5, 0, 200], "dir": [0, 0, -1], "width": 44, "at": [130.5, 0, 60], "depth": 40, "facing": 0.1, "px": 2048},
+    {"logo": "livery-nose", "part": "sculpt.tuskN", "from": [130.5, 0, 210], "dir": [0, 0, -1], "width": 44, "at": [130.5, 0, 60], "depth": 40, "facing": 0.1, "px": 2048},
+    {"logo": "livery-nose", "part": "sculpt.tuskF", "from": [130.5, 0, 210], "dir": [0, 0, -1], "width": 44, "at": [130.5, 0, 60], "depth": 40, "facing": 0.1, "px": 2048},
+    {"logo": "livery-cover", "part": "sculpt.cover", "from": [-93, 200, 70], "dir": [0, -1, 0], "width": 134, "at": [-93, 8, 70], "depth": 40, "facing": 0.02, "px": 2048, "paint": "gloss", "both": true, "mirror": true},
+    {"logo": "livery-podtop", "part": "sculpt.podN", "from": [-44, 43, 210], "dir": [0, 0, -1], "width": 164, "at": [-44, 43, 60], "depth": 60, "facing": 0.05, "px": 2048, "paint": "gloss", "up": [0, -1, 0]},
+    {"logo": "livery-podtop", "part": "sculpt.podN", "from": [-44, 43, -100], "dir": [0, 0, 1], "width": 164, "at": [-44, 43, 36], "depth": 60, "facing": 0.05, "px": 2048, "paint": "gloss", "up": [0, -1, 0], "mirror": true},
+    {"logo": "livery-podtop", "part": "sculpt.podF", "from": [-44, -43, 210], "dir": [0, 0, -1], "width": 164, "at": [-44, -43, 60], "depth": 60, "facing": 0.05, "px": 2048, "paint": "gloss", "up": [0, 1, 0], "mirror": true},
+    {"logo": "livery-podtop", "part": "sculpt.podF", "from": [-44, -43, -100], "dir": [0, 0, 1], "width": 164, "at": [-44, -43, 36], "depth": 60, "facing": 0.05, "px": 2048, "paint": "gloss", "up": [0, 1, 0]},
+    {"logo": "livery-pod", "part": "sculpt.podN", "from": [-44, 200, 39], "dir": [0, -1, 0], "width": 164, "at": [-44, 40, 39], "depth": 70, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-pod", "part": "sculpt.podF", "from": [-44, -200, 39], "dir": [0, 1, 0], "width": 164, "at": [-44, -40, 39], "mirror": true, "depth": 70, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-pod", "part": "sculpt.gillN", "from": [-44, 200, 39], "dir": [0, -1, 0], "width": 164, "at": [-44, 40, 39], "depth": 70, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-pod", "part": "sculpt.gillF", "from": [-44, -200, 39], "dir": [0, 1, 0], "width": 164, "at": [-44, -40, 39], "mirror": true, "depth": 70, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "hp-disc", "part": "sculpt.podN", "from": [-4.4, 200, 29.4], "dir": [0, -1, 0], "width": 27, "at": [-4.4, 66, 29.4], "depth": 30, "px": 1024},
+    {"logo": "hp-disc", "part": "sculpt.podF", "from": [-4.4, -200, 29.4], "dir": [0, 1, 0], "width": 27, "at": [-4.4, -66, 29.4], "depth": 30, "px": 1024},
+    {"logo": "castrol-box", "part": "sculpt.tubnose", "from": [77, 200, 36.4], "dir": [0, -1, 0], "width": 52, "at": [77, 22, 36.4], "depth": 20, "px": 1536, "both": true},
+    {"logo": "allianz-word", "part": "sculpt.cover", "from": [-77.4, 200, 73.6], "dir": [0, -1, 0], "width": 75, "at": [-77.4, 8, 73.6], "depth": 30, "px": 2048, "both": true},
+    {"logo": "bmw-power", "part": "sculpt.cover", "from": [-74, 126, 166], "dir": [0, -0.7, -0.714], "width": 52, "at": [-74, 21, 58.6], "depth": 16, "px": 1024, "both": true, "up": [0, 0, 1]},
+    {"logo": "niquitin", "part": "sculpt.podN", "from": [7, 117.0, 185.9], "dir": [0, -0.5, -0.866], "width": 44, "at": [7, 42, 56], "depth": 16, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "niquitin", "part": "sculpt.podF", "from": [7, -117.0, 185.9], "dir": [0, 0.5, -0.866], "width": 44, "at": [7, -42, 56], "depth": 16, "px": 1024, "up": [0, 0, 1]},
+    {"logo": "bud", "part": "sculpt.airbox", "from": [-31, 200, 91], "dir": [0, -1, 0], "width": 24, "at": [-31, 8, 91], "depth": 16, "px": 1024, "both": true},
+    {"logo": "bmw-nose", "part": "sculpt.hoop", "from": [100, 0, 73.4], "dir": [-1, 0, 0], "width": 9, "at": [-13, 0, 73.4], "depth": 6},
+    {"logo": "bmw-nose", "part": "sculpt.tubnose", "from": [196, 0, 200], "dir": [0, 0, -1], "width": 8.6, "at": [196, 0, 52], "depth": 10},
+    {"logo": "williams-f1", "part": "sculpt.tubnose", "from": [217, 0, 200], "dir": [-0.55, 0, -1], "width": 13, "at": [217.4, 0, 43], "depth": 6},
+    {"logo": "reuters-nose", "part": "sculpt.tubnose", "from": [163, 0, 200], "dir": [0, 0, -1], "width": 24, "at": [163, 0, 62], "depth": 10},
+    {"logo": "bud", "part": "sculpt.tubnose", "from": [92, 0, 200], "dir": [0, 0, -1], "width": 27, "at": [92, 0, 66], "depth": 10, "px": 1024},
+    {"logo": "petrobras-white", "part": "sculpt.mirrorN", "from": [194, 36, 71.4], "dir": [-1, 0, 0], "width": 12.6, "at": [44, 36, 71.4], "depth": 8},
+    {"logo": "petrobras-white", "part": "sculpt.mirrorF", "from": [194, -36, 71.4], "dir": [-1, 0, 0], "width": 12.6, "at": [44, -36, 71.4], "depth": 8},
+    {"logo": "michelin-arm", "part": "frontN.leg", "from": [164, 33, 200], "dir": [0, 0, -1], "width": 24, "up": [-0.89, -0.45, 0], "at": [164, 33, 46.8], "depth": 3, "facing": 0.3},
+    {"logo": "michelin-arm", "part": "frontF.leg", "from": [164, -33, 200], "dir": [0, 0, -1], "width": 24, "up": [-0.89, 0.45, 0], "at": [164, -33, 46.8], "depth": 3, "facing": 0.3},
+    {"logo": "number-3", "part": "frontWing.main", "from": [233, 0, 200], "dir": [0, 0, -1], "width": 10, "at": [233, 0, 14], "depth": 8},
+    {"logo": "hp-panel", "part": "frontWing.main", "from": [231, 44, 200], "dir": [0, 0, -1], "width": 33, "at": [231, 44, 16], "depth": 10, "px": 1024, "both": true},
+    {"logo": "fedex-flap", "part": "frontWing.flap", "from": [208, 45, 200], "dir": [0, 0, -1], "width": 35, "at": [208, 45, 24], "depth": 14, "px": 1024, "both": true},
+    {"logo": "allianz-word", "part": "frontWing.endplate", "from": [214.6, 200, 18.8], "dir": [0, -1, 0], "width": 42, "at": [214.6, 66.6, 18.8], "depth": 4, "px": 1024, "both": true},
+    {"logo": "invent", "part": "rearWing.flap", "from": [-194.8, 0, 200], "dir": [0, 0, -1], "width": 90, "at": [-194.8, 0, 79], "depth": 30, "facing": 0.1, "px": 2048},
+    {"logo": "livery-rearplate", "part": "rearWing.endplate", "from": [-194.6, 200, 63.4], "dir": [0, -1, 0], "width": 28, "at": [-194.6, 50, 63.4], "depth": 6, "px": 1024, "both": true},
+    {"logo": "tyre-michelin", "part": "frontN.tyre", "from": [150, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [150, 89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.4, 0, 1]},
+    {"logo": "tyre-michelin", "part": "frontF.tyre", "from": [150, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [150, -89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.4, 0, 1]},
+    {"logo": "tyre-michelin", "part": "rearN.tyre", "from": [-155, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [-155, 89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "tyre-michelin", "part": "rearF.tyre", "from": [-155, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [-155, -89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]}
   ]
 }

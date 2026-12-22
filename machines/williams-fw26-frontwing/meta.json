@@ -9,8 +9,8 @@
     "tr": "FW26 ön kanadı"
   },
   "summary": {
-    "en": "The FW26's front wing hung from the walrus nose: a spoon-shaped main plane carried on two sloping tusks, flaps only outboard of them, endplates with footplates and vanes. With no long nose above it, the middle of the wing is left open so more air reaches the floor.",
-    "tr": "FW26'nın mors burna asılı ön kanadı: iki eğik fildişinin taşıdığı kaşık biçimli ana yüzey, yalnız onların dışında kalan flap'ler, ayak plakalı ve kanatçıklı uç plakaları. Üstünde uzun bir burun olmadığı için kanadın ortası açık kalır; tabana daha çok hava gider."
+    "en": "The FW26's front wing hung from the walrus nose: a spoon-shaped main plane and one wide flap, carried on two sloping tusks between plain endplates. With no long nose above it, the middle of the wing stays open; the flap is shallow there, so more air reaches the floor.",
+    "tr": "FW26'nın mors burna asılı ön kanadı: iki eğik fildişinin taşıdığı kaşık biçimli ana yüzey ve tek geniş flap, sade uç plakaları arasında. Üstünde uzun bir burun olmadığı için kanadın ortası açık kalır; flap orada alçalır ve tabana daha çok hava gider."
   },
   "specs": [
     {
@@ -29,8 +29,8 @@
         "tr": "Flap'ler"
       },
       "value": {
-        "en": "two each side, outboard of the tusks only; angle adjusted for each circuit",
-        "tr": "her yanda iki tane, yalnız fildişlerinin dışında; açısı piste göre ayarlanır"
+        "en": "one across the full width: deep outboard of the tusks, shallow between them; angle adjusted for each circuit",
+        "tr": "boydan boya tek flap: fildişlerinin dışında geniş, aralarında dar; açısı piste göre ayarlanır"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, curved top, footplate turned out, inner vane",
-        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+        "en": "curved top edge, footplate turned out, two small curled shelves at the top",
+        "tr": "kavisli üst kenar, dışa dönük ayak plakası, üstünde kıvrık iki küçük raf"
       }
     },
     {
@@ -66,19 +66,15 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 3 grup",
       "groups": {
         "flaps": {
-          "name": "Flap'ler",
-          "say": "flap'ler ve ayar braketleri kalkar"
+          "name": "Flap",
+          "say": "flap ve ayar parçaları kalkar"
         },
         "endplates": {
           "name": "Uç plakaları",
           "say": "uç plakaları yanlara açılır"
-        },
-        "tusks": {
-          "name": "Fildişleri",
-          "say": "kanadı burna asan iki fildişi"
         },
         "main": {
           "name": "Ana yüzey",
@@ -91,12 +87,8 @@
           "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
         },
         "fwflap": {
-          "name": "Alt flap",
-          "does": "fildişlerinin dışında; açısı değiştirilerek ön-arka denge ayarlanır"
-        },
-        "fwflap2": {
-          "name": "Üst flap",
-          "does": "dışta, daha dik; ön tekerleğe giden havayı yönlendirir"
+          "name": "Flap",
+          "does": "kanadı boydan boya geçen tek parça, fildişleri arasında dar; açısıyla ön-arka denge ayarlanır"
         },
         "gurney": {
           "name": "Gurney şeridi",
@@ -113,33 +105,21 @@
         "footplate": {
           "name": "Ayak plakası",
           "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
-        },
-        "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
-        },
-        "tusk": {
-          "name": "Fildişi",
-          "does": "mors burnun iki eğik taşıyıcısından biri: kanadı kısa burna asar, burnun altını açık bırakır"
         }
       },
       "controls": "Parçalar",
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler FW26'nın lansman hâlinin fotoğraflarına göre çizildi; gerçek profiller ve açılar açıklanmadı."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 3 groups",
       "groups": {
         "flaps": {
-          "name": "Flaps",
-          "say": "the flaps and adjusters lift off"
+          "name": "Flap",
+          "say": "the flap and its adjusters lift off"
         },
         "endplates": {
           "name": "Endplates",
           "say": "the endplates come away sideways"
-        },
-        "tusks": {
-          "name": "Tusks",
-          "say": "the two tusks that hang it from the nose"
         },
         "main": {
           "name": "Main plane",
@@ -152,12 +132,8 @@
           "does": "makes most of the front downforce; the middle is the flat section the rules require"
         },
         "fwflap": {
-          "name": "Lower flap",
-          "does": "outboard of the tusks; its angle sets the front-to-rear balance"
-        },
-        "fwflap2": {
-          "name": "Upper flap",
-          "does": "outboard and steeper; turns the air heading for the front wheel"
+          "name": "Flap",
+          "does": "one piece across the wing, shallow between the tusks; its angle sets the front-to-rear balance"
         },
         "gurney": {
           "name": "Gurney strip",
@@ -174,14 +150,6 @@
         "footplate": {
           "name": "Footplate",
           "does": "the plate turned out at the endplate's foot; keeps the vortex low"
-        },
-        "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
-        },
-        "tusk": {
-          "name": "Tusk",
-          "does": "one of the walrus nose's two sloping spars: it hangs the wing from the short nose and leaves the space under the nose open"
         }
       },
       "controls": "Parts",
