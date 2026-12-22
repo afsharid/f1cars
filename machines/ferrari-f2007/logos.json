@@ -1,260 +1,50 @@
 {
-  "note": "Placements after photographs of the F2007 in 2007 (Malaysia, Britain, Belgium, Brazil; chassis 259 on show). Marlboro as the car carried it where tobacco branding was allowed in 2007 (Bahrain, Monaco, China), in white lettering; elsewhere a bar code stood in the same places. Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the F2007 in 2007 (Britain, Monaco, Belgium, Brazil) and of chassis 259 and 260 on show. Marlboro stands where tobacco branding was allowed in 2007 (Bahrain, Monaco, China); elsewhere a bar code stood in the same places (sources.md). Model units (10 mm): x forward, y to the left, z up. Everything but amd, bridgestone, shell, marlboro, martini, prancing-horse, acer, skf, brembo and mahle is drawn by livery.mjs.",
   "placements": [
-    {
-      "logo": "marlboro",
-      "part": "sculpt.cover",
-      "from": [
-        -72,
-        200,
-        95
-      ],
-      "dir": [
-        0,
-        -1,
-        -0.3
-      ],
-      "width": 40,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "marlboro",
-      "part": "rearWing.endplate",
-      "from": [
-        -181,
-        200,
-        70
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "marlboro",
-      "part": "sculpt.tubnose",
-      "from": [
-        118,
-        200,
-        46
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 34,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "shell",
-      "part": "sculpt.podN",
-      "from": [
-        -30,
-        200,
-        28
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22
-    },
-    {
-      "logo": "shell",
-      "part": "sculpt.podF",
-      "from": [
-        -30,
-        -200,
-        28
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 22
-    },
-    {
-      "logo": "shell",
-      "part": "sculpt.tubnose",
-      "from": [
-        202,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 13
-    },
-    {
-      "logo": "alice",
-      "part": "sculpt.tubnose",
-      "from": [
-        216,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 11
-    },
-    {
-      "logo": "martini",
-      "part": "sculpt.tubnose",
-      "from": [
-        228,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 10
-    },
-    {
-      "logo": "bridgestone",
-      "part": "frontWing.endplate",
-      "from": [
-        236,
-        200,
-        13.5
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 26,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "fiat",
-      "part": "sculpt.tubnose",
-      "from": [
-        240,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 6,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "prancing-horse",
-      "part": "sculpt.tubnose",
-      "from": [
-        72,
-        200,
-        47
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 6,
-      "both": true
-    },
-    {
-      "logo": "prancing-horse",
-      "part": "sculpt.tubnose",
-      "from": [
-        252,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 3
-    },
-    {
-      "logo": "alice",
-      "part": "frontWing.endplate",
-      "from": [
-        238,
-        200,
-        20
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22,
-      "both": true
-    },
-    {
-      "logo": "amd",
-      "part": "rearWing.endplate",
-      "from": [
-        -181,
-        200,
-        50
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "acer",
-      "part": "sculpt.podN",
-      "from": [
-        -64,
-        200,
-        14
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "acer",
-      "part": "sculpt.podF",
-      "from": [
-        -64,
-        -200,
-        14
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 14,
-      "tint": "#ffffff"
-    }
+    {"logo": "marlboro-white", "part": "sculpt.cover", "from": [-71.6, 200, 79.4], "dir": [0, -1, 0], "width": 61, "at": [-71.6, 8, 79.4], "depth": 30, "px": 2048, "both": true},
+    {"logo": "livery-streaks", "part": "sculpt.cover", "from": [-116, 200, 64], "dir": [0, -1, 0], "width": 40, "at": [-116, 8, 64], "depth": 40, "px": 1536, "paint": "gloss", "both": true, "mirror": true},
+    {"logo": "livery-board", "part": "sculpt.bargeboardN", "from": [77, 200, 27], "dir": [0, -1, 0], "width": 70, "at": [77, 50, 27], "depth": 60, "facing": 0.02, "px": 2048, "paint": "gloss"},
+    {"logo": "livery-board", "part": "sculpt.bargeboardF", "from": [77, -200, 27], "dir": [0, 1, 0], "width": 70, "at": [77, -50, 27], "depth": 60, "facing": 0.02, "px": 2048, "paint": "gloss", "mirror": true},
+    {"logo": "marlboro-plain", "part": "sculpt.bargeboardN", "from": [100, 200, 35.4], "dir": [0, -1, 0], "width": 16, "at": [100, 38, 35.4], "depth": 12},
+    {"logo": "marlboro-plain", "part": "sculpt.bargeboardF", "from": [100, -200, 35.4], "dir": [0, 1, 0], "width": 16, "at": [100, -38, 35.4], "depth": 12},
+    {"logo": "ferrari-shield", "part": "sculpt.tubnose", "from": [90, 200, 49.6], "dir": [0, -1, 0], "width": 13.8, "both": true},
+    {"logo": "shell-badge", "part": "sculpt.podN", "from": [8, 200, 41.6], "dir": [0, -1, 0], "width": 31, "at": [8, 66, 41.6], "depth": 34, "px": 1536},
+    {"logo": "shell-badge", "part": "sculpt.podF", "from": [8, -200, 41.6], "dir": [0, 1, 0], "width": 31, "at": [8, -66, 41.6], "depth": 34, "px": 1536},
+    {"logo": "suppliers", "part": "sculpt.podN", "from": [-64, 200, 21], "dir": [0, -1, 0], "width": 47, "at": [-64, 50, 21], "depth": 34, "px": 1536},
+    {"logo": "suppliers", "part": "sculpt.podF", "from": [-64, -200, 21], "dir": [0, 1, 0], "width": 47, "at": [-64, -50, 21], "depth": 34, "px": 1536},
+    {"logo": "marlboro-plain", "part": "sculpt.collarN", "from": [-10, 139.5, 162.6], "dir": [0, -0.75, -0.66], "width": 17, "at": [-10, 27, 63.6], "depth": 16, "up": [0.12, 0, 1]},
+    {"logo": "marlboro-plain", "part": "sculpt.collarF", "from": [-10, -139.5, 162.6], "dir": [0, 0.75, -0.66], "width": 17, "at": [-10, -27, 63.6], "depth": 16, "up": [0.12, 0, 1]},
+    {"logo": "marlboro-plain", "part": "sculpt.mirrorN", "from": [193, 65, 71.4], "dir": [-1, 0, 0], "width": 9.4, "at": [43, 65, 71.4], "depth": 8},
+    {"logo": "marlboro-plain", "part": "sculpt.mirrorF", "from": [193, -65, 71.4], "dir": [-1, 0, 0], "width": 9.4, "at": [43, -65, 71.4], "depth": 8},
+    {"logo": "scuderia-tab", "part": "sculpt.hoop", "from": [-18.4, 200, 72.6], "dir": [0, -1, 0], "width": 7.6, "at": [-18.4, 14, 72.6], "depth": 14, "both": true},
+    {"logo": "fiat-word", "part": "podN.hornplate", "from": [-111, 200, 48.2], "dir": [0, -1, 0], "width": 8.4, "at": [-111, 57, 48.2], "depth": 8},
+    {"logo": "fiat-word", "part": "podF.hornplate", "from": [-111, -200, 48.2], "dir": [0, 1, 0], "width": 8.4, "at": [-111, -57, 48.2], "depth": 8},
+    {"logo": "marlboro-plain", "part": "podN.winglet", "from": [-66.0, 200.0, 60.6], "dir": [0, -1, 0], "width": 16, "at": [-66, 70.4, 60.6], "depth": 3},
+    {"logo": "marlboro-plain", "part": "podF.winglet", "from": [-66.0, -200.0, 60.6], "dir": [0, 1, 0], "width": 16, "at": [-66, -70.4, 60.6], "depth": 3},
+    {"logo": "mark-e", "part": "sculpt.cover", "from": [-38.6, -144.0, 152.0], "dir": [0, 0.8, -0.6], "width": 7, "at": [-38.6, -24, 62], "depth": 12},
+    {"logo": "mark-e", "part": "sculpt.collarF", "from": [-38.6, -144.0, 152.0], "dir": [0, 0.8, -0.6], "width": 7, "at": [-38.6, -24, 62], "depth": 12},
+    {"logo": "mark-n", "part": "sculpt.tubnose", "from": [68, -11, 200], "dir": [0, 0, -1], "width": 8, "at": [68, -11, 62], "depth": 10},
+    {"logo": "marlboro-white", "part": "sculpt.tubnose", "from": [111, 0, 200], "dir": [0, 0, -1], "width": 72, "at": [111, 0, 62], "depth": 10, "px": 2048, "up": [0, 1, 0]},
+    {"logo": "number-6", "part": "sculpt.tubnose", "from": [170, 0, 200], "dir": [0, 0, -1], "width": 20, "at": [170, 0, 60], "depth": 12},
+    {"logo": "shell-badge", "part": "sculpt.tubnose", "from": [190.4, 0, 200], "dir": [-0.2, 0, -1], "width": 23.4, "at": [190.4, 0, 57.4], "depth": 14},
+    {"logo": "alice-brush", "part": "sculpt.tubnose", "from": [209, 0, 200], "dir": [-0.28, 0, -1], "width": 21, "at": [209, 0, 53.6], "depth": 12},
+    {"logo": "martini-bar", "part": "sculpt.tubnose", "from": [221.8, 0, 200], "dir": [-0.38, 0, -1], "width": 17.6, "at": [221.8, 0, 49.4], "depth": 12},
+    {"logo": "bridgestone-b", "part": "sculpt.tubnose", "from": [231.6, 0, 200], "dir": [-0.45, 0, -1], "width": 10.4, "at": [231.6, 0, 45.8], "depth": 12},
+    {"logo": "fiat-word", "part": "sculpt.tubnose", "from": [240.6, 0, 200], "dir": [-0.55, 0, -1], "width": 12.4, "at": [240.6, 0, 41.6], "depth": 12},
+    {"logo": "ferrari-badge", "part": "sculpt.tubnose", "from": [248, 0, 200], "dir": [-0.7, 0, -1], "width": 4, "at": [248, 0, 37], "depth": 12},
+    {"logo": "shell-vpower", "part": "frontWing.upper", "from": [235.6, 46, 200], "dir": [0, 0, -1], "width": 27, "at": [235.6, 46, 31], "depth": 14, "both": true},
+    {"logo": "marlboro-plain", "part": "frontWing.upper", "from": [225, 50.6, 200], "dir": [0, 0, -1], "width": 15, "at": [225, 50.6, 31], "depth": 14, "both": true},
+    {"logo": "alice-brush", "part": "frontWing.endplate", "from": [215.6, 200, 27.4], "dir": [0, -1, 0], "width": 33, "at": [215.6, 66, 27.4], "both": true},
+    {"logo": "flag-it", "part": "frontWing.pylon", "from": [235.6, 200, 24.4], "dir": [0, -1, 0], "width": 8.4, "at": [235.6, 10.2, 24.4], "depth": 2, "up": [-0.06, 0, 1], "both": true},
+    {"logo": "livery-rearplate-n", "part": "rearWing.endplate", "from": [-186, 200, 63], "dir": [0, -1, 0], "width": 60, "at": [-186, 50, 63], "depth": 6, "px": 2048},
+    {"logo": "livery-rearplate-f", "part": "rearWing.endplate", "from": [-186, -200, 63], "dir": [0, 1, 0], "width": 60, "at": [-186, -50, 63], "depth": 6, "px": 2048},
+    {"logo": "marlboro-white", "part": "rearWing.main", "from": [-175.8, 0, 200], "dir": [0, 0, -1], "width": 86, "at": [-175.8, 0, 81], "depth": 40, "px": 2048, "facing": 0.1},
+    {"logo": "marlboro-white", "part": "rearWing.flap", "from": [-175.8, 0, 200], "dir": [0, 0, -1], "width": 86, "at": [-175.8, 0, 81], "depth": 40, "px": 2048, "facing": 0.1},
+    {"logo": "marlboro-wing", "part": "rearWing.main", "from": [-330, 0, 80.6], "dir": [1, 0, 0], "width": 86, "at": [-182, 0, 80.6], "depth": 22, "px": 2048, "facing": 0.05, "up": [0, 0, 1]},
+    {"logo": "marlboro-wing", "part": "rearWing.flap", "from": [-330, 0, 80.6], "dir": [1, 0, 0], "width": 86, "at": [-182, 0, 80.6], "depth": 30, "px": 2048, "facing": 0.05, "up": [0, 0, 1]},
+    {"logo": "tyre-potenza", "part": "frontN.tyre", "from": [158.5, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [158.5, 89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-potenza", "part": "frontF.tyre", "from": [158.5, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [158.5, -89.5, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-potenza", "part": "rearN.tyre", "from": [-155, 200, 33], "dir": [0, -1, 0], "width": 72, "at": [-155, 89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "tyre-potenza", "part": "rearF.tyre", "from": [-155, -200, 33], "dir": [0, 1, 0], "width": 72, "at": [-155, -89.25, 33], "depth": 12, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]}
   ]
 }

@@ -188,7 +188,7 @@ export function body2004(S) {
     const depth = S.mouth.depth ?? 2.4;
     const podStations = [...range(POD.rear, POD.front, 1.5).map((x) => ({ s: r3(x), poly: lean(x, podOutline(x)) })), ...[[0.3, 0.55], [0.62, 0.86], [0.88, 1], [1, 0.8]].map(([t, d]) => ({ s: r3(POD.front + depth * d), poly: lean(POD.front, mix(front, M0, t)) }))];
     add(...both({ kind: "sweep", piece: "podN", mat: M.pod ?? M.body, name: "sculpt.podN", F: XF, caps: [M.pod ?? M.body, "open"], stations: podStations }));
-    add(...both({ kind: "sweep", piece: "podN", mat: "carbon2", name: "sculpt.ductN", F: XF, caps: ["void", "open"], stations: (S.mouth.duct ?? [[-46, 0.94], [-30, 1], [-6, 0.96], [0, 1]]).map(([d, k]) => ({ s: r3(POD.front + depth * 0.8 + d), poly: lean(POD.front, mouth(k)) })) }));
+    add(...both({ kind: "sweep", piece: "podN", mat: M.duct ?? "carbon2", name: "sculpt.ductN", F: XF, caps: ["void", "open"], stations: (S.mouth.duct ?? [[-46, 0.94], [-30, 1], [-6, 0.96], [0, 1]]).map(([d, k]) => ({ s: r3(POD.front + depth * 0.8 + d), poly: lean(POD.front, mouth(k)) })) }));
     // Gills in the pod's shoulder: a dark slit under a raised lip, following the skin.
     for (const { x, from: g0, to: g1, slant = 0, h = 0.8, w = 2.2 } of S.gills ?? []) {
       const line = range(g0, g1, (g1 - g0) / 9);

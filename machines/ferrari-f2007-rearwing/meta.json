@@ -9,8 +9,8 @@
     "tr": "F2007 arka kanadı"
   },
   "summary": {
-    "en": "Two elements between big louvred endplates, a beam wing below and one central pylon on the gearbox, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
-    "tr": "Büyük panjurlu uç plakaları arasında iki eleman, altta bir kiriş kanat ve şanzımanın üstünde tek orta direk; 2005 kurallarıyla hepsi 2004'e göre 150 mm daha önde. Aracı dengeleyen arka bastırmayı üretir."
+    "en": "Two elements between tall endplates that step down at the rear, the main plane hanging deeper in the middle; a thin lower wing and two slim pylons, all 150 mm further forward than in 2004 under the 2005 rules. It makes the rear downforce that balances the car.",
+    "tr": "Arkada basamakla alçalan yüksek uç plakaları arasında iki eleman; ana yüzey ortada aşağı sarkar. Altta ince bir kanat ve iki ince direk vardır; 2005 kurallarıyla hepsi 2004'e göre 150 mm daha öndedir. Aracı dengeleyen arka bastırmayı üretir."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Elemanlar"
       },
       "value": {
-        "en": "main plane and a steep flap with a Gurney strip",
-        "tr": "ana yüzey ve Gurney şeritli dik bir flap"
+        "en": "a main plane deeper in the middle and a steep flap with a Gurney strip",
+        "tr": "ortası daha derin bir ana yüzey ve Gurney şeritli dik bir flap"
       }
     },
     {
@@ -29,8 +29,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "large, with five louvres near the top rear",
-        "tr": "büyük, üst arkada beş panjurlu"
+        "en": "tall, stepped down behind the flap; red outside, bare carbon inside",
+        "tr": "yüksek, flap'in arkasında basamaklı; dışı kırmızı, içi çıplak karbon"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "central pylon on the gearbox",
-        "tr": "şanzımanın üstünde orta direk"
+        "en": "two slim pylons on the gearbox (seen in photographs; how they are fixed is representative)",
+        "tr": "şanzımanın üstünde iki ince direk (fotoğraflarda görülür; bağlantı biçimi temsilî)"
       }
     },
     {
@@ -69,8 +69,8 @@
         "tr": "Genişlik"
       },
       "value": {
-        "en": "980 mm between the endplates in the model (the rule's limit is 1,000 mm; the real figure was not published)",
-        "tr": "modelde uç plakaları arasında 980 mm (kural sınırı 1.000 mm; gerçek değer açıklanmadı)"
+        "en": "988 mm between the endplates in the model (the rule's limit is 1,000 mm; the real figure was not published)",
+        "tr": "modelde uç plakaları arasında 988 mm (kural sınırı 1.000 mm; gerçek değer açıklanmadı)"
       }
     }
   ],
@@ -91,8 +91,8 @@
           "say": "alt kanat iner"
         },
         "pylon": {
-          "name": "Direk",
-          "say": "orta direk ayrılır"
+          "name": "Direkler",
+          "say": "iki direk ayrılır"
         },
         "main": {
           "name": "Ana yüzey",
@@ -114,15 +114,15 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanat uçlarındaki basınç farkını ayırır; panjurlar girdabı zayıflatır"
+          "does": "kanat uçlarındaki basınç farkını ayırır"
         },
         "beam": {
           "name": "Kiriş kanat",
           "does": "difüzörün çekişini artıran alçak kanat"
         },
         "rwpylon": {
-          "name": "Orta direk",
-          "does": "kanadı şanzımanna bağlar"
+          "name": "Direkler",
+          "does": "iki ince plaka kanadı şanzımana bağlar"
         }
       },
       "controls": "Parçalar",
@@ -144,8 +144,8 @@
           "say": "the lower wing drops away"
         },
         "pylon": {
-          "name": "Pylon",
-          "say": "the central pylon comes away"
+          "name": "Pylons",
+          "say": "the two pylons come away"
         },
         "main": {
           "name": "Main plane",
@@ -167,15 +167,15 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the tips; the louvres weaken the vortex"
+          "does": "keeps the pressures apart at the tips"
         },
         "beam": {
           "name": "Beam wing",
           "does": "the low wing that helps the diffuser pull"
         },
         "rwpylon": {
-          "name": "Central pylon",
-          "does": "carries the wing on the gearbox"
+          "name": "Pylons",
+          "does": "two slim plates carry the wing on the gearbox"
         }
       },
       "controls": "Parts",

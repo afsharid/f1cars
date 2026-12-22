@@ -30,6 +30,9 @@ export function frontWing2004(CAR, S, M = model()) {
     // Two flaps parted at cut2, or one that runs to the trailing edge.
     const flaps = S.cut2 ? [["frontWing.flap", "fwflap", S.cut1, S.z1, S.cut2, S.z2, mats.flap], ["frontWing.flap2", "fwflap2", S.cut2, S.z2, S.trail, S.zt, mats.flap2 ?? mats.flap]] : [["frontWing.flap", "fwflap", S.cut1, S.z1, S.trail, S.zt, mats.flap]];
     for (const [name, label, x0, z0, x1, z1, mat] of flaps) wing(M, "frontWing", mat, name, i, o, 1.6, (y) => between([x0(v(y)) - 1.1, z0(v(y)) + 1.1], [x1(v(y)), z1(v(y))], 0.08, 0.06), label, mats.under);
+    // An element of its own above them, from the nose's flank to the endplate, and the bare metal along the leading edges.
+    if (S.upper) wing(M, "frontWing", mats.flap, "frontWing.upper", side * S.upper.inner, o, 1.6, (y) => between([S.upper.lead(v(y)), S.upper.zl(v(y))], [S.upper.trail(v(y)), S.upper.zt(v(y))], 0.06, 0.04), "fwflap2", mats.under);
+    if (mats.edge) for (const [from, x, z] of [[S.inner ?? 0, (y) => S.cut1(y) - 1.1, (y) => S.z1(y) + 1.1], ...(S.upper ? [[S.upper.inner, S.upper.lead, S.upper.zl]] : [])]) M.parts.push({ kind: "tube", piece: "frontWing", mat: mats.edge, name: "frontWing.edge", points: range(from, span, 2.4).map((y) => [r3(x(y) - 0.2), r3(side * y), r3(z(y) + 0.1)]), r: 0.5, label: "fwflap" });
     M.parts.push({ kind: "tube", piece: "frontWing", mat: "carbon2", name: "frontWing.gurney", points: range((S.inner ?? 0) + 0.4, span - 0.6, 3).map((y) => [r3(S.trail(y)), r3(side * y), r3(S.zt(y) + 0.45)]), r: 0.2, label: "gurney" });
     // Slot-gap separators and the flap's adjuster.
     for (const y of S.brackets) for (const [x, z] of [[S.cut1(y), S.z1(y)], ...(S.cut2 ? [[S.cut2(y), S.z2(y)]] : [])]) M.shape("frontWing", "alu", YF, ccw([[x + 1.6, z - 0.2], [x - 2, z + 0.8], [x - 2.2, z + 1.7], [x + 1.4, z + 0.6]]), side * y - 0.14, side * y + 0.14, { name: "frontWing.bracket", label: "adjuster" });
@@ -78,8 +81,10 @@ export function floor2004(CAR, S, M = model()) {
   M.shape("chassis", "gold", F, mirror([[117, 0], [117, 11], [113, 15], [-155, 15], [-155, 0]]), REF - 1, REF, { bevel: 0.15, name: "chassis.plank", label: "plank" });
   for (const x of [96, 40, -20, -90, -140]) for (const y of [-7, 7]) M.lathe("chassis", "ti", frame([x, y, REF - 1.12], Z, X, Y), [[0, 0.1], [0, 2.4], [0.5, 2.4]], { name: "chassis.skid", label: "plank" });
   // Diffuser: a central channel and two outer ones, their roofs climbing from the rear axle, parted by fences.
+  // The central roof starts right on the reference plane, so that nothing shows between them from behind.
   for (const [y0, y1, x0, x1, z1] of S.channels) {
-    const roof = range(x0, x1, 4).map((x) => { const t = (x0 - x) / (x0 - x1); return [x, STEP * 0.75 + (z1 - STEP * 0.75) * t ** 1.35]; });
+    const z0 = y0 < 0 ? REF + 0.9 : STEP * 0.75;
+    const roof = range(x0, x1, 4).map((x) => { const t = (x0 - x) / (x0 - x1); return [x, z0 + (z1 - z0) * t ** 1.35]; });
     const skin = [...roof, ...[...roof].reverse().map(([x, z]) => [x, z + 0.7])];
     for (const side of y0 < 0 ? [1] : [1, -1]) M.shape("chassis", "carbon", YF, ccw(skin).map((p) => p.map(r3)), side > 0 ? y0 : -y1, side > 0 ? y1 : -y0, { bevel: 0.1, name: "chassis.diffuser", label: "diffuser" });
   }

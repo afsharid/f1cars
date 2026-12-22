@@ -83,3 +83,6 @@ export function groupStates() {
   frames.push(...springStates(STAGGER, { ...SPRING, reversals }), ...prefixStates(STAGGER));
   return { depth, frames };
 }
+
+// The 3D view's own paint: the bare silver along the front wing's leading edges.
+export const PAINT = { paintsilver: "#c4c8cd" };

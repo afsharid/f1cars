@@ -9,8 +9,8 @@
     "tr": "F2007 yan bölmeleri ve barge board'lar"
   },
   "summary": {
-    "en": "The radiators' housings: undercut pods tapering into the coke bottle, chimney outlets, flip-ups ahead of the rear wheels, and the curved barge boards that clean the air before it reaches them.",
-    "tr": "Radyatörlerin yuvası: kola şişesi biçiminde daralan alttan oyulmuş bölmeler, baca çıkışları, arka tekerleklerin önünde flip-up'lar ve havayı onlara ulaşmadan düzenleyen kavisli barge board'lar."
+    "en": "The radiators' housings: undercut pods with slits in their tops and the mirrors on them, an upright vane ahead of each and a tall winglet along its edge, a horn before the rear wheel, bare carbon round the exhausts, and the curved barge boards that clean the air first.",
+    "tr": "Radyatörlerin yuvası: üstünde yarıklar ve aynalar olan, altı oyulmuş bölmeler. Her birinin önünde dik bir kanatçık, kenarında yüksek bir plaka, arka tekerleğin önünde bir boynuz ve egzozun çevresinde çıplak karbon vardır. Kavisli barge board'lar havayı önceden düzenler."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Bölmeler"
       },
       "value": {
-        "en": "undercut, tapering to the gearbox (coke bottle)",
-        "tr": "alttan oyulmuş, şanzımana doğru daralan (kola şişesi)"
+        "en": "undercut from the inlet on; the shoulder narrows into a small plate ahead of the rear wheel",
+        "tr": "girişten itibaren alttan oyulmuş; omuz daralır ve arka tekerleğin önünde küçük bir plakada biter"
       }
     },
     {
@@ -29,8 +29,8 @@
         "tr": "Soğutma"
       },
       "value": {
-        "en": "radiators in each pod; hot air leaves through chimneys (layout representative)",
-        "tr": "her bölmede radyatörler; sıcak hava bacalardan çıkar (düzen temsilî)"
+        "en": "radiators in each pod (layout representative); hot air leaves through slits in the pod's top, louvres beside the exhaust and the open rear",
+        "tr": "her bölmede radyatörler (düzen temsilî); sıcak hava bölmenin üstündeki yarıklardan, egzozun yanındaki panjurlardan ve açık arka uçtan çıkar"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Barge board'lar"
       },
       "value": {
-        "en": "curved plates behind the front wheels",
-        "tr": "ön tekerleklerin arkasında kavisli plakalar"
+        "en": "curved plates behind the front wheels, stepped down towards the rear",
+        "tr": "ön tekerleklerin arkasında, arkaya doğru basamakla alçalan kavisli plakalar"
       }
     }
   ],
@@ -61,8 +61,8 @@
           "say": "kavisli plakalar öne açılır"
         },
         "flipups": {
-          "name": "Kanatçıklar",
-          "say": "arka tekerlek önündeki kanatçıklar"
+          "name": "Boynuz ve kanatçıklar",
+          "say": "bölmelerin kenarındaki kanatçıklar, arka tekerlek önündeki boynuzlar"
         },
         "all": {
           "name": "Hepsi",
@@ -79,16 +79,28 @@
           "does": "su ve yağı soğutan ince kanatçıklı çekirdek"
         },
         "chimney": {
-          "name": "Baca",
-          "does": "sıcak havayı bölmenin üstünden atar"
+          "name": "Egzoz ve ısı kalkanı",
+          "does": "egzozun çevresindeki kaplama çıplak karbondur ve arkası açıktır (borunun kendisi temsilî)"
         },
         "flipup": {
-          "name": "Kanatçık",
-          "does": "arka tekerleğin önünde ek bastırma"
+          "name": "Boynuz",
+          "does": "içi kırmızı, dışı çıplak karbon kemerli panel; omuzun kenarında küçük bir plaka vardır; havayı arka tekerleğin üstünden aşırır"
         },
         "bargeboard": {
           "name": "Barge board",
           "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
+        },
+        "winglet": {
+          "name": "Kanatçıklar",
+          "does": "bölmenin ön köşesinde ve omuzu boyunca dik plakalar; havayı bölmenin çevresinden ve üstünden geçirir"
         }
       },
       "controls": "Parçalar",
@@ -110,8 +122,8 @@
           "say": "the curved boards come forward"
         },
         "flipups": {
-          "name": "Flip-ups",
-          "say": "the winglets ahead of the rear wheels"
+          "name": "Horns and winglets",
+          "say": "the vanes and winglets along the pods, the horns ahead of the rear wheels"
         },
         "all": {
           "name": "All",
@@ -128,16 +140,28 @@
           "does": "the finned core that cools water and oil"
         },
         "chimney": {
-          "name": "Chimney",
-          "does": "lets hot air out through the top of the pod"
+          "name": "Exhaust and heat shield",
+          "does": "the skin round the exhaust is bare carbon and open at the rear (the pipe itself is representative)"
         },
         "flipup": {
-          "name": "Flip-up",
-          "does": "extra downforce ahead of the rear wheel"
+          "name": "Horn",
+          "does": "an arched panel, red inside and bare carbon outside, with a small plate at the shoulder's edge; lifts the air over the rear wheel"
         },
         "bargeboard": {
           "name": "Barge board",
           "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
+        },
+        "winglet": {
+          "name": "Vane and winglet",
+          "does": "upright plates at the pod's front corner and along its shoulder; they guide the air round and over the pod"
         }
       },
       "controls": "Parts",

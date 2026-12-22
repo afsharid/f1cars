@@ -89,9 +89,11 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
 }
 
 // ---------- rear crash structure and rain light ----------
-const CRASH = rounded([[-186, 22], [-186, 33], [-206, 31], [-206, 24]], 1.2, 4);
-M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+const CRASH = rounded([[-186, 24], [-186, 35.5], [-196, 37.4], [-208, 40.6], [-208, 26.6]], 1.2, 4);
+M.shape("crash", "carbon", SIDE(), CRASH, -4.8, 4.8, { bevel: 0.6, name: "crash.box", label: "crash" });
+// The rain light: three by five lamps on a dark panel (size and place measured on a photograph from behind).
+M.box("crash", "black", [-208.6, -4.2, 27.6], [-207.8, 4.2, 39.6], { r: 0.3, name: "crash.panel", label: "light" });
+for (const y of [-2.5, 0, 2.5]) for (let i = 0; i < 5; i++) M.lathe("crash", "chrome", frameAlong([-208.6, y, 29.2 + i * 2.2], [-1, 0, 0]), [[0, 0.95], [0.3, 0.9], [0.55, 0.55], [0.65, 0]], { name: "crash.light", label: "light" });
 
 // ---------- rear suspension mounts on top: rockers and torsion bars ----------
 for (const side of [1, -1]) {
