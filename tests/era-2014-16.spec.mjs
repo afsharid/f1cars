@@ -215,7 +215,7 @@ test("SF16-H 3D: Ferrari red with white, its 2016 logos, a part comes off", asyn
   await expect(view).toHaveAttribute("data-cutaway", "/en/ferrari-061/");
   const canvas = view.locator("canvas");
   expect(await countPixels(canvas, "r > 120 && r > g * 2.2 && r > b * 2.2")).toBeGreaterThan(20);
-  await expect(view).toHaveAttribute("data-logos", "23", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-logos", "103", { timeout: 30000 });
   await view.locator('[data-group3d="rearWing"]').click();
   await expect(view).toHaveAttribute("data-open", "1", { timeout: 5000 });
   await page.keyboard.press("Escape");
@@ -225,12 +225,12 @@ test("SF16-H 3D: Ferrari red with white, its 2016 logos, a part comes off", asyn
 test("SF16-H: measured proportions, the 2016 rules, the suspension change and the record are on the page", async ({ page }) => {
   await page.goto("/en/ferrari-sf16h/");
   const main = page.locator("main");
-  await expect(main).toContainText("measured on a side photograph: a wheelbase of about 3,350 mm");
+  await expect(main).toContainText("measured on photographs: a wheelbase of about 3,500 mm");
   await expect(main).toContainText("pushrods, after four seasons of pull rods");
   await expect(main).toContainText("the wastegate's gas through its own tailpipes");
   await expect(main).toContainText("21 races, no wins, no poles, 11 podiums");
   await page.goto("/tr/ferrari-sf16h/");
-  await expect(page.locator("main")).toContainText("3.350 mm");
+  await expect(page.locator("main")).toContainText("3.500 mm");
   for (const slug of ["ferrari-061", "ferrari-sf16h-gearbox", "ferrari-sf16h-steering", "ferrari-sf16h-frontwing", "ferrari-sf16h-rearwing", "ferrari-sf16h-sidepods", "ferrari-sf16h-floor"]) await expect(page.locator(`main a[href="/tr/${slug}/"]`).first()).toBeVisible();
 });
 

@@ -9,8 +9,8 @@
     "tr": "SF16-H arka kanadı"
   },
   "summary": {
-    "en": "750 mm wide, on two pylons either side of the tailpipe, and alone: the 2014 rules banned the beam wing that had sat below it. The drag reduction system (DRS) opens the flap on the straights, within a second of the car ahead in the race.",
-    "tr": "750 mm genişlikte, egzoz çıkışının iki yanındaki iki direk üstünde ve tek başına: 2014 kuralları altındaki alt kanadı yasakladı. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar; yarışta öndeki araca bir saniyeden yakınken."
+    "en": "750 mm wide, on one slim pylon in front of its main plane, and alone: the 2014 rules banned the beam wing that had sat below it. The drag reduction system (DRS) opens the flap on the straights, within a second of the car ahead in the race. A small winglet stands over the tailpipe.",
+    "tr": "750 mm genişlikte, ana kanadın önündeki tek ince direk üstünde ve tek başına: 2014 kuralları altındaki alt kanadı yasakladı. Sürtünme azaltma sistemi (DRS) düzlüklerde flabı açar; yarışta öndeki araca bir saniyeden yakınken. Egzoz çıkışının üstünde küçük bir kanatçık durur."
   },
   "specs": [
     {
@@ -35,12 +35,12 @@
     },
     {
       "label": {
-        "en": "Pylons",
-        "tr": "Direkler"
+        "en": "Pylon",
+        "tr": "Direk"
       },
       "value": {
-        "en": "two, either side of the tailpipe (their form representative)",
-        "tr": "iki tane, egzoz çıkışının iki yanında (biçimleri temsilî)"
+        "en": "one, on the centre line, up to the DRS actuator (measured on photographs)",
+        "tr": "orta çizgide tek direk, DRS eyleyicisine dek uzanır (fotoğraflardan ölçüldü)"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "two pylons on the gearbox",
-        "tr": "şanzımanın üstünde iki direk"
+        "en": "on the gearbox",
+        "tr": "şanzımanın üstünde"
       }
     }
   ],
@@ -67,8 +67,8 @@
           "say": "uç plakaları yanlara açılır"
         },
         "pylon": {
-          "name": "Direk",
-          "say": "orta direk ayrılır"
+          "name": "Direk ve kanatçık",
+          "say": "direk ve egzoz çıkışının üstündeki küçük kanatçık ayrılır"
         },
         "main": {
           "name": "Ana yüzey",
@@ -90,11 +90,11 @@
         },
         "rwendplate": {
           "name": "Uç plakası",
-          "does": "kanadın uçlarında basınçları ayrı tutar; üst arka köşede panjurlar"
+          "does": "kanat uçlarında basınçları ayırır; ön üstte dört uzun panjur taşır, aşağıda içe kıvrılır"
         },
         "rwpylon": {
-          "name": "Direk",
-          "does": "şanzımandan ana kanada çıkan, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+          "name": "Direk ve kanatçık",
+          "does": "şanzımandan kanada tek ince direk ve egzoz çıkışının üstünde, plakalar arasında üst üste iki küçük kanatçık"
         },
         "drs": {
           "name": "DRS aktüatörü",
@@ -102,7 +102,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF16-H'nin fotoğraflarına (2016 yarışları) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF16-H'nin fotoğraflarından (2016 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "rear wing · 4 groups",
@@ -116,8 +116,8 @@
           "say": "the endplates come away"
         },
         "pylon": {
-          "name": "Pylon",
-          "say": "the central pylon comes away"
+          "name": "Pylon and winglet",
+          "say": "the pylon and the small winglet over the tailpipe come away"
         },
         "main": {
           "name": "Main plane",
@@ -139,11 +139,11 @@
         },
         "rwendplate": {
           "name": "Endplate",
-          "does": "keeps the pressures apart at the wing's tips; louvres near the top rear"
+          "does": "keeps the pressures apart at the wing's tips; four long louvres near the top front, tucked in lower down"
         },
         "rwpylon": {
-          "name": "Pylon",
-          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+          "name": "Pylon and winglet",
+          "does": "one slim pylon from the gearbox to the wing, and two small stacked winglets between plates over the tailpipe"
         },
         "drs": {
           "name": "DRS actuator",
@@ -151,7 +151,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the SF16-H (2016 races); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the SF16-H (2016 races); profiles and angles were not published, so they are representative."
     }
   }
 }

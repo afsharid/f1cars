@@ -9,8 +9,8 @@
     "tr": "SF16-H şanzımanı"
   },
   "summary": {
-    "en": "Eight forward speeds and reverse, Ferrari's own, mounted lengthways behind the power unit; the rules since 2014 make every team fix its eight ratios for the season. It carries the rear wing's pylons and, low on its sides, the rockers that the rear suspension's pull rods work. Take the cover off to see the gear cluster; point at any part to see what it does.",
-    "tr": "Ferrari'nin yaptığı, güç ünitesinin arkasına boyuna yerleşen 8 ileri ve geri vitesli şanzıman; 2014'ten beri kurallar her takımın sekiz oranını sezon için sabitlemesini ister. Arka kanadın direklerini ve yanlarının altında arka süspansiyonun çekme çubuklarının çalıştırdığı kolları taşır. Dişli takımını görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
+    "en": "Eight forward speeds and reverse, Ferrari's own, mounted lengthways behind the power unit; the rules since 2014 make every team fix its eight ratios for the season. It carries the rear wing's pylon and, low on its sides, the rockers that the rear suspension's pull rods work. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "Ferrari'nin yaptığı, güç ünitesinin arkasına boyuna yerleşen 8 ileri ve geri vitesli şanzıman; 2014'ten beri kurallar her takımın sekiz oranını sezon için sabitlemesini ister. Arka kanadın direğini ve yanlarının altında arka süspansiyonun çekme çubuklarının çalıştırdığı kolları taşır. Dişli takımını görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -86,7 +86,7 @@
       "labels": {
         "case": {
           "name": "Gövde",
-          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanat direği buna bağlanır (malzemesi açıklanmadı)"
+          "does": "yağı ve dişlileri karbon bir kaplamanın içinde taşır; arka süspansiyon ve arka kanadın direği buna bağlanır (malzemesi açıklanmadı)"
         },
         "cover": {
           "name": "Yan kapak",
@@ -118,7 +118,7 @@
         },
         "g3": {
           "name": "3. vites",
-          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+          "does": "dişli çifti; 2014 kurallarıyla sekiz oran sezon boyunca sabitti"
         },
         "g4": {
           "name": "4. vites",
@@ -162,7 +162,7 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık: çarpışma kutusunun ucunda küçük lambalardan bir blok"
         },
         "rocker": {
           "name": "Kol",
@@ -219,7 +219,7 @@
       "labels": {
         "case": {
           "name": "Case",
-          "does": "carries the oil and gears; the rear suspension and the rear wing's pylon mount on it (material not published)"
+          "does": "carries the oil and gears inside a carbon fairing; the rear suspension and the rear wing's pylon mount on it (material not published)"
         },
         "cover": {
           "name": "Side cover",
@@ -251,7 +251,7 @@
         },
         "g3": {
           "name": "3rd gear",
-          "does": "a gear pair; ratios were changed for each circuit"
+          "does": "a gear pair; the eight ratios were fixed for the season by the 2014 rules"
         },
         "g4": {
           "name": "4th gear",
@@ -295,7 +295,7 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the red rear light used in rain and low visibility: a block of small lamps on the end of the crash box"
         },
         "rocker": {
           "name": "Rocker",

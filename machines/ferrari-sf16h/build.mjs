@@ -13,10 +13,11 @@ import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
-import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, curve, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
+import { CAR, GROUPS, PAINT, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2004 } from "../../scripts/lib/assembly2004.mjs";
+import { curve } from "../../scripts/lib/body2004.mjs";
 import { smoothPath } from "../../scripts/lib/model3d.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -26,7 +27,7 @@ const H = 700;
 const AZ = 57;
 const EL = 27;
 
-const BASE = { x: -296, y: -112, w: 634, d: 224, r: 10 };
+const BASE = { x: -296, y: -112, w: 606, d: 224, r: 10 };
 const BASE_H = 10;
 const FOOT_H = 7;
 
@@ -270,7 +271,7 @@ for (const [x, y, w] of [
   back.push(wrap("pad", S(k.slabOf(pad, 0, 0.8, P, 3), { crease: "none" }) + Ln(k.planOutline(k.insetPlan(pad, 3), 0.8, P, 3), { tone: "lo" })));
 }
 // Ruler along the near edge: a tick every 10 units (100 mm), a major every 50 (500 mm).
-const STRIP = { x: -260, y: BASE.y + BASE.d - 15, w: 560, d: 8, r: 1 };
+const STRIP = { x: -260, y: BASE.y + BASE.d - 15, w: 532, d: 8, r: 1 };
 back.push(wrap("polish", S(k.slabOf(STRIP, 0, 0.8, P, 3), { crease: "none" })));
 const TICKS = k.topTicks(STRIP.x + 5, STRIP.x + STRIP.w - 5, 10, 5, STRIP.y + 0.6, 0.8, [2.4, 5], P);
 back.push(wrap("polish", Ln(TICKS.minor, { tone: "mid" }) + Ln(TICKS.major, { tone: "hi" }) + Dots([at([STRIP.x + 2.4, STRIP.y + 4, 0.8]), at([STRIP.x + STRIP.w - 2.4, STRIP.y + 4, 0.8])], { size: 0.5, tone: "hi" })));
@@ -318,8 +319,8 @@ const FOOT = sym([
   [21, CAR.bulkTop - 8],
   [16, CAR.bulkTop],
 ]);
-// The SF16-H's nose falls from the bulkhead to a short, blunt tip well behind the front wing's leading edge, under
-// the 2014 rules' 185 mm limit (after the side photograph: the tip about 1,110 mm ahead of the front axle).
+// The SF16-H's nose falls from the bulkhead to a short, blunt tip just behind the front wing's leading edge, under
+// the 2014 rules' 185 mm limit (after the photographs: the tip about 940 mm ahead of the front axle).
 const TIP = sym([
   [6, 14],
   [7.5, 15.5],
@@ -703,7 +704,7 @@ for (const side of [1, -1]) {
     ],
     pushTop: [CAR.frontAxle + 1.5, 19.7, CAR.bulkTop - 1.5],
     rocker: null,
-    trackRod: { dx: 4, z: CAR.tyreR + 2, x: CAR.frontAxle + 8 },
+    trackRod: { dx: 4, z: CAR.tyreR + 3, x: CAR.frontAxle + 9 },
   });
   corner(side > 0 ? "rearN" : "rearF", {
     x: CAR.rearAxle,
@@ -712,8 +713,8 @@ for (const side of [1, -1]) {
     side,
     host: REAR_HOST,
     wishbones: [
-      { dx: -1, z: CAR.tyreR - 10, inner: [[-142, 24], [-170, 25]] },
-      { dx: 1, z: CAR.tyreR + 10.5, inner: [[-141, 36], [-166, 35]] },
+      { dx: -1, z: CAR.tyreR - 11.6, inner: [[-142, 24], [-170, 25]] },
+      { dx: 1, z: CAR.tyreR + 9.5, inner: [[-142, 36], [-167, 35.4]] },
     ],
     // Pull rod: from the top of the upright down to a rocker low on the gearbox's side.
     pushTop: [CAR.rearAxle + 1.5, CAR.gearboxHalf + 1.4, 30],
@@ -835,7 +836,7 @@ tubeItems("engine", TAIL, 3, { mat: "heat5", name: "engine.tailpipe", caps: [fal
 turned("engine", "heat5", G.frameAlong([CAR.tailX, 0, CAR.tailZ], G.unit3(G.sub3([CAR.tailX, 0, CAR.tailZ], [-150, 0, TZ + 12]))), [[0, 3.6], [3, 3.6]], { name: "engine.tailtip", extra: `<path class="f-void" d="${G.circleOf(G.frameAlong([CAR.tailX - 3, 0, CAR.tailZ], [-1, 0, 0]), 0, 2.6, P, 28)}"/>` });
 
 // ---------- wings ----------
-// The wing's leading edge stands well ahead of the SF16-H's short nose (CAR.wingLE).
+// The wing's leading edge stands just ahead of the SF16-H's short nose (CAR.wingLE).
 const WING_LE = CAR.wingLE ?? CAR.noseTip;
 // Front wing: main plane and flap between two endplates, hung from the nose on two pylons.
 // As low as the 2009-13 wings, its endplates' feet about 50 mm off the ground.
@@ -939,8 +940,9 @@ for (const [y0, y1] of [[-11, -5], [-3.8, 3.8], [5, 11]]) {
 }
 
 // ---------- assemble ----------
+const MESH_ONLY = process.argv.includes("--mesh");
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -957,66 +959,46 @@ const CSS = readFileSync(join(HERE, "sf16h.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
 
-// The engine cover exists only in the 3D view (the drawing is cover-off): a hump from the airbox to the
-// gearbox that lifts away first whenever the sidepods or the engine come off.
-const COVER = [
-  [-38, [[42, 8], [42, 44], [24, 72], [8, 94]]],
-  [-60, [[42, 8], [42, 44], [34, 62], [12, 72]]],
-  [-90, [[42, 8], [42, 44], [34, 62], [12, 68]]],
-  [-110, [[44, 8], [44, 44], [30, 58], [9, 63]]],
-  [-130, [[44, 10], [44, 40], [22, 50], [6, 54]]],
-  [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
-  [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
-];
-for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "paintred", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Power unit: the compressor's face against the tub's rear bulkhead, its sump plate on the floor. The energy
-    // store and control electronics sit inside the tub, out of sight, and the short tailpipe stub is replaced by
-    // the full pipe to its mouth under the rear wing.
-    ...place(load("ferrari-061").filter((part) => !/^(es|tail)\./.test(part.name) && !/wgpipe/.test(part.name)), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("ferrari-sf16h-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("ferrari-sf16h-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-    // The single tailpipe from the turbine's top, back over the MGU-H and the compressor, and the two wastegate pipes
-    // beside it (from 2016), to their mouths under the rear wing.
-    { kind: "tube", piece: "engine", mat: "heat4", name: "engine.tailpipe3d", points: smoothPath([[-80, 0, 53], [-81, 0, 57], [-100, 0, 60], [-150, 0, 60], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "engine", mat: "heat5", name: "engine.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.05], u: [0, 1, 0], v: [0.05, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
-    ...[1, -1].map((side) => ({ kind: "tube", piece: "engine", mat: "heat5", name: "engine.wastegate3d", points: smoothPath([[-76, side * 13, 50], [-80, side * 9.5, 55], [-110, side * 9.5, 55], [CAR.tailX + 4, side * 9.5, CAR.tailZ - 5]], 8), r: 1.1 })),
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
+// The single tailpipe's mouth in the 3D view, where the photographs show it.
+const TAIL3D = { o: [-177, 0, 56.8], a: [-0.997, 0, 0.078], u: [0, 1, 0], v: [0.078, 0, 0.997] };
+const MESH_JSON = JSON.stringify(assemble2004({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS: { ...MATS, ...PAINT, hv: "#f07818" },
   parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
+    ...MESH.filter((part) => !/^(gearbox\.deck|chassis\.keel)$/.test(part.name)).flatMap((part) => {
+      if (/\.tyre$/.test(part.name)) return [{ ...part, slick: true }];
+      if (!/^(front|rear)[NF]\.nut$/.test(part.name)) return [part];
+      // The hub's black end; in front it carries the yellow-green ring round its open middle.
+      const front = /^front/.test(part.name), [s0, s1] = [part.profile[0][0] - 1, part.profile[1][0] - (front ? 2.4 : 1)];
+      return [{ ...part, mat: "black", profile: [[s0, 4.4], [s0 + 0.5, 4.4], [s0 + 0.8, 3.7], [s1 - 0.6, 3.6], [s1 - 0.5, 0.01]] }, { ...part, mat: front ? "lime" : "carbon2", name: part.name.replace("nut", "nutcap"), profile: [[s1 - 0.6, 3.5], [s1 + 1, 3.3], [s1 + 1.3, 2.9], [s1 + 1, 2.4], [s1 - 0.55, 2.3]] }];
+    }),
+    // The single tailpipe from the turbine's top, back over the MGU-H and the compressor, bare metal to its mouth, and
+    // the two wastegate pipes (from 2016) close under it.
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.tailpipe3d", points: smoothPath([[-80, 0, 53], [-81.6, 0, 56.4], [-96, 0, 58], [-140, 0, 55], [-170, 0, 56.2]], 8), r: 4.1 },
+    { kind: "lathe", piece: "engine", mat: "metalheat", name: "gearbox.tailmouth3d", F: TAIL3D, profile: [[-12, 4.1], [-11.6, 4.8], [0, 4.9], [0, 4.4], [-3, 4.3]] },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.tailbore3d", F: TAIL3D, profile: [[-2, 0.01], [-1.96, 4.36], [-2.2, 4.4]] },
+    ...[1, -1].flatMap((side) => [
+      { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.wastegate3d", points: smoothPath([[-76, side * 13, 50], [-82, side * 9.5, 52.6], [-120, side * 7, 50.6], [-150, side * 6, 49.8], [-172, side * 5.4, 50.6]], 8), r: 1.5 },
+      { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.wastegatebore3d", F: { o: [-172, side * 5.4, 50.6], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, profile: [[0.02, 0.01], [0.04, 1.2], [0, 1.25]] },
+    ]),
   ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  steering: [88, 0, 57], sculpt, aero: { frontWing, rearWing, floorDetails },
+  // The power unit: its energy store and control electronics sit inside the tub, out of sight, and its short tailpipe stub
+  // gives way to the full pipe.
+  engine: { slug: "ferrari-061", skip: /^(es|tail)\.|wgpipe/ },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  // Grey wheels: ten broad spokes that flare at the rim, deeper in the dish at the rear.
+  wheel: { forks: 10, nut: "black", metal: "wheelgrey", lip: "wheelgrey", broad: 2, split: [0.74, 0.34], rear: { split: [0.8, 0.3], deep: 6, broad: 1.9 } },
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,

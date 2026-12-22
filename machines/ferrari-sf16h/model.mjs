@@ -4,17 +4,17 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // Ferrari published no length, wheelbase or tracks; the rules cap the width at 1,800 mm. The model's proportions
-  // are measured on a side photograph of the car (the 2016 British Grand Prix, in the gallery), scaled by the tyres'
-  // 660 mm diameter: a wheelbase of about 3,350 mm, the front wing about 1,510 mm ahead of the front axle and the
-  // rear wing about 500 mm behind the rear one (the photograph gives 430-500 mm), so about 5,360 mm in all.
-  length: 536,
+  // are measured on eight photographs solved together (sculpt.mjs), scaled by the tyres' 660 mm diameter and the
+  // rules' widths: a wheelbase of about 3,500 mm, the front wing about 1,010 mm ahead of the front axle and the rear
+  // wing's plates about 600 mm behind the rear one, so about 5,120 mm in all.
+  length: 512,
   width: 180,
   height: 95,
-  frontAxle: 180,
+  frontAxle: 195,
   rearAxle: -155,
-  // Tracks not published: estimated from photographs.
-  frontY: 72.5,
-  rearY: 70,
+  // Tracks not published: the tyres reach the rules' 1,800 mm width, as in the photographs from the front and above.
+  frontY: 77,
+  rearY: 73.4,
   // Pirelli P Zero slicks on 13 in wheels; 660 mm tyres, 245 mm front and 325 mm rear.
   tyreR: 33,
   rimR: 17,
@@ -25,14 +25,13 @@ export const CAR = {
   tubZ: 6,
   tubRear: -40,
   // The bulkhead runs 15 past the front axle; 2014 rules: its top at most 525 mm above the reference plane (the
-  // floor's underside, z = 4), and the nose's tip at most 185 mm above it. The SF16-H's nose is short and blunt: on
-  // the side photograph its tip is about 1,110 mm ahead of the front axle, some 400 mm behind the front wing's
-  // leading edge (which stays where it was measured, 1,510 mm ahead of the axle).
-  noseRoot: 195,
-  noseTip: 300,
-  wingLE: 331,
+  // floor's underside, z = 4), and the nose's tip at most 185 mm above it. The SF16-H's nose is short: its
+  // thumb ends about 940 mm ahead of the front axle, 70 mm behind the front wing's leading edge.
+  noseRoot: 210,
+  noseTip: 289,
+  wingLE: 297,
   bulkTop: 56.5,
-  // The front wing's two pylons stand under the blunt nose tip (spacing representative).
+  // The front wing's two pylons stand under the blunt nose tip (spacing representative; the 3D model shows the real legs).
   pylonY: 5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).
@@ -66,9 +65,7 @@ export const CAR = {
 
 // The 2016 livery after photographs of the car: Ferrari red, white over the engine cover's crest and the rear wing's
 // flap, black low down.
-export const PAINT = { paintred: "#cf0a0e", paintwhite: "#f2f3f5", paintblack: "#16181b" };
-// The wheels were bare metal.
-export const RIM = null;
+export const PAINT = { paintred: "#d40a10", paintwhite: "#f2f3f5", paintblack: "#16181b", paintgreen: "#0b8f4a", wheelgrey: "#8b8e92", metalheat: "#9c948c", lime: "#c6e02c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {
