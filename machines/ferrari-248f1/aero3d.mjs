@@ -59,8 +59,8 @@ const FLOOR = {
   refY: curve([[116, 9], [108, 15.4], [60, 22], [20, 25], [-60, 24], [-120, 18], [-152, 15.4]]),
   // Channels [y0, y1, from, to, roof's height at the exit]; fences [y, from, to, foot, top]. The 2005-06 rules: the
   // outer channels end 125 mm over the reference plane; the middle one, higher, is representative.
-  channels: [[-15, 15, -138, -200, 30], [15.4, 48, -140, -188, 16.5]],
-  fences: [[15.2, -138, -199, 12, 30.6], [26, -146, -188, 9.8, 17.2], [37, -146, -188, 9.8, 17.2], [48, -140, -189, 9.4, 18]],
+  channels: [[-15, 15, -138, -200, 30], [15.4, 48, -122, -155, 16.5]],
+  fences: [[15.2, -138, -199, 12, 30.6], [26, -130, -157, 9.8, 17.2], [37, -130, -157, 9.8, 17.2], [48, -126, -158, 9.4, 18]],
 };
 export const floorDetails = (CAR, M = model()) => floor2004(CAR, FLOOR, M);
 
