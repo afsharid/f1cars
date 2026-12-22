@@ -9,8 +9,8 @@
     "tr": "SF71H yan kutuları ve bargeboard'ları"
   },
   "summary": {
-    "en": "High, narrow sidepod mouths, set back behind the fairing of the side-impact structure, which Ferrari moved outside the pods (made of PBO), so that air could reach the floor under it; the radiators inside cool the power unit, its charge air and the hybrid system. Ahead stand the free barge boards of the 2017-18 rules, which turn the wide front tyres' wake away from the floor.",
-    "tr": "Yan çarpma yapısının kaplamasının arkasına çekilmiş yüksek, dar yan kutu ağızları; Ferrari bu yapıyı (PBO'dan) kutuların dışına aldı, böylece altındaki hava tabana ulaşabildi. İçerideki radyatörler güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutur. Önlerinde 2017-18 kurallarının serbest bargeboard'ları durur; geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
+    "en": "High, narrow sidepod mouths, set back behind the fairing of the side-impact structure, which Ferrari moved outside the pods (made of PBO), so that air could reach the floor under it; the radiators inside cool the power unit, its charge air and the hybrid system. A shelf from the cockpit's side runs over the mouth and turns down into a tall red panel. Ahead stand the free barge boards of the 2017-18 rules: a high black board behind each front wheel and small fins along its foot. Together they turn the wide front tyres' wake away from the floor.",
+    "tr": "Yan çarpma yapısının kaplamasının arkasına çekilmiş yüksek, dar yan kutu ağızları; Ferrari bu yapıyı (PBO'dan) kutuların dışına aldı, böylece altındaki hava tabana ulaşabildi. İçerideki radyatörler güç ünitesini, sıkıştırılmış havayı ve hibrit sistemi soğutur. Kokpitin yanından çıkan bir raf ağzın üstünden geçer ve yüksek, kırmızı bir panele iner. Önlerinde 2017-18 kurallarının serbest bargeboard'ları durur: her ön tekerleğin arkasında yüksek, siyah bir plaka ve dibinde küçük kanatçıklar. Hep birlikte geniş ön lastiklerin iz havasını tabandan uzağa çevirirler."
   },
   "specs": [
     {
@@ -49,14 +49,14 @@
         "tr": "Bargeboard'lar"
       },
       "value": {
-        "en": "free under the 2017-18 rules; simplified in the model",
-        "tr": "2017-18 kurallarında serbest; modelde sadeleştirildi"
+        "en": "free under the 2017-18 rules; measured on photographs, the smallest fins simplified",
+        "tr": "2017-18 kurallarında serbest; fotoğraflardan ölçüldü, en küçük kanatçıklar sadeleştirildi"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "yan kutular · 4 grup",
+      "rest": "yan kutular · 5 grup",
       "groups": {
         "pods": {
           "name": "Bölmeler",
@@ -73,6 +73,10 @@
         "all": {
           "name": "Hepsi",
           "say": "her şey ayrılır"
+        },
+        "vanes": {
+          "name": "Dik plakalar",
+          "say": "ağzın üstündeki raf ve yan kutuların önündeki kırmızı panel ayrılır"
         }
       },
       "labels": {
@@ -86,26 +90,26 @@
         },
         "bargeboard": {
           "name": "Bargeboard",
-          "does": "ön tekerleğin arkasındaki yarıklı ana plaka: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
+          "does": "ön tekerleğin arkasındaki yarıklı, yüksek siyah plaka ve dibindeki küçük kanatçıklar: lastiğin türbülanslı iz havasını tabandan uzağa, yan kutunun çevresine çevirir"
         },
-        "bargevane": {
-          "name": "Dik kanatçık",
-          "does": "plakanın önünde, tabanın üstündeki üç küçük kanatçıktan biri; her biri tabanın kenarını kapatan bir girdap yaratır (temsilî)"
+        "winglet": {
+          "name": "Raf ve panel",
+          "does": "Ferrari'nin yan kutunun dışına aldığı yan çarpma yapısını örter: ağzın üstünde bir raf ve ön tekerleğin iz havasını yan kutunun çevresinden geçiren yüksek bir panel"
         },
-        "bargeouter": {
-          "name": "Dış plaka",
-          "does": "ana plaka ile yan kutu arasında, tabanın kenarı boyunca alçak, yarıklı bir plaka"
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
         },
-        "sidewing": {
-          "name": "Yan çarpma kaplaması",
-          "does": "Ferrari'nin yan kutunun dışına aldığı yan çarpma yapısını örter; geride kalan ağzın önündedir; buradaki ölçüsü temsilî"
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF71H'nin fotoğraflarına (2018 testleri ve yarışları ile Museo Ferrari'deki araç) dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler SF71H'nin fotoğraflarından (2018 testleri, yarışları ve sergi araçları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "sidepods · 4 groups",
+      "rest": "sidepods · 5 groups",
       "groups": {
         "pods": {
           "name": "Pods",
@@ -122,6 +126,10 @@
         "all": {
           "name": "All",
           "say": "everything comes apart"
+        },
+        "vanes": {
+          "name": "Vanes",
+          "say": "the shelf over the mouth and the red panel ahead of the pods come away"
         }
       },
       "labels": {
@@ -135,23 +143,23 @@
         },
         "bargeboard": {
           "name": "Barge board",
-          "does": "the slotted main board behind the front wheel: it turns the tyre's turbulent wake away from the floor and round the pod"
+          "does": "the high black board behind the front wheel, slotted, with small fins along its foot: it turns the tyre's turbulent wake away from the floor and round the pod"
         },
-        "bargevane": {
-          "name": "Upright vane",
-          "does": "one of three small vanes on the floor ahead of the board; each makes a vortex that seals the floor's edge (representative)"
+        "winglet": {
+          "name": "Shelf and panel",
+          "does": "covers the side-impact structure, which Ferrari moved outside the pod: a shelf over the mouth and a tall panel that guides the front wheel's wake round the pod"
         },
-        "bargeouter": {
-          "name": "Outer board",
-          "does": "a low, slotted board along the floor's edge between the main board and the sidepod"
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
         },
-        "sidewing": {
-          "name": "Side-impact fairing",
-          "does": "covers the side-impact structure, which Ferrari moved outside the pod, ahead of the set-back mouth; its size here is representative"
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the SF71H (the 2018 tests and races, and the car on show at the Museo Ferrari); profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the SF71H (the 2018 tests and races, and show cars); profiles and angles were not published, so they are representative."
     }
   }
 }

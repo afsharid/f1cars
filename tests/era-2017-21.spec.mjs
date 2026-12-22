@@ -29,7 +29,7 @@ const CARS = [
     slug: "ferrari-sf71h",
     engine: "ferrari-062evo",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 29,
+    logos: 85,
     photos: 12,
     // Ferrari red.
     paint: (r, g, b) => r > 150 && g < 60 && b < 60,

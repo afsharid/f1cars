@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 50">
+<defs><linearGradient id="r" gradientUnits="userSpaceOnUse" x1="63" y1="0" x2="74" y2="0"><stop offset="0" stop-color="#b01a1e"/><stop offset="1" stop-color="#b01a1e" stop-opacity="0"/></linearGradient><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="71" y1="0" x2="82" y2="0"><stop offset="0" stop-color="#0a7a4b"/><stop offset="1" stop-color="#0a7a4b" stop-opacity="0"/></linearGradient></defs>
+<path fill="#f3f4f5" d="M4.2 2.6L12 3.3L20.9 5.7L32.1 10.5L43.3 15.8L54.5 21.5L65.8 27.9L73.7 33.2L76.6 35.7L83.1 46.1L110 46.1L110 0L4.2 0Z"/>
+<path fill="url(#r)" d="M21.4 3.2L27.5 6.1L37.6 10.9L48.8 16.6L60.1 22.7L73.5 30.4L75.6 28.8L60.1 20.4L48.8 14.3L35.3 7.9L25.1 3.2Z"/>
+<path fill="url(#g)" d="M28.8 3.1L37.5 7.2L48.8 12.4L60 17.7L80.6 26.6L83.2 23.8L67.2 18L54.3 12.7L43.1 7.8L32.5 3.1Z"/>
+<g stroke-linejoin="round"><path fill="#f3f4f5" d="M76.6 35.7L82.7 25.1L95.6 25.1L95.6 45.3L83 45.3Z" stroke="#7d1518" stroke-width="0.62"/></g>
+<g transform="translate(83.9 26.5) scale(1)" fill="none"><path stroke="#17181b" stroke-width="3.5" stroke-linecap="square" stroke-opacity="0" d="M8.9 1.45H1.75V8.7M1.75 9.9V8.9Q2.6 7.3 5 7.3Q7.7 7.3 7.7 10.2V13.3Q7.7 16.1 4.7 16.1Q1.75 16.1 1.75 13.3V11.5"/><path stroke="#6d7076" stroke-width="3.9" d="M8.9 1.45H1.75V8.7M1.75 9.9V8.9Q2.6 7.3 5 7.3Q7.7 7.3 7.7 10.2V13.3Q7.7 16.1 4.7 16.1Q1.75 16.1 1.75 13.3V11.5"/><path stroke="#f3f4f5" stroke-width="3.6" d="M8.9 1.45H1.75V8.7M1.75 9.9V8.9Q2.6 7.3 5 7.3Q7.7 7.3 7.7 10.2V13.3Q7.7 16.1 4.7 16.1Q1.75 16.1 1.75 13.3V11.5"/><path stroke="#17181b" stroke-width="2.9" d="M8.9 1.45H1.75V8.7M1.75 9.9V8.9Q2.6 7.3 5 7.3Q7.7 7.3 7.7 10.2V13.3Q7.7 16.1 4.7 16.1Q1.75 16.1 1.75 13.3V11.5"/></g>
+<path fill="none" stroke="#8b8f96" stroke-width="0.18" stroke-linejoin="round"  d="M106.8 28.6L102.9 33L102.9 43.6L107 43.8"/>
+<circle cx="105.3" cy="31" r="0.32" fill="#3a3d42"/>
+<circle cx="106.6" cy="31.8" r="0.32" fill="#3a3d42"/>
+<circle cx="103.7" cy="40.4" r="0.32" fill="#3a3d42"/>
+<circle cx="103.7" cy="42.5" r="0.32" fill="#3a3d42"/>
+</svg>

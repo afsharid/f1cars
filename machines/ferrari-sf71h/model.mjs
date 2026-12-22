@@ -11,9 +11,9 @@ export const CAR = {
   // A wheelbase of 3,621 mm (en.wikipedia; it.wikipedia gives 3,678 mm).
   frontAxle: 207.1,
   rearAxle: -155,
-  // Tracks 1,600 mm front and 1,550 mm rear (F1Technical).
-  frontY: 80,
-  rearY: 77.5,
+  // F1Technical gives tracks of 1,600 and 1,550 mm; in photographs the tyres reach the 2,000 mm limit (measured).
+  frontY: 84,
+  rearY: 79.5,
   // 2017 rules: Pirelli slicks 305 mm wide at the front and 405 mm at the rear, 670 mm in diameter, on 13 in wheels.
   tyreR: 33.5,
   rimR: 17,
@@ -26,7 +26,9 @@ export const CAR = {
   // The bulkhead runs 15 past the front axle; its top at most 525 mm above the reference plane (the floor's
   // underside, z = 4) and the nose's tip low, just above the front wing (rules since 2014).
   noseRoot: 222.1,
-  noseTip: 327.1,
+  noseTip: 313.5,
+  // The front wing's leading edge stands about 80 mm ahead of the nose's tip (measured).
+  wingLE: 322,
   bulkTop: 56.5,
   tipTop: 22.5,
   // Lower front wishbones on a keel under the bulkhead (representative).
@@ -65,10 +67,8 @@ export const CAR = {
   halo: true,
 };
 
-// The 2018 livery after photographs of the car: Ferrari red, white over the engine cover, black low down.
-export const PAINT = { paintwhite: "#f2f2ef", paintblack: "#141516" };
-// The OZ wheels were bare metal.
-export const RIM = null;
+// The 2018 livery after photographs of the car: Ferrari red, a white fin with the tricolour, a grey band and black low down.
+export const PAINT = { paintred: "#da0f12", paintgrey: "#a9adb3", paintwhite: "#f2f3f5", paintblack: "#141618", wheelgrey: "#8b8e92", metalheat: "#9c948c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {
