@@ -43,8 +43,9 @@ export interface MeshData {
   // `knockout` first clears the artwork's white, so the paint underneath shows through it (a white logo on red).
   // `at` sets the artwork's centre itself (a livery field or a tyre's ring, whose middle is not on the part), with
   // `depth` the reach of its projection; `px` its raster size; `facing` how squarely a surface must face it (0.15);
+  // `mirror` turns the artwork round on the `both` side (a painted field is a mirror image there, a name is not);
   // `paint` marks painted-on artwork: it lies under the logos, as gloss or metallic paint, or matt on rubber.
-  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; paint?: "gloss" | "metal" | "matt" }[];
+  logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; mirror?: boolean; paint?: "gloss" | "metal" | "matt" }[];
 }
 interface Text {
   labels?: Record<string, { name: string; does: string }>;
@@ -107,7 +108,7 @@ export function studioEquirect() {
       let r = 0.16, g = 0.165, b = 0.18; // room
       if (v > 0.5) (r = 0.09), (g = 0.09), (b = 0.095); // floor
       const add = (k: number, c: [number, number, number]) => ((r += k * c[0]), (g += k * c[1]), (b += k * c[2]));
-      add(box(u, v, 0, 1, 0, 0.13, 0.03) * 7, [1, 1, 1]); // overhead softbox
+      add(box(u, v, 0, 1, 0, 0.13, 0.03) * 5.5, [1, 1, 1]); // overhead softbox
       add(box(u, v, 0.2, 0.3, 0.2, 0.47) * 6, [1, 0.96, 0.9]); // warm strip
       add(box(u, v, 0.7, 0.8, 0.2, 0.47) * 5, [0.92, 0.96, 1]); // cool strip
       add(box(u, v, 0.45, 0.55, 0.3, 0.46) * 3, [0.85, 0.9, 1]); // rim panel behind
@@ -443,9 +444,10 @@ function sweepGeometry(part: Extract<Part, { kind: "sweep" }>) {
     }
   };
   void capStart;
-  cap(0, flip);
+  // An end capped "open" stays open: a skin that meets another part there.
+  if (part.caps[0] !== "open") cap(0, flip);
   const firstCap = index.length - sideCount;
-  cap(stations.length - 1, !flip);
+  if (part.caps[1] !== "open") cap(stations.length - 1, !flip);
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
   geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
@@ -624,7 +626,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
   }
   let mesh: THREE.Mesh;
   if (part.kind === "sweep") {
-    const caps = part.caps.map((c) => matFor(part.piece, c ?? part.mat));
+    const caps = part.caps.map((c) => matFor(part.piece, !c || c === "open" ? part.mat : c));
     const geometry = sweepGeometry(part);
     // One mesh per material (sides, first cap, last cap); a well (the cockpit) and a livery field each become
     // their own mesh too.
@@ -903,7 +905,7 @@ export async function addDecals(
 ) {
   const ray = new THREE.Raycaster();
   let count = 0;
-  const placements = list.flatMap((p) => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir }] : [p]));
+  const placements = list.flatMap((p): (typeof p & { flip?: boolean })[] => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir, up: p.up && ([p.up[0], -p.up[1], p.up[2]] as typeof p.dir), flip: p.mirror }] : [p]));
   for (const p of placements) {
     const look = await artwork(p.url, p.tint, p.knockout, p.px);
     const meshes = targets(p.part);
@@ -933,6 +935,10 @@ export async function addDecals(
     for (const target of meshes) {
       const geometry = facing(new DecalGeometry(target, centre, orientation, size), z, p.facing);
       if (!geometry.getAttribute("position").count) continue;
+      if (p.flip) {
+        const uv = geometry.getAttribute("uv");
+        for (let i = 0; i < uv.count; i++) uv.setX(i, 1 - uv.getX(i));
+      }
       geometry.applyMatrix4(inverse);
       const decal = new THREE.Mesh(geometry, material);
       decal.userData = { ...target.userData, part: undefined, label: undefined, logo: p.url };

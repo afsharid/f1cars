@@ -1100,8 +1100,8 @@ function detailed() {
     // Steering wheel in the cockpit, its display turned to face the driver.
     ...place(load("mercedes-w17-steering"), { turn: 180, at: [55, 0, 58], piece: "chassis" }),
     // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
-    { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 44], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
+    { kind: "tube", piece: "gearbox", mat: "steel", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 44], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
+    { kind: "lathe", piece: "gearbox", mat: "ti", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
   ];
 }
 

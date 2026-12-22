@@ -258,12 +258,12 @@ export function sculpt(CAR) {
     stations: xs.map((x) => {
       const { poly, shade } = cockpitSection({ a: TUB.a(x), zb: TUB.zb(x), zt: TUB.zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
       // The section's upper points, the same ones at every station: a line that cannot saw.
-      const paint = poly.map((_, i) => (x > 41 && x < 304 && i >= 9 && i <= 39 ? 1 : 0));
+      const paint = poly.map((_, i) => (x > 78 && x < 304 && i >= 9 && i <= 39 ? 1 : 0));
       return { s: r3(x), poly: roundPoly(poly), shade, paint };
     }),
   });
   // Cooling slot for the driver in the nose's top ahead of the halo, and the raised hatch in front of it.
-  parts.push({ kind: "sweep", piece: "chassis", mat: "paintsilver", name: "sculpt.hatch", F: XF, caps: ["void", "paintsilver"], stations: range(136, 154, 1.5).map((x) => { const t = smooth01((154 - x) / 14); return { s: r3(x), poly: roundPoly(superSection({ a: 3.2 + 1.8 * t, zb: TUB.zt(x) - 1.2, zt: TUB.zt(x) + 0.05 + 1.7 * t, nTop: 2.6, nBot: 6, N: 28 })) }; }) });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "paintsilver", name: "sculpt.hatch", F: XF, caps: ["void", "paintsilver"], stations: range(141, 159, 1.5).map((x) => { const t = smooth01((159 - x) / 14); return { s: r3(x), poly: roundPoly(superSection({ a: 3.2 + 1.8 * t, zb: TUB.zt(x) - 1.2, zt: TUB.zt(x) + 0.05 + 1.7 * t, nTop: 2.6, nBot: 6, N: 28 })) }; }) });
   // The pitot mast and the two telemetry aerials.
   parts.push({ kind: "box", piece: "chassis", mat: "carbon", name: "sculpt.pitot", min: [174, -0.25, 63], max: [175.2, 0.25, 77.5], r: 0.2 });
   for (const z of [73.2, 76.6]) parts.push({ kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.pitot", points: [[174.8, 0, z], [177.4, 0, z], [180.4, 0, z - 0.4]], r: 0.16 });
@@ -272,12 +272,12 @@ export function sculpt(CAR) {
   parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.nosecam", F: YF, caps: ["carbon", "carbon"], stations: [[13, 1], [24.5, 1], [25.3, 0.8]].map(([y, k]) => ({ s: y, poly: roundPoly(ccw(rounded4(212, 46, 17 * k, 4 * k, 1.6 * k))) })) }));
 
   // ---- halo ----
-  const ring = [[14, 27.6, 71.5], [24, 28.6, 75.2], [36, 28.6, 79.8], [47, 26.8, 83.2], [57, 22, 85.7], [65, 14, 87.1], [69.6, 6, 87.7], [70.4, 0, 87.8]];
+  const ring = [[2, 25, 65], [14, 27.6, 71.5], [24, 28.6, 75.2], [36, 28.6, 79.8], [47, 26.8, 83.2], [57, 22, 85.7], [65, 14, 87.1], [69.6, 6, 87.7], [70.4, 0, 87.8]];
   for (const side of [1, -1]) {
     parts.push({ kind: "tube", piece: "chassis", mat: "paintblack", name: "sculpt.halo", points: ring.map(([x, y, z]) => [x, side * y, z]), r: 2.35 });
     // The fairing's trailing lip over the tube's top, teal on its upper face at the front.
-    parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.halolip", points: ring.slice(4).map(([x, y, z]) => [x - 0.6, side * y * 0.97, z + 1.6]), r: 1.1 });
-    parts.push({ kind: "tube", piece: "chassis", mat: "carbon", name: "sculpt.halolip", points: ring.slice(2, 5).map(([x, y, z]) => [x - 0.6, side * y * 0.98, z + 1.7]), r: 0.9 });
+    parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.halolip", points: ring.slice(5).map(([x, y, z]) => [x - 0.6, side * y * 0.97, z + 1.6]), r: 1.1 });
+    parts.push({ kind: "tube", piece: "chassis", mat: "carbon", name: "sculpt.halolip", points: ring.slice(3, 6).map(([x, y, z]) => [x - 0.6, side * y * 0.98, z + 1.7]), r: 0.9 });
   }
   // The centre strut, deep in the side view and thin from the front.
   parts.push({ kind: "shape", piece: "chassis", mat: "paintblack", name: "sculpt.halostrut", F: YF, outline: ccw([[108, 66.8], [104.5, 70.6], [98, 77], [90, 83], [81, 87.8], [73.5, 90.1], [69, 90], [68.4, 86], [73, 84.6], [80, 81.4], [86, 76], [89.5, 71], [91, 66.8]]), s0: -1.35, s1: 1.35, bevel: 1.0 });
@@ -303,11 +303,11 @@ export function sculpt(CAR) {
   // ---- roll hoop and airbox ----
   // The mouth is an upright oval 160 mm wide; the box flies clear of the headrest on the hoop's two legs, so daylight
   // shows under it.
-  const abA = curve([[-34, 12.5], [-24, 11.8], [-8, 9.6], [5.7, 8.2]]);
-  const abB = curve([[-34, 76], [-24, 78], [-12, 81.8], [5.7, 83.6]]);
-  const abT = curve([[-34, 98.4], [-20, 99.3], [-4, 99.2], [5.7, 97.8]]);
+  const abA = curve([[-58, 3], [-46, 8.6], [-34, 11.4], [-24, 11.6], [-8, 9.6], [5.7, 8.2]]);
+  const abB = curve([[-58, 88], [-46, 82], [-34, 77.6], [-24, 78], [-12, 81.8], [5.7, 83.6]]);
+  const abT = curve([[-58, 95.4], [-46, 97.4], [-34, 98.6], [-20, 99.3], [-4, 99.2], [5.7, 97.8]]);
   const mouth = (x, k = 1) => superSection({ a: abA(x) * k, zb: 90.7 + (abB(x) - 90.7) * k, zt: 90.7 + (abT(x) - 90.7) * k, nTop: 2.3, nBot: 2.6, N: 48 });
-  parts.push({ kind: "sweep", piece: "chassis", mat: "paintblack", name: "sculpt.airbox", F: XF, caps: ["paintblack", "void"], stations: [...range(-34, 5.7, 2).map((x) => ({ s: r3(x), poly: roundPoly(mouth(x)) })), { s: 6.4, poly: roundPoly(mouth(5.7, 0.95)) }, { s: 6, poly: roundPoly(mouth(5.7, 0.89)) }, { s: -3, poly: roundPoly(mouth(5.7, 0.82)) }] });
+  parts.push({ kind: "sweep", piece: "chassis", mat: "paintblack", name: "sculpt.airbox", F: XF, caps: ["paintblack", "void"], stations: [...range(-58, 5.7, 2).map((x) => ({ s: r3(x), poly: roundPoly(mouth(x)) })), { s: 6.4, poly: roundPoly(mouth(5.7, 0.95)) }, { s: 6, poly: roundPoly(mouth(5.7, 0.89)) }, { s: -3, poly: roundPoly(mouth(5.7, 0.82)) }] });
   parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.airboxline", points: [...mouth(5.7, 0.985), mouth(5.7, 0.985)[0]].map(([y, z]) => [6, r3(y), r3(z)]), r: 0.28 });
   parts.push(...both({ kind: "sweep", piece: "chassis", mat: "paintblack", name: "sculpt.hoopleg", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["paintblack", "paintblack"], stations: [[75, 7], [79, 5.4], [84.5, 5]].map(([z, y]) => ({ s: z, poly: roundPoly(rounded4(-7, y, 9, 2.2, 0.9)) })) }));
   // The camera bar on the airbox: 240 mm wide on a short stalk.
@@ -325,8 +325,10 @@ export function sculpt(CAR) {
   const front = podOutline(POD.front);
   const cy = 47, cz = 55;
   const shrink = (k, dx) => ({ s: POD.front + dx, poly: front.map(([y, z]) => { const p = [cy + (y - cy) * k[0], cz + (z - cz) * k[1]]; return [r3(p[0]), r3(p[1]), r3(lean(POD.front, y, z))]; }) });
-  const podStations = [...range(POD.rear, POD.front, 2).map((x) => ({ s: r3(x), poly: lift3(x, podOutline(x)) })), shrink([0.985, 0.95], 0.7), shrink([0.95, 0.84], 0.5), shrink([0.92, 0.76], -1.5), shrink([0.88, 0.7], -12)];
-  parts.push(...both({ kind: "sweep", piece: "podN", mat: "paintblack", name: "sculpt.podN", F: XF, caps: ["paintblack", "void"], stations: podStations }));
+  const podStations = [...range(POD.rear, POD.front, 2).map((x) => ({ s: r3(x), poly: lift3(x, podOutline(x)) })), shrink([0.985, 0.95], 0.7), shrink([0.955, 0.86], 0.6)];
+  // The duct behind the lip is its own part, so the livery projected on the skin stays out of the mouth.
+  parts.push(...both({ kind: "sweep", piece: "podN", mat: "carbon2", name: "sculpt.ductN", F: XF, caps: ["void", "open"], stations: [shrink([0.88, 0.7], -12), shrink([0.92, 0.76], -1.5), shrink([0.955, 0.86], 0.55)] }));
+  parts.push(...both({ kind: "sweep", piece: "podN", mat: "paintblack", name: "sculpt.podN", F: XF, caps: ["paintblack", "open"], stations: podStations }));
   // The cooling louvres of the summer races, in the pods' shoulders along the seam (gallery photographs, Austria): two
   // banks of gills, each a raised lip open to the rear.
   for (const [x0, n] of [[30, 9], [-34, 6]]) for (let i = 0; i < n; i++) {
@@ -387,7 +389,7 @@ function brakes(car) {
       const inner = yc - width / 2;
       const F = { o: [x, side * inner, car.tyreR], a: [0, side, 0], u: [1, 0, 0], v: [0, 0, 1] };
       parts.push({ kind: "lathe", piece: `${end}${tag}`, mat: "carbon", name: `${end}${tag}.drum`, F, profile: [[1.5, 23.2], [-0.8, 22.4], [-2.2, 20.6], [-2.6, 18], [-1.6, 15.6], [1.2, 13.8], [2.6, 12.4], [2.8, 0.2]] });
-      parts.push({ kind: "lathe", piece: `${end}${tag}`, mat: "ti", name: `${end}${tag}.hub`, F, profile: [[2.8, 7.2], [-3.2, 6.2], [-6, 4.6], [-6.4, 0.2]] });
+      parts.push({ kind: "lathe", piece: `${end}${tag}`, mat: "carbon2", name: `${end}${tag}.hub`, F, profile: [[2.8, 7.2], [-3.2, 6.2], [-6, 4.6], [-6.4, 0.2]] });
       const z = car.tyreR + 2;
       const mouth = (k) => rounded4(z, (inner - 5.4), 15 * k, 6.4 * k, 2.4 * k).map(([a, b]) => [side * b, a]);
       parts.push({ kind: "sweep", piece: `${end}${tag}`, mat: "carbon", name: `${end}${tag}.scoop`, F: XF, caps: ["carbon", "void"], stations: [[-4, 0.55], [3, 0.8], [9, 0.95], [15, 1], [15.5, 0.95], [15.3, 0.84], [10, 0.72]].map(([d, k]) => ({ s: x + d, poly: ccw(mouth(k)) })) });

@@ -66,10 +66,19 @@ export function frontWing(CAR, M = model()) {
     const skin = [...gull, ...[...gull].reverse().map(([y, z], k) => [y - (k < 3 ? 0.5 : 0), z + 0.55])];
     const foot = (x) => { const poly = skin.map(([y, z]) => [r3(side * y), r3(z - 1.4 * smooth((x - 262) / 28)), r3(x > 270 ? -0.3 * (y - TIP) : 0)]); return side > 0 ? poly : poly.reverse(); };
     M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.footplate", F: XF, caps: ["carbon", "carbon"], stations: [...range(219, 270, 6), ...range(272, 287, 3)].map((x) => ({ s: r3(x), poly: foot(x) })), label: "footplate" });
-    // The winglet on the endplate's outer face, its outer edge turned down onto the footplate.
-    const wl = [[62.4, 25.4], [70, 26.4], [78, 27.8], [81.4, 27.4], [82.4, 25], [82.8, 16.6]];
-    const wls = [...wl, ...[...wl].reverse().map(([y, z], k) => [y - (k < 3 ? 0.55 : 0), z - (k < 3 ? 0 : 0.55)])];
-    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.diveplane", F: XF, caps: ["carbon", "carbon"], stations: range(255, 270, 3).map((x) => ({ s: x, poly: roundPoly(side > 0 ? wls.map(([y, z]) => [y, z + (270 - x) * 0.16]) : wls.map(([y, z]) => [-y, z + (270 - x) * 0.16]).reverse()) })), label: "diveplane" });
+    // The winglet high on the endplate's outer face: a thin plate, a point at its front and 150 mm wide behind, its
+    // outer rear corner turned up; and the small fin on the footplate's rear (gallery photographs, Austria).
+    const out = (x) => 1.2 + 15 * smooth((272 - x) / 22);
+    const dive = (x) => {
+      const z = 31.6 + (272 - x) * 0.05;
+      const w = out(x);
+      const lift = 2.6 * smooth((254 - x) / 8);
+      const line = [[62.4, 0], [62.4 + w * 0.5, 0.1], [62.4 + w * 0.85, 0.3], [62.4 + w, 0.4 + lift]];
+      const poly = [...line, ...[...line].reverse().map(([y, d], k) => [y - (k ? 0 : 0.6), d + 0.7])].map(([y, d]) => [r3(side * y), r3(z + d)]);
+      return side > 0 ? poly : poly.reverse();
+    };
+    M.parts.push({ kind: "sweep", piece: "frontWing", mat: "carbon", name: "frontWing.diveplane", F: XF, caps: ["carbon", "carbon"], stations: range(240, 272, 2).map((x) => ({ s: x, poly: dive(x) })), label: "diveplane" });
+    M.parts.push({ ...wall("frontWing", "carbon", "frontWing.footfin", range(220, 232, 2), () => side * 81, () => 16.4, curve([[220, 22.6], [229, 22], [232, 18]]), 0.6), label: "footplate" });
     // The teal end strip of the flaps by the endplate, and the flap's pivot fairing.
     wing(M, "frontWing", "paintteal", "frontWing.tip", side * 57.6, side * 61.2, 0.9, (y) => between([cut2(v(y)) + 1, z2(v(y)) + 2.35], [trail(v(y)) + 0.6, zt(v(y)) + 0.35], 0.03, 0.08), "tip");
     M.parts.push({ kind: "tube", piece: "frontWing", mat: "carbon", name: "frontWing.adjuster", points: [[270, side * 54.4, 20.6], [262, side * 54.6, 24], [255, side * 54.8, 25.4]], r: 0.75, label: "adjuster" });
