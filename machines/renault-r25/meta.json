@@ -316,7 +316,7 @@
           },
           "oilcooler": {
             "name": "Oil cooler",
-            "does": "one each side of the chassis, beside the water radiator (size and place representative)"
+            "does": "cools the engine's oil behind the water radiator (representative)"
           },
           "header": {
             "name": "Coolant header tank",
@@ -443,7 +443,7 @@
           },
           "oilcooler": {
             "name": "Yağ soğutucusu",
-            "does": "şasinin her yanında bir tane, su radyatörünün yanında (boyu ve yeri temsilî)"
+            "does": "motor yağını su radyatörünün arkasında soğutur (temsilî)"
           },
           "header": {
             "name": "Soğutma suyu genleşme kabı",

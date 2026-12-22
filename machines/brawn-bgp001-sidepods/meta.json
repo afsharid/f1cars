@@ -9,8 +9,8 @@
     "tr": "BGP 001 yan kutuları"
   },
   "summary": {
-    "en": "The radiators' housings: undercut pods tapering into the coke bottle, and the barge boards that clean the air before it reaches them. The 2009 rules cleared away the chimneys, flip-ups and other small appendages of the years before, so the pods are smooth.",
-    "tr": "Radyatörlerin yuvaları: kola şişesi gibi daralan, altı oyuk yan kutular ve havayı onlara ulaşmadan düzelten yan saptırıcılar. 2009 kuralları önceki yılların bacalarını, kanatçıklarını ve diğer küçük eklentilerini kaldırdı; bu yüzden yan kutular pürüzsüzdür."
+    "en": "The radiators' housings: high, undercut pods that fall and narrow into the coke bottle, standing on black carbon feet. An upright vane stands at each front corner, low exhausts leave through black shells at the rear, and turning vanes tidy the air under the nose. The 2009 rules cleared away the chimneys, flip-ups and other small appendages of the years before.",
+    "tr": "Radyatörlerin yuvaları: yüksek başlayıp alçalarak kola şişesi gibi daralan, altı oyuk, siyah karbon ayaklara oturan yan kutular. Her ön köşede dik bir plaka durur, alçak egzozlar arkadaki siyah kabuklardan çıkar, burnun altındaki plakalar havayı düzenler. 2009 kuralları önceki yılların bacalarını, flip-up'larını ve diğer küçük eklentilerini kaldırdı."
   },
   "specs": [
     {
@@ -39,22 +39,42 @@
         "tr": "Yan saptırıcılar"
       },
       "value": {
-        "en": "curved plates behind the front wheels",
-        "tr": "ön tekerleklerin arkasında kavisli plakalar"
+        "en": "a low white plate a side behind the front wheel, and vanes under the tub",
+        "tr": "ön tekerleğin arkasında her yanda alçak, beyaz bir plaka ve gövdenin altında plakalar"
+      }
+    },
+    {
+      "label": {
+        "en": "Vanes",
+        "tr": "Dik plakalar"
+      },
+      "value": {
+        "en": "a tall white plate at each pod's front corner, down to the floor's edge",
+        "tr": "her yan kutunun ön köşesinde, tabanın kenarına inen yüksek, beyaz bir plaka"
+      }
+    },
+    {
+      "label": {
+        "en": "Exhausts",
+        "tr": "Egzozlar"
+      },
+      "value": {
+        "en": "low at the rear of each pod, in a black shell (the pipes themselves are representative)",
+        "tr": "her yan kutunun arkasında alçakta, siyah bir kabuğun içinde (boruların kendisi temsilî)"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "yan kutular · 4 grup",
+      "rest": "yan kutular · 5 grup",
       "groups": {
         "pods": {
-          "name": "Bölmeler",
-          "say": "yan bölmeler açılır"
+          "name": "Yan kutular",
+          "say": "yan kutular açılır"
         },
         "radiators": {
           "name": "Radyatörler",
-          "say": "bölmeler açılır, radyatörler çıkar"
+          "say": "yan kutular açılır, radyatörler çıkar"
         },
         "bargeboards": {
           "name": "Barge board'lar",
@@ -63,11 +83,15 @@
         "all": {
           "name": "Hepsi",
           "say": "her şey ayrılır"
+        },
+        "vanes": {
+          "name": "Dik plakalar",
+          "say": "ön köşelerdeki dik plakalar ayrılır"
         }
       },
       "labels": {
         "pod": {
-          "name": "Yan bölme",
+          "name": "Yan kutu",
           "does": "radyatörleri taşır; alttaki oyuk havayı difüzöre yönlendirir"
         },
         "radiator": {
@@ -76,14 +100,30 @@
         },
         "bargeboard": {
           "name": "Barge board",
-          "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+          "does": "ön tekerlekten gelen dağınık havayı düzenler, yan kutuların çevresinden geçirir"
+        },
+        "chimney": {
+          "name": "Egzoz ve kabuğu",
+          "does": "egzoz arkada, alçakta, siyah bir kabuğun içinden çıkar (borunun kendisi temsilî)"
+        },
+        "winglet": {
+          "name": "Dik plaka",
+          "does": "yan kutunun ön köşesindeki yüksek plaka; ön tekerleğin izini yan kutudan uzaklaştırır"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "sidepods · 4 groups",
+      "rest": "sidepods · 5 groups",
       "groups": {
         "pods": {
           "name": "Pods",
@@ -100,6 +140,10 @@
         "all": {
           "name": "All",
           "say": "everything comes apart"
+        },
+        "vanes": {
+          "name": "Vanes",
+          "say": "the upright plates at the front corners come away"
         }
       },
       "labels": {
@@ -114,6 +158,22 @@
         "bargeboard": {
           "name": "Barge board",
           "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        },
+        "chimney": {
+          "name": "Exhaust and shell",
+          "does": "the exhaust leaves low at the rear through a black shell (the pipe itself is representative)"
+        },
+        "winglet": {
+          "name": "Upright vane",
+          "does": "a tall plate at the pod's front corner; guides the front wheel's wake away from the pod"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",

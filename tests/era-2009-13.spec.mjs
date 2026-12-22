@@ -16,13 +16,13 @@ const CARS = [
     slug: "brawn-bgp001",
     engine: "mercedes-fo108w",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 12,
+    logos: 56,
     photos: 12,
     // Paints the 3D canvas must show besides the backdrop: white bodywork and the fluorescent stripe.
     paint: (r, g, b) => g > 150 && r > 120 && b < g * 0.55,
     figures: { en: ["3,180 mm; tracks 1,470 mm front, 1,405 mm rear", "rear wing 750 mm wide and 950 mm high", "a second, shorter deck over the diffuser"], tr: ["3.180 mm", "çift difüzör"] },
     engineText: { rest: "90° V8", label: "tailpipe", says: "through the top of the bodywork" },
-    sources: ["Brawn GP logo.svg", "MIG (MIG Investments)"],
+    sources: ["Brawn GP logo.svg", "MIG (MIG Investments, migfx.com) and Henri Lloyd"],
   },
   {
     slug: "redbull-rb7",

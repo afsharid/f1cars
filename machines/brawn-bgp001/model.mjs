@@ -51,9 +51,9 @@ export const CAR = {
 };
 
 // The 2009 livery after photographs of the car: white, a fluorescent yellow-green stripe edged in black.
-export const PAINT = { paintwhite: "#eceeec", paintfluo: "#c4ec1a", paintblack: "#151618" };
+export const PAINT = { paintwhite: "#eceeec", paintfluo: "#cdf226", paintblack: "#151618" };
 // The wheels were painted the stripe's colour (3D view only; the drawing keeps bare rims).
-export const RIM = "#c4ec1a";
+export const RIM = "#cdf226";
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

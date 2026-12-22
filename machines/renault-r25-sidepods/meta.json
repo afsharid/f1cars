@@ -100,7 +100,7 @@
         },
         "oilcooler": {
           "name": "Yağ soğutucusu",
-          "does": "her yanda bir tane, su radyatörünün yanında; motor yağını soğutur (temsilî)"
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
@@ -161,7 +161,7 @@
         },
         "oilcooler": {
           "name": "Oil cooler",
-          "does": "one each side, beside the water radiator; cools the engine's oil (representative)"
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",

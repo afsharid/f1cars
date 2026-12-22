@@ -15,7 +15,7 @@ type Frame = { o: V3; a: V3; u: V3; v: V3 };
 export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
-  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; forks?: undefined; nut: string; tip?: string; collar?: string; band?: [number, string][] } | { forks: number; nut: string; metal?: string; lip?: string } }
+  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; forks?: undefined; nut: string; tip?: string; collar?: string; band?: [number, string][] } | { forks: number; nut: string; metal?: string; lip?: string; disc?: string } }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
@@ -513,7 +513,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
       c.castShadow = true;
       c.receiveShadow = true;
       c.userData.piece = part.piece;
-      c.userData.part = part.name;
+      c.userData.part ??= part.name;
       // A labelled control gets its own material, so it can light up alone when pointed at.
       if (label) {
         c.userData.label = label;
@@ -734,7 +734,7 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
 // A 13 in magnesium wheel after photographs of the 2000s' cars: a bare lip stepping down to the well, forked spokes set
 // back from the rim's edge, and the brake's dark drum showing between them.
 function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
-  const { forks, nut, metal = "rim", lip = "polish" } = part.wheel as { forks: number; nut: string; metal?: string; lip?: string };
+  const { forks, nut, metal = "rim", lip = "polish", disc } = part.wheel as { forks: number; nut: string; metal?: string; lip?: string; disc?: string };
   const group = new THREE.Group();
   const [s0, r] = part.profile[0];
   const face = part.profile[part.profile.length - 1][0];
@@ -744,6 +744,7 @@ function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
     const g = new THREE.LatheGeometry(points.map(([a, s]) => new THREE.Vector2(a, face + s * out)), 96);
     g.applyMatrix4(m);
     group.add(new THREE.Mesh(toCreasedNormals(g, THREE.MathUtils.degToRad(crease)), matFor(part.piece, mat)));
+    return group.children[group.children.length - 1];
   };
   // Lip: a rolled edge, a flat, and the step down into the well.
   lathe([[r - 0.5, 0.2], [r + 0.5, 0.5], [r + 0.9, 0.9], [r + 0.5, 1.25], [r - 0.1, 1.1], [r - 0.6, 0.5], [r - 1.0, 0.3], [r - 1.2, -0.8], [r - 1.5, -1.2]], lip, 40);
@@ -775,6 +776,8 @@ function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
     bar(a, fork, a + d, end, 0.8);
   }
   lathe([[hub, -4.4], [hub, -2.9], [hub - 0.5, -2.5], [3, -2.4], [2.9, -3.2], [2.2, -3.3]], metal);
+  // The painted disc some 2009 cars wore over the spokes, open round the nut; its own name lets a decal find it alone.
+  if (disc) lathe([[r - 2.4, -2.6], [r - 2.5, -1.9], [5.1, -1.9], [4.7, -2.2], [4.7, -3]], disc).userData.part = `${part.name}.disc`;
   lathe([[2.3, -3.6], [2.3, -1.4], [1.9, -1.1], [1.2, -1.1], [1.1, -2.2], [0.05, -2.2]], nut, 25);
   return group;
 }

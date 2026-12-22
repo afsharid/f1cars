@@ -9,8 +9,8 @@
     "tr": "BGP 001 taban ve difüzör"
   },
   "summary": {
-    "en": "The flat, stepped floor, the wooden plank with its titanium skid blocks, and the diffuser, which the 2009 rules moved back and up: from the rear axle line, at most 175 mm high. The BGP 001's second, upper deck sits on the crash structure: see the gearbox page.",
-    "tr": "Düz, basamaklı taban, titanyum kızaklı ahşap tahta ve 2009 kurallarının geriye ve yukarı aldığı difüzör: arka aks hizasından başlar, en çok 175 mm yüksektir. BGP 001'in ikinci, üst katı çarpışma yapısının üstündedir: şanzıman sayfasına bakın."
+    "en": "The flat, stepped floor, the wooden plank with its titanium skid blocks, and the diffuser, which the 2009 rules moved back and up: from the rear axle line, at most 175 mm high. Above it sits the BGP 001's second deck, fed by a hidden central channel; the FIA's Court of Appeal ruled it legal in April 2009. The gearbox page shows it on the crash structure.",
+    "tr": "Düz, basamaklı taban, titanyum kızaklı ahşap plaka ve 2009 kurallarının geriye ve yukarı aldığı difüzör: arka aks hizasından başlar, en çok 175 mm yüksektir. Üstünde BGP 001'in gizli bir orta kanaldan beslenen ikinci katı durur; FIA Temyiz Mahkemesi onu Nisan 2009'da kurala uygun buldu. Katın çarpışma yapısındaki yeri için şanzıman sayfasına bakın."
   },
   "specs": [
     {
@@ -26,11 +26,11 @@
     {
       "label": {
         "en": "Plank",
-        "tr": "Tahta"
+        "tr": "Plaka"
       },
       "value": {
         "en": "wooden plank under the centre; wear is measured after the race",
-        "tr": "ortada ahşap tahta; aşınma yarıştan sonra ölçülür"
+        "tr": "ortada ahşap plaka; aşınma yarıştan sonra ölçülür"
       }
     },
     {
@@ -56,7 +56,7 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "taban · 3 grup",
+      "rest": "taban · 4 grup",
       "groups": {
         "plank": {
           "name": "Plaka",
@@ -69,6 +69,10 @@
         "floor": {
           "name": "Taban",
           "say": "her şey tabandan ayrılır"
+        },
+        "deck": {
+          "name": "Üst kat",
+          "say": "çift difüzörün ikinci katı kalkar"
         }
       },
       "labels": {
@@ -83,13 +87,17 @@
         "diffuser": {
           "name": "Difüzör",
           "does": "tabanın altından gelen havayı yavaşlatıp genişletir, alçak basınç yaratır; 2009'dan beri arka aks hizasında başlar"
+        },
+        "deck": {
+          "name": "Üst kat",
+          "does": "çift difüzörün ikinci katı; aracın altından orta kanalla daha çok hava çeker (içi temsilî)"
         }
       },
       "controls": "Parçalar",
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "floor · 3 groups",
+      "rest": "floor · 4 groups",
       "groups": {
         "plank": {
           "name": "Plank",
@@ -102,6 +110,10 @@
         "floor": {
           "name": "Floor",
           "say": "everything comes off the floor"
+        },
+        "deck": {
+          "name": "Upper deck",
+          "say": "the double diffuser's second deck lifts off"
         }
       },
       "labels": {
@@ -116,6 +128,10 @@
         "diffuser": {
           "name": "Diffuser",
           "does": "slows and expands the air from under the floor, making low pressure; from 2009 it starts at the rear axle line"
+        },
+        "deck": {
+          "name": "Upper deck",
+          "does": "the double diffuser's second deck; draws more air from under the car through a central channel (its inside is representative)"
         }
       },
       "controls": "Parts",

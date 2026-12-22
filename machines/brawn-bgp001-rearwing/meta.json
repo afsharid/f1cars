@@ -9,8 +9,8 @@
     "tr": "BGP 001 arka kanadı"
   },
   "summary": {
-    "en": "Narrow and tall, as the 2009 rules required: 750 mm wide and 950 mm high, two elements between flat endplates, a beam wing below and one central pylon on the gearbox. The rules made it so to leave a cleaner wake for a car following behind.",
-    "tr": "2009 kurallarının istediği gibi dar ve yüksek: 750 mm genişlik ve 950 mm yükseklik; düz uç plakaları arasında iki eleman, altta kiriş kanat ve şanzımanın üstünde tek orta direk. Kurallar onu, arkadan gelen araca daha temiz bir iz bırakmak için böyle yaptı."
+    "en": "Narrow and tall, as the 2009 rules required: 750 mm wide and 950 mm high, two elements between endplates that reach down to the diffuser, with a beam wing below. The rules made it so to leave a cleaner wake for a car following behind.",
+    "tr": "2009 kurallarının istediği gibi dar ve yüksek: 750 mm genişlik ve 950 mm yükseklik; difüzöre kadar inen uç plakaları arasında iki eleman, altta bir kiriş kanat. Kurallar onu, arkadan gelen araca daha temiz bir iz bırakmak için böyle yaptı."
   },
   "specs": [
     {
@@ -49,8 +49,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall and flat, the lower front corner cut away in a curve, a row of small slits near the top front",
-        "tr": "uzun ve düz; alt ön köşesi kavisli olarak kesik, üst ön köşesinin yakınında bir sıra küçük yarık"
+        "en": "tall and flat, the upper rear corner cut back, five curved gills near the top front",
+        "tr": "yüksek ve düz; üst arka köşesi kesik, üst ön köşesinin yakınında beş kavisli yarık"
       }
     },
     {
@@ -69,14 +69,14 @@
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "central pylon on the gearbox",
-        "tr": "şanzımanın üstünde orta direk"
+        "en": "by its endplates and the beam wing; the photographs show no central pylon",
+        "tr": "uç plakaları ve kiriş kanatla; fotoğraflarda orta direk görünmüyor"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "arka kanat · 5 grup",
+      "rest": "arka kanat · 4 grup",
       "groups": {
         "flap": {
           "name": "Flap",
@@ -89,10 +89,6 @@
         "beam": {
           "name": "Kiriş kanat",
           "say": "alt kanat iner"
-        },
-        "pylon": {
-          "name": "Direk",
-          "say": "orta direk ayrılır"
         },
         "main": {
           "name": "Ana yüzey",
@@ -118,18 +114,14 @@
         },
         "beam": {
           "name": "Kiriş kanat",
-          "does": "difüzörün çekişini artıran alçak kanat"
-        },
-        "rwpylon": {
-          "name": "Orta direk",
-          "does": "kanadı şanzımanna bağlar"
+          "does": "uç plakaları arasındaki alçak kanat; difüzörün çekişini artırır ve kanadı taşır"
         }
       },
       "controls": "Parçalar",
       "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler BGP 001'in 2009 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "rear wing · 5 groups",
+      "rest": "rear wing · 4 groups",
       "groups": {
         "flap": {
           "name": "Flap",
@@ -142,10 +134,6 @@
         "beam": {
           "name": "Beam wing",
           "say": "the lower wing drops away"
-        },
-        "pylon": {
-          "name": "Pylon",
-          "say": "the central pylon comes away"
         },
         "main": {
           "name": "Main plane",
@@ -171,11 +159,7 @@
         },
         "beam": {
           "name": "Beam wing",
-          "does": "the low wing that helps the diffuser pull"
-        },
-        "rwpylon": {
-          "name": "Central pylon",
-          "does": "carries the wing on the gearbox"
+          "does": "the low wing between the endplates; helps the diffuser pull and holds the wing"
         }
       },
       "controls": "Parts",

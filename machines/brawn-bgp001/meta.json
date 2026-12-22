@@ -128,8 +128,8 @@
         "tr": "Ölçüler"
       },
       "value": {
-        "en": "length and height not published (the model's 4,680 mm length is estimated); 1,800 mm wide over the front wing",
-        "tr": "uzunluk ve yükseklik açıklanmadı (modelin 4.680 mm uzunluğu tahmindir); ön kanadın dışından 1.800 mm genişlik"
+        "en": "length and height not published (the 3D model's 4,860 mm length is measured on photographs); 1,800 mm wide over the front wing",
+        "tr": "uzunluk ve yükseklik açıklanmadı (3B modelin 4.860 mm uzunluğu fotoğraflardan ölçüldü); ön kanadın dışından 1.800 mm genişlik"
       }
     },
     {
@@ -229,8 +229,8 @@
       }
     ],
     "caption": {
-      "en": "The BGP 001 is drawn on its published 3,180 mm wheelbase with tracks of 1,470 mm front and 1,405 mm rear; its length and height were not published, so the 4,680 mm from wing to wing is estimated from photographs. It follows the 2009 rules: a front wing 1,800 mm wide, lower than before; a rear wing 750 mm wide and 950 mm high; a diffuser that starts at the rear axle and stops 175 mm above the floor, with the BGP 001's second deck on the crash structure above it; slick tyres. The engine cover is left off so the V8 shows. The drawing keeps a plain white livery; the 3D model above carries the car's 2009 team and sponsor logos, for historical accuracy.",
-      "tr": "BGP 001, açıklanan 3.180 mm dingil mesafesi ve önde 1.470, arkada 1.405 mm iz genişliğiyle çizildi; uzunluğu ve yüksekliği açıklanmadı, bu yüzden kanattan kanada 4.680 mm fotoğraflardan tahmin edildi. 2009 kurallarına uyar: 1.800 mm genişliğinde, öncekinden alçak bir ön kanat; 750 mm genişlik ve 950 mm yükseklikte bir arka kanat; arka aksta başlayıp tabandan 175 mm yukarıda biten bir difüzör ve onun üstünde, çarpışma yapısında BGP 001'in ikinci katı; slick lastikler. Motor kapağı V8 görünsün diye takılmadı. Çizim düz beyaz renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2009 takım ve sponsor logolarını taşır."
+      "en": "The BGP 001 is drawn on its published 3,180 mm wheelbase with tracks of 1,470 mm front and 1,405 mm rear; its length and height were not published, so its overall length is estimated from photographs. It follows the 2009 rules: a front wing 1,800 mm wide, lower than before; a rear wing 750 mm wide and 950 mm high; a diffuser that starts at the rear axle and stops 175 mm above the floor, with the BGP 001's second deck on the crash structure above it; slick tyres. The engine cover is left off so the V8 shows. The drawing keeps a plain white livery; the 3D model above carries the car's 2009 team and sponsor logos, for historical accuracy.",
+      "tr": "BGP 001, açıklanan 3.180 mm dingil mesafesi ve önde 1.470, arkada 1.405 mm iz genişliğiyle çizildi; uzunluğu ve yüksekliği açıklanmadı, bu yüzden toplam uzunluğu fotoğraflardan tahmin edildi. 2009 kurallarına uyar: 1.800 mm genişliğinde, öncekinden alçak bir ön kanat; 750 mm genişlik ve 950 mm yükseklikte bir arka kanat; arka aksta başlayıp tabandan 175 mm yukarıda biten bir difüzör ve onun üstünde, çarpışma yapısında BGP 001'in ikinci katı; slick lastikler. Motor kapağı V8 görünsün diye takılmadı. Çizim düz beyaz renktedir; yukarıdaki 3B model, tarihsel doğruluk için aracın 2009 takım ve sponsor logolarını taşır."
     },
     "live": {
       "en": {
@@ -242,15 +242,15 @@
         "groups": {
           "frontWing": {
             "name": "Front wing",
-            "say": "front wing · 1,800 mm wide and low for 2009 · a flap the driver could adjust"
+            "say": "front wing · 1,800 mm wide and low for 2009 · flaps, cascades and a flap the driver could adjust"
           },
           "rearWing": {
             "name": "Rear wing",
-            "say": "rear wing · 750 mm wide, 950 mm high for 2009 · central pylon"
+            "say": "rear wing · 750 mm wide, 950 mm high for 2009 · tall endplates down to the diffuser"
           },
           "bodywork": {
             "name": "Sidepods",
-            "say": "sidepods · radiator inlets · no chimneys or flip-ups in 2009"
+            "say": "sidepods · radiator inlets, upright vanes and low exhausts · no chimneys or flip-ups in 2009"
           },
           "front": {
             "name": "Front suspension",
@@ -272,6 +272,92 @@
             "name": "Chassis",
             "say": "monocoque · everything else comes off it"
           }
+        },
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "carbon, one a wheel, at most 278 mm across and 28 mm thick (the rules; the holes in its edge are representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "one a wheel, aluminium by rule, with at most six pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "carbon, pressed on both faces of the disc"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "one or two a wheel by rule, along the suspension: they hold the wheel to the car if the arms break"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "one each side of the chassis: cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "cools the engine's oil behind the water radiator (representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full (representative)"
+          },
+          "ecu": {
+            "name": "Engine electronics",
+            "does": "the FIA's standard control unit, made by McLaren Electronic Systems and the same on every 2009 car (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Power distribution box",
+            "does": "feeds the car's circuits (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with colour-coded plugs (representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "the engine bolts straight to the survival cell and carries the rear of the car (number and places representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder behind the driver, surrounded by the survival cell (the rules; its shape is representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "closes the bladder's opening with a bolted ring (the rules; its pattern is representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel lines",
+            "does": "with self-sealing breakaway valves by rule, so they close if they part (route representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel cell vent",
+            "does": "lets air in as the fuel runs down (representative)"
+          }
         }
       },
       "tr": {
@@ -283,15 +369,15 @@
         "groups": {
           "frontWing": {
             "name": "Ön kanat",
-            "say": "ön kanat · 2009 için 1.800 mm genişlik, alçak · pilotun ayarlayabildiği flap"
+            "say": "ön kanat · 2009 için 1.800 mm genişlik, alçak · flaplar, üst kanatçıklar ve pilotun ayarlayabildiği flap"
           },
           "rearWing": {
             "name": "Arka kanat",
-            "say": "arka kanat · 2009 için 750 mm genişlik, 950 mm yükseklik · orta direk"
+            "say": "arka kanat · 2009 için 750 mm genişlik, 950 mm yükseklik · difüzöre inen yüksek uç plakaları"
           },
           "bodywork": {
             "name": "Yan kutular",
-            "say": "yan kutular · radyatör girişleri · 2009'da baca ya da kanatçık yok"
+            "say": "yan kutular · radyatör girişleri, dik plakalar ve alçak egzozlar · 2009'da baca ya da flip-up yok"
           },
           "front": {
             "name": "Ön süspansiyon",
@@ -312,6 +398,92 @@
           "chassis": {
             "name": "Şasi",
             "say": "gövde · her şey ondan ayrılır"
+          }
+        },
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "karbon, tekerlek başına bir tane, en çok 278 mm çap ve 28 mm kalınlık (kurallar; kenarındaki delikler temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "her tekerlekte bir tane; kural gereği alüminyum, en çok altı pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "karbon, diskin iki yüzüne bastırılır"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerlek rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere taşır (güzergâhı temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "kural gereği tekerlek başına bir ya da iki tane, süspansiyon boyunca: kollar kırılırsa tekerleği araca bağlı tutar"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve bir cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "şasinin her yanında bir tane: motorun suyunu yan bölme girişinden gelen havayla soğutur (boyu ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır, burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "motor yağını su radyatörünün arkasında soğutur (temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu tutar (temsilî)"
+          },
+          "ecu": {
+            "name": "Motor elektroniği",
+            "does": "FIA'nın standart kontrol ünitesi; McLaren Electronic Systems üretti, 2009'da her araçta aynıydı (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Güç dağıtım kutusu",
+            "does": "aracın devrelerini besler (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora uzanan sarılı demetler, renk kodlu fişlerle (temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motor doğrudan hayatta kalma hücresine bağlanır ve aracın arkasını taşır (sayısı ve yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "sürücünün arkasında, hayatta kalma hücresiyle çevrili tek kauçuk torba (kurallar; biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbanın ağzını cıvatalı bir halkayla kapatır (kurallar; deseni temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "kural gereği koptuğunda kendini kapatan valfli (güzergâhı temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "yakıt azaldıkça içeri hava alır (temsilî)"
           }
         }
       }

@@ -9,8 +9,8 @@
     "tr": "BGP 001 ön kanadı"
   },
   "summary": {
-    "en": "The 2009 rules made the front wing 1,800 mm wide and lower, and let the driver adjust its flap from the cockpit. On the BGP 001 the main plane sweeps down outboard of a neutral middle section, under two flaps and tall endplates standing just outside the front tyres.",
-    "tr": "2009 kuralları ön kanadı 1.800 mm genişliğe çıkarıp alçalttı ve pilotun flabını kokpitten ayarlamasına izin verdi. BGP 001'de ana kanat nötr orta bölümün dışında aşağı kıvrılır; üstünde iki flap, ön lastiklerin hemen dışında uzun uç plakaları durur."
+    "en": "The 2009 rules made the front wing 1,800 mm wide and lower, and let the driver adjust its flap from the cockpit. On the BGP 001 a white main plane runs flat under the nose and carries stepped flaps outboard. A small two-element cascade stands over them, its outer plate in fluorescent yellow, beside endplates that curve outward round the front tyres.",
+    "tr": "2009 kuralları ön kanadı 1.800 mm genişliğe çıkarıp alçalttı ve pilotun flabını kokpitten ayarlamasına izin verdi. BGP 001'de beyaz ana yüzey burnun altında düz ilerler, dışta kademeli flaplar taşır. Üstlerinde, dış plakası fosforlu sarı, iki elemanlı küçük bir üst kanatçık durur; uç plakaları ön lastiklerin çevresinden dışa kıvrılır."
   },
   "specs": [
     {
@@ -55,12 +55,22 @@
     },
     {
       "label": {
+        "en": "Cascades",
+        "tr": "Üst kanatçıklar"
+      },
+      "value": {
+        "en": "a small two-element wing each side above the flaps, its outer plate fluorescent yellow",
+        "tr": "her yanda, flapların üstünde iki elemanlı küçük bir kanat; dış plakası fosforlu sarı"
+      }
+    },
+    {
+      "label": {
         "en": "Endplates",
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, just outside the front tyres, an inner vane and a footplate",
-        "tr": "uzun, ön lastiklerin hemen dışında; iç kanatçık ve taban plakası"
+        "en": "S-shaped in plan: they start inboard and curve out round the front tyres, on a flat footplate",
+        "tr": "üstten bakınca S biçimli: içeride başlar, ön lastiklerin çevresinden dışa kıvrılır; altında düz bir ayak plakası vardır"
       }
     },
     {
@@ -121,12 +131,12 @@
           "does": "1.800 mm'lik kanatta ön lastiğin hemen dışında durur; havayı tekerleğin etrafından çevirir, uç girdabını yönetir"
         },
         "footplate": {
-          "name": "Taban plakası",
-          "does": "uç plakasının tabanındaki plaka; 1.800 mm sınırının içinde kalmak için içe döner"
+          "name": "Ayak plakası",
+          "does": "uç plakasının altındaki düz plaka; uç girdabını yere yakın tutar"
         },
         "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
+          "name": "Üst kanatçık ve plakalar",
+          "does": "flapların üstündeki küçük kanat ve yanındaki dik plakalar; havayı ön tekerleğin çevresinden yönlendirir"
         },
         "pylon": {
           "name": "Direk",
@@ -183,11 +193,11 @@
         },
         "footplate": {
           "name": "Footplate",
-          "does": "the plate along the endplate's foot, turned inboard to stay inside the 1,800 mm limit"
+          "does": "the flat plate along the endplate's foot; keeps the tip vortex close to the ground"
         },
         "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
+          "name": "Cascade and fences",
+          "does": "the small wing above the flaps and the upright plates beside it; they turn the air round the front wheel"
         },
         "pylon": {
           "name": "Pylon",

@@ -10,12 +10,12 @@ export const REF = 4.5;
 export const STEP = 9.5;
 
 // A spanwise sweep of aerofoil sections; `at(y)` gives each its parameters, `under` the colour of its lower skin.
-function wing(M, piece, mat, name, y0, y1, step, at, label, under) {
+export function wing(M, piece, mat, name, y0, y1, step, at, label, under) {
   const ys = range(y0, y1, step);
   M.parts.push({ kind: "sweep", piece, mat, name, F: YF, caps: [mat, mat], ...(under ? { paint: under } : {}), stations: ys.map((y) => { const poly = roundPoly(aerofoil(at(y))); return { s: r3(y), poly, ...(under ? { paint: poly.map((_, i) => (i > 0 && i < poly.length / 2 ? 1 : 0)) } : {}) }; }), ...(label ? { label } : {}) });
 }
 // An aerofoil set by its leading and trailing edge points in the (x, z) plane.
-const between = ([x0, z0], [x1, z1], thickness, camber) => ({ le: x0, chord: Math.hypot(x0 - x1, z1 - z0), z: z0, incidence: (Math.atan2(z1 - z0, x0 - x1) * 180) / Math.PI, thickness, camber });
+export const between = ([x0, z0], [x1, z1], thickness, camber) => ({ le: x0, chord: Math.hypot(x0 - x1, z1 - z0), z: z0, incidence: (Math.atan2(z1 - z0, x0 - x1) * 180) / Math.PI, thickness, camber });
 
 // ---------- front wing ----------
 // S: span (the wing's tip, inside the endplate), plate y, lead/le etc. as functions of |y|, colours.
@@ -78,7 +78,8 @@ export function floor2004(CAR, S, M = model()) {
   M.shape("chassis", "carbon", F, mirror(S.ref), REF, REF + 0.9, { bevel: 0.25, name: "chassis.refplane", label: "floor" });
   for (const side of [1, -1]) M.parts.push({ kind: "sweep", piece: "chassis", mat: "carbon2", name: "chassis.stepwall", F: XF, caps: ["carbon2", "carbon2"], label: "floor", stations: range(-152, S.ref[0][0] - 6, 6).map((x) => { const y = S.refY(x); const poly = [[y - 0.8, REF + 0.4], [y, REF + 0.4], [y, STEP + 0.5], [y - 0.8, STEP + 0.5]]; return { s: r3(x), poly: roundPoly(side > 0 ? poly : poly.map(([a, b]) => [-a, b]).reverse()) }; }) });
   // The plank, 300 mm wide and 10 mm thick, with titanium skids round its holes.
-  M.shape("chassis", "gold", F, mirror([[117, 0], [117, 11], [113, 15], [-155, 15], [-155, 0]]), REF - 1, REF, { bevel: 0.15, name: "chassis.plank", label: "plank" });
+  const front = S.plank ?? 117;
+  M.shape("chassis", "gold", F, mirror([[front, 0], [front, 11], [front - 4, 15], [-155, 15], [-155, 0]]), REF - 1, REF, { bevel: 0.15, name: "chassis.plank", label: "plank" });
   for (const x of [96, 40, -20, -90, -140]) for (const y of [-7, 7]) M.lathe("chassis", "ti", frame([x, y, REF - 1.12], Z, X, Y), [[0, 0.1], [0, 2.4], [0.5, 2.4]], { name: "chassis.skid", label: "plank" });
   // Diffuser: a central channel and two outer ones, their roofs climbing from the rear axle, parted by fences.
   // The central roof starts right on the reference plane, so that nothing shows between them from behind.
