@@ -158,8 +158,8 @@
         "tr": "Halo"
       },
       "value": {
-        "en": "compulsory since 2018: the titanium hoop over the cockpit, in Titanium grey",
-        "tr": "2018'den beri zorunlu: kokpitin üstündeki titanyum çember, Titanyum grisi"
+        "en": "compulsory since 2018: the titanium hoop over the cockpit, in Titanium grey under its fairing, with Revolut's R at its front, Gillette and World of Hyatt along it",
+        "tr": "2018'den beri zorunlu: kokpitin üstündeki titanyum çember, kaplaması Titanyum gri; önünde Revolut'un R'si, yanlarında Gillette ve World of Hyatt"
       }
     },
     {
@@ -239,8 +239,8 @@
       }
     ],
     "caption": {
-      "en": "Audi published the R26's size and weight: 5,440 mm long, 1,900 mm wide, 980 mm tall, 770 kg, a wheelbase of at most 3,400 mm. The drawing takes the rules' limits for what the team did not publish: the front wing 1,800 mm wide and its leading edge 1,250 mm ahead of the front axle, the rear wing's endplates ending 750 mm behind the rear one, the tailpipe's exit 390-400 mm behind it; the tracks are estimated. The 3D model above carries the car's 2026 sponsor logos and its two-part livery, Titanium at the front and Audi Red at the rear; the drawing's livery is a plain titanium grey inspired by the car, with no team or sponsor marks. The engine cover is off so the AFR 26 Hybrid shows, its compressor and turbine drawn together behind the engine: where Audi put them is not published.",
-      "tr": "Audi R26'nın boyutlarını ve ağırlığını açıkladı: 5.440 mm uzun, 1.900 mm geniş, 980 mm yüksek, 770 kg, en çok 3.400 mm dingil mesafesi. Çizim, takımın açıklamadıkları için kuralların sınırlarını alır: 1.800 mm genişlikte ön kanat, hücum kenarı ön aksın 1.250 mm önünde, arka kanadın yan plakaları arka aksın 750 mm arkasında biter, egzoz çıkışı onun 390-400 mm arkasında; izler tahminî. Yukarıdaki 3B model aracın 2026 sponsor logolarını ve iki parçalı boyamasını taşır, önde Titanyum, arkada Audi Kırmızısı; çizimin boyaması araçtan esinlenmiş düz bir titanyum grisidir, takım ya da sponsor işareti yoktur. Motor kapağı açık, AFR 26 Hybrid görünsün diye; kompresörü ve türbini motorun arkasında birlikte çizildi: Audi'nin onları nereye koyduğu açıklanmadı."
+      "en": "Audi published the R26's size and weight: 5,440 mm long, 1,900 mm wide, 980 mm tall, 770 kg, a wheelbase of at most 3,400 mm. The drawing takes the rules' limits for what the team did not publish: the front wing 1,800 mm wide and its leading edge 1,250 mm ahead of the front axle, the rear wing's endplates ending 750 mm behind the rear one, the tailpipe's exit 390-400 mm behind it; the tracks are estimated. The 3D model above carries the car's 2026 sponsor logos and its two-part livery, Titanium at the front, black at the rear and a block of Audi Red between; the drawing's livery is a plain titanium grey inspired by the car, with no team or sponsor marks. The engine cover is off so the AFR 26 Hybrid shows, its compressor and turbine drawn together behind the engine: where Audi put them is not published.",
+      "tr": "Audi R26'nın boyutlarını ve ağırlığını açıkladı: 5.440 mm uzun, 1.900 mm geniş, 980 mm yüksek, 770 kg, en çok 3.400 mm dingil mesafesi. Çizim, takımın açıklamadıkları için kuralların sınırlarını alır: 1.800 mm genişlikte ön kanat, hücum kenarı ön aksın 1.250 mm önünde, arka kanadın yan plakaları arka aksın 750 mm arkasında biter, egzoz çıkışı onun 390-400 mm arkasında; izler tahminî. Yukarıdaki 3B model aracın 2026 sponsor logolarını ve iki parçalı boyamasını taşır, önde Titanyum, arkada siyah, aralarında Audi Kırmızısı bir blok; çizimin boyaması araçtan esinlenmiş düz bir titanyum grisidir, takım ya da sponsor işareti yoktur. Motor kapağı açık, AFR 26 Hybrid görünsün diye; kompresörü ve türbini motorun arkasında birlikte çizildi: Audi'nin onları nereye koyduğu açıklanmadı."
     },
     "live": {
       "en": {
@@ -260,7 +260,7 @@
           },
           "bodywork": {
             "name": "Sidepods",
-            "say": "sidepods · tall inlets over the undercut, long flat tops with the cooling louvres, red from the shoulders back"
+            "say": "sidepods · narrow upright inlets, a broad flank that falls to the floor at the rear, red ahead of the rear wheels"
           },
           "front": {
             "name": "Front suspension",
@@ -282,6 +282,122 @@
             "name": "Chassis",
             "say": "monocoque, halo and the flatter floor of 2026 · everything else comes off it"
           }
+        },
+        "controls": "Under the bodywork",
+        "controlsNote": "Point at a name and the part lights up in the model; take a system off to see it. Audi hasn't published these parts: sizes and limits come from the FIA's 2026 technical regulations, shapes and places are representative.",
+        "labels": {
+          "disc": {
+            "name": "Brake disc",
+            "does": "carbon, at most 34 mm thick; 325-345 mm across at the front, 260-280 mm at the rear, cooled through holes of at least 2.5 mm in its edge (the rules; the number of holes is representative)"
+          },
+          "caliper": {
+            "name": "Brake caliper",
+            "does": "one a wheel, aluminium by rule, with at most four pairs of pistons (its shape is representative)"
+          },
+          "pads": {
+            "name": "Brake pads",
+            "does": "one or two opposing pairs a wheel (the rules)"
+          },
+          "axle": {
+            "name": "Axle and drive pegs",
+            "does": "the pegs turn the wheel, one nut holds it (representative)"
+          },
+          "upright": {
+            "name": "Upright",
+            "does": "carries the wheel's bearing and joins the outer ends of the wishbones (representative)"
+          },
+          "brakeline": {
+            "name": "Brake line",
+            "does": "takes hydraulic pressure out along the suspension to the caliper (route representative)"
+          },
+          "tether": {
+            "name": "Wheel tethers",
+            "does": "three a wheel, inside the suspension: they hold the wheel to the car if the arms break (the rules)"
+          },
+          "pickup": {
+            "name": "Suspension pick-up",
+            "does": "a titanium lug and one bolt hold each arm's inner end (representative)"
+          },
+          "radiator": {
+            "name": "Water radiator",
+            "does": "cools the engine's water with the air from the sidepod's inlet (size and place representative)"
+          },
+          "waterhose": {
+            "name": "Water hoses",
+            "does": "carry water between radiator and engine, parted here at their couplings (representative)"
+          },
+          "oilcooler": {
+            "name": "Oil cooler",
+            "does": "cools the engine's oil behind the water radiator (representative)"
+          },
+          "chargecooler": {
+            "name": "Charge-air cooler",
+            "does": "cools the air the turbo has compressed before it reaches the plenum (type and place not published: representative)"
+          },
+          "chargepipe": {
+            "name": "Charge-air pipes",
+            "does": "from the compressor to the cooler and back to the plenum (representative)"
+          },
+          "erscooler": {
+            "name": "ERS cooler",
+            "does": "a separate water circuit for the battery and its electronics (representative)"
+          },
+          "header": {
+            "name": "Coolant header tank",
+            "does": "keeps the cooling circuit full and under pressure (representative)"
+          },
+          "breather": {
+            "name": "Oil breather tank",
+            "does": "separates oil from the air leaving the engine (representative)"
+          },
+          "sis": {
+            "name": "Side impact structures",
+            "does": "two a side by rule, one specified design for every car: they crush to protect the driver (drawn simplified, places representative)"
+          },
+          "secu": {
+            "name": "Standard ECU",
+            "does": "the FIA's single-specification control unit, the same in every car (box and place representative)"
+          },
+          "powerbox": {
+            "name": "Low-voltage power box",
+            "does": "shares out the car's low-voltage supply (representative)"
+          },
+          "datalogger": {
+            "name": "Sensor box",
+            "does": "gathers the sensors' signals on that side of the car (representative)"
+          },
+          "loom": {
+            "name": "Wiring loom",
+            "does": "bound bundles from the cockpit to the engine, with coloured plugs (route representative)"
+          },
+          "floorstay": {
+            "name": "Floor stay",
+            "does": "holds the floor's edge up from the tub (representative)"
+          },
+          "enginestud": {
+            "name": "Engine studs",
+            "does": "six M12 studs hold the engine to the survival cell (the rules; their places are representative)"
+          },
+          "fuelcell": {
+            "name": "Fuel cell",
+            "does": "one rubber bladder by rule, in the tub between driver and engine; here it slides out behind (shape representative)"
+          },
+          "fuelhatch": {
+            "name": "Fuel cell hatch",
+            "does": "bolted to a metal ring in the bladder: the way in to the pumps (representative)"
+          },
+          "fuelpipe": {
+            "name": "Fuel pipes",
+            "does": "feed, return and drain at the bladder's hatch (representative)"
+          },
+          "fuelvent": {
+            "name": "Fuel vent",
+            "does": "where the pressure relief valve the rules ask for sits (place representative)"
+          },
+          "safetylight": {
+            "name": "Lateral safety light",
+            "does": "one a side by rule, seen from the front and the side; photographs of the 2026 Austrian Grand Prix show a lamp in the mirror"
+          }
         }
       },
       "tr": {
@@ -301,7 +417,7 @@
           },
           "bodywork": {
             "name": "Yan kutular",
-            "say": "yan kutular · alt kesiğin üstünde yüksek girişler, soğutma panjurlu uzun düz üstler, omuzlardan geriye kırmızı"
+            "say": "yan kutular · dar, dik girişler, arkada tabana inen geniş yanlar, arka tekerleklerin önünde kırmızı"
           },
           "front": {
             "name": "Ön süspansiyon",
@@ -322,6 +438,122 @@
           "chassis": {
             "name": "Şasi",
             "say": "gövde, halo ve 2026'nın daha düz tabanı · her şey ondan ayrılır"
+          }
+        },
+        "controls": "Kaportanın altında",
+        "controlsNote": "Bir adın üstüne gel, parça modelde yanar; görmek için ilgili sistemi ayır. Audi bu parçaları açıklamadı: ölçü ve sınırlar FIA'nın 2026 teknik kurallarından, biçim ve yerler temsilîdir.",
+        "labels": {
+          "disc": {
+            "name": "Fren diski",
+            "does": "karbon, en çok 34 mm kalın; önde 325-345 mm, arkada 260-280 mm çapında, kenarındaki en az 2,5 mm'lik deliklerden soğur (kurallar; delik sayısı temsilî)"
+          },
+          "caliper": {
+            "name": "Fren kaliperi",
+            "does": "her tekerlekte bir tane; kural gereği alüminyum, en çok dört çift pistonlu (biçimi temsilî)"
+          },
+          "pads": {
+            "name": "Fren balataları",
+            "does": "her tekerlekte karşılıklı bir ya da iki çift (kurallar)"
+          },
+          "axle": {
+            "name": "Aks ve tahrik pimleri",
+            "does": "pimler tekerleği döndürür, tek bir somun tutar (temsilî)"
+          },
+          "upright": {
+            "name": "Aks taşıyıcı",
+            "does": "tekerleğin rulmanını taşır, salıncakların dış uçlarını birleştirir (temsilî)"
+          },
+          "brakeline": {
+            "name": "Fren hortumu",
+            "does": "hidrolik basıncı süspansiyon boyunca kalipere götürür (yolu temsilî)"
+          },
+          "tether": {
+            "name": "Tekerlek halatları",
+            "does": "her tekerlekte üç tane, süspansiyonun içinden geçer: kollar kırılırsa tekerleği araca bağlı tutar (kurallar)"
+          },
+          "pickup": {
+            "name": "Süspansiyon bağlantısı",
+            "does": "her kolun iç ucunu titanyum bir kulak ve tek cıvata tutar (temsilî)"
+          },
+          "radiator": {
+            "name": "Su radyatörü",
+            "does": "motorun suyunu yan kutunun girişinden gelen havayla soğutur (ölçüsü ve yeri temsilî)"
+          },
+          "waterhose": {
+            "name": "Su hortumları",
+            "does": "suyu radyatör ile motor arasında taşır; burada bağlantılarından ayrılır (temsilî)"
+          },
+          "oilcooler": {
+            "name": "Yağ soğutucusu",
+            "does": "su radyatörünün arkasında motor yağını soğutur (temsilî)"
+          },
+          "chargecooler": {
+            "name": "Şarj havası soğutucusu",
+            "does": "turbonun sıkıştırdığı havayı plenuma girmeden soğutur (tipi ve yeri açıklanmadı: temsilî)"
+          },
+          "chargepipe": {
+            "name": "Şarj havası boruları",
+            "does": "kompresörden soğutucuya, oradan plenuma gider (temsilî)"
+          },
+          "erscooler": {
+            "name": "ERS soğutucusu",
+            "does": "batarya ve elektroniği için ayrı bir su devresi (temsilî)"
+          },
+          "header": {
+            "name": "Soğutma suyu genleşme kabı",
+            "does": "soğutma devresini dolu ve basınçlı tutar (temsilî)"
+          },
+          "breather": {
+            "name": "Yağ havalandırma kabı",
+            "does": "motordan çıkan havadaki yağı ayırır (temsilî)"
+          },
+          "sis": {
+            "name": "Yan darbe yapıları",
+            "does": "kural gereği her yanda iki tane, bütün araçlarda aynı tarif: ezilerek sürücüyü korur (sadeleştirilmiş çizim, yerleri temsilî)"
+          },
+          "secu": {
+            "name": "Standart ECU",
+            "does": "FIA'nın tek tip kontrol ünitesi, bütün araçlarda aynıdır (kutusu ve yeri temsilî)"
+          },
+          "powerbox": {
+            "name": "Düşük gerilim dağıtım kutusu",
+            "does": "aracın düşük gerilimli beslemesini dağıtır (temsilî)"
+          },
+          "datalogger": {
+            "name": "Sensör kutusu",
+            "does": "aracın o yanındaki sensör sinyallerini toplar (temsilî)"
+          },
+          "loom": {
+            "name": "Kablo demeti",
+            "does": "kokpitten motora giden sargılı demetler ve renkli fişleri (yolu temsilî)"
+          },
+          "floorstay": {
+            "name": "Taban gergisi",
+            "does": "tabanın kenarını gövdeden tutar (temsilî)"
+          },
+          "enginestud": {
+            "name": "Motor saplamaları",
+            "does": "motoru sürücü hücresine altı M12 saplama bağlar (kurallar; yerleri temsilî)"
+          },
+          "fuelcell": {
+            "name": "Yakıt hücresi",
+            "does": "kural gereği tek bir kauçuk torba, gövdede sürücü ile motor arasında; burada arkaya kayarak çıkar (biçimi temsilî)"
+          },
+          "fuelhatch": {
+            "name": "Yakıt hücresi kapağı",
+            "does": "torbadaki metal halkaya cıvatalanır; pompalara buradan ulaşılır (temsilî)"
+          },
+          "fuelpipe": {
+            "name": "Yakıt boruları",
+            "does": "torbanın kapağındaki besleme, dönüş ve boşaltma hatları (temsilî)"
+          },
+          "fuelvent": {
+            "name": "Yakıt havalandırması",
+            "does": "kuralların istediği basınç tahliye valfinin yeri (temsilî)"
+          },
+          "safetylight": {
+            "name": "Yan güvenlik lambası",
+            "does": "kural gereği her yanda bir tane, önden ve yandan görünür; 2026 Avusturya fotoğraflarında aynanın içinde bir lamba var"
           }
         }
       }

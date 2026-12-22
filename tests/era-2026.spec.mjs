@@ -30,7 +30,7 @@ const CARS = [
     slug: "mclaren-mcl40",
     engine: "mercedes-m17",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 48,
+    logos: 120,
     photos: 12,
     // Papaya orange.
     paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,
@@ -42,7 +42,7 @@ const CARS = [
     slug: "audi-r26",
     engine: "audi-afr26",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 32,
+    logos: 77,
     photos: 12,
     // Audi Red on the sidepods.
     paint: (r, g, b) => r > 160 && g < 80 && b < 70,
@@ -198,7 +198,7 @@ test("MCL40 and R26: the customer M17, Audi's first unit and the legal page's Au
   await page.goto("/en/audi-afr26/");
   await expect(page.locator("main")).toContainText("Audi's first Formula One power unit");
   await page.goto("/tr/audi-r26-sidepods/");
-  await expect(page.locator("main")).toContainText("omuzlardan geriye Audi Kırmızısı");
+  await expect(page.locator("main")).toContainText("önde Titanyum, arkada Audi Kırmızısı");
   await page.goto("/en/legal/");
   await expect(page.locator("main")).toContainText("Audi AG");
 });

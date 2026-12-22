@@ -9,8 +9,8 @@
     "tr": "R26 yan kutuları"
   },
   "summary": {
-    "en": "The R26's sidepods, Titanium at the front and Audi Red from the shoulders back, Revolut's name across them: tall inlets over an undercut, wide shoulders and long, flat tops that fall to the floor only at the rear, the louvres of the cooling exits along them. The 2026 rules took 100 mm out of the car's width and most of a metre out of its length, so the radiators that cool the engine, its charge air and the bigger hybrid system have less room than before. Inside, the radiator cores.",
-    "tr": "R26'nın yan kutuları, önde Titanyum, omuzlardan geriye Audi Kırmızısı, üstlerinde Revolut'un adı: alt kesiğin üstünde yüksek girişler, geniş omuzlar ve tabana ancak arkada alçalan uzun düz üstler, üstlerinde soğutma çıkışlarının panjurları. 2026 kuralları aracın genişliğinden 100 mm, uzunluğundan neredeyse bir metre aldı; motoru, basınçlı havasını ve büyüyen hibrit sistemi soğutan radyatörlere öncekinden az yer kaldı. İçeride radyatör peteği."
+    "en": "The R26's sidepods, Titanium at the front and Audi Red behind, Revolut's name across them: narrow, upright inlets beside the tub, broad flanks that bulge out behind them and shoulders that fall in one line to the floor's edge, the cooling air leaving through upright gills in the engine cover above. The 2026 rules took 100 mm out of the car's width and most of a metre out of its length, so the radiators that cool the engine, its charge air and the bigger hybrid system have less room than before. Inside, the radiator cores.",
+    "tr": "R26'nın yan kutuları, önde Titanyum, arkada Audi Kırmızısı, üstlerinde Revolut'un adı: gövdenin yanında dar, dik girişler, arkalarında dışa taşan geniş yanlar ve tabanın kenarına tek çizgide inen omuzlar; soğutma havası üstteki motor kapağının dik solungaçlarından çıkar. 2026 kuralları aracın genişliğinden 100 mm, uzunluğundan neredeyse bir metre aldı; motoru, basınçlı havasını ve büyüyen hibrit sistemi soğutan radyatörlere öncekinden az yer kaldı. İçeride radyatör peteği."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Girişler"
       },
       "value": {
-        "en": "at mid height over the undercut (photographs; representative)",
-        "tr": "alt kesiğin üstünde orta yükseklikte (fotoğraflar; temsilî)"
+        "en": "narrow and upright, 40-61 cm above the ground beside the tub, a red line round them (measured on photographs)",
+        "tr": "dar ve dik, gövdenin yanında, yerden 40-61 cm yüksekte, çevrelerinde kırmızı bir çizgi (fotoğraflardan ölçüldü)"
       }
     },
     {
@@ -29,8 +29,8 @@
         "tr": "Üstler"
       },
       "value": {
-        "en": "long and flat, falling to the floor only at the rear, the cooling louvres along them (photographs; representative)",
-        "tr": "uzun ve düz, tabana ancak arkada alçalır, üstlerinde soğutma panjurları (fotoğraflar; temsilî)"
+        "en": "a rounded shoulder that falls to the rear in one line and meets the floor's edge ahead of the rear wheel (measured on photographs)",
+        "tr": "arkaya tek çizgide inen ve arka tekerleğin önünde tabanın kenarıyla buluşan yuvarlak bir omuz (fotoğraflardan ölçüldü)"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Soğutma"
       },
       "value": {
-        "en": "radiators in each pod, louvres along the engine cover; the hybrid system's cooling (ERS) in the circuit too (McLaren's specification lists charge air, engine oil, gearbox oil, hydraulic oil, water and ERS cooling); number and layout not published, representative",
-        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar; devrede hibrit sistemin soğutması da (McLaren'ın föyü basınçlı hava, motor yağı, şanzıman yağı, hidrolik yağ, su ve ERS soğutmasını sayar); sayı ve düzen açıklanmadı, temsilî"
+        "en": "radiators in each pod, eight upright gills in each flank of the engine cover; the hybrid system's cooling (ERS) in the circuit too (McLaren's specification lists charge air, engine oil, gearbox oil, hydraulic oil, water and ERS cooling); number and layout not published, representative",
+        "tr": "her kutuda radyatörler, motor kapağının her yanında sekiz dik solungaç; devrede hibrit sistemin soğutması da (McLaren'ın föyü basınçlı hava, motor yağı, şanzıman yağı, hidrolik yağ, su ve ERS soğutmasını sayar); sayı ve düzen açıklanmadı, temsilî"
       }
     },
     {
@@ -84,7 +84,7 @@
       "labels": {
         "pod": {
           "name": "Sidepod",
-          "does": "the pod's skin, after photographs of the car: a tall inlet over the undercut, a long flat top that falls to the floor only at the rear; Titanium at the front, red behind"
+          "does": "the pod's skin, after photographs of the car: a narrow, upright inlet beside the tub, a broad flank, a shoulder that falls to the floor's edge; Titanium at the front, red behind"
         },
         "radiator": {
           "name": "Radiator",
@@ -111,7 +111,7 @@
       "labels": {
         "pod": {
           "name": "Yan kutu",
-          "does": "aracın fotoğraflarına göre kutunun kabuğu: alt kesiğin üstünde yüksek giriş, tabana ancak arkada alçalan uzun düz bir üst; önde Titanyum, arkada kırmızı"
+          "does": "aracın fotoğraflarına göre kutunun kabuğu: gövdenin yanında dar, dik bir giriş, geniş bir yan, tabanın kenarına inen bir omuz; önde Titanyum, arkada kırmızı"
         },
         "radiator": {
           "name": "Radyatör",

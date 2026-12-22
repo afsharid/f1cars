@@ -1,319 +1,51 @@
 {
-  "note": "Placements after photographs of the R26 in its 2026 livery (the Austrian and Chinese Grands Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the R26 in its 2026 livery (the Austrian, Belgian, Chinese and Australian Grands Prix; sources.md). Model units (10 mm): x forward, y to the left, z up. livery-*, tyre-*, bp*, perk, nexo, visit-qatar*, hyatt-word, mark-e and number-27 are drawn by livery.mjs; revolut-r is its crop.",
   "placements": [
-    {
-      "logo": "revolut",
-      "part": "sculpt.podN",
-      "from": [
-        -6,
-        200,
-        30
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 34,
-      "tint": "#101214"
-    },
-    {
-      "logo": "revolut",
-      "part": "sculpt.podF",
-      "from": [
-        -6,
-        -200,
-        30
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 34,
-      "tint": "#101214"
-    },
-    {
-      "logo": "ninjaone",
-      "part": "chassis.board",
-      "from": [
-        90,
-        200,
-        20
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "audi",
-      "part": "sculpt.cover",
-      "from": [
-        -56,
-        200,
-        64
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true,
-      "tint": "#e3261d"
-    },
-    {
-      "logo": "bp",
-      "part": "sculpt.cover",
-      "from": [
-        -110,
-        200,
-        46
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true
-    },
-    {
-      "logo": "castrol",
-      "part": "sculpt.tubnose",
-      "from": [
-        22,
-        200,
-        46
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "both": true,
-      "tint": "#101214"
-    },
-    {
-      "logo": "hyatt",
-      "part": "sculpt.tubnose",
-      "from": [
-        52,
-        200,
-        50
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#101214"
-    },
-    {
-      "logo": "gillette",
-      "part": "sculpt.tubnose",
-      "from": [
-        0,
-        200,
-        60
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 8,
-      "both": true,
-      "tint": "#101214"
-    },
-    {
-      "logo": "revolut",
-      "part": "sculpt.tubnose",
-      "from": [
-        84,
-        200,
-        42
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#101214"
-    },
-    {
-      "logo": "elevenlabs",
-      "part": "sculpt.tubnose",
-      "from": [
-        240,
-        200,
-        24
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#101214"
-    },
-    {
-      "logo": "audi",
-      "part": "sculpt.tubnose",
-      "from": [
-        294,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 9,
-      "tint": "#e3261d"
-    },
-    {
-      "logo": "revolut",
-      "part": "frontWing.flap",
-      "from": [
-        286,
-        40,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 20,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "audi",
-      "part": "rearWing.flap",
-      "from": [
-        -194,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 40,
-      "tint": "#e3261d"
-    },
-    {
-      "logo": "audi",
-      "part": "rearWing.endplate",
-      "from": [
-        -206,
-        200,
-        54
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 16,
-      "both": true,
-      "tint": "#e3261d"
-    },
-    {
-      "logo": "castrol",
-      "part": "rearWing.endplate",
-      "from": [
-        -214,
-        200,
-        40
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 11,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontN.tyre",
-      "from": [
-        185,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 13,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontF.tyre",
-      "from": [
-        185,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 13,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearN.tyre",
-      "from": [
-        -155,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 13,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearF.tyre",
-      "from": [
-        -155,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 13,
-      "tint": "#e2373c"
-    }
+    {"logo": "livery-side", "part": "sculpt.podN", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin"},
+    {"logo": "livery-side", "part": "sculpt.podF", "from": [-5, -200, 55], "dir": [0, 1, 0], "at": [-5, -50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "mirror": true},
+    {"logo": "livery-side", "part": "sculpt.gillN", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin"},
+    {"logo": "livery-side", "part": "sculpt.gillF", "from": [-5, -200, 55], "dir": [0, 1, 0], "at": [-5, -50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "mirror": true},
+    {"logo": "livery-side", "part": "sculpt.cover", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-side", "part": "sculpt.tubnose", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-side", "part": "sculpt.fin", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-side", "part": "sculpt.airbox", "from": [-5, 200, 55], "dir": [0, -1, 0], "at": [-5, 50, 55], "depth": 100, "facing": 0.02, "width": 310, "px": 4096, "paint": "satin", "both": true, "mirror": true},
+    {"logo": "livery-flap", "part": "rearWing.flap", "from": [-209, 0, 200], "dir": [0, 0, -1], "at": [-209, 0, 86], "width": 114, "depth": 30, "px": 3072, "paint": "satin"},
+    {"logo": "livery-flap", "part": "rearWing.flap2", "from": [-209, 0, 200], "dir": [0, 0, -1], "at": [-209, 0, 86], "width": 114, "depth": 30, "px": 3072, "paint": "satin"},
+    {"logo": "revolut", "part": "sculpt.podN", "from": [5, 200, 44.6], "dir": [0, -1, 0], "up": [-0.25, 0, 1], "width": 55, "depth": 60, "tint": "#1b1b1c"},
+    {"logo": "castrol", "part": "sculpt.tubnose", "from": [23.4, 200, 64.8], "dir": [0, -1, 0], "at": [23.4, 34, 64.8], "width": 29, "depth": 60, "facing": 0.04, "tint": "#1b1b1c"},
+    {"logo": "castrol", "part": "sculpt.podN", "from": [23.4, 200, 64.8], "dir": [0, -1, 0], "at": [23.4, 34, 64.8], "width": 29, "depth": 60, "facing": 0.04, "tint": "#1b1b1c"},
+    {"logo": "revolut", "part": "sculpt.podF", "from": [5, -200, 44.6], "dir": [0, 1, 0], "up": [-0.25, 0, 1], "width": 55, "depth": 60, "tint": "#1b1b1c"},
+    {"logo": "castrol", "part": "sculpt.tubnose", "from": [23.4, -200, 64.8], "dir": [0, 1, 0], "at": [23.4, -34, 64.8], "width": 29, "depth": 60, "facing": 0.04, "tint": "#1b1b1c"},
+    {"logo": "castrol", "part": "sculpt.podF", "from": [23.4, -200, 64.8], "dir": [0, 1, 0], "at": [23.4, -34, 64.8], "width": 29, "depth": 60, "facing": 0.04, "tint": "#1b1b1c"},
+    {"logo": "audi", "part": "sculpt.cover", "from": [-47.2, 200, 86.4], "dir": [0, -1, 0], "width": 28, "both": true, "depth": 60, "tint": "#e2200e"},
+    {"logo": "bp", "part": "sculpt.fin", "from": [-126, 200, 80.6], "dir": [0, -1, 0], "width": 25, "both": true, "depth": 60},
+    {"logo": "visit-qatar", "part": "sculpt.airbox", "from": [-10.6, 200, 93], "dir": [0, -1, 0], "width": 14, "both": true, "depth": 40},
+    {"logo": "mark-e", "part": "sculpt.cover", "from": [-17, 200, 80], "dir": [0, -1, 0], "width": 7.6, "both": true, "depth": 60},
+    {"logo": "elevenlabs", "part": "sculpt.tubnose", "from": [250.6, 200, 40], "dir": [0, -1, 0], "width": 26, "both": true, "depth": 40, "up": [0.24, 0, 1], "tint": "#1b1b1c"},
+    {"logo": "nexo", "part": "sculpt.tubnose", "from": [118, -200, 56], "dir": [0, 1, 0], "width": 18, "depth": 40},
+    {"logo": "gillette", "part": "sculpt.halo", "from": [74, 200, 87.6], "dir": [0, -1, 0], "width": 11, "both": true, "depth": 20, "up": [-0.3, 0, 0.95], "tint": "#1b1b1c"},
+    {"logo": "hyatt-word", "part": "sculpt.halo", "from": [48.6, 200, 81.6], "dir": [0, -1, 0], "width": 26, "both": true, "depth": 20, "up": [-0.24, 0, 0.97]},
+    {"logo": "revolut-r", "part": "sculpt.haloflare", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 5, "depth": 16, "tint": "#1b1b1c"},
+    {"logo": "revolut-r", "part": "sculpt.halostrut", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 5, "depth": 16, "tint": "#1b1b1c"},
+    {"logo": "revolut-r", "part": "sculpt.halo", "from": [200, 0, 155], "dir": [-0.72, 0, -0.694], "at": [84, 0, 91], "up": [-0.694, 0, 0.72], "width": 5, "depth": 16, "tint": "#1b1b1c"},
+    {"logo": "ninjaone", "part": "chassis.board", "from": [92, 200, 29.4], "dir": [0, -1, 0], "width": 34, "both": true, "depth": 60, "tint": "#f2f4f5"},
+    {"logo": "visit-qatar-white", "part": "frontWing.endplate", "from": [254.6, 200, 24], "dir": [0, -1, 0], "width": 29, "both": true, "depth": 60},
+    {"logo": "revolut", "part": "sculpt.mirrorN", "from": [200, 97, 74.8], "dir": [-1, -0.32, 0], "width": 10.4, "tint": "#1b1b1c"},
+    {"logo": "bp-white", "part": "sculpt.headpadN", "from": [200, 17, 69.6], "dir": [-1, 0, 0], "width": 8.4, "depth": 8, "facing": 0.6},
+    {"logo": "revolut", "part": "sculpt.mirrorF", "from": [200, -97, 74.8], "dir": [-1, 0.32, 0], "width": 10.4, "tint": "#1b1b1c"},
+    {"logo": "bp-white", "part": "sculpt.headpadF", "from": [200, -17, 69.6], "dir": [-1, 0, 0], "width": 8.4, "depth": 8, "facing": 0.6},
+    {"logo": "number-27", "part": "sculpt.tubnose", "from": [189, 0, 200], "dir": [0, 0, -1], "width": 15},
+    {"logo": "perk", "part": "sculpt.tubnose", "from": [217, 0, 200], "dir": [0, 0, -1], "width": 15},
+    {"logo": "pirelli", "part": "sculpt.tubnose", "from": [230, 0, 200], "dir": [0, 0, -1], "width": 17, "tint": "#1b1b1c"},
+    {"logo": "visit-qatar", "part": "sculpt.tubnose", "from": [242, 0, 200], "dir": [0, 0, -1], "width": 17},
+    {"logo": "revolut-r", "part": "sculpt.tubnose", "from": [293, 0, 200], "dir": [0, 0, -1], "width": 9, "tint": "#1b1b1c"},
+    {"logo": "audi", "part": "sculpt.tubnose", "from": [303.6, 0, 200], "dir": [0, 0, -1], "width": 11, "tint": "#e2200e"},
+    {"logo": "revolut", "part": "frontWing.flap2", "from": [265.4, 37.6, 200], "dir": [0, 0, -1], "width": 39, "both": true, "up": [-0.93, -0.36, 0], "depth": 20, "tint": "#1b1b1c"},
+    {"logo": "revolut", "part": "rearWing.flap", "from": [-400, 0, 86.4], "dir": [1, 0, 0], "at": [-212, 0, 86.4], "width": 54, "depth": 40, "facing": 0.05, "tint": "#f2f4f5"},
+    {"logo": "revolut", "part": "rearWing.flap2", "from": [-400, 0, 86.4], "dir": [1, 0, 0], "at": [-212, 0, 86.4], "width": 54, "depth": 40, "facing": 0.05, "tint": "#f2f4f5"},
+    {"logo": "tyre-hard", "part": "frontN.tyre", "from": [185, 200, 36], "dir": [0, -1, 0], "at": [185, 94, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-hard", "part": "frontF.tyre", "from": [185, -200, 36], "dir": [0, 1, 0], "at": [185, -94, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-hard", "part": "rearN.tyre", "from": [-155, 200, 36], "dir": [0, -1, 0], "at": [-155, 96.75, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]},
+    {"logo": "tyre-hard", "part": "rearF.tyre", "from": [-155, -200, 36], "dir": [0, 1, 0], "at": [-155, -96.75, 36], "depth": 12, "width": 72, "px": 2048, "paint": "matt", "up": [-0.35, 0, 1]}
   ]
 }

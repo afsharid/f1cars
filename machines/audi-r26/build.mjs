@@ -18,10 +18,9 @@ import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
 import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
-import { smoothPath } from "../../scripts/lib/model3d.mjs";
+import { SHAPE, TITANIUM, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2026 } from "../../scripts/lib/assembly2026.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const META = readMeta(HERE);
@@ -800,7 +799,15 @@ const CRASH = [
   [-206, 24.5],
 ];
 prism("gearbox", "carbon", YF, CRASH, -8, 8, { name: "gearbox.crash" });
-boxAt("gearbox", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { name: "gearbox.light", r: 0.4, bevel: 0 });
+// Its rear half rises to the light, whose centre the rules put 295-305 mm up, 750 mm behind the final drive (C14.3.2).
+const CRASH_END = [
+  [-206, 24.5],
+  [-206, 31],
+  [-229.4, 37.4],
+  [-229.4, 28.6],
+];
+prism("gearbox", "carbon", YF, CRASH_END, -5.5, 5.5, { name: "gearbox.crash" });
+boxAt("gearbox", "lamp", [-230.8, -3, 29], [-229.4, 3, 37], { name: "gearbox.light", r: 0.4, bevel: 0 });
 // Torsion bars and dampers lying on the gearbox top, between the rockers.
 for (const y of [-3.5, 3.5]) turned("gearbox", "steel", G.frameOf([-127, y, 41.6], [-1, 0, 0], [0, 1, 0], [0, 0, 1]), [[0, 1.6], [18, 1.6]], { name: "gearbox.damper" });
 
@@ -1026,7 +1033,9 @@ for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-172, 35.8], [-182
 
 // ---------- assemble ----------
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+// --mesh writes only the 3D view's part data: the drawing's depth sort is the slow step.
+const MESH_ONLY = process.argv.includes("--mesh");
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -1055,52 +1064,21 @@ const COVER = [
   [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
 ];
 for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "paintblack", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Power unit: the compressor's face against the tub's rear bulkhead, its sump plate on the floor. The energy
-    // store and control electronics sit inside the tub, out of sight, and the short tailpipe stub is replaced by
-    // the full pipe to its mouth under the rear wing (its exit 390-400 mm behind the rear axle, 2026 rules).
-    ...place(load("audi-afr26").filter((part) => !/^(es|tail)\./.test(part.name)), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("audi-r26-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("audi-r26-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-    // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
-    { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 44], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
-  parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
-  ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+const MESH_JSON = JSON.stringify(assemble2026({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, parts: MESH, engine: "audi-afr26", steering: [58, 0, 58], sculpt, aero: { frontWing, rearWing, floorDetails },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  wheel: { spokes: 10, nut: "paintred", tip: "paintneon", collar: "paintblack" }, glow: "#0b0605", MATS, mats: { ...(RIM ? { rimPaint: RIM } : {}), finish: "satin", hv: "#f07818", paintneon: "#d8ee14", metaltitanium: TITANIUM },
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,
@@ -1127,7 +1105,7 @@ emitFigure({
       order: GROUP_ORDER,
       stagger: STAGGER,
       spring: SPRING,
-      t: { ...live, hintTouch: t(FIG.hintTouch) },
+      t: { ...live, labels: undefined, hintTouch: t(FIG.hintTouch) },
       cutaway: `/${lang}/audi-afr26/`,
     };
     return { body, css: CSS, script: kitScript() + LIVE.replace("__DATA__", JSON.stringify(DATA)) };
