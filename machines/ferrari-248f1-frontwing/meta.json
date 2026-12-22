@@ -9,8 +9,8 @@
     "tr": "248 F1 ön kanadı"
   },
   "summary": {
-    "en": "The 248 F1's front wing, raised 50 mm by the 2005 rules, which still held in 2006: a spoon-shaped main plane hung from the high nose on two short pylons, flaps outboard of the nose, endplates with footplates and vanes.",
-    "tr": "248 F1'in, 2006'da da geçerli 2005 kurallarıyla 50 mm yükselen ön kanadı: yüksek burna iki kısa direkle asılı kaşık biçimli ana yüzey, burnun dışında flap'ler, ayak plakalı ve kanatçıklı uç plakaları."
+    "en": "The 248 F1's front wing, raised 50 mm by the 2005 rules, which still held in 2006: a main plane that dips low under the nose and climbs towards its ends, hung on two red pylons, with two flaps a side outboard of the nose and red endplates.",
+    "tr": "248 F1'in, 2006'da da geçerli 2005 kurallarıyla 50 mm yükselen ön kanadı: burnun altında alçalıp uçlara doğru yükselen, iki kırmızı direkle asılı ana yüzey, burnun dışında her yanda iki flap ve kırmızı uç plakaları."
   },
   "specs": [
     {
@@ -19,8 +19,8 @@
         "tr": "Ana yüzey"
       },
       "value": {
-        "en": "spoon-shaped: flat in the middle, drooping outboard",
-        "tr": "kaşık biçimli: ortası düz, dışa doğru sarkık"
+        "en": "low in the middle, about 120 mm higher outboard (measured on photographs)",
+        "tr": "ortada alçak, dışa doğru yaklaşık 120 mm daha yüksek (fotoğraflardan ölçüldü)"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Uç plakaları"
       },
       "value": {
-        "en": "tall, curved top, footplate turned out, inner vane",
-        "tr": "yüksek, kavisli üst kenar, dışa dönük ayak plakası, iç kanatçık"
+        "en": "tall, with a footplate turned out, a flick low at the rear corner and a shelf turned in along the top",
+        "tr": "yüksek; dışa dönük ayak plakası, arka köşede alçak bir kanatçık ve üstte içe dönük bir raf"
       }
     },
     {
@@ -98,7 +98,7 @@
       "labels": {
         "fwmain": {
           "name": "Ana yüzey",
-          "does": "ön bastırmanın çoğunu üretir; ortası kuralların istediği düz bölüm"
+          "does": "ön bastırmanın çoğunu üretir; kuralların daha alçağa izin verdiği ortada aşağı iner"
         },
         "fwflap": {
           "name": "Alt flap",
@@ -123,10 +123,6 @@
         "footplate": {
           "name": "Ayak plakası",
           "does": "uç plakasının altında dışa dönük plaka; girdabı yere yakın tutar"
-        },
-        "vane": {
-          "name": "İç kanatçık",
-          "does": "uç plakasının içinde havayı tekerleğe göre hizalar"
         },
         "pylon": {
           "name": "Direk",
@@ -159,7 +155,7 @@
       "labels": {
         "fwmain": {
           "name": "Main plane",
-          "does": "makes most of the front downforce; the middle is the flat section the rules require"
+          "does": "makes most of the front downforce; it dips in the middle, where the rules let it hang lower"
         },
         "fwflap": {
           "name": "Lower flap",
@@ -184,10 +180,6 @@
         "footplate": {
           "name": "Footplate",
           "does": "the plate turned out at the endplate's foot; keeps the vortex low"
-        },
-        "vane": {
-          "name": "Inner vane",
-          "does": "lines the air up with the wheel inside the endplate"
         },
         "pylon": {
           "name": "Pylon",

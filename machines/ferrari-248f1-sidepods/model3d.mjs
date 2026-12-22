@@ -1,21 +1,27 @@
-// Ferrari 248 F1 sidepods and barge boards, 3D: undercut pods with radiator cores, chimneys and flip-ups,
-// and the curved barge boards ahead of them.
+// Ferrari 248 F1 sidepods and barge boards, 3D: the pods measured on the photographs (sculpt.mjs) with
+// their radiators, mirrors, winglets, horns and carbon rear skin, and the curved barge boards ahead of them.
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR } from "../ferrari-248f1/model.mjs";
 import { sidepodDetails } from "../ferrari-248f1/aero3d.mjs";
-import { sculpt } from "../ferrari-248f1/sculpt.mjs";
 
-const pods = sculpt(CAR).filter((p) => /^sculpt\.(pod[NF]|bargeboard)$/.test(p.name)).map((p) => ({ ...p, label: p.name.includes("bargeboard") ? "bargeboard" : "pod" }));
-const parts = regroup([...pods, ...sidepodDetails(CAR).parts], {
+const parts = regroup(sidepodDetails(CAR).parts, {
   pod: side("podN", "podF"),
   chimney: side("podN", "podF"),
   flipup: side("flipN", "flipF"),
+  winglet: side("flipN", "flipF"),
   radiator: side("radN", "radF"),
+  waterhose: side("radN", "radF"),
+  oilcooler: side("radN", "radF"),
   bargeboard: side("bbN", "bbF"),
 });
+// The car's own livery and logos for these parts (machines/ferrari-248f1/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../ferrari-248f1/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/ferrari-248f1/${logo}.svg`, ...p }));
 writeModel("ferrari-248f1-sidepods", {
   parts,
+  logos,
   pieces: { podN: { move: [0, 30, 0] }, podF: { move: [0, -30, 0] }, radN: { move: [24, 12, 0] }, radF: { move: [24, -12, 0] }, bbN: { move: [20, 26, 0] }, bbF: { move: [20, -26, 0] }, flipN: { move: [-14, 18, 0] }, flipF: { move: [-14, -18, 0] } },
   groups: { pods: ["podN", "podF"], radiators: ["podN", "podF", "radN", "radF"], bargeboards: ["bbN", "bbF"], flipups: ["flipN", "flipF"], all: ["podN", "podF", "radN", "radF", "bbN", "bbF", "flipN", "flipF"] },
   stagger: ["bbN", "bbF", "flipN", "flipF", "podN", "podF", "radN", "radF"],
