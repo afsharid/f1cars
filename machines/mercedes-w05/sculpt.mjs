@@ -1,318 +1,167 @@
-// Sculpted bodywork for the 3D view only: smooth swept surfaces that follow the W05 Hybrid's shapes more closely
-// than the drawing's faceted prisms (the nose falling steeply to its low tip, undercut sidepods, the narrow
-// coke-bottle rear), after the photographs in the gallery (show cars, 2014-15).
-// Same world units (10 mm) and key heights as the drawing, so brackets, rockers and pylons still meet the
-// surfaces. Each sweep is a list of stations; every station is a closed polygon of N points.
+// The W05 Hybrid's sculpted bodywork for the 3D view: a nose that falls to a low, wide tip standing on two legs over the
+// front wing, a rounded airbox on two thin posts with a cooling inlet at each shoulder, sidepods whose flanks are cut away
+// to the floor, and a cover that carries a thin fin and closes round the single tailpipe. Its shape was measured from
+// photographs: the cameras of eight were solved together from the wheels, the rules' sizes and points seen in several of
+// them, and the outlines below were read on the car's own planes or triangulated between views (Paris, Essen, Malaysia,
+// Poznan and London show cars; the Chinese and United States Grands Prix of 2014; the gallery and sources.md). The
+// builders are the ones the 2004-13 cars use (scripts/lib/body2004.mjs).
+// Units 10 mm, x forward, y left, z up from the ground; front axle x = 197, rear axle x = -155.
+import { XF, YF, board, body2004, both, ccw, curve, pair, r3, range, roundPoly, rounded4, sheet, smooth01, spline, superSection } from "../../scripts/lib/body2004.mjs";
 
-import { paintBands } from "../../scripts/lib/livery.mjs";
-import { mirrors } from "../../scripts/lib/mirrors.mjs";
+const SILVER = "silver", ZF = { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] };
+// The fin's top edge, a straight fall from the airbox's height to the tail; the cover's own crest runs lower.
+const finTop = curve([[-152, 63.4], [-101, 82.6], [-55, 101.4], [-46, 103.2], [-24, 103.6]]);
+export const SHAPE = {
+  tip: 281,
+  cockpit: 29,
+  mats: { body: SILVER, airbox: SILVER, cover: SILVER, mirror: SILVER, stay: SILVER, pod: SILVER, duct: "black", mast: SILVER, hoop: "black", belt: "beltblue" },
+  // Monocoque and nose: half-width, underside, top.
+  tub: {
+    a: curve([[-40, 28], [0, 28], [30, 28], [60, 27.4], [80, 26.4], [95, 24.9], [120, 21.6], [153, 18.9], [175, 17.2], [204, 14.9], [225, 13.9], [247, 14.1], [262, 14.7], [272, 14.9], [278, 14.9], [280.2, 14.6], [281, 14]]),
+    zb: curve([[-40, 24], [40, 24.4], [93, 25.6], [109, 27], [133, 30.4], [155, 33.4], [185, 33.6], [205, 33], [223, 31.8], [240, 29.8], [256, 29.4], [270, 30.6], [278, 30.8], [281, 30.8]]),
+    zt: curve([[-40, 60], [0, 61.6], [40, 62.2], [70, 62.4], [90, 63.4], [100, 64.8], [115, 66], [136, 66.8], [158, 66.6], [175, 65.8], [187, 64.6], [197, 62.8], [206, 60.8], [215, 58], [226, 53.8], [243, 47], [250, 44.2], [261, 40.4], [270, 37.4], [276, 35], [279.4, 33.4], [281, 32.2]]),
+  },
+  nTop: curve([[-40, 5], [60, 5], [120, 6], [200, 6], [250, 5], [281, 5]]),
+  nBot: curve([[-40, 7], [90, 7], [140, 7], [205, 6], [262, 5], [281, 5]]),
+  taper: curve([[-40, 0.04], [70, 0.06], [120, 0.1], [180, 0.08], [240, 0.05], [281, 0.02]]),
+  // The opening: its floor, its ends and its half-width, rounded at the front.
+  well: { floor: 34, x0: 20, x1: 104, w: curve([[20, 15], [30, 17], [50, 17.4], [80, 17.2], [92, 16.6], [98, 14.6], [102, 11], [104, 7]]) },
+  screen: [104, 123, 3],
+  pitot: [193, 0.4],
+  aerials: [[166, 13], [134, 13]],
+  // The black arch behind the helmet.
+  hoop: [[-8, 18, 56, 80.6, 2.4], [0, 17.6, 56, 81.8, 2.4], [12, 17, 56, 82.8, 2.3], [22, 16.2, 56, 83.4, 2.3], [27, 15, 57, 83, 2.3], [29.4, 13, 59, 81, 2.3]],
+  // The box: round-topped, flat below, on two thin posts.
+  airbox: {
+    front: 18, rear: -8, zc: 95.2, lip: 0.9, n: [2.1, 4.4], neckN: 3.2, wedge: -0.12,
+    a: curve([[-8, 9.4], [0, 8.6], [10, 7.9], [18, 7.6]]),
+    zb: curve([[-8, 86.4], [2, 87.6], [18, 89.2]]),
+    zt: curve([[-8, 104.2], [4, 104], [12, 103.8], [18, 103.2]]),
+    neck: [[76, -9, 0, 9], [81, -9, -3, 7], [88, -9, -4, 7]],
+  },
+  tcam: { x: 4, z: 111.6, half: 12.6, chord: 26, mat: "black", foot: 103.4 },
+  mirror: { x: 87, y0: 32, y1: 46, z: 75.6, h: 6, d: 10, sweep: 0.5, stay: [[[93, 29.4, 60.6], [88, 32.6, 73.8], 5, 0.9]] },
+  // The sidepod: foot, flank's middle, flank under the shoulder's edge, the edge itself, the crease of the top, the seam.
+  pod: {
+    front: 61, rear: -98, roll: { length: 13, share: 0.3, rise: 0.4 },
+    lean: (x, y) => smooth01((x - 30) / 31) * 3 * smooth01((44 - y) / 20),
+    inner: curve([[-98, 12], [-60, 15], [20, 24], [61, 25]]),
+    yf: curve([[61, 45], [50, 49], [35, 54], [10, 59], [-15, 57], [-35, 51], [-55, 42], [-70, 35], [-80, 30], [-98, 24]]),
+    ym: curve([[61, 60], [50, 63.6], [35, 67], [10, 68.4], [-10, 64.6], [-30, 58.4], [-52, 49.4], [-70, 41.4], [-85, 35], [-98, 29.6]]),
+    yu: curve([[61, 67], [51, 71.6], [35, 73.2], [20, 73], [7, 71.4], [-11, 66.6], [-29, 60.4], [-52, 51.6], [-70, 44], [-84, 37.6], [-98, 32.4]]),
+    yo: curve([[61, 67.2], [51, 71.8], [35, 73.4], [20, 73.2], [7, 71.6], [-11, 66.8], [-29, 60.6], [-52, 51.8], [-70, 44.2], [-84, 37.8], [-98, 32.6]]),
+    zb: curve([[61, 23], [50, 21], [35, 18.6], [20, 17.8], [-14, 17.8], [-46, 18.4], [-58, 20], [-68, 26], [-76, 35], [-86, 36.6], [-98, 37]]),
+    ze: curve([[61, 52], [50, 53.4], [30, 52.6], [0, 48.6], [-30, 44], [-60, 41.8], [-80, 41.4], [-98, 41.4]]),
+    my: curve([[61, 0.66], [0, 0.66], [-30, 0.68], [-60, 0.66], [-98, 0.5]]),
+    mz: curve([[61, 0.5], [-10, 0.4], [-40, 0.3], [-98, 0.4]]),
+    zm: curve([[61, 63.4], [48, 65], [36, 64.6], [12, 60], [-13, 55], [-43, 51.4], [-67, 48.6], [-98, 46.8]]),
+    ys: curve([[61, 28], [40, 30], [4, 31], [-27, 30], [-50, 28], [-67, 26], [-85, 23.4], [-98, 21]]),
+    zs: curve([[61, 65], [48, 66], [36, 66], [4, 65.6], [-20, 63.6], [-40, 60.6], [-60, 57.4], [-80, 54], [-98, 51.4]]),
+  },
+  mouth: { y0: 27.4, y1: 59.6, z0: 37, z1: 58.6, n: 3.4, slant: 0, wedge: 0.4, depth: 3, duct: [[-34, 0.5], [-22, 0.62], [-10, 0.76], [-3, 0.92], [0, 1]] },
+  floorstay: 40,
+  bayLow: 7,
+  radiator: { at: [-26, 13.5], y: [33, 53] },
+  // The engine cover: seams on the pods' tops, broad shoulders, a waist, and a crest that sweeps down to the tail.
+  cover: {
+    rear: -150, front: 4,
+    ys: curve([[4, 31], [-27, 30], [-50, 28], [-67, 26], [-85, 23.4], [-98, 21], [-110, 18.6], [-122, 14.8], [-136, 10], [-150, 6.8]]),
+    zs: curve([[4, 65], [-20, 62.8], [-40, 60], [-60, 56.8], [-80, 53.4], [-94, 50.6], [-100, 48.4], [-120, 47.6], [-150, 46]]),
+    ysh: curve([[4, 23.4], [-20, 21.6], [-50, 18.8], [-80, 16.4], [-104, 14], [-125, 9.4], [-150, 6]]),
+    zsh: curve([[4, 73], [-19, 70.6], [-48, 66.4], [-77, 62.6], [-104, 57.4], [-125, 53], [-150, 50.4]]),
+    yn: curve([[4, 12], [-20, 11.2], [-50, 9.8], [-80, 7.4], [-110, 4.4], [-130, 3.6], [-150, 3.4]]),
+    zn: curve([[4, 78], [-6, 81], [-20, 82], [-50, 80], [-77, 74], [-101, 66], [-120, 60], [-150, 53.4]]),
+    yt: curve([[4, 9], [-6, 9], [-20, 8.6], [-40, 7], [-60, 5.6], [-90, 4], [-120, 3], [-150, 2.6]]),
+    zt: curve([[4, 79], [-3, 82], [-7.4, 103.4], [-24, 103.2], [-36, 101.8], [-56, 95.7], [-77, 88.2], [-101, 76.8], [-114, 71], [-135, 62.4], [-150, 57]]),
+  },
+  boards: [
+    // The tall board ahead of the pod: silver above, bare carbon below, its foot standing further in than its head.
+    { mat: SILVER, name: "podN.vane", x: [64, 83], y: (x, t) => 68 + 0.02 * (x - 64) + 5.4 * smooth01((t - 0.2) / 0.62), z0: curve([[64, 25.4], [83, 28.6]]), z1: curve([[64, 65.6], [83, 66.6]]), t: 0.8, label: "winglet" },
+    { mat: "carbon2", name: "podN.vanefoot", x: [63, 86], y: (x, t) => 68 - 1.6 * Math.sin(Math.PI * t), z0: curve([[63, 10.6], [86, 9]]), z1: curve([[63, 25.4], [83, 28.6], [86, 29]]), t: 0.8, label: "winglet" },
+    // The three-cornered board beside the tub, silver on its upper part.
+    { mat: SILVER, name: "sculpt.bargeboardN", x: [67, 94], y: curve([[67, 36], [80, 33.6], [94, 32.4]]), z0: curve([[67, 22.6], [94, 25.6]]), z1: curve([[67, 23.2], [76, 27.4], [86, 34.4], [94, 39]]), t: 0.8 },
+    { mat: "carbon2", name: "sculpt.bargewingN", x: [64, 94], y: curve([[64, 40], [80, 33.6], [94, 32]]), z0: curve([[64, 10.6], [94, 10.6]]), z1: curve([[64, 22], [67, 22.6], [94, 25.6]]), t: 0.8 },
+    { mat: "carbon2", name: "sculpt.turningvaneN", x: [150, 182], y: curve([[150, 13], [182, 11]]), z0: curve([[150, 15], [182, 18]]), z1: curve([[150, 35], [182, 35]]), t: 0.7 },
+  ],
+  // Outer end, inner end, chord, thickness, tilt.
+  members: {
+    front: [
+      ["leg", [198, 58, 46.8], [203, 14.6, 50.4], 9, 1.4, 0], ["leg", [192, 57, 47], [156.5, 18.4, 50.6], 7, 1.5, 0],
+      ["leg", [198, 58.6, 21.6], [206, 9, 34.6], 9, 1.4, 0], ["leg", [192, 58.6, 21.4], [164, 13, 34.6], 7, 1.3, 0],
+      ["pushrod", [195, 56, 25], [178, 16.4, 57], 3.4, 2, 0], ["trackrod", [204, 58, 30], [210, 10, 38.6], 3.4, 1.1, 0],
+    ],
+    // The pull rod runs from the upper wishbone's outer end down to a rocker low on the gearbox.
+    rear: [
+      ["leg", [-152, 53, 48], [-106, 17, 48.6], 4.6, 1.1, 0], ["leg", [-157, 53, 48], [-180, 9, 44], 4, 1.1, 0],
+      ["leg", [-151, 54, 19.6], [-116, 13, 21], 5, 1.2, 0], ["leg", [-158, 54, 19.6], [-181, 9, 23], 4.2, 1.1, 0],
+      ["pushrod", [-152, 51, 45], [-138, 11.6, 19], 2.4, 1.5, 0], ["trackrod", [-148, 53, 32], [-112, 11, 34], 2.4, 0.9, 0], ["shaft", [-155, 55, 33], [-155, 10, 27], 3, 3, 0, "steel"],
+    ],
+  },
+  extra({ podOutline, podTop }) {
+    const parts = [];
+    const strip = (piece, mat, name, x0, x1, step, line, t, extra = {}) => parts.push(...both({ kind: "sweep", piece, mat, name, F: XF, caps: [mat, mat], stations: range(x0, x1, step).map((x) => ({ s: r3(x), poly: roundPoly(sheet(line(x), t)) })), ...extra }));
+    const { a, zb, zt } = SHAPE.tub;
+    const tubTop = (x, y) => { const n = SHAPE.nTop(x), m = (zb(x) + zt(x)) / 2; return m + (zt(x) - m) * Math.max(0, 1 - (y / a(x)) ** n) ** (1 / n); };
+    // The nose's two legs: its flanks carry on down to the front wing, a hollow between them.
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: SILVER, name: "sculpt.noselegN", F: ZF, caps: [SILVER, SILVER], stations: range(12.4, 33, 0.8).map((z) => {
+      const t = (z - 12.4) / 24.6, x1 = 281.4 - 0.6 * t - 7 * smooth01((z - 28.5) / 4.5), x0 = 262 - 34 * t ** 1.4, y = 16.1 - 1.1 * t, w = 0.6 + 2.6 * smooth01((z - 23) / 10) ** 2;
+      return { s: r3(z), poly: roundPoly(superSection({ a: (x1 - x0) / 2, zb: -w, zt: w, nTop: 3.4, nBot: 3.4, N: 36 }).map(([u, v]) => [u + (x0 + x1) / 2, v + y - w])) };
+    }) }));
+    // The small inlet in the nose's tip, under its lip.
+    parts.push({ kind: "sweep", piece: "chassis", mat: "void", name: "sculpt.noseinlet", F: XF, caps: ["void", "void"], stations: [[274, 1], [281, 0.95], [281.6, 0.8]].map(([x, k]) => ({ s: x, poly: roundPoly(ccw(rounded4(0, 31.4, 8 * k, 2 * k, 0.95 * k))) })) });
+    // The camera pods on their arms beside the nose.
 
-const XF = { o: [0, 0, 0], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
-const YF = { o: [0, 0, 0], a: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1] };
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: "carbon2", name: "sculpt.nosecamN", F: YF, caps: ["carbon2", "carbon2"], stations: range(17.6, 26, 0.7).map((y) => { const e = Math.min(1, 0.7 + (26 - y) * 0.4); return { s: r3(y), poly: roundPoly(ccw(superSection({ a: 9 * e, zb: 47.2 + (1 - e) * 1.2, zt: 51.2 - (1 - e) * 1.2, nTop: 3.4, nBot: 3.4, N: 32 }).map(([u, z]) => [u + 235, z]))) }; }) }));
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: SILVER, name: "sculpt.nosearmN", F: YF, caps: [SILVER, SILVER], stations: range(8, 18.4, 0.65).map((y) => { const t = (y - 8) / 10.4, x = 233 + 2 * t, z0 = zt(x) - 1.6, h = 1.2 + 3.4 * smooth01(t * 1.2); return { s: r3(y), poly: roundPoly(ccw(superSection({ a: 7.4 + 1.8 * t, zb: z0 * (1 - t) + 47 * t - 0.6, zt: Math.max(z0, z0 * (1 - t) + 47 * t) + h, nTop: 2.2, nBot: 3, N: 32 }).map(([u, z]) => [u + x, z]))) }; }) }));
 
-// Monotone cubic through control points [x, value]: no overshoot between them.
-export function curve(points) {
-  const pts = [...points].sort((p, q) => p[0] - q[0]);
-  const n = pts.length;
-  const d = [];
-  for (let i = 0; i < n - 1; i++) d.push((pts[i + 1][1] - pts[i][1]) / (pts[i + 1][0] - pts[i][0]));
-  const m = pts.map((_, i) => (i === 0 ? d[0] : i === n - 1 ? d[n - 2] : d[i - 1] * d[i] <= 0 ? 0 : (2 * d[i - 1] * d[i]) / (d[i - 1] + d[i])));
-  return (x) => {
-    if (x <= pts[0][0]) return pts[0][1];
-    if (x >= pts[n - 1][0]) return pts[n - 1][1];
-    let i = 0;
-    while (x > pts[i + 1][0]) i++;
-    const h = pts[i + 1][0] - pts[i][0];
-    const t = (x - pts[i][0]) / h;
-    const t2 = t * t;
-    const t3 = t2 * t;
-    return (2 * t3 - 3 * t2 + 1) * pts[i][1] + (t3 - 2 * t2 + t) * h * m[i] + (-2 * t3 + 3 * t2) * pts[i + 1][1] + (t3 - t2) * h * m[i + 1];
-  };
-}
-
-export const range = (a, b, step) => {
-  const out = [];
-  const count = Math.max(1, Math.round(Math.abs(b - a) / step));
-  for (let i = 0; i <= count; i++) out.push(a + ((b - a) * i) / count);
-  return out;
+    // The upright fin on the nose with its two pitot tubes, and the low clear screen ahead of the cockpit.
+    parts.push({ kind: "shape", piece: "chassis", mat: SILVER, name: "sculpt.nosefin", F: YF, outline: ccw([[201.6, 60], [197, 68], [194.4, 77.4], [187, 77.8], [186.4, 63]]), s0: -0.55, s1: 0.55, bevel: 0.3 });
+    parts.push({ kind: "sweep", piece: "chassis", mat: SILVER, name: "sculpt.nosefinfoot", F: XF, caps: [SILVER, SILVER], stations: range(184, 207, 1).map((x) => { const t = (x - 184) / 23, k = Math.sin(Math.PI * Math.min(0.97, Math.max(0.04, t))) ** 0.6; return { s: r3(x), poly: roundPoly(superSection({ a: 2.6 * k, zb: zt(x) - 1, zt: zt(x) + 1.6 * k, nTop: 2, nBot: 3, N: 24 })) }; }) });
+    for (const [z, x] of [[75, 195.4], [68.4, 197.6]]) parts.push({ kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.nosepitot", points: [[x - 1, 0, z], [x + 7, 0, z - 0.6]], r: 0.24 });
+    // The cockpit's raised sides: black padding inside, the silver skin outside it running back into the engine cover.
+    const rim = curve([[-20, 70.6], [-8, 73], [8, 74], [23, 74.4], [36, 74], [42, 72.8], [48, 69.6], [53, 65], [57, 63], [66, 62.4]]);
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: "black", name: "sculpt.rimpadN", F: XF, caps: ["black", "black"], stations: range(6, 62, 1.5).map((x) => { const w = Math.max(15.6, SHAPE.well.w(Math.max(x, 28)) - 0.6), z = rim(x) + 0.7 * smooth01((60 - x) / 10); return { s: r3(x), poly: roundPoly(ccw(rounded4((w + 26.2) / 2, (z + zt(x) - 4) / 2, 26.2 - w, z - zt(x) + 4, 1.5))) }; }) }));
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: SILVER, name: "sculpt.collarN", F: XF, caps: [SILVER, SILVER], stations: range(-18, 66, 1.5).map((x) => {
+      const w = 25.4, ahead = smooth01((x - 46) / 14), base = zt(x) - 2, out = 31.4 * (1 - ahead) + (a(x) - 0.6) * ahead;
+      const low = Math.min(base, podTop(Math.min(x, 60), Math.max(out, 31)) - 0.5) * (1 - ahead) + (tubTop(x, Math.min(out, a(x) - 1)) - 0.6) * ahead;
+      const z = Math.max(rim(x), base + 0.6), h = z - base, sink = 7 * smooth01((0 - x) / 18) + 3 * smooth01((x - 52) / 12), g = Math.min(2, (out - w) * 0.4);
+      return { s: r3(x), poly: roundPoly(ccw(spline([[w, base], [w + 0.1, base + 0.7 * h], [w + 0.4 * g, z - 0.04 * h], [w + g, z - 0.3], [w + g + 0.4 * (out - w - g), low + 0.76 * (z - low)], [w + g + 0.72 * (out - w - g), low + 0.4 * (z - low)], [out, low]], 6).map(([y, q]) => [y, q - sink]))) };
+    }) }));
+    // The airbox's two front posts, and the cooling inlets that hug its shoulders and run back into the cover.
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: "black", name: "sculpt.postN", F: ZF, caps: ["black", "black"], stations: [[78, 11, 7.6, 1.2], [82, 12, 7.2, 1], [87, 13, 6.8, 1], [90, 13.4, 6.6, 1.2]].map(([z, x, y, k]) => ({ s: z, poly: roundPoly(rounded4(x, y, 3.8 * k, 1.1 * k, 0.5 * k)) })) }));
+    const ear = (x, k) => { const t = smooth01((5 - x) / 44), h = 1 - 0.75 * t; return superSection({ a: (3.6 - 1.2 * t) * k, zb: 99.4 - 5.6 * k * h, zt: 99.4 + 5.4 * k * h, nTop: 2.2, nBot: 2.6, N: 36 }).map(([y, z]) => [y + 8.2 - 2.4 * t - 0.06 * (z - 99.4) * Math.max(0, z - 99.4), z - 3 * t]); };
+    parts.push(...both({ kind: "sweep", piece: "cover", mat: SILVER, name: "cover.earN", F: XF, caps: [SILVER, SILVER], stations: [...range(-38, 4, 1.5), 4.8].map((x) => ({ s: r3(x), poly: roundPoly(ear(x, x > 4.4 ? 0.96 : 1)) })) }));
+    parts.push(...both({ kind: "sweep", piece: "cover", mat: "void", name: "cover.earmouthN", F: XF, caps: ["void", "void"], stations: [3, 5].map((x) => ({ s: x, poly: roundPoly(ear(4, 0.74)) })) }));
+    // The dark outlet blister on each flank of the cover.
+    parts.push(...both({ kind: "sweep", piece: "cover", mat: "carbon2", name: "cover.blisterN", F: XF, caps: ["carbon2", "carbon2"], stations: range(-30, -9, 1).map((x) => { const t = (x + 30) / 21, k = Math.sin(Math.PI * Math.min(0.985, Math.max(0.02, t ** 1.5))) ** 0.6; return { s: r3(x), poly: roundPoly(superSection({ a: 2.4 * k, zb: 88 - 2.8 * k + 1.4 * t, zt: 88 + 2.6 * k + 1.4 * t, nTop: 2.2, nBot: 2.2, N: 28 }).map(([y, z]) => [y + 10.6 - 0.6 * (1 - t), z])) }; }) }));
+    // The fin on the cover's spine, and the two small dark outlets beside it.
+    parts.push({ kind: "sweep", piece: "cover", mat: "fin", name: "cover.fin", F: XF, caps: ["fin", "fin"], stations: range(-151.6, -30, 1.6).map((x) => { const z0 = SHAPE.cover.zt(x) - 1.4, z1 = Math.max(finTop(x), z0 + 0.8); return { s: r3(x), poly: roundPoly(ccw([[0.35, z0], [0.3, z1 - 0.2], [0, z1], [-0.3, z1 - 0.2], [-0.35, z0]])) }; }) });
+    parts.push(...both({ kind: "sweep", piece: "cover", mat: "void", name: "cover.outletN", F: XF, caps: ["void", "void"], stations: range(-114, -101, 1).map((x) => { const z = SHAPE.cover.zt(x), t = (x + 114) / 13, h = 2.6 * Math.sin(Math.PI * (0.1 + 0.8 * t)) ** 0.5; return { s: r3(x), poly: roundPoly(ccw([[0.6, z + 0.12], [2.4, z - 0.3], [3.7, z - h], [3.3, z - h - 0.3], [0.6, z - 0.8]])) }; }) }));
+    // Two smooth bulges a side over the suspension, one on the cover's flank, one on the pod's tail.
+    const bump = (piece, name, x0, x1, y, z, ry, rz) => parts.push(...both({ kind: "sweep", piece, mat: SILVER, name, F: XF, caps: [SILVER, SILVER], stations: range(x0, x1, 1.2).map((x) => { const t = (x - x0) / (x1 - x0), k = Math.max(0.05, Math.sin(Math.PI * Math.min(0.99, Math.max(0.01, t ** 0.8)))) ** 0.6; return { s: r3(x), poly: roundPoly(superSection({ a: ry * k, zb: z(x) - rz * k, zt: z(x) + rz * k, nTop: 2, nBot: 2, N: 32 }).map(([u, v]) => [u + y(x), v])) }; }) }));
+    bump("cover", "cover.bulgeN", -98, -68, curve([[-98, 9.6], [-68, 12.6]]), curve([[-98, 60.4], [-68, 65]]), 5, 4.6);
+    bump("podN", "podN.bulgeN", -96, -66, curve([[-96, 23.4], [-66, 27.6]]), curve([[-96, 47], [-66, 49.6]]), 5, 5);
+    // The horizontal lip from the board's head to the pod, its two small fences, and the plate under the mirror.
+    parts.push(...both({ kind: "sweep", piece: "podN", mat: SILVER, name: "podN.vanestay", label: "winglet", F: YF, caps: [SILVER, SILVER], stations: range(56, 74, 1).map((y) => { const t = (y - 56) / 18; return { s: r3(y), poly: roundPoly(ccw(rounded4(73.6 - 1.4 * (1 - t), 66.2 - 0.9 * (1 - t) ** 2, 14 - 4 * (1 - t), 0.9, 0.4))) }; }) }));
+    for (const y of [46, 53]) parts.push(...pair({ ...board("podN", SILVER, "podN.fence", [[52, 64], [60, 63.6], [58, 70], [54.6, 70.4]], y, 0.5), label: "winglet" }));
+    parts.push(...both({ kind: "sweep", piece: "chassis", mat: SILVER, name: "sculpt.sidebladeN", F: YF, caps: [SILVER, SILVER], stations: range(24, 37, 1.3).map((y) => { const t = (y - 24) / 13; return { s: r3(y), poly: roundPoly(ccw(rounded4(83 - 3 * t, 60.2, 15 - 7 * t, 0.8, 0.35))) }; }) }));
+    parts.push(...both({ kind: "tube", piece: "chassis", mat: "steel", name: "sculpt.boardstayN", points: [[97, 23.4, 33.4], [93, 32.4, 32.6]], r: 0.35 }));
+    // The pod's black foot, from the floor's edge up to the flank, and the dark panel that closes its tail.
+    strip("chassis", "carbon2", "sculpt.podfootN", -76, 70, 1.5, (x) => {
+      const p = podOutline(Math.min(Math.max(x, -66), 61)), out = curve([[-76, 41], [-60, 50], [-40, 58], [-10, 66], [20, 68], [50, 66], [70, 63]])(x);
+      const inn = p[0][0] - 0.6, top = p[0][1] + 1 - 9 * smooth01((x - 60) / 9);
+      return range(0, 1, 0.125).map((t) => [out + (inn - out) * t ** 0.8, 10.4 + (top - 10.4) * t ** 2]);
+    }, 0.7);
+    strip("podN", "carbon2", "podN.tailpanel", -98, -50, 1.5, (x) => {
+      const y1 = SHAPE.pod.yo(x) - 0.9, z1 = SHAPE.pod.ze(x);
+      return range(0, 1, 0.125).map((t) => [y1 - 9 * (1 - t) ** 1.7, 11 + (z1 - 11) * t]);
+    }, 0.7);
+    // The tub's underside: bare carbon down to the splitter.
+    parts.push({ kind: "sweep", piece: "chassis", mat: "carbon2", name: "sculpt.bib", F: XF, caps: ["carbon2", "carbon2"], stations: range(-40, 146, 4).map((x) => { const f = smooth01((x - 90) / 56), w = 22 - 9 * f, zl = 5.4 + 13 * f; return { s: r3(x), poly: roundPoly(superSection({ a: w, zb: zl, zt: zb(x) + 1.6, nTop: 7, nBot: 7, N: 32 })) }; }) });
+    return parts;
+  },
 };
-const r3 = (v) => Math.round(v * 1000) / 1000;
-const roundPoly = (poly) => poly.map(([u, v]) => [r3(u), r3(v)]);
 
-// A superellipse section centred on y = 0: half-width a, from zb to zt, its own exponent above and below.
-// taper (0..1) draws the sides in over the upper part of the top half, so the top is that much narrower than
-// the base; below about three quarters of the height the width is untouched.
-function superSection({ a, zb, zt, nTop, nBot, taper = 0, N = 48 }) {
-  const zc = (zb + zt) / 2;
-  const h = (zt - zb) / 2;
-  const out = [];
-  for (let i = 0; i < N; i++) {
-    const t = (i / N) * Math.PI * 2;
-    const c = Math.cos(t);
-    const s = Math.sin(t);
-    const n = s >= 0 ? nTop : nBot;
-    const q = Math.sign(s) * Math.abs(s) ** (2 / n);
-    const narrow = 1 - taper * smooth01((q - 0.45) / 0.55);
-    out.push([a * narrow * Math.sign(c) * Math.abs(c) ** (2 / n), zc + h * q]);
-  }
-  return out;
-}
-
-// The cockpit: a well sunk into the tub's top between the headrest and the dash, with steep inner walls.
-// Returns the section and, per point, how far it lies inside the well (0 outside, 1 on the floor), which the
-// viewer uses to darken the carbon interior.
-const smooth01 = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
-function cockpitSection(params, well) {
-  const poly = superSection({ ...params, N: 96 });
-  if (!well || well.d <= 0) return { poly, shade: poly.map(() => 0) };
-  const shade = [];
-  const out = poly.map(([y, z]) => {
-    const top = z > (params.zb + params.zt) / 2;
-    const f = top ? smooth01((well.w - Math.abs(y)) / 2.5) : 0;
-    shade.push(r3(f));
-    return [y, z - f * well.d];
-  });
-  return { poly: out, shade };
-}
-
-// Engine cover section, after photographs of the car: a wide lower body over the V10's banks up to a
-// shoulder, then a narrow blade-like crest rising to the spine. CCW from the bottom right.
-function coverSection({ wb, zb, wm, zm, ft, zt, N = 56 }) {
-  const out = [];
-  const wall = 8;
-  const shoulder = 10;
-  const crest = N - 2 * (wall + shoulder);
-  for (let i = 0; i < wall; i++) {
-    const t = i / wall;
-    out.push([wb + (wm - wb) * t, zb + (zm - zb) * t]);
-  }
-  // Shoulder: rounds in from the lower body to the crest's foot.
-  const zf = zm + Math.min(6, (zt - zm) * 0.3);
-  for (let i = 0; i < shoulder; i++) {
-    const t = (i / shoulder) * (Math.PI / 2);
-    out.push([ft + (wm - ft) * Math.cos(t), zm + (zf - zm) * Math.sin(t)]);
-  }
-  for (let i = 0; i < crest; i++) {
-    const t = (i / (crest - 1)) * Math.PI;
-    const c = Math.cos(t);
-    const s = Math.sin(t);
-    out.push([ft * Math.sign(c) * Math.abs(c) ** (2 / 3), zf + (zt - zf) * s ** (2 / 6)]);
-  }
-  for (let i = 0; i < shoulder; i++) {
-    const t = Math.PI / 2 - (i / shoulder) * (Math.PI / 2);
-    out.push([-(ft + (wm - ft) * Math.cos(t)), zm + (zf - zm) * Math.sin(t)]);
-  }
-  for (let i = 0; i < wall; i++) {
-    const t = i / wall;
-    out.push([-(wm + (wb - wm) * t), zm + (zb - zm) * t]);
-  }
-  return out;
-}
-
-// Sidepod section (near side): flat inner wall, an undercut sweeping out from the floor to the widest point,
-// a rounded top-outer shoulder, a flat top back to the inner wall. CCW in (y, z).
-function podSection({ inner, yo, zb, zt, N = 48 }) {
-  const yu = inner + 0.5 * (yo - inner);
-  const zm = zb + 0.55 * (zt - zb);
-  const out = [[inner, zb]];
-  const under = 10;
-  const shoulder = 22;
-  const top = 6;
-  for (let i = 0; i < under; i++) {
-    const t = i / under;
-    out.push([yu + (yo - yu) * (1 - (1 - t) ** 2), zb + (zm - zb) * t ** 1.6]);
-  }
-  const rw = (yo - inner) * 0.55;
-  const rh = zt - zm;
-  for (let i = 0; i <= shoulder; i++) {
-    const t = (i / shoulder) * (Math.PI / 2);
-    out.push([yo - rw + rw * Math.cos(t) ** (2 / 2.4), zm + rh * Math.sin(t) ** (2 / 2.4)]);
-  }
-  const topStart = out[out.length - 1][0];
-  for (let i = 1; i <= top; i++) out.push([topStart + (inner - topStart) * (i / top), zt]);
-  const wall = N - out.length;
-  for (let i = 1; i <= wall; i++) out.push([inner, zt + (zb - zt) * (i / (wall + 1))]);
-  return out;
-}
-
-// Where a closed section crosses height z on one side (sign 1: y > 0): the outermost crossing, or null.
-function sideAt(poly, z, sign) {
-  let best = null;
-  for (let i = 0; i < poly.length; i++) {
-    const [y0, z0] = poly[i];
-    const [y1, z1] = poly[(i + 1) % poly.length];
-    if ((z0 - z) * (z1 - z) > 0 || z0 === z1) continue;
-    const y = y0 + ((y1 - y0) * (z - z0)) / (z1 - z0);
-    if (sign * y > 0 && (best === null || sign * y > sign * best)) best = y;
-  }
-  return best;
-}
-
-// A thin cambered aerofoil (u = x along the chord, v = z), inverted for downforce: the trailing edge rises.
-export function aerofoil({ le, chord, z, thickness = 0.09, incidence = 6, camber = 0.04, N = 32 }) {
-  const out = [];
-  const inc = (incidence * Math.PI) / 180;
-  const half = N / 2;
-  const at = (c, upper) => {
-    const t = 5 * thickness * (0.2969 * Math.sqrt(c) - 0.126 * c - 0.3516 * c * c + 0.2843 * c ** 3 - 0.1036 * c ** 4);
-    const yc = -camber * 4 * c * (1 - c);
-    const zz = (yc + (upper ? t : -t)) * chord;
-    const xx = -c * chord;
-    return [le + xx * Math.cos(inc), z + zz - xx * Math.sin(inc)];
-  };
-  for (let i = 0; i < half; i++) out.push(at((1 - Math.cos((i / half) * Math.PI)) / 2, false));
-  for (let i = 0; i < half; i++) out.push(at((1 - Math.cos(((half - i) / half) * Math.PI)) / 2, true));
-  return out;
-}
-
-// Counter-clockwise in its own plane, as the loft builder expects.
-export function ccw(poly) {
-  let area = 0;
-  for (let i = 0; i < poly.length; i++) {
-    const [x0, y0] = poly[i];
-    const [x1, y1] = poly[(i + 1) % poly.length];
-    area += x0 * y1 - x1 * y0;
-  }
-  return area < 0 ? [...poly].reverse() : poly;
-}
-
-// A flat plate (endplate) with a curved top edge: bottom from front to rear, up the rear edge, along `top`
-// (sampled from rear to front), down the front edge. Lofted through its thickness along y.
-export function plate({ front, rear, zb, top, rearTop, frontTop, steps = 18 }) {
-  const out = [[front, zb], [rear, zb], [rear, rearTop]];
-  for (let i = 1; i < steps; i++) {
-    const x = rear + ((front - rear) * i) / steps;
-    out.push([x, top(x)]);
-  }
-  out.push([front, frontTop]);
-  return roundPoly(ccw(out));
-}
-
-export function sculpt(CAR) {
-  const parts = [];
-
-  // Monocoque and nose as one surface: cockpit section, scuttle, the vertical-sided bulkhead where the front
-  // rockers mount, then the nose. After photographs of the car: under the 2014 rules it falls steeply from the
-  // bulkhead (at most 525 mm above the reference plane) to a wide, low, rounded tip (at most 185 mm), just above
-  // the front wing.
-  const a = curve([[CAR.tubRear, 42], [60, 42], [96, 24], [108, 21], [CAR.noseRoot, 21], [CAR.noseRoot + 26, 18.5], [CAR.noseRoot + 51, 15.5], [CAR.noseRoot + 70, 13], [CAR.noseTip, 10]]);
-  const zb = curve([[CAR.tubRear, 6], [60, 6], [94, 18], [106, 20], [CAR.noseRoot, 20], [CAR.noseRoot + 31, 17.5], [CAR.noseRoot + 61, 15], [CAR.noseTip, 14.5]]);
-  const zt = curve([[CAR.tubRear, 64], [60, 64], [98, CAR.bulkTop + 0.5], [CAR.noseRoot, CAR.bulkTop], [CAR.noseRoot + 21, 48], [CAR.noseRoot + 41, 38], [CAR.noseRoot + 61, 28.5], [CAR.noseRoot + 74, 24], [CAR.noseTip, CAR.tipTop]]);
-  const nTop = curve([[CAR.tubRear, 7], [60, 7], [110, 3.4], [CAR.noseRoot, 3.2], [CAR.noseRoot + 46, 2.8], [CAR.noseTip, 2.6]]);
-  const taper = curve([[CAR.tubRear, 0], [50, 0], [96, 0.3], [CAR.noseRoot, 0.3], [CAR.noseRoot + 46, 0.15], [CAR.noseTip, 0.05]]);
-  const nBot = curve([[CAR.tubRear, 7], [100, 8], [CAR.noseRoot, 6], [CAR.noseRoot + 46, 4], [CAR.noseTip, 3]]);
-  // A teal stripe along each upper flank, from the cockpit's side toward the nose, as in photographs of the car.
-  const pin = curve([[-14, 0.45], [60, 0.4], [140, 0.25], [CAR.noseRoot + 26, 0.1], [CAR.noseRoot + 66, 0]]);
-  // Cockpit opening, as in the drawing: from the headrest (x -14) to the dash (x 42), 44 wide, narrowing
-  // to 28 at the front; its floor (the seat) 26 below the rim, so the seat sits deep between high sides.
-  const wellD = (x) => 26 * smooth01((x + 14) / 3) * smooth01((42 - x) / 3);
-  const wellW = curve([[-14, 22], [34, 22], [42, 14]]);
-  const xs = [...range(CAR.tubRear, -16, 6), ...range(-15, 44, 1), ...range(45, 60, 5), ...range(62.5, CAR.noseTip - 12, 2.5).slice(1), ...range(CAR.noseTip - 11, CAR.noseTip, 1)];
-  const edges = { N: [], F: [] };
-  parts.push({
-    kind: "sweep",
-    piece: "chassis",
-    mat: "silver",
-    name: "sculpt.tubnose",
-    F: XF,
-    caps: ["silver", "silver"],
-    interior: "carbon2",
-    // Livery after photographs of the car (the logos are decals, logos.json): silver, black below a line low on
-    // the flanks.
-    paint: "paintblack",
-    stations: xs.map((x) => {
-      const { poly, shade } = cockpitSection({ a: a(x), zb: zb(x), zt: zt(x), nTop: nTop(x), nBot: nBot(x), taper: taper(x) }, { w: wellW(x), d: wellD(x) });
-      const zc = (zb(x) + zt(x)) / 2;
-      const h = (zt(x) - zb(x)) / 2;
-      if (x >= -14 && x <= CAR.noseRoot + 66) for (const [tag, sign] of [["N", 1], ["F", -1]]) {
-        const y = sideAt(poly, zc + pin(x) * h, sign);
-        if (y !== null) edges[tag].push([r3(x), r3(y + sign * 0.15), r3(zc + pin(x) * h)]);
-      }
-      const line = zc - 0.55 * h;
-      const banded = paintBands(poly, ([, z]) => z, [line], ([, z]) => z < line, 4, [shade]);
-      return { s: r3(x), poly: roundPoly(banded.poly), shade: banded.carried[0].map(r3), paint: banded.paint };
-    }),
-  });
-  for (const tag of ["N", "F"]) parts.push({ kind: "tube", piece: "chassis", mat: "paintteal", name: "sculpt.stripe", mats: null, points: edges[tag].filter((_, i) => i % 2 === 0), r: 0.5 });
-
-  // Airbox over the roll hoop, silver, its intake a dark cap facing forward.
-  const ab = curve([[-40, 16], [-30, 12], [-24, 9]]);
-  const abTop = curve([[-40, 91], [-32, 94], [-24, 95.5]]);
-  parts.push({ kind: "sweep", piece: "chassis", mat: "silver", name: "sculpt.airbox", F: XF, caps: ["silver", "void"], stations: range(-40, -24, 2).map((x) => ({ s: r3(x), poly: roundPoly(superSection({ a: ab(x), zb: 63.5, zt: abTop(x), nTop: 2.4, nBot: 6 })) })) });
-
-  // Engine cover: wide where it meets the sidepods, a rounded crown over the vee, then a narrow coke-bottle rear
-  // that ends in an opening around the tailpipe, under the rear wing.
-  const X0 = -172;
-  const wb = curve([[X0, 10], [-150, 15], [-130, 21], [-114, 28], [-102, 36], [-92, 40], [-40, 42]]);
-  const wm = curve([[X0, 9], [-150, 13], [-125, 21], [-102, 28], [-60, 30], [-40, 28]]);
-  const zm = curve([[X0, 38], [-150, 42], [-125, 52], [-108, 62], [-98, 68], [-60, 69.5], [-40, 66]]);
-  const ft = curve([[X0, 4.5], [-140, 5], [-110, 6.5], [-70, 9], [-40, 9.5]]);
-  const cz = curve([[X0, 26], [-150, 22], [-130, 15], [-110, 8], [-40, 8]]);
-  const ct = curve([[X0, 58], [-150, 64], [-125, 71], [-105, 77], [-80, 82], [-55, 88], [-40, 91]]);
-  parts.push({
-    kind: "sweep",
-    piece: "cover",
-    mat: "silver",
-    name: "sculpt.cover",
-    F: XF,
-    caps: ["void", "void"],
-    // Teal low on the cover behind the sidepods, as in photographs of the car.
-    paint: "paintteal",
-    stations: range(X0, -40, 2.5).map((x) => {
-      const poly = coverSection({ wb: wb(x), zb: cz(x), wm: wm(x), zm: zm(x), ft: ft(x), zt: ct(x) });
-      const level = zm(x) - 4;
-      const banded = paintBands(poly, ([, z]) => z, [level], ([, z]) => x < -84 && z < level, 8);
-      return { s: r3(x), poly: roundPoly(banded.poly), paint: banded.paint };
-    }),
-  });
-
-  // Sidepods: low and tightly undercut, a dark radiator mouth at the front, a steep coke-bottle taper behind.
-  const yo = curve([[-100, 42.5], [-84, 46], [-56, 55], [-30, 63], [-10, 68], [16, 70], [36, 68], [CAR.podFront, 63.5]]);
-  // The tops stand high at the inlet, nearly level with the cockpit's rim (about 530 mm on the photographs, against
-  // the 660 mm wheels), then fall steeply over the rear half to the low coke-bottle tail.
-  const pt = curve([[-100, 22], [-80, 28], [-50, 36], [-20, 45], [10, 51], [36, 53], [CAR.podFront, 52]]);
-  for (const side of [1, -1]) {
-    const piece = side > 0 ? "podN" : "podF";
-    const stations = range(-100, CAR.podFront, 2).map((x) => {
-      let poly = podSection({ inner: 42, yo: yo(x), zb: CAR.floorZ, zt: pt(x) });
-      // Petronas teal on the lower outer flank, silver over the top (as in photographs of the car).
-      const level = CAR.floorZ + 0.62 * (pt(x) - CAR.floorZ);
-      const banded = paintBands(poly, ([, z]) => z, [level], ([y, z]) => y > 43 && z < level, 4);
-      poly = banded.poly;
-      let paint = banded.paint;
-      if (side < 0) (poly = poly.map(([y, z]) => [-y, z]).reverse()), (paint = paint.reverse());
-      return { s: r3(x), poly: roundPoly(poly), paint };
-    });
-    parts.push({ kind: "sweep", piece, mat: "silver", name: `sculpt.${piece}`, F: XF, caps: ["silver", "void"], paint: "paintteal", stations });
-  }
-
-  // The wings are in aero3d.mjs.
-
-  // Barge boards: after the photographs, a tall vertical vane standing just ahead of each sidepod's mouth, nearly as
-  // high as the pod's top at its rear edge, falling lower toward the front wheels.
-  const bbY = curve([[56, 64], [66, 62.5], [76, 61], [88, 59]]);
-  const bbH = curve([[56, 47], [62, 48], [70, 45], [76, 34], [82, 22], [88, 16]]);
-  const bbX = range(56, 88, 2);
-  for (const side of [1, -1]) {
-    const section = (x, z0, z1) => roundPoly(ccw([[side * bbY(x) - 0.45, z0], [side * bbY(x) + 0.45, z0], [side * bbY(x) + 0.45, z1], [side * bbY(x) - 0.45, z1]]));
-    for (let i = 0; i < bbX.length - 1; i++) {
-      const [x0, x1] = [bbX[i], bbX[i + 1]];
-      const z = (x) => bbH(x);
-      parts.push({ kind: "loft", piece: "chassis", mat: "carbon", name: "sculpt.bargeboard", F: XF, A: section(x0, CAR.floorZ, z(x0)), B: section(x1, CAR.floorZ, z(x1)), s0: r3(x0), s1: r3(x1) });
-    }
-  }
-
-  // The driver's seat in the cockpit well (floor at z 38), no driver: a moulded shell with a cushion, a back
-  // leaning towards the headrest and a bolster along each side.
-  parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-12.5, -12, 38], max: [13, 12, 41.5], r: 1.8 });
-  parts.push({ kind: "shape", piece: "chassis", mat: "pad", name: "sculpt.seat", F: YF, outline: ccw([[-13.8, 38], [-7.5, 38], [-10.5, 59], [-13.8, 61]]), s0: -12.5, s1: 12.5, bevel: 0.9 });
-  for (const side of [1, -1]) parts.push({ kind: "box", piece: "chassis", mat: "pad", name: "sculpt.seat", min: [-13, side > 0 ? 12 : -16.5, 38], max: [11, side > 0 ? 16.5 : -12, 47], r: 2 });
-  // Rear-view mirrors: mounted out on the sidepods' tops just behind the inlets, on short stalks, as in the
-  // photographs of the car (the drawing's boxes stand there too).
-  parts.push(...mirrors("silver", { y: 53, z: 61.5, foot: [39, 53, pt(39) - 0.5] }));
-  return parts;
-}
-
-// Parts of the drawing that the sculpted surfaces replace in the 3D view.
-// The car's 3D view draws its own tailpipe from the power unit's turbine, so the drawing's is left out.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox)|pod[NF]\.(inlet|body|taper)|cover\.engine|chassis\.bargeboard|chassis\.mirror|chassis\.mirrorpost|engine\.(tailpipe|tailtip)[NF])$/;
+const body = body2004(SHAPE);
+export const { podOutline, coverOutline } = body;
+export const sculpt = (CAR) => body.sculpt(CAR);

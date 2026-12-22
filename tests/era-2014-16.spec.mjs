@@ -92,7 +92,7 @@ test("W05: its 2014 logos sit on the 3D model as decals; ?logos=0 leaves them of
   await page.goto("/en/mercedes-w05/");
   const view = page.locator("[data-car3d]");
   await view.scrollIntoViewIfNeeded();
-  await expect(view).toHaveAttribute("data-logos", "18", { timeout: 30000 });
+  await expect(view).toHaveAttribute("data-logos", "60", { timeout: 30000 });
   await page.goto("/en/mercedes-w05/?logos=0");
   await view.scrollIntoViewIfNeeded();
   await expect(view).toHaveAttribute("data-ready", "1", { timeout: 30000 });

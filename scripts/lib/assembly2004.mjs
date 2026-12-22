@@ -6,10 +6,11 @@ import { SCULPTED } from "./body2004.mjs";
 import { inside2004 } from "./inside2004.mjs";
 
 // slug: the car's; load(slug): a built model's parts; engine: { slug, skip: the parts the bodywork replaces, lift };
-// steering: where its wheel stands; parts: the drawing's; aero: { frontWing, rearWing, floorDetails }; wheel: the rims' face.
+// steering: where its wheel stands; parts: the drawing's; aero: { frontWing, rearWing, floorDetails }; wheel: the rims' face; wheel.rear: what differs at the rear.
 export function assemble2004({ slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS, parts: MESH, load: read, engine, steering, sculpt, aero, wheel, logos }) {
   // Only in 3D: the engine cover lifts off, each wheel comes further away than its corner so that the brake shows between
   // them, and the fuel cell slides out of the tub's rear into the engine's bay once the engine is off.
+  const { rear, ...face } = wheel;
   const WHEELS = { frontN: "wheelFN", frontF: "wheelFF", rearN: "wheelRN", rearF: "wheelRF" };
   const pieces = { ...PIECES, cover: { move: [0, 0, 92] }, engine: { move: [0, 0, 63] }, podN: { move: [0, 100, 0] }, podF: { move: [0, -100, 0] }, ...Object.fromEntries(Object.entries(WHEELS).map(([corner, id]) => [id, { move: PIECES[corner].move.map((v) => v * 2) }])), cell: { move: [-47, 0, 0] } };
   const withWheels = (ids) => ids.flatMap((id) => (WHEELS[id] ? [WHEELS[id], id] : [id]));
@@ -27,7 +28,9 @@ export function assemble2004({ slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING
       ...place(load(`${slug}-gearbox`), { piece: "gearbox" }),
       ...place(load(`${slug}-steering`), { turn: 180, at: steering, piece: "chassis" }),
       ...MESH.filter((part) => !SCULPTED.test(part.name))
-        .map((part) => (/\.tyre$/.test(part.name) ? { ...part, bore: CAR.rimR - 0.4 } : /\.rim$/.test(part.name) ? { ...part, wheel } : part))
+        .map((part) => (/\.tyre$/.test(part.name) ? { ...part, bore: CAR.rimR - 0.4 } : /\.rim$/.test(part.name) ? { ...part, wheel: part.name.startsWith("rear") ? { ...face, ...rear } : face } : part))
+        // A dished rear wheel carries its nut in with its hub.
+        .map((part) => (rear?.deep && /^rear[NF]\.nut(cap)?$/.test(part.name) ? { ...part, profile: part.profile.map(([at, r]) => [at - rear.deep, r]) } : part))
         .map((part) => (/^(front|rear)[NF]\.(tyre|rim)$/.test(part.name) ? { ...part, piece: WHEELS[part.piece] } : part)),
       ...sculpt(CAR).map((part) => (part.label && !part.label.includes(":") ? { ...part, label: `${slug}-sidepods:${part.label}` } : part)),
       ...from(`${slug}-frontwing`, aero.frontWing(CAR).parts),

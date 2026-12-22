@@ -15,7 +15,7 @@ type Frame = { o: V3; a: V3; u: V3; v: V3 };
 export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
-  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; forks?: undefined; nut: string; tip?: string; collar?: string; band?: [number, string][] } | { forks: number; nut: string; metal?: string; lip?: string; disc?: string; split?: [number, number] } }
+  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; forks?: undefined; nut: string; tip?: string; collar?: string; band?: [number, string][] } | { forks: number; nut: string; metal?: string; lip?: string; disc?: string; split?: [number, number]; deep?: number; broad?: number } }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
@@ -734,11 +734,13 @@ export function buildPart(part: Part, matFor: (piece: string, name: string) => T
 // A 13 in magnesium wheel after photographs of the 2000s' cars: a bare lip stepping down to the well, forked spokes set
 // back from the rim's edge, and the brake's dark drum showing between them.
 function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
-  const { forks, nut, metal = "rim", lip = "polish", disc, split = [0.4, 1] } = part.wheel as { forks: number; nut: string; metal?: string; lip?: string; disc?: string; split?: [number, number] };
+  const { forks, nut, metal = "rim", lip = "polish", disc, split = [0.4, 1], deep = 0, broad = 1 } = part.wheel as { forks: number; nut: string; metal?: string; lip?: string; disc?: string; split?: [number, number]; deep?: number; broad?: number };
   const group = new THREE.Group();
   const [s0, r] = part.profile[0];
-  const face = part.profile[part.profile.length - 1][0];
-  const out = Math.sign(face - s0) || 1;
+  const edge = part.profile[part.profile.length - 1][0];
+  const out = Math.sign(edge - s0) || 1;
+  // deep: how much further in than the lip the spokes and the hub stand (a rear wheel's dish); broad: their width.
+  let face = edge;
   const m = frameMatrix(part.F);
   const lathe = (points: [number, number][], mat: string, crease = 30) => {
     const g = new THREE.LatheGeometry(points.map(([a, s]) => new THREE.Vector2(a, face + s * out)), 96);
@@ -748,11 +750,12 @@ function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
   };
   // Lip: a rolled edge, a flat, and the step down into the well.
   lathe([[r - 0.5, 0.2], [r + 0.5, 0.5], [r + 0.9, 0.9], [r + 0.5, 1.25], [r - 0.1, 1.1], [r - 0.6, 0.5], [r - 1.0, 0.3], [r - 1.2, -0.8], [r - 1.5, -1.2]], lip, 40);
-  lathe([[r - 1.5, -1.2], [r - 2.1, -1.4], [r - 2.3, -5.4], [r - 3, -6]], metal);
+  lathe([[r - 1.5, -1.2], [r - 2.1, -1.4], [r - 2.3 - deep * 0.06, -5.4 - deep], [r - 3 - deep * 0.06, -6 - deep]], metal);
+  face = edge - deep * out;
   lathe([[r - 1.6, -9], [0.05, -9]], "black");
   // Forked spokes: a stem from the hub that parts in two on its way to the well (split: how far out, how wide apart).
   const hub = 4;
-  const end = r - 2;
+  const end = r - 2 - deep * 0.06;
   const fork = hub + (end - hub) * split[0];
   const place = new THREE.Matrix4().copy(m);
   const bar = (a0: number, r0: number, a1: number, r1: number, w: number) => {
@@ -771,9 +774,9 @@ function forkedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
   for (let i = 0; i < forks; i++) {
     const a = (i / forks) * Math.PI * 2;
     const d = (Math.PI / forks / 2.1) * split[1];
-    bar(a, hub - 0.6, a, fork, split[0] > 0.6 ? 1.35 : 1.15);
-    bar(a, fork, a - d, end, 0.8);
-    bar(a, fork, a + d, end, 0.8);
+    bar(a, hub - 0.6, a, fork, (split[0] > 0.6 ? 1.35 : 1.15) * broad);
+    bar(a, fork, a - d, end, 0.8 * broad);
+    bar(a, fork, a + d, end, 0.8 * broad);
   }
   lathe([[hub, -4.4], [hub, -2.9], [hub - 0.5, -2.5], [3, -2.4], [2.9, -3.2], [2.2, -3.3]], metal);
   // The painted disc some 2009 cars wore over the spokes, open round the nut; its own name lets a decal find it alone.

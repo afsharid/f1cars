@@ -61,9 +61,8 @@ export const CAR = {
 };
 
 // The 2014 livery after photographs of the car: metallic silver, Petronas teal along the flanks, black low down.
-export const PAINT = { silver: "#c9ced4", paintteal: "#00a19a", paintblack: "#16181b" };
-// The Advanti wheels were bare metal with a teal rim edge (the edge is left out).
-export const RIM = null;
+// The belts and the cover's thin fin have their own colours.
+export const PAINT = { silver: "#c3c8cd", paintteal: "#00a19a", paintblack: "#16181b", beltblue: "#2f63a8", fin: "#8a8f94", lime: "#c6dc2c" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 44">
+<defs><radialGradient id="r" gradientUnits="userSpaceOnUse" cx="42" cy="18" r="56" gradientTransform="translate(42 18) rotate(14) scale(1 0.42) translate(-42 -18)"><stop offset="0.5" stop-color="#15171a"/><stop offset="0.78" stop-color="#15171a" stop-opacity="0.72"/><stop offset="1" stop-color="#15171a" stop-opacity="0"/></radialGradient></defs><rect width="100" height="44" fill="url(#r)"/>
+</svg>

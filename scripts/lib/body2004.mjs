@@ -25,7 +25,7 @@ const resample = (line, n) => {
 };
 
 // The drawing's parts that the sculpted surfaces replace in the 3D view.
-export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosetip|airbox|bargeboard|headrest|rimpad|tcam|tcamstalk|mirror|mirrorpost|bracket|rocker)|pod[NF]\.(inlet|body|taper|flipup)|cover\.engine|(front|rear)[NF]\.(leg|pushrod|trackrod|balljoint|innerball|pushball|rockerball|trackball|rackball|brakeduct)|gearbox\.(bracket|case|crash|light|damper|rocker)|engine\..*|(front|rear)Wing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence))$/;
+export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip|airbox|bargeboard|headrest|rimpad|tcam|tcamstalk|mirror|mirrorpost|bracket|rocker)|pod[NF]\.(inlet|body|taper|flipup)|cover\.engine|(front|rear)[NF]\.(leg|pushrod|trackrod|balljoint|innerball|pushball|rockerball|trackball|rackball|brakeduct)|gearbox\.(bracket|case|crash|light|damper|rocker)|engine\..*|(front|rear)Wing\..*|chassis\.(floor|floor-rear|plank|diffuser|fence))$/;
 
 export function body2004(S) {
   const { tub: TUB, pod: POD, cover: COVER } = S;
@@ -61,12 +61,13 @@ export function body2004(S) {
   }
   // The inlet's edge in the same number of points as a section: along the ray from its middle through each point.
   function mouthRing(section, k) {
-    const { y0, y1, z0, z1, n = 5, slant = 0 } = S.mouth;
+    const { y0, y1, z0, z1, n = 5, slant = 0, wedge = 0 } = S.mouth; // wedge: how far its lower lip climbs toward the outer end
     const [cy, cz] = [(y0 + y1) / 2, (z0 + z1) / 2], [hw, hh] = [((y1 - y0) / 2) * k, ((z1 - z0) / 2) * k];
     return section.map(([y, z]) => {
       const dy = y - cy, dz = z - cz;
       const s = 1 / (Math.abs(dy / hw) ** n + Math.abs(dz / hh) ** n) ** (1 / n);
-      return [cy + dy * s + slant * dz * s * smooth01((dy * s) / hw), cz + dz * s];
+      const lift = 1 - wedge * smooth01((cy + dy * s - y0) / (y1 - y0));
+      return [cy + dy * s + slant * dz * s * smooth01((dy * s) / hw), wedge ? z1 - (z1 - cz - dz * s) * lift : cz + dz * s];
     });
   }
   // Over the pod's last stretch its outer side rolls round towards the inlet (POD.roll: length, share of the way in, the
