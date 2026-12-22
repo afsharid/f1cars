@@ -98,10 +98,10 @@ export function smoothPath(points, perSegment = 8) {
 }
 
 // Write a model for the site: public/models/<slug>.mesh.json, read by the 3D view.
-export function writeModel(slug, { parts, mats = {}, pieces, groups, stagger, spring = { stagger: 0.04, stiffness: 64, damping: 14.2, substeps: 4 }, stage = { auto: true } }) {
+export function writeModel(slug, { parts, mats = {}, pieces, groups, stagger, spring = { stagger: 0.04, stiffness: 64, damping: 14.2, substeps: 4 }, stage = { auto: true }, logos }) {
   const dir = join(ROOT, "public", "models");
   mkdirSync(dir, { recursive: true });
-  const json = JSON.stringify({ unit: "10 mm", parts: r3(parts), mats, pieces, groups, stagger, spring, stage, car: {} });
+  const json = JSON.stringify({ unit: "10 mm", parts: r3(parts), mats, pieces, groups, stagger, spring, stage, car: {}, ...(logos ? { logos } : {}) });
   writeFileSync(join(dir, `${slug}.mesh.json`), json);
   console.log(`model ${slug} · ${parts.length} parts · ${(json.length / 1024).toFixed(0)} KB`);
 }

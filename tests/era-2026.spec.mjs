@@ -22,7 +22,7 @@ const CARS = [
     photos: 12,
     // The Petronas green line and the silver nose on the black car: count the silver.
     paint: (r, g, b) => r > 150 && g > 150 && b > 150 && Math.abs(r - b) < 25 && r < 235,
-    figures: { en: ["12 wins (Antonelli in China, Japan, Miami, Canada, Monaco, Belgium, Italy, Spain and the United States, Russell in Australia, Austria and Azerbaijan)", "under 5,505 × 1,900 × 970 mm", "3,400 mm, the 2026 rules' maximum", "the MGU-H gone, the MGU-K up from 120 to 350 kW"], tr: ["607 puan", "aktif aerodinamik", "MGU-K 120'den 350 kW'a çıktı"] },
+    figures: { en: ["13 wins (Antonelli in China, Japan, Miami, Canada, Monaco, Belgium, Italy, Spain, the United States and Qatar, Russell in Australia, Austria and Azerbaijan)", "under 5,505 × 1,900 × 970 mm", "3,400 mm, the 2026 rules' maximum", "the MGU-H gone, the MGU-K up from 120 to 350 kW"], tr: ["736 puan", "aktif aerodinamik", "MGU-K 120'den 350 kW'a çıktı"] },
     engineText: { rest: "350 kW MGU-K, no MGU-H", label: "mguk", says: "nearly three times 2025's 120 kW" },
     sources: ["CrowdStrike logo.svg", "INEOS logo.svg"],
   },

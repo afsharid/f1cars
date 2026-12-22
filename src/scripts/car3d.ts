@@ -1119,6 +1119,11 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   ground.position.set(plinth.position.x, plinth.position.y, plinth.position.z - plinthH / 2 - span * 0.002);
   ground.receiveShadow = true;
   root3.add(ground);
+  const under = new THREE.DirectionalLight("#f4f7ff", 2.6);
+  under.position.set(centre.x - span * 0.6, box.min.y - span, centre.z + span * 0.8);
+  under.target.position.copy(centre);
+  under.visible = false;
+  scene.add(under, under.target);
   if (auto) {
     const k = span / 600;
     key.position.set(centre.x + 260 * k, centre.y + 520 * k, centre.z + 300 * k);
@@ -1318,6 +1323,10 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     root.dataset.open = String(ids.filter((id) => state[id].x > 0.5).length);
     controls.autoRotate = touring;
     const damping = controls.update();
+    // From below (a floor's page) the plinth would hide the model: it steps aside, and a lamp lights the underside.
+    const below = camera.position.y < box.min.y;
+    plinth.visible = ground.visible = !below;
+    under.visible = below;
     composer.render();
     if (selected === "engine" && !moving) readout.textContent = `${text.groups.engine.say} · ${text.openEngine}`;
     frame = visible && (moving || touring || damping) ? requestAnimationFrame(tick) : 0;
