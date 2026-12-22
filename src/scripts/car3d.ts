@@ -15,7 +15,7 @@ type Frame = { o: V3; a: V3; u: V3; v: V3 };
 export type Part =
   | { kind: "loft"; piece: string; mat: string; name: string; F: Frame; A: [number, number][]; B: [number, number][]; s0: number; s1: number }
   | { kind: "box"; piece: string; mat: string; name: string; min: V3; max: V3; r: number }
-  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; nut: string; tip?: string } }
+  | { kind: "lathe"; piece: string; mat: string; name: string; F: Frame; profile: [number, number][]; bore?: number; wheel?: { spokes: number; nut: string; tip?: string; collar?: string; band?: [number, string][] } }
   | { kind: "ball"; piece: string; mat: string; name: string; c: V3; r: number }
   | { kind: "tube"; piece: string; mat: string; mats: string[] | null; name: string; points: V3[]; r: number }
   | { kind: "shape"; piece: string; mat: string; name: string; F: Frame; outline: [number, number][]; holes?: [number, number][][]; s0: number; s1: number; bevel?: number }
@@ -49,7 +49,8 @@ export interface MeshData {
   // `knockout` first clears the artwork's white, so the paint underneath shows through it (a white logo on red).
   // `at` sets the artwork's centre itself (a livery field or a tyre's ring, whose middle is not on the part), with
   // `depth` the reach of its projection; `px` its raster size; `facing` how squarely a surface must face it (0.15);
-  // `mirror` turns the artwork round on the `both` side (a painted field is a mirror image there, a name is not);
+  // `mirror` turns the artwork round: on the `both` side of a pair (a painted field is a mirror image there, a name is
+  // not), or a placement of its own;
   // `paint` marks painted-on artwork: it lies under the logos, as gloss or metallic paint, or matt on rubber.
   logos?: { url: string; part: string; from: [number, number, number]; dir: [number, number, number]; up?: [number, number, number]; width: number; both?: boolean; tint?: string; knockout?: boolean; at?: [number, number, number]; depth?: number; px?: number; facing?: number; mirror?: boolean; paint?: "gloss" | "metal" | "matt" }[];
 }
@@ -197,6 +198,7 @@ export function makeMaterials(colors: Record<string, string>) {
   physical("gear", { color: new THREE.Color("#8d949c"), roughness: 0.25, metalness: 1 });
   physical("green", { color: new THREE.Color("#1f8a5a"), roughness: 0.5, metalness: 0.2 });
   // Under the bodywork: calipers, cooler fins, hoses, looms, the fuel bladder; and a 2026 wheel's matt spokes.
+  physical("rimband", { color: new THREE.Color("#ffffff"), vertexColors: true, roughness: 0.45, metalness: 0, clearcoat: 0.8, clearcoatRoughness: 0.15 });
   physical("spoke", { color: new THREE.Color("#1b1c1f"), roughness: 0.62, metalness: 0.25, clearcoat: 0.25, clearcoatRoughness: 0.5 });
   physical("caliper", { color: new THREE.Color("#b7ab94"), roughness: 0.34, roughnessMap: grain, metalness: 0.95 });
   physical("anod_gold", { color: new THREE.Color("#c08a1e"), roughness: 0.3, metalness: 0.85 });
@@ -763,10 +765,11 @@ function wheelFace(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: strin
 
 // A 2026 wheel after photographs of the car: a carbon ring closes the outer face down to the spokes' roots, dished
 // inward; the spokes stand back inside it, flared at both ends, in front of the dark brake drum, round a deep-ribbed
-// centre-lock nut in its anodised colour.
+// centre-lock nut in its anodised colour. `band` paints the ring round the spokes in colours that run into one another
+// ([degrees from the front, anticlockwise seen from outside on the left; colour]), `collar` the ring round the nut.
 function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: string, name: string) => THREE.Material) {
   const group = new THREE.Group();
-  const { spokes, nut, tip } = part.wheel!;
+  const { spokes, nut, tip, collar, band } = part.wheel!;
   const face = part.profile[part.profile.length - 1][0];
   const R = part.profile[0][1];
   const frame = frameMatrix(part.F);
@@ -777,6 +780,27 @@ function dishedWheel(part: Extract<Part, { kind: "lathe" }>, matFor: (piece: str
   };
   turn([[R - 0.2, -2.5], [R, -0.5], [R - 0.7, 0], [R - 1.6, -0.2], [R - 2, -1], [R - 3.4, -1.2]], "spoke");
   turn([[R - 3.4, -1.2], [R - 3.9, -0.6], [R - 4.6, -0.5], [R - 5.8, -1.1], [R - 7, -2.2], [R - 7.6, -3.2], [R - 7.8, -4.2]], "carbon");
+  if (band) {
+    const steps = 144;
+    const ring = new THREE.LatheGeometry([[R - 4.2, -0.35], [R - 4.6, -0.3], [R - 5.8, -0.9], [R - 7, -2], [R - 7.9, -3], [R - 8.8, -4.4]].map(([r, s]) => new THREE.Vector2(r, face + s)), steps);
+    ring.applyMatrix4(frame);
+    const pos = ring.getAttribute("position");
+    const colors = new Float32Array(pos.count * 3);
+    const stops = band.map(([deg, hex]) => [deg, new THREE.Color(hex)] as const);
+    for (let i = 0; i < pos.count; i++) {
+      // The same way round on both sides of the car, as seen from outside it.
+      const deg = ((Math.atan2(pos.getZ(i) - part.F.o[2], pos.getX(i) - part.F.o[0]) * 180) / Math.PI + 360) % 360;
+      let k = stops.length - 1;
+      while (k > 0 && stops[k][0] > deg) k--;
+      const [d0, c0] = stops[k];
+      const [d1, c1] = k + 1 < stops.length ? stops[k + 1] : ([stops[0][0] + 360, stops[0][1]] as const);
+      const c = c0.clone().lerp(c1, (deg - d0) / (d1 - d0));
+      colors.set([c.r, c.g, c.b], i * 3);
+    }
+    ring.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+    group.add(new THREE.Mesh(ring, matFor(part.piece, "rimband")));
+  }
+  if (collar) turn([[7.6, -4.9], [7.4, -4.4], [6.4, -4.3], [6.2, -4.8]], collar);
   turn([[R - 7.8, -4.2], [R - 7.8, -10]], "pad");
   turn([[R - 7.8, -9.6], [6, -8.6], [0.01, -8.6]], "void");
   const basis = new THREE.Matrix4().makeBasis(v3(part.F.u).normalize(), v3(part.F.v).normalize(), v3(part.F.a).normalize());
@@ -982,7 +1006,7 @@ export async function addDecals(
 ) {
   const ray = new THREE.Raycaster();
   let count = 0;
-  const placements = list.flatMap((p): (typeof p & { flip?: boolean })[] => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir, up: p.up && ([p.up[0], -p.up[1], p.up[2]] as typeof p.dir), flip: p.mirror }] : [p]));
+  const placements = list.flatMap((p): (typeof p & { flip?: boolean })[] => (p.both ? [p, { ...p, from: [p.from[0], -p.from[1], p.from[2]] as typeof p.from, at: p.at && ([p.at[0], -p.at[1], p.at[2]] as typeof p.from), dir: [p.dir[0], -p.dir[1], p.dir[2]] as typeof p.dir, up: p.up && ([p.up[0], -p.up[1], p.up[2]] as typeof p.dir), flip: p.mirror }] : [{ ...p, flip: p.mirror }]));
   let since = performance.now();
   for (const p of placements) {
     const look = await artwork(p.url, p.tint, p.knockout, Math.min(p.px ?? 1024, limit));

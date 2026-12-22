@@ -58,7 +58,7 @@ export const SHAPE = {
   // and the silver flank with the AMG name are artwork projected from the side (logos.json, livery.mjs).
   mats: { body: "paintblack", top: "paintsilver", accent: "paintteal", halo: "paintblack", halolip: "paintteal", mirror: "carbon", airbox: "paintblack", lip: "paintteal", tcam: "carbon", cover: "paintblack", pod: "paintblack" },
   top: (x, i) => x > 78 && x < 304 && i >= 9 && i <= 39,
-  hatch: [141, 159], pitot: [174, 63], aerials: [153, 113], nosecam: { x: 212, z: 46, y: [[13, 1], [24.5, 1], [25.3, 0.8]] },
+  tip: 306.3, hatch: [141, 159], pitot: [174, 63], aerials: [153, 113], nosecam: { x: 212, z: 46, y: [[13, 1], [24.5, 1], [25.3, 0.8]] },
   ring: [[2, 25, 65], [14, 27.6, 71.5], [24, 28.6, 75.2], [36, 28.6, 79.8], [47, 26.8, 83.2], [57, 22, 85.7], [65, 14, 87.1], [69.6, 6, 87.7], [70.4, 0, 87.8]],
   strut: [[108, 66.8], [104.5, 70.6], [98, 77], [90, 83], [81, 87.8], [73.5, 90.1], [69, 90], [68.4, 86], [73, 84.6], [80, 81.4], [86, 76], [89.5, 71], [91, 66.8]],
   mirror: { x: 81.5, z: 73, y0: 48.5, y1: 67.5, foot: [[75, 57, 62.4], [77, 58.5, 70.6]], arm: { x: 82.6, z: 68.8, y0: 23, y1: 49, chord: 8.2 } },

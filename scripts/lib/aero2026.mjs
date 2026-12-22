@@ -180,8 +180,8 @@ export function floor2026(CAR, S, M = model()) {
   // The boards ahead of the sidepods, the 2026 rules' "wheel wake control boards": each car's own upright plates and
   // slats, all on a curve that runs in towards the car; a stay across to the tub.
   const by = S.boardY;
-  const wallN = (name, x0, x1, z0, z1, dy, t = 0.6) => M.parts.push(...both({ ...wall("chassis", "carbon", name, range(x0, x1, 3), (x, top) => by(x) + dy - (top ? 1.2 : 0), z0, z1, t), label: "edgewing" }));
-  for (const [name, x0, x1, z0, z1, dy, t] of S.boards) wallN(name, x0, x1, z0, z1, dy, t);
+  const wallN = (name, x0, x1, z0, z1, dy, t = 0.6, mat = "carbon") => M.parts.push(...both({ ...wall("chassis", mat, name, range(x0, x1, 3), (x, top) => by(x) + dy - (top ? 1.2 : 0), z0, z1, t), label: "edgewing" }));
+  for (const board of S.boards) wallN(...board);
   for (const x of S.posts) M.parts.push(...both({ ...wall("chassis", "carbon2", "chassis.slatpost", range(x, x + 1.2, 0.6), (q, top) => by(q) + (top ? 0.2 : 2.4), () => 10, () => 25, 1.2), label: "edgewing" }));
   M.parts.push(...both({ ...blade("chassis", "carbon", "chassis.boardstay", ...S.boardStay, 4, 1), label: "edgewing" }));
   // The board's foot: a flat shelf inboard of it, low over the ground, that joins the floor's leading edge.

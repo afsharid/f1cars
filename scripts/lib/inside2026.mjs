@@ -14,6 +14,7 @@ const XF = frame([0, 0, 0], X, Y, Z);
 const unit = (a) => { const l = Math.hypot(...a) || 1; return a.map((v) => v / l); };
 const sub = (a, b) => a.map((v, i) => v - b[i]);
 const deg = Math.PI / 180;
+const r1 = (v) => Math.round(v * 10) / 10;
 
 export function inside(CAR, S, M = model()) {
   // Many small copies as one mesh: studs are short cylinders [centre, axis], boxes are [u0, v0, s0, u1, v1, s1] in a frame.
@@ -101,19 +102,21 @@ export function inside(CAR, S, M = model()) {
     for (const u of [-1.1, L + 1.1]) M.lathe("chassis", "alu", { o: P(u, T / 2, y0 - 0.5), a: [0, side, 0], u: [1, 0, 0], v: [0, 0, 1] }, [[0, T * 0.3], [0.5, T * 0.5], [y1 - y0 + 0.5, T * 0.5], [y1 - y0 + 1, T * 0.3]], { name: `cooling.${name}tank`, label });
     return P;
   };
+  // How far the charge pipes run under their usual height, where a car's bodywork falls away early.
+  const dip = S.dip ?? 0;
   for (const side of [1, -1]) {
     const y = (v) => side * v;
     if (side > 0) {
       // Left: the charge-air cooler and, behind it, the energy recovery system's own water cooler.
       const P = cooler(side, "charge", [9, 15.5], 53, 50, 6, 36.5, 55.5, 1.9, "chargecooler");
       const Q = cooler(side, "ers", [-3, 15.5], 53, 26, 3.4, 37, 53, 1.3, "erscooler");
-      hose("chassis", "carbon2", [P(51, 2.6, 40), [31, y(39.5), 58.5], [14, y(38.5), 59], [-12, y(37.5), 56.5], [-32, y(36), 51], [-43.5, y(33.4), 48.5]], 2.3, "cooling.chargein", "chargepipe");
-      hose("chassis", "carbon2", [P(-1.1, 3, 55), [4, y(56.5), 15.5], [-10, y(53), 20], [-28, y(46), 38], [-43.5, y(36.8), 54]], 2.3, "cooling.chargeout", "chargepipe");
+      hose("chassis", "carbon2", [P(51, 2.6, 40), [31, y(39.5), 58.5], [14, y(38.5), 59], [-12, y(37.5), 56.5 + dip / 2], [-32, y(36), 51 + dip], [-43.5, y(33.4), 48.5 + dip]], 2.3, "cooling.chargein", "chargepipe");
+      hose("chassis", "carbon2", [P(-1.1, 3, 55), [4, y(56.5), 15.5], [-10, y(53), 20], [-28, y(46 + dip / 2), 38 + dip / 2], [-43.5, y(36.8 + dip / 4), 54 + dip]], 2.3, "cooling.chargeout", "chargepipe");
       hose("chassis", "pad", [Q(-1, 1.7, 38), [-9, y(39), 13.8], [-20, y(38.5), 13.5], [-37, y(36.5), 14]], 0.85, "cooling.ershose", "erscooler");
       hose("chassis", "pad", [Q(27, 1.7, 40), [6, y(41), 39], [-4, y(42), 34], [-14, y(41), 18], [-37, y(38.6), 16.2]], 0.85, "cooling.ershose", "erscooler");
       // The engine's own ends of the two pipes, parted at their couplings.
-      hose("engine", "alu", [[-47, 12, 49], [-46.5, 18, 49.2], [-45, 26, 48.8], [-43.8, 33, 48.5]], 2.2, "engine.chargepipe", "chargepipe");
-      hose("engine", "alu", [[-57, 18, 51], [-55, 25, 53.4], [-50, 32, 54.4], [-43.8, 36.5, 54]], 2.2, "engine.chargepipe", "chargepipe");
+      hose("engine", "alu", [[-47, 12, 49], [-46.5, 18, 49.2 + dip / 3], [-45, 26, 48.8 + dip], [-43.8, 33, 48.5 + dip]], 2.2, "engine.chargepipe", "chargepipe");
+      hose("engine", "alu", [[-57, 18, 51 + dip / 4], [-55, 25, 53.4 + dip], [-50, 32 + dip / 4, 54.4 + dip], [-43.8, 36.5 + dip / 4, 54 + dip]], 2.2, "engine.chargepipe", "chargepipe");
     } else {
       // Right: the engine's water radiator, the oil cooler behind it.
       const P = cooler(side, "water", [10, 15.5], 53, 50, 5, 36.5, 56, 1.25, "radiator");
@@ -153,12 +156,13 @@ export function inside(CAR, S, M = model()) {
       M.cyl("chassis", plug[i], frameAlong(run.at(-1), unit([-1, side * -0.2, -0.3])), 0, 2, 0.9, { name: "electronics.plug", label: "loom" });
     }
     boxes("chassis", "alu", "electronics.clip", F, [24, 10, -4, -17].map((x) => [x, 49.6 + (x > 12 ? (x - 4) * 0.17 : 0), 32, x + 0.7, 54.2 + (x > 12 ? (x - 4) * 0.17 : 0), 34.5]), "loom");
-    const tank = { o: [-26, y(46), 41], a: Z, u: X, v: Y };
+    const [hx, hy, hz] = S.header ?? [-26, 46, 41];
+    const tank = { o: [hx, y(hy), hz], a: Z, u: X, v: Y };
     M.lathe("chassis", side > 0 ? "alu" : "carbon", tank, [[0, 2], [0.8, 3.1], [10.6, 3.1], [11.8, 2.2], [12, 1.5], [13.2, 1.5]], { name: "cooling.header", label: side > 0 ? "header" : "breather" });
     M.cyl("chassis", side > 0 ? "anod_blue" : "anod_red", tank, 12.8, 13.8, 1.8, { name: "cooling.headercap", label: side > 0 ? "header" : "breather" });
     for (const s of [2.6, 8.6]) M.parts.push({ kind: "torus", piece: "chassis", mat: "steel", name: "cooling.headerband", F: tank, s, R: 3.12, r: 0.2 });
-    boxes("chassis", "carbon", "cooling.headerbracket", F, [[-27.2, 43, 31.5, -24.8, 43.8, 43.6], [-27.2, 49, 31.5, -24.8, 49.8, 43.6]]);
-    hose("chassis", "pad", [[-26, y(46), 41.4], [-26, y(46.4), 37], [-24, y(44), 31], [-34, y(41.5), 25], [-43, y(39.5), 25]], 0.6, "cooling.headerhose", side > 0 ? "header" : "breather");
+    boxes("chassis", "carbon", "cooling.headerbracket", F, [-3, 3].map((d) => [hx - 1.2, hy + d, Math.min(31.5, hz - 4), hx + 1.2, r1(hy + d + 0.8), hz + 2.6]));
+    hose("chassis", "pad", [[hx, y(hy), hz + 0.4], [hx, y(hy + 0.4), hz - 4], [hx + 2, y(hy - 2), hz - 10], [-34, y(41.5), 25], [-43, y(39.5), 25]], 0.6, "cooling.headerhose", side > 0 ? "header" : "breather");
     // A stay from the tub to the floor's edge.
     M.parts.push({ ...blade("chassis", "carbon", "chassis.floorstay", [-12, y(31), 30], [-14, y(56), 9.4], 1.8, 0.7), label: "floorstay" });
   }

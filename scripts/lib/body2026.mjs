@@ -180,6 +180,8 @@ export const SCULPTED = /^(chassis\.(tub|scuttle|bulkhead|nose|nosefront|nosetip
 export function body2026(S) {
   const { tub: TUB, pod: POD, cover: COVER, nTop, nBot, taper, lean } = S;
   const wellW = S.well.w;
+  // How the engine cover leaves the seam: the shares of the way to its shoulder, in y and in z (a shoulder or a hollow).
+  const [midY, midZ] = S.coverMid ?? [0.45, 0.62];
   const wellD = (x) => (TUB.zt(x) - S.well.floor) * smooth01((x - S.well.x0) / 3) * smooth01((S.well.x1 - x) / 4);
 
   // One near-side sidepod section, CCW from the foot: up the undercut, round the shoulder, over the top to the seam, down
@@ -197,7 +199,7 @@ export function body2026(S) {
   // Engine cover: the outer skin from seam to seam and the same curve back 9 mm inside it, a shell.
   function coverOutline(x) {
     const ys = POD.ys(x), zs = POD.zs(x);
-    const half = spline([[ys, zs], [ys + 0.45 * (COVER.ysh(x) - ys), zs + 0.62 * (COVER.zsh(x) - zs)], [COVER.ysh(x), COVER.zsh(x)], [(COVER.ysh(x) + COVER.yn(x)) / 2 - 0.6, COVER.zsh(x) + 0.22 * (COVER.zn(x) - COVER.zsh(x))], [COVER.yn(x), COVER.zn(x)], [COVER.yn(x) * 0.86, COVER.zn(x) + 0.72 * (COVER.zt(x) - COVER.zn(x))], [COVER.yn(x) * 0.42, COVER.zt(x) - 0.12 * Math.min(3, COVER.zt(x) - COVER.zn(x))], [0, COVER.zt(x)]], 7);
+    const half = spline([[ys, zs], [ys + midY * (COVER.ysh(x) - ys), zs + midZ * (COVER.zsh(x) - zs)], [COVER.ysh(x), COVER.zsh(x)], [(COVER.ysh(x) + COVER.yn(x)) / 2 - 0.6, COVER.zsh(x) + 0.22 * (COVER.zn(x) - COVER.zsh(x))], [COVER.yn(x), COVER.zn(x)], [COVER.yn(x) * 0.86, COVER.zn(x) + 0.72 * (COVER.zt(x) - COVER.zn(x))], [COVER.yn(x) * 0.42, COVER.zt(x) - 0.12 * Math.min(3, COVER.zt(x) - COVER.zn(x))], [0, COVER.zt(x)]], 7);
     const outer = [...half, ...half.slice(0, -1).reverse().map(([y, z]) => [-y, z])];
     const T = 0.9;
     const inner = outer.map((p, i) => {
@@ -216,7 +218,7 @@ export function body2026(S) {
 
     // ---- monocoque and nose ----
     // The upper points take the livery's top colour; the rest of the scheme is artwork projected on (logos.json, livery.mjs).
-    const xs = [...range(-40, 4, 4), ...range(5, 80, 1), ...range(82.5, 290, 2.5), ...range(291, 304, 1), ...range(304.4, 306.3, 0.4)];
+    const xs = [...range(-40, 4, 4), ...range(5, 80, 1), ...range(82.5, 290, 2.5), ...range(291, S.tip - 2.3, 1), ...range(S.tip - 1.9, S.tip, 0.4)];
     parts.push({
       kind: "sweep", piece: "chassis", mat: M.body, name: "sculpt.tubnose", F: XF, caps: [M.body, M.body], interior: "carbon2", paint: M.top,
       stations: xs.map((x) => {
@@ -272,6 +274,8 @@ export function body2026(S) {
     const mouth = (x, k = 1) => superSection({ a: abA(x) * k, zb: az + (abB(x) - az) * k, zt: az + (abT(x) - az) * k, nTop: 2.3, nBot: 2.6, N: 48 });
     parts.push({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.airbox", F: XF, caps: [M.airbox, "void"], stations: [...range(S.airbox.rear, ax, 2).map((x) => ({ s: r3(x), poly: roundPoly(mouth(x)) })), { s: r3(ax + 0.7), poly: roundPoly(mouth(ax, 0.95)) }, { s: r3(ax + 0.3), poly: roundPoly(mouth(ax, 0.89)) }, { s: r3(ax - 8.7), poly: roundPoly(mouth(ax, 0.82)) }] });
     parts.push({ kind: "tube", piece: "chassis", mat: M.lip, name: "sculpt.airboxline", points: [...mouth(ax, 0.985), mouth(ax, 0.985)[0]].map(([y, z]) => [r3(ax + 0.3), r3(y), r3(z)]), r: 0.28 });
+    // Struts across the mouth, some cars' way of stiffening the roll hoop.
+    if (S.airbox.struts) for (const side of [1, -1]) parts.push(blade("chassis", "carbon", "sculpt.airboxstrut", [ax - 5, side * S.airbox.struts[0], abB(ax) + 0.4], [ax - 5, side * S.airbox.struts[1], abT(ax) - 0.4], 5, 0.7));
     parts.push(...both({ kind: "sweep", piece: "chassis", mat: M.airbox, name: "sculpt.hoopleg", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: [M.airbox, M.airbox], stations: S.airbox.legs.map(([z, y]) => ({ s: z, poly: roundPoly(rounded4(ax - 12.7, y, 9, 2.2, 0.9)) })) }));
     // The camera bar on the airbox: 240 mm wide on a short stalk.
     parts.push({ kind: "sweep", piece: "chassis", mat: "carbon", name: "sculpt.tcamstalk", F: { o: [0, 0, 0], a: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0] }, caps: ["carbon", "carbon"], stations: S.tcam.stalk.map(([z, c]) => ({ s: z, poly: roundPoly(rounded4(S.tcam.x + 0.5, 0, c, 2.6, 1.2)) })) });
@@ -298,7 +302,7 @@ export function body2026(S) {
       const y0 = POD.ys(x) + 1.6;
       const pts = range(0, 1, 1 / 6).map((t) => { const y = y0 + 9.5 * t; return [y, skinZ(skin.slice(0, 55), y)]; });
       const lip = (h) => [...pts.map(([y, z]) => [y, z - 0.3]), ...[...pts].reverse().map(([y, z], k) => [y + h * 0.35, z + 0.08 + h * Math.sin((Math.PI * (k + 0.6)) / 7.2) ** 0.5])];
-      parts.push(...both({ kind: "sweep", piece: "podN", mat: M.pod, name: "sculpt.louvreN", F: XF, caps: ["void", M.pod], stations: [{ s: r3(x - 1.8), poly: roundPoly(lip(1.05)) }, { s: r3(x), poly: roundPoly(lip(0.75)) }, { s: r3(x + 1.6), poly: roundPoly(lip(0.05)) }] }));
+      parts.push(...both({ kind: "sweep", piece: "podN", mat: M.louvre ?? M.pod, name: "sculpt.louvreN", F: XF, caps: ["void", M.louvre ?? M.pod], stations: [{ s: r3(x - 1.8), poly: roundPoly(lip(1.05)) }, { s: r3(x), poly: roundPoly(lip(0.75)) }, { s: r3(x + 1.6), poly: roundPoly(lip(0.05)) }] }));
     }
 
     parts.push(...suspension(S), ...brakes(CAR));
