@@ -45,18 +45,38 @@
     },
     {
       "label": {
+        "en": "Endplates",
+        "tr": "Uç plakaları"
+      },
+      "value": {
+        "en": "tall, down to the diffuser; five long gills at the top front, a bare carbon foot",
+        "tr": "yüksek, difüzöre kadar iner; üst önde beş uzun yarık, altta çıplak karbon ayak"
+      }
+    },
+    {
+      "label": {
+        "en": "Small winglet",
+        "tr": "Küçük kanatçık"
+      },
+      "value": {
+        "en": "between two upright plates over the crash box",
+        "tr": "çarpışma kutusunun üstünde, iki dik plaka arasında"
+      }
+    },
+    {
+      "label": {
         "en": "Mounting",
         "tr": "Bağlantı"
       },
       "value": {
-        "en": "central pylon on the gearbox",
-        "tr": "şanzımanın üstünde orta direk"
+        "en": "by its endplates and the beam wing; the photographs show no central pylon",
+        "tr": "uç plakaları ve kiriş kanatla; fotoğraflarda orta direk görünmüyor"
       }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "arka kanat · 5 grup",
+      "rest": "arka kanat · 4 grup",
       "groups": {
         "flap": {
           "name": "Flap",
@@ -69,10 +89,6 @@
         "beam": {
           "name": "Kiriş kanat",
           "say": "alt kanat iner"
-        },
-        "pylon": {
-          "name": "Direk",
-          "say": "orta direk ayrılır"
         },
         "main": {
           "name": "Ana yüzey",
@@ -97,12 +113,8 @@
           "does": "uçlarda basınçları ayrı tutar; 2009 kanadı 950 mm'ye çıktığı için uzun"
         },
         "beam": {
-          "name": "Kiriş kanat",
-          "does": "difüzörün çekişini artıran alçak kanat"
-        },
-        "rwpylon": {
-          "name": "Orta direk",
-          "does": "kanadı şanzımanna bağlar"
+          "name": "Kiriş kanat ve kanatçık",
+          "does": "uç plakaları arasındaki alçak kanat ve üstündeki küçük kanatçık; difüzörün çekişini artırır ve kanadı taşır"
         },
         "drs": {
           "name": "DRS aktüatörü",
@@ -110,10 +122,10 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 fotoğraflarından ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "rear wing · 5 groups",
+      "rest": "rear wing · 4 groups",
       "groups": {
         "flap": {
           "name": "Flap",
@@ -126,10 +138,6 @@
         "beam": {
           "name": "Beam wing",
           "say": "the lower wing drops away"
-        },
-        "pylon": {
-          "name": "Pylon",
-          "say": "the central pylon comes away"
         },
         "main": {
           "name": "Main plane",
@@ -154,12 +162,8 @@
           "does": "keeps the pressures apart at the tips; tall, since the 2009 wing reaches 950 mm"
         },
         "beam": {
-          "name": "Beam wing",
-          "does": "the low wing that helps the diffuser pull"
-        },
-        "rwpylon": {
-          "name": "Central pylon",
-          "does": "carries the wing on the gearbox"
+          "name": "Beam wing and winglet",
+          "does": "the low wing between the endplates, with a small winglet above it; helps the diffuser pull and holds the wing"
         },
         "drs": {
           "name": "DRS actuator",
@@ -167,7 +171,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MP4-27 in 2012; profiles and angles were not published, so they are representative."
     }
   }
 }

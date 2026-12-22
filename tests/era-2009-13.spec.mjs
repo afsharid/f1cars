@@ -40,13 +40,13 @@ const CARS = [
     slug: "mclaren-mp4-27",
     engine: "mercedes-fo108z",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 9,
+    logos: 45,
     photos: 9,
     // Vodafone's red against the chrome silver.
     paint: (r, g, b) => r > 150 && g < 80 && b < 90,
     figures: { en: ["no step: the 2012 rules set the nose at most 550 mm high", "McLaren kept it in one smooth slope by lowering the whole chassis", "tailpipes in a set zone, much higher than in 2011"], tr: ["basamaksız", "3.360 mm"] },
     engineText: { rest: "KERS", label: "tailpipe", says: "on the sidepod's top" },
-    sources: ["Vodafone logo 2017.svg", "the 2012 car carried the earlier, shaded version"],
+    sources: ["Vodafone Logo.svg", "own simplified drawings"],
   },
 ];
 

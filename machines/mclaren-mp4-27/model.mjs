@@ -46,10 +46,9 @@ export const CAR = {
   pullRear: true,
 };
 
-// The 2012 livery after photographs of the car: chrome silver, Vodafone's "rocket red", black.
-export const PAINT = { metalsilver: "#b8bdc4", paintred: "#e3122b", paintblack: "#151618", paintsilver: "#c4c8cd" };
-// The Enkei wheels were dark.
-export const RIM = "#2a2c30";
+// The 2012 livery after photographs of the car: chrome silver, Vodafone's "rocket red", black. The drawing's silver is a
+// lacquered metal; the 3D view's (silver) mirrors its surroundings, as the photographs show it.
+export const PAINT = { metalsilver: "#b8bdc4", silver: "#b9bfc5", paintred: "#e8201c", paintblack: "#151618", paintsilver: "#c4c8cd", tcam: "#e8371f" };
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

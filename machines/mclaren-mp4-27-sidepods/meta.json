@@ -9,8 +9,8 @@
     "tr": "MP4-27 yan kutuları"
   },
   "summary": {
-    "en": "Low pods that dropped the 2011 car's U shape, tapering into a rear made as narrow as possible. With exhaust blowing banned for 2012, the tailpipes end on the pods' tops, aimed back along them.",
-    "tr": "2011 aracının U biçimini bırakan, olabildiğince dar yapılmış bir arka bölüme daralan alçak yan kutular. 2012'de egzoz üfleme yasaklanınca egzoz çıkışları yan kutuların üstünde, onlar boyunca geriye bakacak biçimde biter."
+    "en": "Low pods that dropped the 2011 car's U shape, with a trough beside the engine cover and a rear made as narrow as possible. With exhaust blowing banned for 2012, the tailpipes end high, in a bulge on each pod's shoulder.",
+    "tr": "2011 aracının U biçimini bırakan alçak yan kutular; motor kapağının yanında bir oluk ve olabildiğince dar bir arka bölüm. 2012'de egzoz üfleme yasaklanınca egzoz çıkışları yüksekte, her yan kutunun omzundaki bir çıkıntıda biter."
   },
   "specs": [
     {
@@ -42,11 +42,31 @@
         "en": "radiators in each pod (layout representative)",
         "tr": "her yan kutuda radyatör (düzen temsilîdir)"
       }
+    },
+    {
+      "label": {
+        "en": "Barge boards",
+        "tr": "Barge board'lar"
+      },
+      "value": {
+        "en": "a small square plate beside the tub, joined to the vane by a low strip, and a pair of vanes under the nose",
+        "tr": "gövdenin yanında küçük kare bir plaka, dik plakaya alçak bir şeritle bağlı; burnun altında bir çift plaka"
+      }
+    },
+    {
+      "label": {
+        "en": "Vanes",
+        "tr": "Dik plakalar"
+      },
+      "value": {
+        "en": "a tall bright plate at each pod's front corner",
+        "tr": "her yan kutunun ön köşesinde yüksek, parlak bir plaka"
+      }
     }
   ],
   "model3d": {
     "tr": {
-      "rest": "yan kutular · 4 grup",
+      "rest": "yan kutular · 5 grup",
       "groups": {
         "pods": {
           "name": "Bölmeler",
@@ -63,6 +83,10 @@
         "all": {
           "name": "Hepsi",
           "say": "her şey ayrılır"
+        },
+        "vanes": {
+          "name": "Dik plakalar",
+          "say": "ön köşelerdeki dik plakalar ayrılır"
         }
       },
       "labels": {
@@ -77,13 +101,29 @@
         "bargeboard": {
           "name": "Barge board",
           "does": "ön tekerlekten gelen dağınık havayı düzenler, bölmelerin çevresinden geçirir"
+        },
+        "chimney": {
+          "name": "Egzoz ve çıkıntısı",
+          "does": "egzoz yüksekte, yan kutunun omzundaki çıkıntıda, 2012 kurallarının istediği gibi difüzörden uzakta biter (borunun kendisi temsilî)"
+        },
+        "winglet": {
+          "name": "Dik plaka",
+          "does": "yan kutunun ön köşesindeki yüksek plaka; ön tekerleğin izini yan kutudan uzaklaştırır"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 renkli fotoğraflarına dayanır; profiller ve açılar açıklanmadığı için temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MP4-27'nin 2012 fotoğraflarından ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "sidepods · 4 groups",
+      "rest": "sidepods · 5 groups",
       "groups": {
         "pods": {
           "name": "Pods",
@@ -100,6 +140,10 @@
         "all": {
           "name": "All",
           "say": "everything comes apart"
+        },
+        "vanes": {
+          "name": "Vanes",
+          "say": "the upright plates at the front corners come away"
         }
       },
       "labels": {
@@ -114,10 +158,26 @@
         "bargeboard": {
           "name": "Barge board",
           "does": "tidies the turbulent air off the front wheels and guides it round the pods"
+        },
+        "chimney": {
+          "name": "Exhaust and bulge",
+          "does": "the exhaust ends high, in the bulge on the pod's shoulder, away from the diffuser as the 2012 rules asked (the pipe itself is representative)"
+        },
+        "winglet": {
+          "name": "Upright vane",
+          "does": "a tall plate at the pod's front corner; guides the front wheel's wake away from the pod"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MP4-27 in its 2012 livery; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MP4-27 in 2012; profiles and angles were not published, so they are representative."
     }
   }
 }

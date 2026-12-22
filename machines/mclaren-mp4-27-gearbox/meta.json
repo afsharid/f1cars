@@ -9,8 +9,8 @@
     "tr": "MP4-27 şanzımanı"
   },
   "summary": {
-    "en": "McLaren's own seven-speed seamless gearbox, with an epicyclic differential and a multi-plate limited-slip clutch. It carries the rear wing's pylon and, low on its sides, the rockers that the rear suspension's pull rods work. Take the cover off to see the gear cluster; point at any part to see what it does.",
-    "tr": "McLaren'in kendi yedi vitesli kesintisiz şanzımanı; episiklik diferansiyel ve çok diskli kayma sınırlayıcı debriyajla. Arka kanadın direğini ve yanlarının alt kısmında arka süspansiyonun çekme çubuklarının çalıştırdığı kolları taşır. Dişli kümesini görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
+    "en": "McLaren's own seven-speed seamless gearbox, with an epicyclic differential and a multi-plate limited-slip clutch. Low on its sides it carries the rockers that the rear suspension's pull rods work. Take the cover off to see the gear cluster; point at any part to see what it does.",
+    "tr": "McLaren'in kendi yedi vitesli kesintisiz şanzımanı; episiklik diferansiyel ve çok diskli kayma sınırlayıcı debriyajla. Yanlarının alt kısmında, arka süspansiyonun çekme çubuklarının çalıştırdığı kolları taşır. Dişli kümesini görmek için kapağı çıkarın; ne işe yaradığını görmek için bir parçanın üstüne gelin."
   },
   "specs": [
     {
@@ -96,7 +96,7 @@
       "labels": {
         "case": {
           "name": "Gövde",
-          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanat direği buna bağlanır (malzemesi açıklanmadı)"
+          "does": "yağı ve dişlileri taşır; arka süspansiyon buna bağlanır (malzemesi açıklanmadı)"
         },
         "cover": {
           "name": "Yan kapak",
@@ -172,7 +172,7 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık; çarpışma kutusunun arkasında bir direkte durur (lamba sayısı temsilî)"
         },
         "rocker": {
           "name": "Kol",
@@ -225,7 +225,7 @@
       "labels": {
         "case": {
           "name": "Case",
-          "does": "carries the oil and gears; the rear suspension and the rear wing's pylon mount on it (material not published)"
+          "does": "carries the oil and gears; the rear suspension mounts on it (material not published)"
         },
         "cover": {
           "name": "Side cover",
@@ -301,7 +301,7 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the red rear light used in rain and low visibility, on a post behind the crash box (the number of lamps is representative)"
         },
         "rocker": {
           "name": "Rocker",
