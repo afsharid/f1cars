@@ -1,386 +1,95 @@
 {
-  "note": "Placements after photographs of the F1-75 in its 2022 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the F1-75 in 2022: Charles Leclerc's car (number 16) at the Austrian Grand Prix, with the British Grand Prix for sides seen more clearly there. Model units (10 mm): x forward, y to the left, z up. Everything but aws, brembo, ceva, mahle, palantir, pirelli, prancing-horse, rayban, richardmille, shell, skf and vistajet is written by livery.mjs.",
   "placements": [
-    {
-      "logo": "shell",
-      "part": "sculpt.podN",
-      "from": [
-        22,
-        200,
-        36
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "tint": "#f5c400"
-    },
-    {
-      "logo": "shell",
-      "part": "sculpt.podF",
-      "from": [
-        22,
-        -200,
-        36
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 14,
-      "tint": "#f5c400"
-    },
-    {
-      "logo": "ceva",
-      "part": "sculpt.podN",
-      "from": [
-        2,
-        200,
-        36
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 20,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "ceva",
-      "part": "sculpt.podF",
-      "from": [
-        2,
-        -200,
-        36
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 20,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "rayban",
-      "part": "sculpt.podN",
-      "from": [
-        -24,
-        200,
-        32
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 24,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "rayban",
-      "part": "sculpt.podF",
-      "from": [
-        -24,
-        -200,
-        32
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 24,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "santander",
-      "part": "sculpt.cover",
-      "from": [
-        -78,
-        200,
-        58
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 36,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "richardmille",
-      "part": "sculpt.tubnose",
-      "from": [
-        24,
-        200,
-        50
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 24,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "aws",
-      "part": "sculpt.tubnose",
-      "from": [
-        50,
-        200,
-        46
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 8,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "santander",
-      "part": "sculpt.tubnose",
-      "from": [
-        250,
-        200,
-        32
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 18,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "palantir",
-      "part": "sculpt.tubnose",
-      "from": [
-        266,
-        200,
-        25
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 11,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "mahle",
-      "part": "sculpt.tubnose",
-      "from": [
-        282,
-        200,
-        21
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 10,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "shell",
-      "part": "sculpt.tubnose",
-      "from": [
-        296,
-        200,
-        18
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 7,
-      "both": true,
-      "tint": "#f5c400"
-    },
-    {
-      "logo": "santander",
-      "part": "frontWing.flap2",
-      "from": [
-        283,
-        58,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 24,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "aws",
-      "part": "frontWing.endplate",
-      "from": [
-        283,
-        200,
-        17
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "shell",
-      "part": "rearWing.endplate",
-      "from": [
-        -206,
-        200,
-        56
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "brembo",
-      "part": "chassis.floor",
-      "from": [
-        20,
-        200,
-        7.2
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 9,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "skf",
-      "part": "chassis.floor",
-      "from": [
-        36,
-        200,
-        7.2
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 7,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "vistajet",
-      "part": "chassis.floor",
-      "from": [
-        54,
-        200,
-        7.2
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 11,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontN.tyre",
-      "from": [
-        205,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontF.tyre",
-      "from": [
-        205,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearN.tyre",
-      "from": [
-        -155,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearF.tyre",
-      "from": [
-        -155,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    }
+    {"logo": "livery-cover-n", "part": "sculpt.cover", "from": [-42.5, 200, 93.5], "dir": [0, -1, 0], "width": 75, "at": [-42.5, 8, 93.5], "depth": 26, "facing": 0.03, "px": 3072, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.cover", "from": [-42.5, -200, 93.5], "dir": [0, 1, 0], "width": 75, "at": [-42.5, -8, 93.5], "depth": 26, "facing": 0.03, "px": 3072, "paint": "matt"},
+    {"logo": "number-16", "part": "sculpt.cover", "from": [-114.6, 200, 73.9], "dir": [0, -1, 0], "width": 33.9, "at": [-114.6, 8, 73.9], "depth": 26, "px": 2048},
+    {"logo": "number-16", "part": "sculpt.cover", "from": [-114.6, -200, 73.9], "dir": [0, 1, 0], "width": 33.9, "at": [-114.6, -8, 73.9], "depth": 26, "px": 2048},
+    {"logo": "mark-75", "part": "sculpt.cover", "from": [-24.2, 200, 93.4], "dir": [0, -1, 0], "width": 15.9, "at": [-24.2, 6, 93.4], "depth": 20, "px": 1536},
+    {"logo": "mark-75", "part": "sculpt.cover", "from": [-24.2, -200, 93.4], "dir": [0, 1, 0], "width": 15.9, "at": [-24.2, -6, 93.4], "depth": 20, "px": 1536},
+    {"logo": "santander-cover", "part": "sculpt.cover", "from": [-101, 200, 60.6], "dir": [0, -1, 0], "width": 65, "at": [-101, 17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "santander-cover", "part": "sculpt.cover", "from": [-101, -200, 60.6], "dir": [0, 1, 0], "width": 65, "at": [-101, -17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "santander-cover", "part": "sculpt.podN", "from": [-101, 200, 60.6], "dir": [0, -1, 0], "width": 65, "at": [-101, 17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "santander-cover", "part": "sculpt.podF", "from": [-101, -200, 60.6], "dir": [0, 1, 0], "width": 65, "at": [-101, -17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "santander-cover", "part": "cover.tailshell", "from": [-101, 200, 60.6], "dir": [0, -1, 0], "width": 65, "at": [-101, 17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "santander-cover", "part": "cover.tailshell", "from": [-101, -200, 60.6], "dir": [0, 1, 0], "width": 65, "at": [-101, -17, 60.6], "depth": 30, "px": 2048},
+    {"logo": "e-ring", "part": "sculpt.cover", "from": [1.4, 200, 80.9], "dir": [0, -1, 0], "width": 12, "at": [1.4, 11, 80.9], "depth": 20, "px": 1024},
+    {"logo": "e-ring", "part": "sculpt.cover", "from": [1.4, -200, 80.9], "dir": [0, 1, 0], "width": 12, "at": [1.4, -11, 80.9], "depth": 20, "px": 1024},
+    {"logo": "radiobook", "part": "sculpt.airboxplateN", "from": [16.4, 200.0, 93.8], "dir": [0, -1, 0], "width": 8.4, "at": [16.4, 12.4, 93.8], "depth": 5, "px": 1024},
+    {"logo": "radiobook", "part": "sculpt.airboxplateF", "from": [16.4, -200.0, 93.8], "dir": [0, 1, 0], "width": 8.4, "at": [16.4, -12.4, 93.8], "depth": 5, "px": 1024},
+    {"logo": "triangle", "part": "sculpt.airbox", "from": [20, 200, 99.4], "dir": [0, -1, 0], "width": 3, "at": [20, 6, 99.4], "depth": 9, "px": 256},
+    {"logo": "triangle", "part": "sculpt.airbox", "from": [20, -200, 99.4], "dir": [0, 1, 0], "width": 3, "at": [20, -6, 99.4], "depth": 9, "px": 256},
+    {"logo": "oval", "part": "sculpt.cover", "from": [-3, 200, 73.6], "dir": [0, -1, 0], "width": 7.4, "at": [-3, 24, 73.6], "depth": 26, "px": 512},
+    {"logo": "oval", "part": "sculpt.cover", "from": [-3, -200, 73.6], "dir": [0, 1, 0], "width": 7.4, "at": [-3, -24, 73.6], "depth": 26, "px": 512},
+    {"logo": "oval", "part": "sculpt.collarN", "from": [-3, 200, 73.6], "dir": [0, -1, 0], "width": 7.4, "at": [-3, 24, 73.6], "depth": 26, "px": 512},
+    {"logo": "oval", "part": "sculpt.collarF", "from": [-3, -200, 73.6], "dir": [0, 1, 0], "width": 7.4, "at": [-3, -24, 73.6], "depth": 26, "px": 512},
+    {"logo": "oval", "part": "sculpt.haloshroudN", "from": [-3, 200, 73.6], "dir": [0, -1, 0], "width": 7.4, "at": [-3, 24, 73.6], "depth": 26, "px": 512},
+    {"logo": "oval", "part": "sculpt.haloshroudF", "from": [-3, -200, 73.6], "dir": [0, 1, 0], "width": 7.4, "at": [-3, -24, 73.6], "depth": 26, "px": 512},
+    {"logo": "leclerc", "part": "sculpt.haloshroudN", "from": [31.4, 200, 80.4], "dir": [0, -1, 0], "width": 7.6, "at": [31.4, 34, 80.4], "depth": 12, "px": 512},
+    {"logo": "leclerc", "part": "sculpt.haloshroudF", "from": [31.4, -200, 80.4], "dir": [0, 1, 0], "width": 7.6, "at": [31.4, -34, 80.4], "depth": 12, "px": 512},
+    {"logo": "aws-white", "part": "sculpt.collarN", "from": [38.4, 200, 74.5], "dir": [0, -1, 0], "width": 11.4, "at": [38.4, 33, 74.5], "depth": 16, "px": 1024},
+    {"logo": "aws-white", "part": "sculpt.collarF", "from": [38.4, -200, 74.5], "dir": [0, 1, 0], "width": 11.4, "at": [38.4, -33, 74.5], "depth": 16, "px": 1024},
+    {"logo": "aws-white", "part": "sculpt.haloshroudN", "from": [38.4, 200, 74.5], "dir": [0, -1, 0], "width": 11.4, "at": [38.4, 33, 74.5], "depth": 16, "px": 1024},
+    {"logo": "aws-white", "part": "sculpt.haloshroudF", "from": [38.4, -200, 74.5], "dir": [0, 1, 0], "width": 11.4, "at": [38.4, -33, 74.5], "depth": 16, "px": 1024},
+    {"logo": "rayban-small", "part": "sculpt.collarN", "from": [64, 200, 75.2], "dir": [0, -1, 0], "width": 8.6, "at": [64, 28, 75.2], "depth": 12, "px": 512},
+    {"logo": "rayban-small", "part": "sculpt.collarF", "from": [64, -200, 75.2], "dir": [0, 1, 0], "width": 8.6, "at": [64, -28, 75.2], "depth": 12, "px": 512},
+    {"logo": "shell-pod", "part": "sculpt.podN", "from": [51.6, 200, 39.2], "dir": [0, -1, 0], "width": 38, "at": [51.6, 74, 39.2], "depth": 32, "px": 2048},
+    {"logo": "shell-pod", "part": "sculpt.podF", "from": [51.6, -200, 39.2], "dir": [0, 1, 0], "width": 38, "at": [51.6, -74, 39.2], "depth": 32, "px": 2048},
+    {"logo": "ceva-white", "part": "sculpt.podN", "from": [7.8, 200, 42.2], "dir": [0, -1, 0], "width": 34.4, "at": [7.8, 77, 42.2], "depth": 14, "px": 1536},
+    {"logo": "ceva-white", "part": "sculpt.podF", "from": [7.8, -200, 42.2], "dir": [0, 1, 0], "width": 34.4, "at": [7.8, -77, 42.2], "depth": 14, "px": 1536},
+    {"logo": "rayban-white", "part": "sculpt.podN", "from": [-47, 200, 36.2], "dir": [0, -1, 0], "width": 60, "at": [-47, 63, 36.2], "depth": 42, "px": 2048},
+    {"logo": "rayban-white", "part": "sculpt.podF", "from": [-47, -200, 36.2], "dir": [0, 1, 0], "width": 60, "at": [-47, -63, 36.2], "depth": 42, "px": 2048},
+    {"logo": "vista-white", "part": "sculpt.podfootN", "from": [29, 200, 16.2], "dir": [0, -1, 0], "width": 22.6, "at": [29, 58, 16.2], "depth": 40, "px": 1024},
+    {"logo": "vista-white", "part": "sculpt.podfootF", "from": [29, -200, 16.2], "dir": [0, 1, 0], "width": 22.6, "at": [29, -58, 16.2], "depth": 40, "px": 1024},
+    {"logo": "skf-white", "part": "sculpt.podfootN", "from": [6, 200, 16], "dir": [0, -1, 0], "width": 15.6, "at": [6, 58, 16], "depth": 40, "px": 1024},
+    {"logo": "skf-white", "part": "sculpt.podfootF", "from": [6, -200, 16], "dir": [0, 1, 0], "width": 15.6, "at": [6, -58, 16], "depth": 40, "px": 1024},
+    {"logo": "ngk", "part": "sculpt.podfootN", "from": [-12, 200, 15.3], "dir": [0, -1, 0], "width": 14, "at": [-12, 58, 15.3], "depth": 40, "px": 1024},
+    {"logo": "ngk", "part": "sculpt.podfootF", "from": [-12, -200, 15.3], "dir": [0, 1, 0], "width": 14, "at": [-12, -58, 15.3], "depth": 40, "px": 1024},
+    {"logo": "brembo-white", "part": "sculpt.podfootN", "from": [-30.8, 200, 16.1], "dir": [0, -1, 0], "width": 16.8, "at": [-30.8, 58, 16.1], "depth": 40, "px": 1024},
+    {"logo": "brembo-white", "part": "sculpt.podfootF", "from": [-30.8, -200, 16.1], "dir": [0, 1, 0], "width": 16.8, "at": [-30.8, -58, 16.1], "depth": 40, "px": 1024},
+    {"logo": "manpower", "part": "sculpt.podfootN", "from": [-69, 200, 20.2], "dir": [0, -1, 0], "width": 11.4, "at": [-69, 42, 20.2], "depth": 40, "px": 1024},
+    {"logo": "manpower", "part": "sculpt.podfootF", "from": [-69, -200, 20.2], "dir": [0, 1, 0], "width": 11.4, "at": [-69, -42, 20.2], "depth": 40, "px": 1024},
+    {"logo": "snapdragon", "part": "chassis.fenceouter", "from": [108.6, 200, 13.2], "dir": [0, -1, 0], "width": 40.4, "at": [108.6, 62, 13.2], "depth": 26, "px": 2048},
+    {"logo": "snapdragon", "part": "chassis.fenceouter", "from": [108.6, -200, 13.2], "dir": [0, 1, 0], "width": 40.4, "at": [108.6, -62, 13.2], "depth": 26, "px": 2048},
+    {"logo": "velas-nose", "part": "sculpt.tubnose", "from": [178.6, 0, 200], "dir": [0, 0, -1], "width": 25, "at": [178.6, 0, 65.6], "depth": 16, "px": 1536},
+    {"logo": "number-16", "part": "sculpt.tubnose", "from": [200.2, 0, 200], "dir": [0, 0, -1], "width": 30.4, "at": [200.2, 0, 62], "depth": 16, "px": 2048},
+    {"logo": "shell-nose", "part": "sculpt.tubnose", "from": [230.4, 0, 200], "dir": [0, 0, -1], "width": 23.6, "at": [230.4, 0, 55], "depth": 16, "px": 1536},
+    {"logo": "aws-white", "part": "sculpt.tubnose", "from": [251, 0, 200], "dir": [0, 0, -1], "width": 14, "at": [251, 0, 50], "depth": 16, "px": 1024},
+    {"logo": "palantir-white", "part": "sculpt.tubnose", "from": [263.2, 0, 200], "dir": [0, 0, -1], "width": 20.4, "at": [263.2, 0, 46.4], "depth": 16, "px": 1024},
+    {"logo": "pirelli-150", "part": "sculpt.tubnose", "from": [273.2, 0, 200], "dir": [0, 0, -1], "width": 20.4, "at": [273.2, 0, 43.2], "depth": 16, "px": 1024},
+    {"logo": "mahle-white", "part": "sculpt.tubnose", "from": [282.8, 0, 200], "dir": [0, 0, -1], "width": 20.8, "at": [282.8, 0, 40], "depth": 16, "px": 1024},
+    {"logo": "santander-nose", "part": "sculpt.tubnose", "from": [299.2, 0, 200], "dir": [0, 0, -1], "width": 19, "at": [299.2, 0, 34.8], "depth": 16, "px": 1024},
+    {"logo": "horse-tip", "part": "sculpt.tubnose", "from": [317.6, 0, 200], "dir": [0, 0, -1], "width": 3.8, "at": [317.6, 0, 26.2], "depth": 16, "px": 512},
+    {"logo": "sensor", "part": "sculpt.tubnose", "from": [220, 15, 200], "dir": [0, 0, -1], "width": 2.4, "at": [220, 15, 55.6], "depth": 16, "px": 256},
+    {"logo": "sensor", "part": "sculpt.tubnose", "from": [220, -15, 200], "dir": [0, 0, -1], "width": 2.4, "at": [220, -15, 55.6], "depth": 16, "px": 256},
+    {"logo": "santander-side", "part": "sculpt.tubnose", "from": [267.0, 200.0, 39.6], "dir": [0, -1, 0], "width": 36, "at": [267, 12.5, 39.6], "depth": 12, "px": 1536, "up": [0.1908, 0, 0.9816]},
+    {"logo": "santander-side", "part": "sculpt.tubnose", "from": [267.0, -200.0, 39.6], "dir": [0, 1, 0], "width": 36, "at": [267, -12.5, 39.6], "depth": 12, "px": 1536, "up": [0.1908, 0, 0.9816]},
+    {"logo": "mille-white", "part": "sculpt.tubnose", "from": [158.6, 200.0, 57.3], "dir": [0, -1, 0], "width": 48.4, "at": [158.6, 18.6, 57.3], "depth": 10, "px": 1536},
+    {"logo": "mille-white", "part": "sculpt.tubnose", "from": [158.6, -200.0, 57.3], "dir": [0, 1, 0], "width": 48.4, "at": [158.6, -18.6, 57.3], "depth": 10, "px": 1536},
+    {"logo": "omr", "part": "sculpt.tubnose", "from": [155.6, 200.0, 47.1], "dir": [0, -1, 0], "width": 11.4, "at": [155.6, 18.8, 47.1], "depth": 10, "px": 512},
+    {"logo": "omr", "part": "sculpt.tubnose", "from": [155.6, -200.0, 47.1], "dir": [0, 1, 0], "width": 11.4, "at": [155.6, -18.8, 47.1], "depth": 10, "px": 512},
+    {"logo": "shield", "part": "sculpt.tubnose", "from": [126.1, 200.0, 51.2], "dir": [0, -1, 0], "width": 11.4, "at": [126.1, 23.2, 51.2], "depth": 12, "px": 1024},
+    {"logo": "shield", "part": "sculpt.tubnose", "from": [126.1, -200.0, 51.2], "dir": [0, 1, 0], "width": 11.4, "at": [126.1, -23.2, 51.2], "depth": 12, "px": 1024},
+    {"logo": "snapdragon", "part": "sculpt.halofairing", "from": [84.3, 200, 87.2], "dir": [0, -1, 0], "width": 20, "at": [84.3, 22, 87.2], "depth": 18, "px": 1024, "up": [-0.2079, 0, 0.9781]},
+    {"logo": "snapdragon", "part": "sculpt.halofairing", "from": [84.3, -200, 87.2], "dir": [0, 1, 0], "width": 20, "at": [84.3, -22, 87.2], "depth": 18, "px": 1024, "up": [-0.2079, 0, 0.9781]},
+    {"logo": "snapdragon", "part": "sculpt.halo", "from": [84.3, 200, 87.2], "dir": [0, -1, 0], "width": 20, "at": [84.3, 22, 87.2], "depth": 18, "px": 1024, "up": [-0.2079, 0, 0.9781]},
+    {"logo": "snapdragon", "part": "sculpt.halo", "from": [84.3, -200, 87.2], "dir": [0, 1, 0], "width": 20, "at": [84.3, -22, 87.2], "depth": 18, "px": 1024, "up": [-0.2079, 0, 0.9781]},
+    {"logo": "flame-plate", "part": "frontWing.endplate", "from": [271.1, 200.0, 36.3], "dir": [0, -1, 0], "width": 18.6, "at": [271.1, 97.6, 36.3], "depth": 4, "px": 1024},
+    {"logo": "flame-plate", "part": "frontWing.endplate", "from": [271.1, -200.0, 36.3], "dir": [0, 1, 0], "width": 18.6, "at": [271.1, -97.6, 36.3], "depth": 4, "px": 1024},
+    {"logo": "aws-white", "part": "frontWing.endplate", "from": [267, -200, 41.6], "dir": [0, 1, 0], "width": 19, "at": [267, 95.6, 41.6], "depth": 3, "px": 1024},
+    {"logo": "aws-white", "part": "frontWing.endplate", "from": [267, 200, 41.6], "dir": [0, -1, 0], "width": 19, "at": [267, -95.6, 41.6], "depth": 3, "px": 1024},
+    {"logo": "vpower-flap", "part": "frontWing.flap", "from": [293.6, 55, 200], "dir": [0, 0, -1], "width": 30, "at": [293.6, 55, 17.6], "depth": 9, "px": 1536, "up": [-0.9205, -0.3907, 0]},
+    {"logo": "vpower-flap", "part": "frontWing.flap", "from": [293.6, -55, 200], "dir": [0, 0, -1], "width": 30, "at": [293.6, -55, 17.6], "depth": 9, "px": 1536, "up": [-0.9205, 0.3907, 0]},
+    {"logo": "vpower-plate", "part": "rearWing.endplate", "from": [-196.8, 200, 75], "dir": [0, -1, 0], "width": 41, "at": [-196.8, 60, 75], "depth": 16, "px": 1536},
+    {"logo": "vpower-plate", "part": "rearWing.endplate", "from": [-196.8, -200, 75], "dir": [0, 1, 0], "width": 41, "at": [-196.8, -60, 75], "depth": 16, "px": 1536},
+    {"logo": "velas-plate", "part": "rearWing.endplate", "from": [-197.4, 200, 66.6], "dir": [0, -1, 0], "width": 39, "at": [-197.4, 56, 66.6], "depth": 14, "px": 1536},
+    {"logo": "velas-plate", "part": "rearWing.endplate", "from": [-197.4, -200, 66.6], "dir": [0, 1, 0], "width": 39, "at": [-197.4, -56, 66.6], "depth": 14, "px": 1536},
+    {"logo": "velas-wing", "part": "rearWing.flap", "from": [-400, 0, 70], "dir": [0.9912, 0, 0.1322], "width": 58, "at": [-209, 0, 92.4], "depth": 24, "facing": 0.05, "px": 2048},
+    {"logo": "snap-ball", "part": "frontN.winglet", "from": [212, 0, 66], "dir": [0, 1, 0], "width": 14.5, "at": [212, 64, 66], "depth": 8, "px": 512},
+    {"logo": "snap-ball", "part": "frontF.winglet", "from": [212, 0, 66], "dir": [0, -1, 0], "width": 14.5, "at": [212, -64, 66], "depth": 8, "px": 512},
+    {"logo": "tyre-pzero", "part": "frontN.tyre", "from": [205, 200, 36], "dir": [0, -1, 0], "width": 72, "at": [205, 98.2, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-pzero", "part": "frontF.tyre", "from": [205, -200, 36], "dir": [0, 1, 0], "width": 72, "at": [205, -98.2, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-pzero", "part": "rearN.tyre", "from": [-155, 200, 36], "dir": [0, -1, 0], "width": 72, "at": [-155, 99.7, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "tyre-pzero", "part": "rearF.tyre", "from": [-155, -200, 36], "dir": [0, 1, 0], "width": 72, "at": [-155, -99.7, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]}
   ]
 }

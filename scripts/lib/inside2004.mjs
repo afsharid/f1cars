@@ -44,7 +44,7 @@ export function inside2004(CAR, S, M = model()) {
         boxes(piece, "ti", `${piece}.pickup`, F, [[-1.3, 0.8, y - 3, 1.3, 1.25, y + 0.5], [-1.3, -1.25, y - 3, 1.3, -0.8, y + 0.5]], "pickup");
         studs(piece, "steel", `${piece}.pickupbolt`, [[[x, side * (y - 0.6), z - 1.45], Z]], 0.45, 2.9, "pickup");
       }
-      for (const [x, y, z] of [legs[0], legs[2]]) {
+      for (const [x, y, z] of (S.tethers ?? [0, 2]).map((i) => legs[i])) {
         tube(`${end}${tag}`, "tether", [[x, side * (y - 0.2), z], [x + 0.3, side * (y - 1.6), z - 0.1], [x + 0.6, side * (y - 3), z - 0.7]], 0.34, `${end}${tag}.tether`, "tether");
         M.parts.push({ kind: "torus", piece: `${end}${tag}`, mat: "tether", name: `${end}${tag}.tether`, F: { o: [x + 0.6, side * (y - 3.9), z - 1], a: [1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, s: 0, R: 0.85, r: 0.3, label: "tether" });
       }

@@ -9,8 +9,8 @@
     "tr": "F1-75 arka kanadı"
   },
   "summary": {
-    "en": "The rear wing of the 2022 rules: its two elements end in tips rolled down into endplates that reach no higher than the main plane, its top 910 mm above the reference plane, and under it the beam wing is back after eight years, two short elements that pull the air up out of the diffuser. The drag reduction system (DRS) opens the flap. The F1-75 painted the whole wing black.",
-    "tr": "2022 kurallarının arka kanadı: iki elemanı, ana düzlemden yukarı çıkmayan yan plakalara aşağı kıvrılan uçlarda biter, üstü referans düzleminin 910 mm üstünde; altında beam kanat sekiz yıl sonra geri döndü: havayı difüzörden yukarı çeken iki kısa eleman. Sürükleme azaltma sistemi (DRS) flabı açar. F1-75 bütün kanadı siyaha boyadı."
+    "en": "The rear wing of the 2022 rules: its two elements end in tips rolled down into endplates that reach no higher than the main plane, its top 910 mm above the reference plane, and under it the beam wing is back after eight years, two short elements that pull the air up out of the diffuser. The drag reduction system (DRS) opens the flap. The F1-75's wing is black, with VELAS in grey across the flap's back.",
+    "tr": "2022 kurallarının arka kanadı: iki elemanı, ana düzlemden yukarı çıkmayan yan plakalara aşağı kıvrılan uçlarda biter, üstü referans düzleminin 910 mm üstünde; altında beam kanat sekiz yıl sonra geri döndü: havayı difüzörden yukarı çeken iki kısa eleman. Sürükleme azaltma sistemi (DRS) flabı açar. F1-75'in kanadı siyahtır; flabın arkasında gri VELAS yazısı vardır."
   },
   "specs": [
     {
@@ -49,8 +49,8 @@
         "tr": "Montaj"
       },
       "value": {
-        "en": "two pylons on the gearbox, either side of the tailpipe, through the beam wing (their form representative)",
-        "tr": "şanzımanda, egzoz çıkışının iki yanında, beam kanattan geçen iki direk (biçimleri temsilî)"
+        "en": "two swan-neck pylons, either side of the tailpipe, that hook over onto the main plane's top; measured on photographs, their feet representative",
+        "tr": "egzozun iki yanında, ana düzlemin üstüne kancalanan iki kuğu boynu direk; fotoğraflardan ölçüldü, ayakları temsilî"
       }
     }
   ],
@@ -106,11 +106,11 @@
         },
         "rwpylon": {
           "name": "Direk",
-          "does": "şanzımandan ana düzleme giden, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+          "does": "egzozun iki yanındaki iki kuğu boynu direkten biri: kanadın önünde yükselir, ana düzlemin üstüne kancalanır ve alt yüzü temiz bırakır (ayakları temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler F1-75'in fotoğraflarına (2022 yarışları) ve 2022 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler F1-75'in fotoğraflarından (2022 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "rear wing · 5 groups",
@@ -163,11 +163,11 @@
         },
         "rwpylon": {
           "name": "Pylon",
-          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+          "does": "one of two swan-neck pylons, either side of the tailpipe: they climb ahead of the wing and hook over onto the main plane's top, which leaves its underside clean (their feet are representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the F1-75 (the 2022 races) and the 2022 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the F1-75 (the 2022 races); profiles and angles were not published, so they are representative."
     }
   }
 }

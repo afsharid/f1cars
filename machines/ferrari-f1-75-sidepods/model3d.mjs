@@ -1,18 +1,23 @@
-// Ferrari F1-75 sidepods, 3D: the "bathtub" pods of 2022, their tops scooped into a channel, with the radiator cores
-// inside their tall inlets; no barge boards (the 2022 rules took them away).
+// Ferrari F1-75 sidepods, 3D: the "bathtub" pods of 2022 measured on the photographs (sculpt.mjs), their tops scooped into a
+// channel, with louvres over the radiators inside; no barge boards (the 2022 rules took them away).
+import { readFileSync } from "node:fs";
 import { writeModel } from "../../scripts/lib/model3d.mjs";
 import { regroup, side } from "../../scripts/lib/regroup.mjs";
 import { CAR, PAINT } from "../ferrari-f1-75/model.mjs";
 import { sidepodDetails } from "../ferrari-f1-75/aero3d.mjs";
-import { sculpt } from "../ferrari-f1-75/sculpt.mjs";
 
-const pods = sculpt(CAR).filter((p) => /^sculpt\.pod[NF]$/.test(p.name)).map((p) => ({ ...p, label: "pod" }));
-const parts = regroup([...pods, ...sidepodDetails(CAR).parts], {
+const parts = regroup(sidepodDetails(CAR).parts, {
   pod: side("podN", "podF"),
   radiator: side("radN", "radF"),
+  waterhose: side("radN", "radF"),
+  oilcooler: side("radN", "radF"),
 });
+// The car's own livery and logos for these parts (machines/ferrari-f1-75/logos.json).
+const LOGOS = JSON.parse(readFileSync(new URL("../ferrari-f1-75/logos.json", import.meta.url), "utf8")).placements;
+const logos = LOGOS.filter((p) => parts.some((q) => q.name === p.part)).map(({ logo, ...p }) => ({ url: `/models/logos/ferrari-f1-75/${logo}.svg`, ...p }));
 writeModel("ferrari-f1-75-sidepods", {
   parts,
+  logos,
   mats: PAINT,
   pieces: { podN: { move: [0, 30, 0] }, podF: { move: [0, -30, 0] }, radN: { move: [24, 12, 0] }, radF: { move: [24, -12, 0] } },
   groups: { pods: ["podN", "podF"], radiators: ["podN", "podF", "radN", "radF"], all: ["podN", "podF", "radN", "radF"] },

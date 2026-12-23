@@ -41,7 +41,7 @@ export function body2004(S) {
   function podSkin(x) {
     const yf = POD.yf(x), ym = POD.ym(x), yu = POD.yu(x), yo = POD.yo(x), ze = POD.ze(x), ys = POD.ys(x), zs = POD.zs(x), zb = POD.zb(x), zm = POD.zm(x);
     const e = smooth01((yo - yu) / 3); // 0: one round flank; 1: a sharp shelf
-    const my = ys + POD.my(x) * (yo - ys), top = [[my, zm], [ys + 0.42 * POD.my(x) * (yo - ys), zm + POD.mz(x) * (zs - zm)], [ys, zs]];
+    const my = ys + POD.my(x) * (yo - ys), top = [[my, zm], POD.dip ? POD.dip(x) : [ys + 0.42 * POD.my(x) * (yo - ys), zm + POD.mz(x) * (zs - zm)], [ys, zs]]; // dip: a point of its own in a top scooped out between shoulder and seam
     const over = spline([[yo, ze + 0.1], ...top], 8);
     // The shelf's underside follows its top; the flank ends below it.
     const under = (y) => Math.min(ze, skinZ(over, Math.min(y, yo - 0.05))) - 1.2 * e;

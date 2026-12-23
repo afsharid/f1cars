@@ -4,24 +4,24 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // Ferrari published no length, wheelbase or tracks (sources.md). The model takes the 2022 rules' limits: a
-  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1); its front overhang, about
-  // 1,200 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph (the
-  // rules allow 1,350 mm on the centre line); the rear wing's endplates end 680 mm behind the rear axle (appendix 1).
-  length: 548,
+  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1). The front wing's leading edge,
+  // about 1,310 mm ahead of the front axle, and the rear end, about 700 mm behind the rear one, were measured on
+  // photographs through their solved cameras (the rules allow 1,350 and 680 mm for the wings).
+  length: 561,
   width: 200,
   height: 95,
   frontAxle: 205,
   rearAxle: -155,
-  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (estimated).
-  frontY: 82,
-  rearY: 77,
+  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (the tyres' widths and places measured on photographs).
+  frontY: 81.2,
+  rearY: 78.2,
   // 2022 rules: 18 in wheels (a rim lip 490.6 mm across, art. 10.7.2) under tyres up to 725 mm in diameter, 345-375 mm
   // wide at the front and 440-470 mm at the rear as the FIA measures them (art. 10.8.1); Pirelli's nominal sizes are
   // 305/720-18 and 405/720-18. Each wheel carries a cover (art. 3.13.7).
   tyreR: 36,
   rimR: 24.5,
-  frontW: 36,
-  rearW: 46,
+  frontW: 34,
+  rearW: 43,
   slick: true,
   wheelCovers: true,
   // Over-wheel winglets on the front brake ducts (2022 rules).
@@ -78,13 +78,15 @@ export const CAR = {
   floorCut2021: false,
 };
 
-// The 2022 livery after photographs of the car: "Rosso F1-75", a red Ferrari's styling centre made for the car, with
-// the wings and the floor's edges black (it.wikipedia, de.wikipedia).
-// The wings are bare black carbon under a satin finish, not lacquered paint: a lacquered black on their flat
-// endplates mirrors the studio's light panels and reads as light grey from the side, which the photographs never show.
-export const PAINT = { paintred: "#c80b1c", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#16171a" };
-// The wheel covers were black.
-export const RIM = "#1a1b1e";
+// The 2022 livery after photographs of the car: a red Ferrari's styling centre made for the car, with the wings, the floor
+// and the feet of the bodywork in bare black carbon (it.wikipedia, de.wikipedia).
+export const PAINT = {
+  paintred: "#a60711", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#16171a", carbonblack: "#15161a", white: "#eceef0",
+  // Wheels: black covers with the ring of the 2022 season's lime round the nut; the winglets' pale edge and yellow end.
+  rimblack: "#131416", rimcover: "#1b1c1f", metalnut: "#4b4e53", lime: "#b6f01e", winglettip: "#c9ccd0", yellowcap: "#f2d21c", metalheat: "#84705a", metalclip: "#54575b", matteplank: "#352c25",
+  // The paint was a satin one.
+  finish: "satin",
+};
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

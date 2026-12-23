@@ -128,7 +128,7 @@
         },
         "g3": {
           "name": "3. vites",
-          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+          "does": "dişli çifti; 2014 kurallarıyla sekiz oran sezon boyunca sabitti"
         },
         "g4": {
           "name": "4. vites",
@@ -172,7 +172,7 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık: beşer lambalı üç sütun (düzeni fotoğraflardan okundu)"
         },
         "rocker": {
           "name": "Kol",
@@ -196,7 +196,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler F1-75'in fotoğraflarına (2022 yarışları) ve 2022 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler F1-75'in fotoğraflarından (2022 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "8 forward + reverse · 6 groups",
@@ -261,7 +261,7 @@
         },
         "g3": {
           "name": "3rd gear",
-          "does": "a gear pair; ratios were changed for each circuit"
+          "does": "a gear pair; the eight ratios were fixed for the season by the 2014 rules"
         },
         "g4": {
           "name": "4th gear",
@@ -305,7 +305,7 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the red rear light used in rain and low visibility: three columns of five lamps (their pattern read from photographs)"
         },
         "rocker": {
           "name": "Rocker",
@@ -329,7 +329,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the F1-75 (the 2022 races) and the 2022 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the F1-75 (the 2022 races); profiles and angles were not published, so they are representative."
     }
   }
 }

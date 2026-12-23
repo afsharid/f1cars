@@ -15,10 +15,11 @@ import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
-import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
+import { CAR, GROUPS, PAINT, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2004 } from "../../scripts/lib/assembly2004.mjs";
+import { wheels2022 } from "../../scripts/lib/wheels2022.mjs";
 import { smoothPath } from "../../scripts/lib/model3d.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -637,7 +638,7 @@ function wheel(piece, x, yc, width, side) {
 function corner(piece, { x, yc, width, side, host, wishbones, pushTop, rocker, trackRod, pushDx = 3, pull = false }) {
   const wh = wheel(piece, x, yc, width, side);
   // The upright stands just inboard of the brake disc.
-  const yIn = wh.inner - side * 11;
+  const yIn = wh.inner - side * (piece.startsWith("rear") ? 13.7 : 11);
   const yOut = wh.inner - side * 3;
   const up = [Math.min(yIn, yOut), Math.max(yIn, yOut)];
   boxAt(piece, "ti", [x - 4.5, up[0], CAR.tyreR - 12], [x + 4.5, up[1], CAR.tyreR + 12], { name: `${piece}.upright`, r: 1, steps: 2, bevel: 0.3 });
@@ -992,7 +993,8 @@ for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-176, 34.944], [-1
 
 // ---------- assemble ----------
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+const MESH_ONLY = process.argv.includes("--mesh");
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -1009,64 +1011,39 @@ const CSS = readFileSync(join(HERE, "f175.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
 
-// The engine cover exists only in the 3D view (the drawing is cover-off): a hump from the airbox to the
-// gearbox that lifts away first whenever the sidepods or the engine come off.
-const COVER = [
-  [-38, [[42, 8], [42, 44], [24, 72], [8, 94]]],
-  [-60, [[42, 8], [42, 44], [34, 62], [12, 72]]],
-  [-90, [[42, 8], [42, 44], [34, 62], [12, 68]]],
-  [-110, [[44, 8], [44, 44], [30, 58], [9, 63]]],
-  [-130, [[44, 10], [44, 40], [22, 50], [6, 54]]],
-  [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
-  [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
-];
-for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "paintred", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Power unit: the compressor's face against the tub's rear bulkhead, its sump plate on the floor. The energy
-    // store and control electronics sit inside the tub, out of sight, and the short tailpipe stub is replaced by
-    // the full pipe to its mouth under the rear wing.
-    ...place(load("ferrari-066-7").filter((part) => !/^(es|tail)\./.test(part.name)), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("ferrari-f1-75-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("ferrari-f1-75-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-    // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
-    { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 43.5], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
+// The single tailpipe's mouth in the 3D view, where the photographs show it.
+const TAIL3D = { o: [-214, 0, 52.5], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
+const MESH_JSON = JSON.stringify(assemble2004({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS: { ...MATS, ...PAINT, hv: "#f07818" },
   parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
+    // The drawing's own wheels, winglets and halo give way to the measured ones.
+    ...MESH.filter((part) => !/^(chassis\.(rocker|keel|halo.*)|(front|rear)[NF]\.(rim|nut|cover|winglet|coverring|hub).*|gearbox\.(deck|crash|light|damper|rocker|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger)|chassis\.(tunnel|fence|floorstay|floor-rear))$/.test(part.name)).map((part) => (/\.tyre$/.test(part.name) ? { ...part, slick: true } : part)),
+    ...wheels2022(CAR, { ring: "lime", tip: "lime", edge: "winglettip", cap: "yellowcap" }),
+    // The single tailpipe from the turbine back over the gearbox, bare metal to its mouth under the rear wing, and the
+    // wastegate's small pipe over it.
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 44], [-99, 0, 45], [-114, 0, 49], [-140, 0, 52], [-202, 0, 52.5]], 8), r: 4.7 },
+    { kind: "lathe", piece: "engine", mat: "metalheat", name: "gearbox.tailmouth3d", F: TAIL3D, profile: [[-14, 4.8], [-13.6, 5.3], [-9, 5.3], [-8.6, 5.1], [0, 5.2], [0, 4.8], [-3, 4.7]] },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.tailbore3d", F: TAIL3D, profile: [[-2, 0.01], [-1.96, 4.76], [-2.2, 4.8]] },
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.wastegate3d", points: smoothPath([[-94, 6, 40], [-108, 5, 50], [-132, 0, 57.8], [-216, 0, 59.8]], 8), r: 1.9 },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.wastegatebore3d", F: { o: [-216, 0, 59.8], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, profile: [[0.02, 0.01], [0.04, 1.6], [0, 1.65]] },
   ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  steering: [31, 0, 58], sculpt, aero: { frontWing, rearWing, floorDetails },
+  // The power unit: its energy store and control electronics sit inside the tub, out of sight, and its short tailpipe stub
+  // gives way to the full pipe.
+  engine: { slug: "ferrari-066-7", skip: /^(es|tail)\.|wgpipe/ },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  wheel: {},
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,
