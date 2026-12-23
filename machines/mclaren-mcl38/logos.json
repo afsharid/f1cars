@@ -1,396 +1,69 @@
 {
-  "note": "Placements after photographs of the MCL38 in its 2024 livery (the Austrian Grand Prix; see the gallery). Model units (10 mm): x forward, y to the left, z up.",
+  "note": "Placements after photographs of the MCL38 at the 2024 Dutch Grand Prix: Lando Norris's car (number 4), with details read off the team's second car (81). Model units (10 mm): x forward, y to the left, z up. Every livery-* sheet, the marks set in open typefaces and the tyre's sidewall are written by livery.mjs.",
   "placements": [
-    {
-      "logo": "okx",
-      "part": "sculpt.podN",
-      "from": [
-        6,
-        200,
-        34
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 34,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "sculpt.podF",
-      "from": [
-        6,
-        -200,
-        34
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 34,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "oxxo",
-      "part": "sculpt.podN",
-      "from": [
-        30,
-        200,
-        40
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "oxxo",
-      "part": "sculpt.podF",
-      "from": [
-        30,
-        -200,
-        40
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 14,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "google",
-      "part": "sculpt.cover",
-      "from": [
-        -74,
-        200,
-        56
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 40,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "dell",
-      "part": "sculpt.cover",
-      "from": [
-        -120,
-        200,
-        40
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 10,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "cisco",
-      "part": "sculpt.tubnose",
-      "from": [
-        0,
-        200,
-        52
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "richardmille",
-      "part": "sculpt.tubnose",
-      "from": [
-        40,
-        200,
-        50
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 22,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "darktrace",
-      "part": "sculpt.tubnose",
-      "from": [
-        66,
-        200,
-        44
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 12,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "salesforce",
-      "part": "sculpt.tubnose",
-      "from": [
-        86,
-        200,
-        40
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 8,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "android",
-      "part": "sculpt.tubnose",
-      "from": [
-        250,
-        200,
-        32
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "webex",
-      "part": "sculpt.tubnose",
-      "from": [
-        288,
-        200,
-        20
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 10,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "arrow",
-      "part": "frontWing.endplate",
-      "from": [
-        292,
-        200,
-        17
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "frontWing.flap2",
-      "from": [
-        292,
-        60,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 26,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "okx",
-      "part": "rearWing.flap",
-      "from": [
-        -203,
-        0,
-        200
-      ],
-      "dir": [
-        0,
-        0,
-        -1
-      ],
-      "width": 60,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "workday",
-      "part": "rearWing.endplate",
-      "from": [
-        -210,
-        200,
-        56
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 14,
-      "both": true,
-      "tint": "#ffffff"
-    },
-    {
-      "logo": "chrome",
-      "part": "frontN.cover",
-      "from": [
-        205,
-        200,
-        36
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 30
-    },
-    {
-      "logo": "chrome",
-      "part": "frontF.cover",
-      "from": [
-        205,
-        -200,
-        36
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 30
-    },
-    {
-      "logo": "chrome",
-      "part": "rearN.cover",
-      "from": [
-        -155,
-        200,
-        36
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 30
-    },
-    {
-      "logo": "chrome",
-      "part": "rearF.cover",
-      "from": [
-        -155,
-        -200,
-        36
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 30
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontN.tyre",
-      "from": [
-        205,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "frontF.tyre",
-      "from": [
-        205,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearN.tyre",
-      "from": [
-        -155,
-        200,
-        66
-      ],
-      "dir": [
-        0,
-        -1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    },
-    {
-      "logo": "pirelli",
-      "part": "rearF.tyre",
-      "from": [
-        -155,
-        -200,
-        66
-      ],
-      "dir": [
-        0,
-        1,
-        0
-      ],
-      "width": 15,
-      "tint": "#e2373c"
-    }
+    {"logo": "livery-cover-n", "part": "cover.fin", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "cover.fin", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-n", "part": "sculpt.airbox", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.airbox", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-n", "part": "sculpt.neck", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.neck", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-n", "part": "sculpt.collarN", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.collarF", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-n", "part": "sculpt.hoop", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.hoop", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-n", "part": "sculpt.haloshroudN", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.haloshroudF", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -18, 70], "depth": 36.6, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-pod-n", "part": "sculpt.podN", "from": [-6, 200, 51], "dir": [0, -1, 0], "width": 196, "at": [-6, 45, 51], "depth": 80, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-pod-f", "part": "sculpt.podF", "from": [-6, -200, 51], "dir": [0, 1, 0], "width": 196, "at": [-6, -45, 51], "depth": 80, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-pod-n", "part": "podN.shelf", "from": [-6, 200, 51], "dir": [0, -1, 0], "width": 196, "at": [-6, 45, 51], "depth": 80, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-pod-f", "part": "podF.shelf", "from": [-6, -200, 51], "dir": [0, 1, 0], "width": 196, "at": [-6, -45, 51], "depth": 80, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "marks-pod-n", "part": "sculpt.podN", "from": [-6, 200, 51], "dir": [0, -1, 0], "width": 196, "at": [-6, 45, 51], "depth": 80, "facing": 0.3, "px": 4096},
+    {"logo": "marks-pod-f", "part": "sculpt.podF", "from": [-6, -200, 51], "dir": [0, 1, 0], "width": 196, "at": [-6, -45, 51], "depth": 80, "facing": 0.3, "px": 4096},
+    {"logo": "livery-cover-n", "part": "sculpt.cover", "from": [-49, 200, 70], "dir": [0, -1, 0], "width": 170, "at": [-49, 31, 70], "depth": 62, "facing": 0.001, "px": 4096, "paint": "matt"},
+    {"logo": "livery-cover-f", "part": "sculpt.cover", "from": [-49, -200, 70], "dir": [0, 1, 0], "width": 170, "at": [-49, -31, 70], "depth": 62, "facing": 0.001, "px": 4096, "paint": "matt"},
+    {"logo": "livery-tub-n", "part": "sculpt.tubnose", "from": [198, 200, 51], "dir": [0, -1, 0], "width": 204, "at": [198, 17, 51], "depth": 34, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-tub-f", "part": "sculpt.tubnose", "from": [198, -200, 51], "dir": [0, 1, 0], "width": 204, "at": [198, -17, 51], "depth": 34, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-tub-n", "part": "sculpt.collarN", "from": [198, 200, 51], "dir": [0, -1, 0], "width": 204, "at": [198, 17, 51], "depth": 34, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-tub-f", "part": "sculpt.collarF", "from": [198, -200, 51], "dir": [0, 1, 0], "width": 204, "at": [198, -17, 51], "depth": 34, "facing": 0.02, "px": 4096, "paint": "matt"},
+    {"logo": "livery-nosetop", "part": "sculpt.tubnose", "from": [214, 0, 200], "dir": [0, 0, -1], "width": 48, "at": [214, 0, 46], "depth": 60, "up": [-1, 0, 0], "facing": 0.45, "px": 4096, "paint": "matt"},
+    {"logo": "livery-fwmain", "part": "frontWing.main", "from": [298.5, 0, 200], "dir": [0, 0, -1], "width": 200, "at": [298.5, 0, 18], "depth": 30, "up": [-1, 0, 0], "facing": 0.12, "px": 4096, "paint": "matt"},
+    {"logo": "livery-flaps", "part": "frontWing.flap", "from": [298.5, 0, 200], "dir": [0, 0, -1], "width": 200, "at": [298.5, 0, 18], "depth": 30, "up": [-1, 0, 0], "facing": 0.12, "px": 4096, "paint": "matt"},
+    {"logo": "livery-flaps", "part": "frontWing.flap2", "from": [298.5, 0, 200], "dir": [0, 0, -1], "width": 200, "at": [298.5, 0, 18], "depth": 30, "up": [-1, 0, 0], "facing": 0.12, "px": 4096, "paint": "matt"},
+    {"logo": "livery-flaps", "part": "frontWing.flap3", "from": [298.5, 0, 200], "dir": [0, 0, -1], "width": 200, "at": [298.5, 0, 18], "depth": 30, "up": [-1, 0, 0], "facing": 0.12, "px": 4096, "paint": "matt"},
+    {"logo": "livery-fwplate-n", "part": "frontWing.endplate", "from": [281, 200, 29], "dir": [0, -1, 0], "width": 50, "at": [281, 98, 29], "depth": 8, "facing": 0.1, "px": 1536, "paint": "matt"},
+    {"logo": "livery-fwplate-f", "part": "frontWing.endplate", "from": [281, -200, 29], "dir": [0, 1, 0], "width": 50, "at": [281, -98, 29], "depth": 8, "facing": 0.1, "px": 1536, "paint": "matt"},
+    {"logo": "arrow-pale", "part": "frontWing.endplate", "from": [275.4, 20, 33.2], "dir": [0, 1, 0], "width": 27, "at": [275.4, 98, 33.2], "depth": 8, "px": 1024},
+    {"logo": "dark-d", "part": "rearWing.endplate", "from": [-208, 0, 68], "dir": [0, 1, 0], "width": 17, "at": [-208, 55, 68], "depth": 16, "px": 512},
+    {"logo": "arrow-pale", "part": "frontWing.endplate", "from": [275.4, -20, 33.2], "dir": [0, -1, 0], "width": 27, "at": [275.4, -98, 33.2], "depth": 8, "px": 1024},
+    {"logo": "dark-d", "part": "rearWing.endplate", "from": [-208, 0, 68], "dir": [0, -1, 0], "width": 17, "at": [-208, -55, 68], "depth": 16, "px": 512},
+    {"logo": "livery-rwflap", "part": "rearWing.flap", "from": [0, 0, 91], "dir": [-1, 0, 0], "width": 128, "at": [-205, 0, 91], "depth": 40, "facing": 0.05, "px": 4096, "paint": "matt"},
+    {"logo": "livery-rwmain", "part": "rearWing.main", "from": [-186, 0, 200], "dir": [0, 0, -1], "width": 128, "at": [-186, 0, 82], "depth": 30, "up": [-1, 0, 0], "facing": 0.1, "px": 3072, "paint": "matt"},
+    {"logo": "darktrace-wing", "part": "rearWing.flap", "from": [-400, 0, 90.6], "dir": [1, 0, 0], "width": 94, "at": [-207, 0, 90.6], "depth": 40, "facing": 0.05, "px": 3072},
+    {"logo": "livery-rwplate-n", "part": "rearWing.endplate", "from": [-198, 200, 62], "dir": [0, -1, 0], "width": 60, "at": [-198, 56, 62], "depth": 28, "facing": 0.05, "px": 2048, "paint": "matt"},
+    {"logo": "livery-rwplate-f", "part": "rearWing.endplate", "from": [-198, -200, 62], "dir": [0, 1, 0], "width": 60, "at": [-198, -56, 62], "depth": 28, "facing": 0.05, "px": 2048, "paint": "matt"},
+    {"logo": "chrome-ball", "part": "sculpt.collarN", "from": [250, 21.6, 75.2], "dir": [-1, 0, 0], "width": 6.4, "at": [56, 21.6, 75.2], "depth": 30, "px": 512},
+    {"logo": "vmware", "part": "podN.shelf", "from": [103.8, 37.4, 200], "dir": [0, 0, -1], "width": 24, "at": [103.8, 37.4, 62], "depth": 16, "up": [-0.8, -0.6, 0], "px": 1024},
+    {"logo": "tyre-medium", "part": "frontN.tyre", "from": [205, 200, 36], "dir": [0, -1, 0], "width": 72, "at": [205, 99.2, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "livery-wheel", "part": "frontN.cover", "from": [205, 200, 36], "dir": [0, -1, 0], "width": 34, "at": [205, 96.2, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "livery-wheel", "part": "frontN.coverdish", "from": [205, 200, 36], "dir": [0, -1, 0], "width": 34, "at": [205, 96.2, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "tyre-medium", "part": "rearN.tyre", "from": [-155, 200, 36], "dir": [0, -1, 0], "width": 72, "at": [-155, 99.8, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "livery-wheel", "part": "rearN.cover", "from": [-155, 200, 36], "dir": [0, -1, 0], "width": 34, "at": [-155, 96.8, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "livery-wheel", "part": "rearN.coverdish", "from": [-155, 200, 36], "dir": [0, -1, 0], "width": 34, "at": [-155, 96.8, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "senna", "part": "sculpt.halostrutfoot", "from": [106, 100, 71], "dir": [0, -1, 0], "width": 5, "at": [106, 1.8, 71], "depth": 3.4, "px": 512},
+    {"logo": "seven-white", "part": "sculpt.halo", "from": [80, 0, 85.2], "dir": [0, 1, 0], "width": 10, "at": [80, 22, 85.2], "depth": 8, "px": 768},
+    {"logo": "estrella-white", "part": "sculpt.halo", "from": [62, 0, 83], "dir": [0, 1, 0], "width": 12, "at": [62, 29, 83], "depth": 8, "px": 768},
+    {"logo": "chrome-ball", "part": "sculpt.collarF", "from": [250, -21.6, 75.2], "dir": [-1, 0, 0], "width": 6.4, "at": [56, -21.6, 75.2], "depth": 30, "px": 512},
+    {"logo": "vmware", "part": "podF.shelf", "from": [103.8, -37.4, 200], "dir": [0, 0, -1], "width": 24, "at": [103.8, -37.4, 62], "depth": 16, "up": [-0.8, 0.6, 0], "px": 1024},
+    {"logo": "tyre-medium", "part": "frontF.tyre", "from": [205, -200, 36], "dir": [0, 1, 0], "width": 72, "at": [205, -99.2, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "livery-wheel", "part": "frontF.cover", "from": [205, -200, 36], "dir": [0, 1, 0], "width": 34, "at": [205, -96.2, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "livery-wheel", "part": "frontF.coverdish", "from": [205, -200, 36], "dir": [0, 1, 0], "width": 34, "at": [205, -96.2, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "tyre-medium", "part": "rearF.tyre", "from": [-155, -200, 36], "dir": [0, 1, 0], "width": 72, "at": [-155, -99.8, 36], "depth": 12, "px": 2048, "paint": "matt", "up": [0.5, 0, 1]},
+    {"logo": "livery-wheel", "part": "rearF.cover", "from": [-155, -200, 36], "dir": [0, 1, 0], "width": 34, "at": [-155, -96.8, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "livery-wheel", "part": "rearF.coverdish", "from": [-155, -200, 36], "dir": [0, 1, 0], "width": 34, "at": [-155, -96.8, 36], "depth": 14, "px": 1024, "paint": "matt"},
+    {"logo": "senna", "part": "sculpt.halostrutfoot", "from": [106, -100, 71], "dir": [0, 1, 0], "width": 5, "at": [106, -1.8, 71], "depth": 3.4, "px": 512},
+    {"logo": "seven-white", "part": "sculpt.halo", "from": [80, 0, 85.2], "dir": [0, -1, 0], "width": 10, "at": [80, -22, 85.2], "depth": 8, "px": 768},
+    {"logo": "estrella-white", "part": "sculpt.halo", "from": [62, 0, 83], "dir": [0, -1, 0], "width": 12, "at": [62, -29, 83], "depth": 8, "px": 768},
+    {"logo": "dewalt-yellow", "part": "chassis.fenceouter", "from": [126.4, 200.0, 24.4], "dir": [0, -1, 0], "width": 26, "at": [126.4, 61.5, 24.4], "depth": 16, "px": 1024},
+    {"logo": "dewalt-yellow", "part": "chassis.fenceouter", "from": [126.4, -200.0, 24.4], "dir": [0, 1, 0], "width": 26, "at": [126.4, -61.5, 24.4], "depth": 16, "px": 1024}
   ]
 }

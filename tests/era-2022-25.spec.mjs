@@ -41,7 +41,7 @@ const CARS = [
     slug: "mclaren-mcl38",
     engine: "mercedes-m15",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 39,
+    logos: 75,
     photos: 12,
     // Papaya orange.
     paint: (r, g, b) => r > 200 && g > 90 && g < 170 && b < 70,

@@ -29,8 +29,8 @@
         "tr": "Elemanlar"
       },
       "value": {
-        "en": "at most four, the first two running under the nose; one diveplane a side; a new wing from the Miami Grand Prix",
-        "tr": "en çok dört, ilk ikisi burnun altından geçer; her yanda bir dalış kanatçığı; Miami Grand Prix'sinden itibaren yeni kanat"
+        "en": "four; the nose stands on the first, the others begin at its flanks, and the upper two end short of the endplates, reaching them through slim curled links (measured on photographs); one diveplane a side; a new wing from the Miami Grand Prix",
+        "tr": "dört; burun ilkinin üstünde durur, ötekiler burnun yanlarından başlar, üstteki ikisi yan plakalara varmadan biter ve onlara ince kıvrık bağlarla ulaşır (fotoğraflardan ölçüldü); her yanda bir dalış kanatçığı; Miami Grand Prix'sinden itibaren yeni kanat"
       }
     },
     {
@@ -39,8 +39,8 @@
         "tr": "Konum"
       },
       "value": {
-        "en": "its leading edge about 1,290 mm ahead of the front axle (the ratio to the wheelbase measured on a side photograph; the rules allow 1,350 mm at the centre)",
-        "tr": "hücum kenarı ön aksın yaklaşık 1.290 mm önünde (bir yan fotoğrafta dingil mesafesine oranla ölçüldü; kurallar ortada 1.350 mm'ye izin verir)"
+        "en": "its leading edge about 1,340 mm ahead of the front axle at the centre, measured on photographs (the rules allow 1,350 mm)",
+        "tr": "hücum kenarı ortada ön aksın yaklaşık 1.340 mm önünde, fotoğraflarda ölçüldü (kurallar 1.350 mm'ye izin verir)"
       }
     },
     {
@@ -56,7 +56,7 @@
   ],
   "model3d": {
     "tr": {
-      "rest": "ön kanat · 4 grup",
+      "rest": "ön kanat · 3 grup",
       "groups": {
         "flaps": {
           "name": "Flaplar",
@@ -65,10 +65,6 @@
         "endplates": {
           "name": "Yan plakalar",
           "say": "yan plakalar ve uçlar yana çıkar"
-        },
-        "joint": {
-          "name": "Burun bağlantısı",
-          "say": "kanadı buruna bağlayan bloklar"
         },
         "main": {
           "name": "Ana düzlem",
@@ -82,7 +78,7 @@
         },
         "fwflap": {
           "name": "İkinci eleman",
-          "does": "o da burnun altından geçer; 2022 kurallarının istediği gibi burun ona bağlıdır"
+          "does": "burnun yanlarından, ilk elemanın hemen arkasından başlar; 2022 kurallarının istediği gibi kanat ve burun tek yapıdır"
         },
         "fwflap2": {
           "name": "Üçüncü eleman",
@@ -104,24 +100,20 @@
           "name": "Kıvrık uç",
           "does": "elemanların yan plakaya kıvrıldığı yer: 2022 kuralları burada tek sürekli yüzey ister"
         },
-        "footplate": {
-          "name": "Taban plakası",
-          "does": "yan plakanın ayağı boyunca, içe dönük plaka"
-        },
         "diveplane": {
           "name": "Dalış kanatçığı",
           "does": "2022 kurallarının yan plakanın dış yüzünde izin verdiği tek küçük kanatçık"
         },
-        "joint": {
-          "name": "Burun bağlantısı",
-          "does": "ikinci elemanla burnun altı arasındaki iki bloktan biri: kanat burnun parçasıdır, direklerle ondan sarkmaz"
+        "adjuster": {
+          "name": "Bağlantı ve ayar parçaları",
+          "does": "küçük metal parçalar elemanların arasını sabit tutar; uzun olanlar son iki elemanın açısını ayarlar"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarından (2024 Hollanda Grand Prix'si) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
-      "rest": "front wing · 4 groups",
+      "rest": "front wing · 3 groups",
       "groups": {
         "flaps": {
           "name": "Flaps",
@@ -130,10 +122,6 @@
         "endplates": {
           "name": "Endplates",
           "say": "the endplates and tips come off sideways"
-        },
-        "joint": {
-          "name": "Nose joint",
-          "say": "the blocks that join the wing to the nose"
         },
         "main": {
           "name": "Main plane",
@@ -147,7 +135,7 @@
         },
         "fwflap": {
           "name": "Second element",
-          "does": "runs under the nose too; the nose is joined to it, as the 2022 rules require"
+          "does": "begins at the nose's flanks, close behind the first; as the 2022 rules want, wing and nose are one structure"
         },
         "fwflap2": {
           "name": "Third element",
@@ -169,21 +157,17 @@
           "name": "Rolled tip",
           "does": "where the elements curl into the endplate: the 2022 rules want one continuous surface here"
         },
-        "footplate": {
-          "name": "Footplate",
-          "does": "the plate along the endplate's foot, turned inboard"
-        },
         "diveplane": {
           "name": "Diveplane",
           "does": "the one small vane the 2022 rules allow on the endplate's outer face"
         },
-        "joint": {
-          "name": "Nose joint",
-          "does": "one of two blocks between the second element and the nose's underside: the wing is part of the nose, not hung from it on pylons"
+        "adjuster": {
+          "name": "Slot brackets and adjusters",
+          "does": "small metal brackets hold the elements apart, and the longer ones turn the last two to set their angle"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MCL38 (the 2024 Dutch Grand Prix); profiles and angles were not published, so they are representative."
     }
   }
 }

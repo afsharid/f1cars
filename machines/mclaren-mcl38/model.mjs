@@ -4,24 +4,24 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // McLaren published no length, wheelbase or tracks (sources.md). The model takes the 2024 rules' limits: a
-  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1); its front overhang, about
-  // 1,290 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph (the
-  // rules allow 1,350 mm on the centre line); the rear wing's endplates end 680 mm behind the rear axle (appendix 1).
-  length: 557,
+  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1). The front wing's leading edge
+  // and the rear end were measured on photographs through their solved cameras (the rules allow 1,350 and 680 mm for
+  // the wings).
+  length: 560,
   width: 200,
   height: 95,
   frontAxle: 205,
   rearAxle: -155,
-  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (estimated).
-  frontY: 82,
-  rearY: 77,
+  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (the tyres' widths and places measured on photographs).
+  frontY: 82.2,
+  rearY: 78.3,
   // 2022 rules: 18 in wheels (a rim lip 490.6 mm across, art. 10.7.2) under tyres up to 725 mm in diameter, 345-375 mm
   // wide at the front and 440-470 mm at the rear as the FIA measures them (art. 10.8.1); Pirelli's nominal sizes are
   // 305/720-18 and 405/720-18. Each wheel carries a cover (art. 3.13.7).
   tyreR: 36,
   rimR: 24.5,
-  frontW: 36,
-  rearW: 46,
+  frontW: 34,
+  rearW: 43,
   slick: true,
   wheelCovers: true,
   // Over-wheel winglets on the front brake ducts (2022 rules).
@@ -84,9 +84,12 @@ export const CAR = {
 // The bare-carbon parts (matteanthracite on the body, matteblack on the wings) are matt, as satin carbon is, not
 // lacquered: a lacquered black on the flat endplates and sidepod flanks mirrors the studio's light panels and
 // reads as light grey from the side, which the photographs never show.
-export const PAINT = { paintorange: "#ff8000", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#18191c", matteanthracite: "#222428" };
-// The wheel covers were black, with Google Chrome's rings on them.
-export const RIM = "#1a1b1e";
+export const PAINT = {
+  paintorange: "#ff8000", paintblack: "#1b1c1f", paintdark: "#1c1d20", paintnavy: "#14204a", matteblack: "#18191c", matteanthracite: "#222428", carbonblack: "#14151a", white: "#eceef0",
+  // Wheels: black covers with Google Chrome's rings on them.
+  rimblack: "#131416", rimcover: "#1b1c1f", metalnut: "#4b4e53", lampclear: "#cfcbc2", tcamlime: "#dfe92b", chromelime: "#d6e23c", metalheat: "#807c78", winglettip: "#ff8000", metalclip: "#3a3c40", matteplank: "#352c25",
+  finish: "satin",
+};
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

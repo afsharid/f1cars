@@ -59,8 +59,8 @@
         "tr": "Montaj"
       },
       "value": {
-        "en": "two pylons on the gearbox, either side of the tailpipe, through the beam wing (their form representative)",
-        "tr": "şanzımanda, egzoz çıkışının iki yanında, beam kanattan geçen iki direk (biçimleri temsilî)"
+        "en": "one swan-neck pylon on the centre line, reaching over onto the main plane's top, with the DRS housing above it; measured on photographs, its foot representative",
+        "tr": "orta çizgide, ana düzlemin üstüne uzanan tek kuğu boynu direk, üstünde DRS yuvası; fotoğraflardan ölçüldü, ayağı temsilî"
       }
     }
   ],
@@ -81,8 +81,8 @@
           "say": "kıvrık yan plakalar yana çıkar"
         },
         "pylon": {
-          "name": "Direkler",
-          "say": "direkler şanzımandan ayrılır"
+          "name": "Direk",
+          "say": "direk şanzımandan ayrılır"
         },
         "main": {
           "name": "Ana düzlem",
@@ -116,11 +116,11 @@
         },
         "rwpylon": {
           "name": "Direk",
-          "does": "şanzımandan ana düzleme giden, egzoz çıkışının iki yanındaki iki direkten biri (temsilî)"
+          "does": "tek kuğu boynu direk: orta çizgide kanadın önünde yükselir, ana düzlemin üstüne uzanır ve alt yüzü temiz bırakır (ayağı temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarından (2024 Hollanda Grand Prix'si) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "rear wing · 5 groups",
@@ -138,8 +138,8 @@
           "say": "the rolled endplates come off sideways"
         },
         "pylon": {
-          "name": "Pylons",
-          "say": "the pylons come off the gearbox"
+          "name": "Pylon",
+          "say": "the pylon comes off the gearbox"
         },
         "main": {
           "name": "Main plane",
@@ -173,11 +173,11 @@
         },
         "rwpylon": {
           "name": "Pylon",
-          "does": "one of two pylons from the gearbox to the main plane, either side of the tailpipe (representative)"
+          "does": "the single swan-neck pylon: it climbs ahead of the wing on the centre line and reaches over onto the main plane's top, which leaves its underside clean (its foot is representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MCL38 (the 2024 Dutch Grand Prix); profiles and angles were not published, so they are representative."
     }
   }
 }

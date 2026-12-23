@@ -19,8 +19,8 @@
         "tr": "Girişler"
       },
       "value": {
-        "en": "small and high over a deep undercut; a new inlet at the launch, another at the Italian Grand Prix (en.wikipedia)",
-        "tr": "derin bir alt kesiğin üstünde küçük ve yüksek; tanıtımda yeni giriş, İtalya Grand Prix'sinde bir yenisi (en.wikipedia)"
+        "en": "high over a deep undercut, under a flat upper lip that reaches ahead of them (measured on photographs); a new inlet at the launch, another at the Italian Grand Prix (en.wikipedia)",
+        "tr": "derin bir alt kesiğin üstünde yüksekte, önlerine uzanan düz bir üst dudağın altında (fotoğraflardan ölçüldü); tanıtımda yeni giriş, İtalya Grand Prix'sinde bir yenisi (en.wikipedia)"
       }
     },
     {
@@ -49,8 +49,8 @@
         "tr": "Soğutma"
       },
       "value": {
-        "en": "radiators in each pod, louvres along the engine cover (number and layout not published; representative)",
-        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar (sayı ve düzen açıklanmadı; temsilî)"
+        "en": "radiators in each pod (number and layout not published; representative); seven louvres a side in the engine cover's shoulder and one outlet round the tailpipe, measured on photographs",
+        "tr": "her kutuda radyatörler (sayı ve düzen açıklanmadı; temsilî); motor kapağının omzunda her yanda yedi panjur ve egzozun çevresinde tek çıkış, fotoğraflardan ölçüldü"
       }
     },
     {
@@ -89,10 +89,18 @@
         "radiator": {
           "name": "Radyatör",
           "does": "suyu, yağı ve basınçlı havayı soğutan kanatçıklı petek"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarından (2024 Hollanda Grand Prix'si) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "sidepods · 3 groups",
@@ -118,10 +126,18 @@
         "radiator": {
           "name": "Radiator",
           "does": "the finned core that cools water, oil and the charge air"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MCL38 (the 2024 Dutch Grand Prix); profiles and angles were not published, so they are representative."
     }
   }
 }

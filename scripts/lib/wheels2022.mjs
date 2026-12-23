@@ -7,7 +7,7 @@ import { XF, both, ccw, curve, r3, range, sheet } from "./body2004.mjs";
 
 const RAD = Math.PI / 180;
 // S: ring (the colour round the opening), tip (the nut's end), edge (the winglet's edge), cap (its rear end), lip (the rim's
-// edge), eye (the ring's outer radius; the cover then runs in to it).
+// edge), winglet (from, to: its angles; edgeFrom: where its coloured edge starts; reach: its edge past the tyre's inner face by angle; back: its rear edge coloured), eye (the ring's outer radius; the cover then runs in to it).
 export function wheels2022(CAR, S) {
   const parts = [];
   for (const [end, id, x, yc, width] of [["front", "wheelF", CAR.frontAxle, CAR.frontY, CAR.frontW], ["rear", "wheelR", CAR.rearAxle, CAR.rearY, CAR.rearW]])
@@ -37,16 +37,18 @@ export function wheels2022(CAR, S) {
   // tyre's shoulder, rolling down into the upright face inboard of it.
   const W = { from: -24, to: 97, ...S.winglet };
   const x0 = CAR.frontAxle, yi = CAR.frontY - CAR.frontW / 2, z0 = CAR.tyreR;
-  const reach = curve([[-24, 1.5], [0, 4], [30, 6], [60, 6.8], [90, 7], [97, 3.4]]), foot = curve([[-24, 26], [0, 22], [30, 19], [60, 21], [80, 27], [97, 35]]);
+  const reach = curve(W.reach ?? [[-24, 1.5], [0, 4], [30, 6], [60, 6.8], [90, 7], [97, 3.4]]), foot = curve([[-24, 26], [0, 22], [30, 19], [60, 21], [80, 27], [97, 35]]);
   // A sheet whose section turns with the angle: every station holds one section in (radius, y), carried round the axle.
   const turned = (end, name, mat, cx, degs, line, t) => both({ kind: "sweep", piece: `${end}N`, mat, name: `${end}N.${name}`, F: XF, caps: [mat, mat], stations: degs.map((d, i) => { const s = i * 0.01, c = Math.cos(d * RAD), n = Math.sin(d * RAD); return { s: r3(s), poly: ccw(sheet(line(d), t)).map(([r, y]) => [r3(y), r3(z0 + r * n), r3(cx + r * c - s)]) }; }) });
   const edge = (d) => yi + reach(d);
-  const line = (d) => { const e = edge(d), f = foot(d); return [[39.6, e], [39.4, e - 2.4], [38.5, yi + 0.8], [36.6, yi - 1.2], [(36.6 + f) / 2, yi - 2.2], [f, yi - 1.8]]; };
+  const line = (d) => { const e = edge(d), f = foot(d); const k = W.reach ? Math.min(0, e - yi - 3.6) : 0; return [[39.6, e], [39.4, e - 2.4], [38.5, yi + 0.8 + k], [36.6, yi - 1.2 + Math.min(0, k + 1.4)], [(36.6 + f) / 2, yi - 2.2 + Math.min(0, k + 2)], [f, yi - 1.8 + Math.min(0, k + 2)]]; };
   const degs = range(W.from, W.to, 3.5);
   parts.push(...turned("front", "winglet", "carbonblack", x0, degs, line, 0.7));
   const rim = (list, r) => list.map((d) => [r3(x0 + r * Math.cos(d * RAD)), r3(edge(d)), r3(z0 + r * Math.sin(d * RAD))]);
-  parts.push(...both({ kind: "tube", piece: "frontN", mat: S.edge, name: "frontN.wingletedge", points: rim(degs, 39.6), r: 0.42 }));
+  parts.push(...both({ kind: "tube", piece: "frontN", mat: S.edge, name: "frontN.wingletedge", points: rim(degs.filter((d) => d >= (W.edgeFrom ?? -90)), 39.6), r: 0.42 }));
   parts.push(...both({ kind: "tube", piece: "frontN", mat: S.cap, name: "frontN.wingletcap", points: rim([84, 88, 92], 39.8), r: 0.56 }));
+  // The blade's rear edge in the edge's colour too, where S.winglet.back asks for it.
+  if (W.back) { const d = W.to; parts.push(...both({ kind: "tube", piece: "frontN", mat: S.edge, name: "frontN.wingletback", points: line(d).slice(0, 5).map(([r, y]) => [r3(x0 + (r + 0.2) * Math.cos(d * RAD) - 0.2), r3(y), r3(z0 + (r + 0.2) * Math.sin(d * RAD))]), r: 0.42 })); }
   // Rear deflector: a tall curved plate inboard of the tyre's front.
   const yr = CAR.rearY - CAR.rearW / 2, low = curve([[-28, 30], [0, 23], [30, 24], [52, 33]]);
   parts.push(...turned("rear", "deflector", "carbonblack", CAR.rearAxle, range(-28, 52, 4), (d) => { const f = low(d); return [[38.6, yr + 1.6], [38, yr + 0.2], [36.6, yr - 1.2], [(36.6 + f) / 2, yr - 1.8], [f, yr - 1.6]]; }, 0.7));

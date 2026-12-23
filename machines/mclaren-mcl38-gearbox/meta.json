@@ -9,8 +9,8 @@
     "tr": "MCL38 şanzımanı"
   },
   "summary": {
-    "en": "McLaren's own eight-speed sequential gearbox with reverse, longitudinal behind the Mercedes power unit, seamless-shifting by electro-hydraulics from the paddles, in a carbon-fibre case with a limited-slip clutch and an epicyclic differential (McLaren's specification). Its case carries the rear suspension's pushrod rockers on its top, the rear wing's pylons and the tailpipe. Take the cover off to see the gear cluster.",
-    "tr": "McLaren'ın kendi sekiz vitesli, geri vitesli sıralı şanzımanı; Mercedes güç ünitesinin arkasında boyuna, kulakçıklardan elektro-hidrolikle kesintisiz vites, karbon fiber gövdede, sınırlı kaymalı debriyaj ve episiklik diferansiyelle (McLaren'ın özellikleri). Gövdesi arka süspansiyonun itme çubuğu kollarını üstünde, arka kanadın direklerini ve egzozu taşır. Dişli takımını görmek için kapağı çıkarın."
+    "en": "McLaren's own eight-speed sequential gearbox with reverse, longitudinal behind the Mercedes power unit, seamless-shifting by electro-hydraulics from the paddles, in a carbon-fibre case with a limited-slip clutch and an epicyclic differential (McLaren's specification). Its case carries the rear suspension's pushrod rockers on its top, the rear wing's pylon and the tailpipe. Take the cover off to see the gear cluster.",
+    "tr": "McLaren'ın kendi sekiz vitesli, geri vitesli sıralı şanzımanı; Mercedes güç ünitesinin arkasında boyuna, kulakçıklardan elektro-hidrolikle kesintisiz vites, karbon fiber gövdede, sınırlı kaymalı debriyaj ve episiklik diferansiyelle (McLaren'ın özellikleri). Gövdesi arka süspansiyonun itme çubuğu kollarını üstünde, arka kanadın direğini ve egzozu taşır. Dişli takımını görmek için kapağı çıkarın."
   },
   "specs": [
     {
@@ -106,7 +106,7 @@
       "labels": {
         "case": {
           "name": "Gövde",
-          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanadın direkleri ona bağlanır; karbon fiber kompozit (McLaren)"
+          "does": "yağı ve dişlileri taşır; arka süspansiyon ve arka kanadın direği ona bağlanır; karbon fiber kompozit (McLaren)"
         },
         "cover": {
           "name": "Yan kapak",
@@ -138,7 +138,7 @@
         },
         "g3": {
           "name": "3. vites",
-          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+          "does": "dişli çifti; 2014 kurallarıyla sekiz oran sezon boyunca sabitti"
         },
         "g4": {
           "name": "4. vites",
@@ -182,11 +182,11 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "yağmurda ve düşük görüşte kırmızı yanan arka ışık: beşer şeffaf lambalı üç sütun (düzeni fotoğraflardan okundu)"
         },
         "rocker": {
           "name": "Kol",
-          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır; aracın kolları gövdenin üstündeydi, model kolunu gövdenin yanında alçakta tutar (konumu temsilî)"
+          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır; araçtaki gibi gövdenin üst bölümünde durur (tam yeri temsilî)"
         },
         "damper": {
           "name": "Amortisör",
@@ -206,7 +206,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarına (2024 yarışları) ve 2024 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler MCL38'in fotoğraflarından (2024 Hollanda Grand Prix'si) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "8 forward + reverse · 6 groups",
@@ -239,7 +239,7 @@
       "labels": {
         "case": {
           "name": "Case",
-          "does": "carries the oil and gears; the rear suspension and the rear wing's pylons mount on it; carbon-fibre composite (McLaren)"
+          "does": "carries the oil and gears; the rear suspension and the rear wing's pylon mount on it; carbon-fibre composite (McLaren)"
         },
         "cover": {
           "name": "Side cover",
@@ -271,7 +271,7 @@
         },
         "g3": {
           "name": "3rd gear",
-          "does": "a gear pair; ratios were changed for each circuit"
+          "does": "a gear pair; the eight ratios were fixed for the season by the 2014 rules"
         },
         "g4": {
           "name": "4th gear",
@@ -315,11 +315,11 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the rear light used in rain and low visibility, red when lit: three columns of five clear lamps (their pattern read from photographs)"
         },
         "rocker": {
           "name": "Rocker",
-          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; the car's rockers sat on the case's top, the model keeps its rocker low on the side (position representative)"
+          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; it sits high on the case, as the car's did (its exact place is representative)"
         },
         "damper": {
           "name": "Damper",
@@ -339,7 +339,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the MCL38 (the 2024 races) and the 2024 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the MCL38 (the 2024 Dutch Grand Prix); profiles and angles were not published, so they are representative."
     }
   }
 }
