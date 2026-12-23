@@ -459,3 +459,16 @@ test("sources page lists the R25's logos with their licences", async ({ page }) 
   await expect(main).toContainText("Mild Seven (Japan Tobacco)");
   await expect(main).toContainText("Telefonica-Logo.svg");
 });
+
+test("phone: one-line menu, the model above the introduction, touch wording", async ({ page, isMobile }) => {
+  test.skip(!isMobile, "phone layout");
+  await page.goto("/en/mercedes-w17/");
+  const tops = await page.locator(".site-head nav a").evaluateAll((links) => links.map((a) => Math.round(a.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
+  const model = await page.locator(".car3d-canvas").boundingBox();
+  const intro = await page.locator(".machine-top .lede").boundingBox();
+  expect(model.y).toBeLessThan(500);
+  expect(intro.y).toBeGreaterThan(model.y + model.height);
+  await expect(page.locator(".car3d-hint.for-touch")).toBeVisible();
+  await expect(page.locator(".car3d-hint.for-mouse")).toBeHidden();
+});

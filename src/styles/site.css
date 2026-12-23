@@ -93,7 +93,14 @@ html[data-theme="dark"] .i-sun,html:not([data-theme="dark"]) .i-moon{display:non
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
   .site-head{flex-wrap:wrap;gap:12px}
-  .site-head nav{order:3;width:100%;justify-content:flex-start}
+  .site-head{justify-content:space-between}
+  .site-head nav{order:3;flex:0 0 100%;justify-content:flex-start}
+  .site-main{padding-top:20px}
+  /* The model comes before the long introduction on a phone. */
+  .machine-top{display:flex;flex-direction:column}
+  .machine-top .lede{order:1;margin-top:0}
+  .machine-top .section-h{margin-top:28px}
+  .machine-top:not(:has(.section-h)) .lede{margin-top:22px}
   .row a{grid-template-columns:32px 1fr;padding:16px 4px}
   .row .meta{grid-column:2;text-align:left}
   .row .sum{grid-column:2}

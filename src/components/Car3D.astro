@@ -24,8 +24,8 @@ const mesh = existsSync(join(process.cwd(), "public", "models", `${slug}.mesh.js
 // A Blender-made GLB of the same model: loaded with the 3D view (not on first paint), shown unless ?gltf=0.
 const gltf = existsSync(join(process.cwd(), "public", "models", `${slug}.glb`));
 const T = {
-  tr: { drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
-  en: { drag: "Drag to turn · scroll to zoom · click a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
+  tr: { drag: "Döndürmek için sürükle · yakınlaştırmak için kaydır · ayırmak için bir sisteme tıkla", touch: "Döndürmek için yana sürükle · iki parmakla yakınlaştır · ayırmak için dokun", label: "Döndürülebilir 3B model", fallback: "Bu tarayıcı 3B görünümü gösteremiyor; aşağıdaki teknik çizimi kullanın.", loading: "3B model yükleniyor" },
+  en: { drag: "Drag to turn · scroll to zoom · click a system to take it off", touch: "Drag sideways to turn · pinch to zoom · tap a system to take it off", label: "Rotatable 3D model", fallback: "This browser can't show the 3D view; use the technical drawing below.", loading: "Loading the 3D model" },
 }[lang];
 const text = { rest, openEngine, drag: T.drag, groups, labels: labels || systemLabels ? { ...labels, ...systemLabels } : undefined };
 ---
@@ -33,7 +33,8 @@ const text = { rest, openEngine, drag: T.drag, groups, labels: labels || systemL
   <section class="car3d" data-car3d data-slug={slug} tabindex="0" aria-label={T.label} data-cutaway={cutaway ?? `/${lang}/ferrari-tipo-053/`} data-gltf={gltf ? "1" : undefined}>
     <div class="car3d-canvas" data-canvas><span class="car3d-loading">{T.loading}</span><div class="car3d-tip" data-tip hidden></div></div>
     <div class="car3d-hud">
-      <span class="car3d-hint">{T.drag}</span>
+      <span class="car3d-hint for-mouse">{T.drag}</span>
+      <span class="car3d-hint for-touch">{T.touch}</span>
       <span class="car3d-readout" data-readout3d aria-live="polite">{rest}</span>
     </div>
     <div class="car3d-parts">
@@ -101,10 +102,12 @@ const text = { rest, openEngine, drag: T.drag, groups, labels: labels || systemL
 <style>
   .car3d{position:relative;margin:8px 0 28px;outline:none}
   .car3d-canvas{position:relative;width:100%;aspect-ratio:16/9;min-height:320px;border-radius:2px;overflow:hidden;background:radial-gradient(120% 90% at 50% 38%,var(--stage-hi),var(--stage-lo) 70%)}
-  .car3d-canvas :global(canvas){display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:none}
+  .car3d-canvas :global(canvas){display:block;width:100%!important;height:100%!important;cursor:grab;touch-action:pan-y}
   .car3d-canvas :global(canvas:active){cursor:grabbing}
   .car3d-loading{position:absolute;inset:auto 0 50%;text-align:center;font:12px/1 var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
   .car3d-hud{position:absolute;left:18px;right:18px;top:16px;display:flex;justify-content:space-between;gap:16px;pointer-events:none;font:11px/1.3 var(--mono);letter-spacing:.04em;color:var(--muted)}
+  .for-touch{display:none}
+  @media (hover:none) and (pointer:coarse){.for-mouse{display:none}.for-touch{display:inline}}
   .car3d-readout{color:var(--fg);text-align:right}
   .car3d-parts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
   .car3d-parts button{display:inline-flex;gap:8px;align-items:baseline;font:13px/1 var(--sans);color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;transition:background .2s,border-color .2s}
@@ -115,6 +118,7 @@ const text = { rest, openEngine, drag: T.drag, groups, labels: labels || systemL
   .car3d:focus-visible .car3d-canvas{outline:1px solid var(--muted);outline-offset:4px}
   .car3d-fallback{margin:8px 0 0;color:var(--muted)}
   .car3d-tip{position:absolute;z-index:2;transform:translate(14px,-50%);max-width:280px;pointer-events:none;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font:13px/1.4 var(--sans);box-shadow:0 6px 24px rgba(0,0,0,.18);display:flex;flex-direction:column;gap:2px}
+  .car3d-tip[hidden]{display:none}
   .car3d-tip b{font-weight:600}
   .car3d-tip span{color:var(--muted);font-size:12px}
   .car3d-controls{margin-top:8px}
@@ -125,5 +129,5 @@ const text = { rest, openEngine, drag: T.drag, groups, labels: labels || systemL
   .car3d-legend .idx{grid-row:1/3;font:11px/1.6 var(--mono);color:var(--muted)}
   .car3d-legend b{font-weight:500}
   .car3d-legend .does{color:var(--muted);font-size:14px}
-  @media (max-width:640px){.car3d-hud{flex-direction:column;top:10px;left:12px;right:12px}.car3d-readout{text-align:left}.car3d-canvas{aspect-ratio:4/5}}
+  @media (max-width:640px){.car3d-hud{flex-direction:column;top:10px;left:12px;right:12px}.car3d-readout{text-align:left}.car3d-canvas{aspect-ratio:1}}
 </style>

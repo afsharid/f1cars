@@ -1377,12 +1377,15 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   // World (x, y) maps to three (x, -z).
   camera.position.set(target.x + distance * Math.cos(el) * Math.cos(az), target.y + distance * Math.sin(el), target.z - distance * Math.cos(el) * Math.sin(az));
   const controls = new OrbitControls(camera, renderer.domElement);
+  // A sideways drag turns the model; an upward one still scrolls the page, so a phone is never caught in the view.
+  renderer.domElement.style.touchAction = "pan-y";
   controls.target.copy(target);
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = auto ? span * 0.6 : 420;
   controls.maxDistance = auto ? span * 5 : 1800;
-  controls.maxPolarAngle = THREE.MathUtils.degToRad(auto ? 120 : 86);
+  const lowest = THREE.MathUtils.degToRad(auto ? 120 : 86);
+  controls.maxPolarAngle = lowest;
   controls.enablePan = false;
   controls.autoRotateSpeed = 0.55;
   controls.update();
@@ -1468,6 +1471,10 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
   };
   let down: { x: number; y: number } | null = null;
   renderer.domElement.addEventListener("pointerdown", (e) => {
+    // Under a finger the model only turns: the start of a page scroll must not tilt it.
+    const tilt = controls.getPolarAngle();
+    controls.minPolarAngle = e.pointerType === "touch" ? tilt : 0;
+    controls.maxPolarAngle = e.pointerType === "touch" ? tilt : lowest;
     down = { x: e.clientX, y: e.clientY };
     stopTour();
   });
@@ -1528,6 +1535,8 @@ export function mount(root: HTMLElement, data: MeshData, text: Text, cutaway: st
     composer.setPixelRatio(renderer.getPixelRatio());
     composer.setSize(w, h);
     camera.aspect = w / h;
+    // A narrow view widens the lens so the whole car stays in the frame.
+    camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(14)) * Math.max(1, 1.75 / camera.aspect)));
     camera.updateProjectionMatrix();
     wake();
   }

@@ -35,6 +35,7 @@ const words = {
 <Base lang={lang} title={pick(m.title, lang)} description={pick(m.summary, lang)} path={slug}>
   <div class="kicker"><span>{String(index + 1).padStart(2, "0")}</span><span>{kindLabel}</span><Roll value={String(m.year)} /></div>
   <h1 class="machine-title">{pick(m.title, lang)}</h1>
+  <div class="machine-top">
   <p class="lede">{pick(m.summary, lang)}</p>
 
   {hasModel(slug) && live && (
@@ -43,6 +44,7 @@ const words = {
       <Car3D slug={slug} lang={lang} groups={live.groups} order={Object.keys(live.groups)} rest={live.rest} openEngine={live.openEngine ?? ""} labels={live.labels} systemLabels={m.kind === "car" && live.labels ? systemLabels : undefined} controls={live.controls} controlsNote={live.controlsNote} cutaway={engine ? href(lang, engine.slug) : undefined} />
     </>
   )}
+  </div>
 
   {fig && (
     <>
