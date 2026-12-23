@@ -49,8 +49,8 @@
         "tr": "Soğutma"
       },
       "value": {
-        "en": "radiators in each pod, louvres along the engine cover (number and layout not published; representative)",
-        "tr": "her kutuda radyatörler, motor kapağı boyunca panjurlar (sayı ve düzen açıklanmadı; temsilî)"
+        "en": "radiators in each pod (number and layout not published; representative); two short slots a side in the engine cover's shoulder and two wide outlets at its tail, measured on photographs",
+        "tr": "her kutuda radyatörler (sayı ve düzen açıklanmadı; temsilî); motor kapağının omzunda her yanda iki kısa yarık ve kuyruğunda iki geniş çıkış, fotoğraflardan ölçüldü"
       }
     },
     {
@@ -89,10 +89,18 @@
         "radiator": {
           "name": "Radyatör",
           "does": "suyu, yağı ve basınçlı havayı soğutan kanatçıklı petek"
+        },
+        "waterhose": {
+          "name": "Su hortumları",
+          "does": "suyu radyatör ile motor arasında taşır (güzergâhı temsilî)"
+        },
+        "oilcooler": {
+          "name": "Yağ soğutucusu",
+          "does": "motor yağını sağdaki su radyatörünün arkasında soğutur (boyu ve yeri temsilî)"
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarına (2023 yarışları) ve 2023 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarından (2023 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "sidepods · 3 groups",
@@ -118,10 +126,18 @@
         "radiator": {
           "name": "Radiator",
           "does": "the finned core that cools water, oil and the charge air"
+        },
+        "waterhose": {
+          "name": "Water hoses",
+          "does": "carry water between radiator and engine (route representative)"
+        },
+        "oilcooler": {
+          "name": "Oil cooler",
+          "does": "cools the engine's oil behind the right water radiator (size and place representative)"
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB19 (the 2023 races) and the 2023 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB19 (the 2023 races); profiles and angles were not published, so they are representative."
     }
   }
 }

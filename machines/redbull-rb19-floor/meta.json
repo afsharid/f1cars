@@ -49,8 +49,8 @@
         "tr": "Perdeler"
       },
       "value": {
-        "en": "curved vanes at each tunnel's inlet, between 760 and 1,290 mm behind the front axle: they do what the barge boards did",
-        "tr": "her tünel girişinde kıvrık kanatçıklar, ön aksın 760-1.290 mm arkasında: bargeboard'ların işini yaparlar"
+        "en": "curved vanes at each tunnel's inlet, between 760 and 1,290 mm behind the front axle: they do what the barge boards did; the outer one measured on photographs, the inner three representative",
+        "tr": "her tünel girişinde kıvrık kanatçıklar, ön aksın 760-1.290 mm arkasında: bargeboard'ların işini yaparlar; dıştaki fotoğraflardan ölçüldü, içteki üçü temsilî"
       }
     },
     {
@@ -118,7 +118,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarına (2023 yarışları) ve 2023 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarından (2023 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "floor · 4 groups",
@@ -163,7 +163,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB19 (the 2023 races) and the 2023 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB19 (the 2023 races); profiles and angles were not published, so they are representative."
     }
   }
 }

@@ -4,24 +4,24 @@ import { prefixStates, springStates, uniformStates, reversalsOf } from "../../ki
 
 export const CAR = {
   // Red Bull published no length, wheelbase or tracks (sources.md). The model takes the 2023 rules' limits: a
-  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1); its front overhang, about
-  // 1,250 mm to the front wing's leading edge, is the ratio to the wheelbase measured on a side photograph (the
-  // rules allow 1,350 mm on the centre line); the rear wing's endplates end 680 mm behind the rear axle (appendix 1).
-  length: 553,
+  // wheelbase of 3,600 mm (the maximum, art. 3.4.2), the car 2,000 mm wide (art. 3.4.1). The front wing's leading edge,
+  // about 1,335 mm ahead of the front axle, and the rear end, about 670 mm behind the rear one, were measured on
+  // photographs through their solved cameras (the rules allow 1,350 and 680 mm for the wings).
+  length: 560,
   width: 200,
   height: 95,
   frontAxle: 205,
   rearAxle: -155,
-  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (estimated).
-  frontY: 82,
-  rearY: 77,
+  // Tracks not published: the wheels' outer faces stand just inside the 2,000 mm limit (the tyres' widths and places measured on photographs).
+  frontY: 82.2,
+  rearY: 78.3,
   // 2022 rules: 18 in wheels (a rim lip 490.6 mm across, art. 10.7.2) under tyres up to 725 mm in diameter, 345-375 mm
   // wide at the front and 440-470 mm at the rear as the FIA measures them (art. 10.8.1); Pirelli's nominal sizes are
   // 305/720-18 and 405/720-18. Each wheel carries a cover (art. 3.13.7).
   tyreR: 36,
   rimR: 24.5,
-  frontW: 36,
-  rearW: 46,
+  frontW: 34,
+  rearW: 42,
   slick: true,
   wheelCovers: true,
   // Over-wheel winglets on the front brake ducts (2022 rules).
@@ -78,13 +78,15 @@ export const CAR = {
   floorCut2021: false,
 };
 
-// The 2023 livery after photographs of the car: matt dark blue with the yellow and red of the bull (de.wikipedia),
-// the floor's edges and the wings dark. The wings are matt (satin carbon under the dark blue and the sponsors'
-// names), not lacquered: a lacquered black on their flat endplates mirrors the studio's light panels and reads as
-// light grey from the side, which the photographs never show.
-export const PAINT = { matteblue: "#1d2548", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#15171d", matteyellow: "#f4bd1a", mattered: "#d3213d" };
-// The wheel covers were black.
-export const RIM = "#1a1b1e";
+// The 2023 livery after photographs of the car: matt dark blue with the yellow and red of the bull (de.wikipedia), the wings,
+// the floor and the feet of the bodywork in bare black carbon.
+export const PAINT = {
+  paintblue: "#151a2d", paintred: "#d2202c", paintyellow: "#f2a91a", matteblue: "#151a2b", paintblack: "#141516", paintdark: "#1c1d20", matteblack: "#15171d", carbonblack: "#14151a", white: "#eceef0",
+  // Wheels: black covers inside a red rim edge, with a small ring of lime round the nut.
+  rimblack: "#131416", rimcover: "#1b1c1f", rimred: "#c8202b", metalnut: "#4b4e53", lime: "#cfe83a", metalheat: "#807c78", winglettip: "#8d9095", metalclip: "#3a3c40", matteplank: "#352c25",
+  // The paint was a matt one.
+  finish: "satin",
+};
 
 // Each assembly's move when it comes off, in world units.
 export const PIECES = {

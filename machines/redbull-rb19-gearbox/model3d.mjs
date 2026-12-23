@@ -89,19 +89,22 @@ for (const [i, y] of [[0, -7.5], [1, -3.5]]) {
 }
 
 // ---------- rear crash structure and rain light ----------
-const CRASH = rounded([[-186, 23], [-186, 33], [-206, 31], [-206, 24.5]], 1.2, 4);
-M.shape("crash", "carbon", SIDE(), CRASH, -8, 8, { bevel: 0.6, name: "crash.box", label: "crash" });
-M.box("crash", "lamp", [-207.4, -3, 25.5], [-206, 3, 29.5], { r: 0.4, name: "crash.light", label: "light" });
+// The box runs back between the tunnels' exits and ends in the rain light: rows of small lamps on a black panel (after
+// photographs from behind).
+const CRASH = rounded([[-176, 24.6], [-176, 33.4], [-190, 37.6], [-222, 39.4], [-222, 29.6], [-200, 26]], 1.2, 4);
+M.shape("crash", "carbon", SIDE(), CRASH, -4, 4, { bevel: 0.8, name: "crash.box", label: "crash" });
+M.box("crash", "black", [-225, -3.9, 29.2], [-221.6, 3.9, 39.9], { r: 0.6, name: "crash.lightbox", label: "light" });
+for (let i = 0; i < 5; i++) for (const y of [-2.2, 0, 2.2]) M.cyl("crash", "lamp", { o: [-225, y, 30.6 + i * 1.98], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, -0.1, 0.4, 0.8, { name: "crash.light", label: "light" });
 
-// ---------- rear suspension: pull rods to rockers low on the case's sides ----------
-// The rod comes down from the top of the upright to a rocker on the case's side; the rocker twists a torsion bar
+// ---------- rear suspension: pushrods to rockers high on the case's sides ----------
+// The rod climbs from the foot of the upright to a rocker on the case's side; the rocker twists a torsion bar
 // lying along the case and works a damper beside it (positions representative).
 for (const side of [1, -1]) {
-  M.box("case", "ti", [-156.5, side > 0 ? 12 : -14.6, 24.6], [-150.5, side > 0 ? 14.6 : -12, 28.6], { r: 0.8, name: "case.rocker", label: "rocker" });
-  const T = frameAlong([-150.5, side * 13.3, 26.6], X);
+  M.box("case", "ti", [-156.5, side > 0 ? 12 : -14.6, 35.6], [-150.5, side > 0 ? 14.6 : -12, 39.6], { r: 0.8, name: "case.rocker", label: "rocker" });
+  const T = frameAlong([-150.5, side * 13.3, 37.6], X);
   M.cyl("case", "steel", T, 0, 14, 0.75, { name: "case.torsionbar", label: "torsion" });
   M.cyl("case", "anod_blue", T, 14, 15, 1.1, { name: "case.torsioncap", label: "torsion" });
-  const A = ALONG(side * 13.3, 31.2);
+  const A = ALONG(side * 13.3, 33);
   M.lathe("case", "alu", A, [[-149, 0], [-149, 1.05], [-138, 1.05], [-138, 0]], { name: "case.damper", label: "damper" });
   M.lathe("case", "chrome", A, [[-152, 0.45], [-149, 0.45]], { name: "case.damperrod", label: "damper" });
   M.cyl("case", "anod_blue", A, -138, -136.5, 1.25, { name: "case.dampercap", label: "damper" });

@@ -6,7 +6,8 @@
 import { XF, both, ccw, curve, r3, range, sheet } from "./body2004.mjs";
 
 const RAD = Math.PI / 180;
-// S: ring (the colour round the opening), tip (the nut's end), edge (the winglet's edge), cap (its rear end).
+// S: ring (the colour round the opening), tip (the nut's end), edge (the winglet's edge), cap (its rear end), lip (the rim's
+// edge), eye (the ring's outer radius; the cover then runs in to it).
 export function wheels2022(CAR, S) {
   const parts = [];
   for (const [end, id, x, yc, width] of [["front", "wheelF", CAR.frontAxle, CAR.frontY, CAR.frontW], ["rear", "wheelR", CAR.rearAxle, CAR.rearY, CAR.rearW]])
@@ -14,10 +15,17 @@ export function wheels2022(CAR, S) {
       const F = { o: [x, side * (yc + width / 2), CAR.tyreR], a: [0, side, 0], u: [1, 0, 0], v: [0, 0, 1] };
       const turn = (mat, name, profile, extra = {}) => parts.push({ kind: "ring", piece: `${id}${tag}`, mat, name: `${end}${tag}.${name}`, F, points: profile.map(([s, r]) => [r, s]), segments: 96, ...extra });
       const R = CAR.rimR;
-      turn("rimblack", "rimlip", [[-3.4, R - 1.9], [-1.3, R - 1.7], [-0.7, R - 1.2], [-0.5, R - 0.5], [-0.8, R + 0.1], [-1.8, R + 0.2]]);
+      turn(S.lip ?? "rimblack", "rimlip", [[-3.4, R - 1.9], [-1.3, R - 1.7], [-0.7, R - 1.2], [-0.5, R - 0.5], [-0.8, R + 0.1], [-1.8, R + 0.2]]);
       turn("rimcover", "cover", [[-3.2, R - 1.8], [-2.2, R - 2.2], [-1.7, R - 3.2], [-1.5, R - 5], [-1.8, 16], [-2.4, 12.6], [-2.5, 11.8]]);
-      turn(S.ring, "coverring", [[-2.6, 11.9], [-2.1, 11.7], [-2, 11.2], [-2.3, 10.8], [-6.4, 9.7], [-6.6, 9.5]]);
-      turn("black", "cup", [[-6.3, 9.8], [-10, 8.8], [-10.4, 8], [-10.4, 0.01]]);
+      if (S.eye) {
+        const e = S.eye;
+        turn("rimcover", "coverdish", [[-2.5, 12], [-3.4, 11.4], [-4.6, e + 2], [-4.8, e]]);
+        turn(S.ring, "coverring", [[-4.9, e], [-4.3, e - 0.1], [-4.2, e - 0.7], [-4.8, e - 1.1], [-6.4, e - 1.2]]);
+        turn("black", "cup", [[-6.3, e - 1.1], [-10, e - 1.3], [-10.4, 0.01]]);
+      } else {
+        turn(S.ring, "coverring", [[-2.6, 11.9], [-2.1, 11.7], [-2, 11.2], [-2.3, 10.8], [-6.4, 9.7], [-6.6, 9.5]]);
+        turn("black", "cup", [[-6.3, 9.8], [-10, 8.8], [-10.4, 8], [-10.4, 0.01]]);
+      }
       turn("metalnut", "nutbody", [[-10.4, 4.6], [-7.6, 4.5], [-7.2, 4], [-6.6, 3.8], [-6.4, 2.6], [-4.4, 2.3], [-4, 1.9]]);
       turn(S.tip, "nuttip", [[-4.2, 2], [-3, 1.8], [-2.2, 1.2], [-2, 0.01]]);
       parts.push({ kind: "studs", piece: `${id}${tag}`, mat: "void", name: `${end}${tag}.coverhole`, list: range(0, 7, 1).map((i) => { const a = (i * 45 + 14) * RAD; return [[r3(x + 17.6 * Math.cos(a)), r3(side * (yc + width / 2 - 1.72)), r3(CAR.tyreR + 17.6 * Math.sin(a))], [0, side, 0]]; }), r: 0.9, h: 0.1, sides: 16 });

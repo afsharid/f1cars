@@ -9,8 +9,8 @@
     "tr": "RB19 şanzımanı"
   },
   "summary": {
-    "en": "Red Bull Racing's own eight-speed sequential gearbox with reverse, longitudinal behind the Honda power unit and shifted by paddles. Its case carries the rear suspension's pushrod rockers on its top, the rear wishbones high over the diffuser, the rear wing's pylons and the tailpipe, whose exit the rules fix 550 to 565 mm behind the rear axle. Take the cover off to see the gear cluster.",
-    "tr": "Red Bull Racing'in kendi sekiz vitesli, geri vitesli sıralı şanzımanı; Honda güç ünitesinin arkasında boyuna, kulakçıklarla vites. Gövdesi arka süspansiyonun itme çubuğu kollarını üstünde, arka salıncakları difüzörün üstünde yüksekte, arka kanadın direklerini ve kuralların çıkışını arka aksın 550-565 mm arkasına sabitlediği egzozu taşır. Dişli takımını görmek için kapağı çıkarın."
+    "en": "Red Bull Racing's own eight-speed sequential gearbox with reverse, longitudinal behind the Honda power unit and shifted by paddles. Its case carries the rear suspension's pushrod rockers on its top, the rear wishbones high over the diffuser, the rear wing's pylon and the tailpipe, whose exit the rules fix 550 to 565 mm behind the rear axle. Take the cover off to see the gear cluster.",
+    "tr": "Red Bull Racing'in kendi sekiz vitesli, geri vitesli sıralı şanzımanı; Honda güç ünitesinin arkasında boyuna, kulakçıklarla vites. Gövdesi arka süspansiyonun itme çubuğu kollarını üstünde, arka salıncakları difüzörün üstünde yüksekte, arka kanadın direğini ve kuralların çıkışını arka aksın 550-565 mm arkasına sabitlediği egzozu taşır. Dişli takımını görmek için kapağı çıkarın."
   },
   "specs": [
     {
@@ -128,7 +128,7 @@
         },
         "g3": {
           "name": "3. vites",
-          "does": "dişli çifti; oranlar piste göre değiştirilirdi"
+          "does": "dişli çifti; 2014 kurallarıyla sekiz oran sezon boyunca sabitti"
         },
         "g4": {
           "name": "4. vites",
@@ -172,11 +172,11 @@
         },
         "light": {
           "name": "Stop lambası",
-          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık"
+          "does": "yağmurda ve düşük görüşte yanan kırmızı arka ışık: beşer lambalı üç sütun (düzeni fotoğraflardan okundu)"
         },
         "rocker": {
           "name": "Kol",
-          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır; aracın kolları gövdenin üstündeydi, model kolunu gövdenin yanında alçakta tutar (konumu temsilî)"
+          "does": "tekerlek yükselince itme çubuğu onu yukarı iter, burulma çubuğunu bükerek amortisörü çalıştırır; araçtaki gibi gövdenin üst bölümünde durur (tam yeri temsilî)"
         },
         "damper": {
           "name": "Amortisör",
@@ -196,7 +196,7 @@
         }
       },
       "controls": "Parçalar",
-      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarına (2023 yarışları) ve 2023 kurallarının sınırlarına dayanır; profiller ve açılar açıklanmadı, bu yüzden temsilîdir."
+      "controlsNote": "Bir parçanın üstüne gelin ya da listeden seçin; modelde yanar. Biçimler RB19'un fotoğraflarından (2023 yarışları) ölçüldü; profiller ve açılar açıklanmadığı için temsilîdir."
     },
     "en": {
       "rest": "8 forward + reverse · 6 groups",
@@ -261,7 +261,7 @@
         },
         "g3": {
           "name": "3rd gear",
-          "does": "a gear pair; ratios were changed for each circuit"
+          "does": "a gear pair; the eight ratios were fixed for the season by the 2014 rules"
         },
         "g4": {
           "name": "4th gear",
@@ -305,11 +305,11 @@
         },
         "light": {
           "name": "Rain light",
-          "does": "the red rear light used in rain and low visibility"
+          "does": "the red rear light used in rain and low visibility: three columns of five lamps (their pattern read from photographs)"
         },
         "rocker": {
           "name": "Rocker",
-          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; the car's rockers sat on the case's top, the model keeps its rocker low on the side (position representative)"
+          "does": "the pushrod pushes it up as the wheel rises, twisting the torsion bar and stroking the damper; it sits high on the case, as the car's did (its exact place is representative)"
         },
         "damper": {
           "name": "Damper",
@@ -329,7 +329,7 @@
         }
       },
       "controls": "Parts",
-      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes follow photographs of the RB19 (the 2023 races) and the 2023 rules' limits; profiles and angles were not published, so they are representative."
+      "controlsNote": "Hover a part or pick it from the list; it lights up on the model. Shapes were measured from photographs of the RB19 (the 2023 races); profiles and angles were not published, so they are representative."
     }
   }
 }

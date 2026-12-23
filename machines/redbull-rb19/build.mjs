@@ -15,10 +15,11 @@ import { tubePieces, tubeSvg } from "../../kit/kit/tube.mjs";
 import * as A from "../../kit/kit/audit.mjs";
 import { kitScript } from "../../kit/scripts/inline-kit.mjs";
 import { OUT, emitFigure, pick, readMeta } from "../../scripts/lib/emit.mjs";
-import { CAR, GROUPS, PAINT, PIECES, RIM, SPRING, STAGGER, groupStates } from "./model.mjs";
-import { SCULPTED, sculpt } from "./sculpt.mjs";
-import { floorDetails, frontWing as frontWing3d, rearWing as rearWing3d, sidepodDetails } from "./aero3d.mjs";
-import { place } from "../../scripts/lib/transform.mjs";
+import { CAR, GROUPS, PAINT, PIECES, SPRING, STAGGER, groupStates } from "./model.mjs";
+import { SHAPE, sculpt } from "./sculpt.mjs";
+import { floorDetails, frontWing, rearWing } from "./aero3d.mjs";
+import { assemble2004 } from "../../scripts/lib/assembly2004.mjs";
+import { wheels2022 } from "../../scripts/lib/wheels2022.mjs";
 import { smoothPath } from "../../scripts/lib/model3d.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -356,7 +357,7 @@ const tubBolts = Dots(Array.from({ length: 8 }, (_, i) => at([-34 + i * 12, 41.5
 // Fuel filler flap behind the driver's shoulder, and two access panels on fasteners: one over the pod, one ahead of it.
 const tubPanels = [panelOn(tubSide, -2, 47.5, 38, 6.5, 1.4), panelOn(tubSide, 49.5, 29, 8.5, 22, 1.4), circleOn(tubSide, -30, 50.5, 3.2), circleOn(tubSide, -30, 50.5, 2.2)].join("");
 const tubFasteners = Dots([...[0, 9, 18, 27, 34].map((x) => at(tubSide(x, 52.3))), ...[31, 36, 41, 46].map((z) => at(tubSide(53.75, z)))], { size: 0.45, tone: "hi" });
-loft("chassis", "matteblue", XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40) + Ln(tubPanels, { tone: "lo" }), extra: tubBolts + tubFasteners });
+loft("chassis", "paintblue", XF, COCKPIT, COCKPIT, CAR.tubRear, 60, { name: "chassis.tub", inner: sideAt(CAR.tubRear, 60, 42 - 2 * (14 / 30), 40) + Ln(tubPanels, { tone: "lo" }), extra: tubBolts + tubFasteners });
 // The cockpit opening: a recess painted on the tub's top face, with its padded rim and the headrest.
 const OPEN = [
   [-14, -22],
@@ -434,7 +435,7 @@ const scuttlePins = Dots([[67.6, 9.6], [90.4, 9.6], [67.6, 18.4], [90.4, 18.4]].
 const scuttleTop = (x, y) => [x, y, 64 - ((64 - CAR.bulkTop) * (x - 60)) / 40 + 0.05];
 const dashHatch = panelOn(scuttleTop, 66, -11, 26, 22, 2.4);
 const dashPins = Dots([[67.8, -9.2], [79, -9.2], [90.2, -9.2], [67.8, 9.2], [79, 9.2], [90.2, 9.2]].map(([x, y]) => at(scuttleTop(x, y))), { size: 0.45, tone: "hi" });
-loft("chassis", "matteblue", XF, COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", inner: Ln(scuttlePanel + dashHatch, { tone: "lo" }), extra: scuttlePins + dashPins });
+loft("chassis", "paintblue", XF, COCKPIT, FOOT, 60, 100, { name: "chassis.scuttle", inner: Ln(scuttlePanel + dashHatch, { tone: "lo" }), extra: scuttlePins + dashPins });
 // Rocker covers: a hatch over each front rocker on the bulkhead top, on four fasteners, and the damper hatch between them.
 const bulkTop = (x, y) => [x, y, CAR.bulkTop + 0.05];
 const FA = CAR.frontAxle;
@@ -444,7 +445,7 @@ const coverPins = Dots([...[1, -1].flatMap((s) => [[FA - 10, 6.6], [FA + 10, 6.6
 const bulkSide = (x, z) => [x, 21.05, z];
 const rackPanel = panelOn(bulkSide, 104, 38.5, 22, 9, 1.4);
 const rackPins = Dots([[105.6, 40.1], [124.4, 40.1], [105.6, 45.9], [124.4, 45.9]].map(([x, z]) => at(bulkSide(x, z))), { size: 0.45, tone: "hi" });
-prism("chassis", "matteblue", XF, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", inner: sideAt(100, CAR.noseRoot, 21, 36) + Ln(rockerCovers + rackPanel, { tone: "lo" }), extra: coverPins + rackPins });
+prism("chassis", "paintblue", XF, FOOT, 100, CAR.noseRoot, { name: "chassis.bulkhead", inner: sideAt(100, CAR.noseRoot, 21, 36) + Ln(rockerCovers + rackPanel, { tone: "lo" }), extra: coverPins + rackPins });
 // Nose: the fixing pins at its root, a ballast hatch on top and the cockpit-cooling inlet near the tip.
 const noseInlet = panelOn(noseTop, CAR.noseTip - 26, -2.4, 10, 4.8, 2.2);
 const noseHatch = panelOn(noseTop, CAR.noseRoot + 6, -7, 28, 14, 2.4);
@@ -453,10 +454,10 @@ const noseSide = (x, z) => [x, 21 - (11 * (x - CAR.noseRoot)) / NOSE_L + 0.05, z
 const noseSeam = panelOn(noseSide, CAR.noseRoot + 2, 24, 36, 5, 1.6);
 const noseLatches = Dots([10, 22, 34].map((d) => at(noseSide(CAR.noseRoot + d, 26.5))), { size: 0.45, tone: "hi" });
 const nosePins = Dots([...[-12, -4, 4, 12].map((y) => at(noseTop(CAR.noseRoot + 4, y))), ...[[CAR.noseRoot + 8, -5], [CAR.noseRoot + 32, -5], [CAR.noseRoot + 8, 5], [CAR.noseRoot + 32, 5]].map(([x, y]) => at(noseTop(x, y)))], { size: 0.45, tone: "hi" });
-loft("chassis", "matteblue", XF, FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `${nosePins}${noseLatches}` });
+loft("chassis", "paintblue", XF, FOOT, MID, CAR.noseRoot, NOSE_MID, { name: "chassis.nose", inner: Ln(noseHatch + noseSeam, { tone: "lo" }), extra: `${nosePins}${noseLatches}` });
 // The nose's last 300 mm wear the bull's yellow, as on the car (photographs; the 3D view's tip band).
-loft("chassis", "matteyellow", XF, MID, TIP, NOSE_MID, CAR.noseTip - 5, { name: "chassis.nosefront", extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}` });
-loft("chassis", "matteyellow", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
+loft("chassis", "paintyellow", XF, MID, TIP, NOSE_MID, CAR.noseTip - 5, { name: "chassis.nosefront", extra: `<path class="f-void" d="${noseInlet}"/>${Ln(noseInlet, { tone: "lo" })}` });
+loft("chassis", "paintyellow", XF, TIP, CAP, CAR.noseTip - 5, CAR.noseTip, { name: "chassis.nosetip" });
 // Two keel plates under the bulkhead, close together, that carry the lower front wishbones (representative).
 for (const side of [1, -1]) boxAt("chassis", "carbon", [CAR.frontAxle - 24, side > 0 ? CAR.keelY - 3 : -CAR.keelY, CAR.keelZ], [CAR.frontAxle + 15, side > 0 ? CAR.keelY : -CAR.keelY + 3, 20], { name: "chassis.keel", r: 0.6, steps: 2, bevel: 0.3 });
 // Roll hoop and airbox over the tub's rear, an intake facing forward.
@@ -473,7 +474,7 @@ const HOOP_B = sym([
   [4, 91],
 ]);
 // The airbox wears the bull's yellow sun (photographs of the car).
-loft("chassis", "matteyellow", XF, HOOP_B, HOOP_A, -38, -24, { name: "chassis.airbox" });
+loft("chassis", "paintyellow", XF, HOOP_B, HOOP_A, -38, -24, { name: "chassis.airbox" });
 const INTAKE = Array.from({ length: 24 }, (_, i) => {
   const t = (i / 24) * Math.PI * 2;
   return [-23.99, 6.5 * Math.cos(t), 85 + 5 * Math.sin(t)];
@@ -487,7 +488,7 @@ boxAt("chassis", "carbon", [-29.75, -7, 100], [-21.75, 7, 103.5], { name: "chass
 // Mirrors on posts at the cockpit shoulders; their housings matt dark blue as the body (photographs of the car).
 for (const side of [1, -1]) {
   boxAt("chassis", "carbon", [36, side > 0 ? 28 : -31, 64], [40, side > 0 ? 31 : -28, 68], { name: "chassis.mirrorpost", r: 0.4, bevel: 0 });
-  boxAt("chassis", "matteblue", [34, side > 0 ? 25 : -36, 68], [42, side > 0 ? 36 : -25, 73], { name: "chassis.mirror", r: 1.2, steps: 3, bevel: 0.4 });
+  boxAt("chassis", "paintblue", [34, side > 0 ? 25 : -36, 68], [42, side > 0 ? 36 : -25, 73], { name: "chassis.mirror", r: 1.2, steps: 3, bevel: 0.4 });
 }
 // The halo (2018 rules): a titanium hoop over the cockpit on two feet behind the driver, on the headrest, and a
 // central pillar in front of the driver down to the tub. Its exact shape follows photographs (representative); it
@@ -497,19 +498,19 @@ if (CAR.halo) {
   const NODE = [51, 0, 84];
   const NODE_R = 3.3;
   const into = Math.sqrt(NODE_R * NODE_R - HR * HR);
-  ballAt("chassis", "matteblue", NODE, NODE_R, { name: "chassis.halonode" });
+  ballAt("chassis", "paintblue", NODE, NODE_R, { name: "chassis.halonode" });
   for (const side of [1, -1]) {
     // From a foot on the headrest's top, up and forward around the cockpit to the node over the dash; each end
     // meets its mount square on.
     const pts = [[-19, side * 19, 70], [-19, side * 19, 79], [-6, side * 19.6, 86.5], [12, side * 18.6, 87], [30, side * 12.5, 85.6]];
     const dir = G.unit3(G.sub3([43, side * 6.5, 84.8], NODE));
     const route = G.fillet([...pts, G.add3(NODE, G.mul3(dir, into + 3)), G.add3(NODE, G.mul3(dir, into))], 10, 12, { P, tube: HR });
-    tubeItems("chassis", route, HR, { mat: "matteblue", name: `chassis.halo${side > 0 ? "N" : "F"}`, caps: [false, false], maxLength: 10 });
+    tubeItems("chassis", route, HR, { mat: "paintblue", name: `chassis.halo${side > 0 ? "N" : "F"}`, caps: [false, false], maxLength: 10 });
   }
   // The pillar: from the node down to the tub's top just ahead of the cockpit opening.
   const down = G.unit3([4, 0, -8]);
   const pillar = [G.add3(NODE, G.mul3(down, into)), G.add3(NODE, G.mul3(down, into + 2.5)), [56.5, 0, 69], [56.5, 0, 64]];
-  tubeItems("chassis", G.fillet(pillar, 3, 12, { P, tube: HR }), HR, { mat: "matteblue", name: "chassis.halopillar", caps: [false, false], maxLength: 8 });
+  tubeItems("chassis", G.fillet(pillar, 3, 12, { P, tube: HR }), HR, { mat: "paintblue", name: "chassis.halopillar", caps: [false, false], maxLength: 8 });
 }
 // No barge boards: the 2022 rules took them away; the floor's fences under its front do their work (3D view).
 
@@ -561,7 +562,7 @@ function pod(side) {
   const inletSide = (x, z) => [x, side * (74 - (4 * (x - 20)) / 26 + 0.05), z];
   const inletPanel = side > 0 ? Ln(panelOn(inletSide, 24, 26, 18, 10, 1.6), { tone: "lo" }) : "";
   const inletPins = side > 0 ? Dots([[25.6, 27.6], [40.4, 27.6], [25.6, 34.4], [40.4, 34.4]].map(([x, z]) => at(inletSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "matteblue", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
+  loft(piece, "paintblue", XF, MID, FRONT, 20, CAR.podFront, { name: `${piece}.inlet`, inner: inletPanel, extra: inletPins + `<path class="f-void" d="${k.pathOf(inlet, true)}"/>${Ln(grille, { tone: "mid" })}${Ln(k.pathOf(inlet, true), { tone: "lo" })}` });
   let podDetail = "";
   let podInner = "";
   if (side > 0) {
@@ -574,7 +575,7 @@ function pod(side) {
     const panelPins = [[-8.4, 25.6], [14.4, 25.6], [-8.4, 32.4], [14.4, 32.4]].map(([x, z]) => at(podSide(x, z)));
     podDetail = `${Ln(trough, { tone: "lo" })}${Dots([-10, -2, 6, 14].map((x) => at([x, 74, 34])), { size: 0.5, tone: "hi" })}${Dots(panelPins, { size: 0.45, tone: "hi" })}`;
   }
-  loft(piece, "matteblue", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
+  loft(piece, "paintblue", XF, MID, MID, -14, 20, { name: `${piece}.body`, inner: podInner, extra: podDetail });
   // Cooling exits: five gills across the tail's sloping top (z climbs 22 over 34), each a closed slot that
   // shows the dark radiator duct behind it, plus a cover seam where the tail meets the body.
   const tailTop = (x, y) => [x, side * y, 30 + (22 * (x - CAR.podRear)) / 34 + 0.05];
@@ -588,7 +589,7 @@ function pod(side) {
   const tailSide = (x, z) => [x, side * (58 + (16 * (x - CAR.podRear)) / 34 + 0.05), z];
   const tailPanel = side > 0 ? Ln(panelOn(tailSide, -42, 14.5, 20, 7, 1.4), { tone: "lo" }) : "";
   const tailPins = side > 0 ? Dots([[-40.4, 16.1], [-23.6, 16.1], [-40.4, 19.9], [-23.6, 19.9]].map(([x, z]) => at(tailSide(x, z))), { size: 0.45, tone: "hi" }) : "";
-  loft(piece, "matteblue", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
+  loft(piece, "paintblue", XF, TAIL, MID, CAR.podRear, -14, { name: `${piece}.taper`, inner: tailPanel, extra: `<path class="f-void" d="${gillDuct}"/>${Ln(gillDuct, { tone: "lo" })}${tailPins}` });
 }
 pod(1);
 pod(-1);
@@ -639,7 +640,7 @@ function wheel(piece, x, yc, width, side) {
 function corner(piece, { x, yc, width, side, host, wishbones, pushTop, rocker, trackRod, pushDx = 3, pushDz = 0, pull = false }) {
   const wh = wheel(piece, x, yc, width, side);
   // The upright stands just inboard of the brake disc.
-  const yIn = wh.inner - side * 11;
+  const yIn = wh.inner - side * (piece.startsWith("rear") ? 13.7 : 11);
   const yOut = wh.inner - side * 3;
   const up = [Math.min(yIn, yOut), Math.max(yIn, yOut)];
   boxAt(piece, "ti", [x - 4.5, up[0], CAR.tyreR - 12], [x + 4.5, up[1], CAR.tyreR + 12], { name: `${piece}.upright`, r: 1, steps: 2, bevel: 0.3 });
@@ -744,7 +745,7 @@ for (const side of [1, -1]) {
     pushDx: 5,
     pull: CAR.pullRear,
     rocker: [CAR.rearAxle + 1.5, 5, 39.5],
-    trackRod: { dx: -4, z: CAR.tyreR - 6, x: -184 },
+    trackRod: { dx: -4.6, z: CAR.tyreR - 6.2, x: -184 },
   });
 }
 
@@ -999,7 +1000,8 @@ for (const side of [1, -1]) prism("rearWing", "carbon", YF, [[-176, 34.944], [-1
 
 // ---------- assemble ----------
 const STATES = groupStates();
-A.settle(R, P, { states: STATES.depth });
+const MESH_ONLY = process.argv.includes("--mesh");
+if (!MESH_ONLY) A.settle(R, P, { states: STATES.depth });
 R.items.sort((a, b) => a.key - b.key);
 const groups = R.items.map((item, index) => {
   const [mx, my, mz] = item.move;
@@ -1016,64 +1018,39 @@ const CSS = readFileSync(join(HERE, "rb19.css"), "utf8") + matCss;
 const LIVE = readFileSync(join(HERE, "live.js"), "utf8");
 const GROUP_ORDER = ["frontWing", "front", "bodywork", "engine", "rear", "gearbox", "rearWing", "chassis"];
 
-// The engine cover exists only in the 3D view (the drawing is cover-off): a hump from the airbox to the
-// gearbox that lifts away first whenever the sidepods or the engine come off.
-const COVER = [
-  [-38, [[42, 8], [42, 44], [24, 72], [8, 94]]],
-  [-60, [[42, 8], [42, 44], [34, 62], [12, 72]]],
-  [-90, [[42, 8], [42, 44], [34, 62], [12, 68]]],
-  [-110, [[44, 8], [44, 44], [30, 58], [9, 63]]],
-  [-130, [[44, 10], [44, 40], [22, 50], [6, 54]]],
-  [-160, [[28, 18], [28, 36], [14, 46], [4, 50]]],
-  [-186, [[10, 22], [10, 34], [7, 38], [3, 41]]],
-];
-for (let i = 0; i < COVER.length - 1; i++) mesh({ kind: "loft", piece: "cover", mat: "matteblue", name: "cover.engine", F: frameData(XF), A: ccw(sym(COVER[i][1])), B: ccw(sym(COVER[i + 1][1])), s0: COVER[i][0], s1: COVER[i + 1][0] });
-const PIECES3D = { ...PIECES, cover: { move: [0, 0, 120] } };
-const STAGGER3D = ["cover", ...STAGGER];
-const GROUPS3D = { ...GROUPS, bodywork: ["cover", ...GROUPS.bodywork], engine: ["cover", ...GROUPS.engine], chassis: ["cover", ...GROUPS.chassis] };
-
-// The detailed system models, read from their built files and placed in the car.
-function detailed() {
-  const load = (slug) => JSON.parse(readFileSync(join(OUT, "..", "public", "models", `${slug}.mesh.json`), "utf8")).parts;
-  return [
-    // Power unit: the compressor's face against the tub's rear bulkhead, its sump plate on the floor. The energy
-    // store and control electronics sit inside the tub, out of sight, and the short tailpipe stub is replaced by
-    // the full pipe to its mouth under the rear wing.
-    ...place(load("honda-rbpth001").filter((part) => !/^(es|tail)\./.test(part.name)), { at: [CAR.tubRear, 0, 8], piece: "engine" }),
-    // Gearbox: modelled in the car's own coordinates.
-    ...place(load("redbull-rb19-gearbox"), { piece: "gearbox" }),
-    // Steering wheel in the cockpit, its display turned to face the driver.
-    ...place(load("redbull-rb19-steering"), { turn: 180, at: [31, 0, 55], piece: "chassis" }),
-    // The single tailpipe, from the turbine's outlet over the gearbox to its mouth (it comes out with the gearbox).
-    { kind: "tube", piece: "gearbox", mat: "heat4", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 35], [-100, 0, 38], [-120, 0, 44], [-150, 0, 43.5], [-178, 0, CAR.tailZ + 1], [CAR.tailX, 0, CAR.tailZ]], 8), r: 3 },
-    { kind: "lathe", piece: "gearbox", mat: "heat5", name: "gearbox.tailmouth3d", F: { o: [CAR.tailX, 0, CAR.tailZ], a: [-1, 0, 0.04], u: [0, 1, 0], v: [0.04, 0, 1] }, profile: [[0, 3.2], [3, 3.5]] },
-  ];
-}
-
 // 3D part data for the orbit view: every part with its assembly, material colour and the explode moves.
 mkdirSync(OUT, { recursive: true });
 const MODELS = join(HERE, "../../public/models");
 mkdirSync(MODELS, { recursive: true });
-const MESH_JSON = JSON.stringify({
-  unit: "10 mm",
-  // In 3D the nose rockers sit under the bodywork (the pushrods disappear into it) and the pick-up brackets are carbon.
-  // The wings, floor and diffuser come from the detailed aero module, and the engine, gearbox and steering
-  // wheel from their own detailed models (the same parts their pages show), placed where they sit in the car.
+// The single tailpipe's mouth in the 3D view, where the photographs show it.
+const TAIL3D = { o: [-214, 0, 52.5], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] };
+const MESH_JSON = JSON.stringify(assemble2004({
+  slug: META.slug, CAR, SHAPE, PIECES, STAGGER, GROUPS, SPRING, MATS: { ...MATS, ...PAINT, hv: "#f07818" },
   parts: [
-    ...detailed(),
-    ...MESH.filter((part) => !SCULPTED.test(part.name) && !/^(chassis\.rocker|frontWing\..*|rearWing\..*|chassis\.(floor|floor-rear|plank|diffuser|tunnel|fence)|engine\..*|gearbox\.(case|crash|light|damper|rocker|deck|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger))$/.test(part.name)).map((part) => (/\.bracket$/.test(part.name) ? { ...part, mat: "carbon2" } : /\.tyre$/.test(part.name) && CAR.slick ? { ...part, slick: true } : part)),
-    ...sculpt(CAR).filter((part) => !/^sculpt\.(fw|rw|steering)/.test(part.name)),
-    ...frontWing3d(CAR).parts,
-    ...rearWing3d(CAR).parts,
-    ...sidepodDetails(CAR).parts,
-    ...floorDetails(CAR).parts,
+    // The drawing's own wheels, winglets and halo give way to the measured ones.
+    ...MESH.filter((part) => !/^(chassis\.(rocker|keel|halo.*)|(front|rear)[NF]\.(rim|nut|cover|winglet|coverring|hub).*|gearbox\.(deck|crash|light|damper|rocker|tailpipe|tailtip|tailbracket|tailflange|tailpost|tailpost2|tailhanger)|chassis\.(tunnel|fence|floorstay|floor-rear))$/.test(part.name)).map((part) => (/\.tyre$/.test(part.name) ? { ...part, slick: true } : part)),
+    ...wheels2022(CAR, { ring: "lime", tip: "metalnut", edge: "winglettip", cap: "winglettip", lip: "rimred", eye: 6 }),
+    // The single tailpipe from the turbine back over the gearbox, bare metal to its mouth under the rear wing, and the
+    // wastegate's small pipe over it.
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.tailpipe3d", points: smoothPath([[-94, 0, 44], [-99, 0, 45], [-114, 0, 49], [-140, 0, 52], [-202, 0, 52.5]], 8), r: 4.7 },
+    { kind: "lathe", piece: "engine", mat: "metalheat", name: "gearbox.tailmouth3d", F: TAIL3D, profile: [[-14, 4.8], [-13.6, 5.3], [-9, 5.3], [-8.6, 5.1], [0, 5.2], [0, 4.8], [-3, 4.7]] },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.tailbore3d", F: TAIL3D, profile: [[-2, 0.01], [-1.96, 4.76], [-2.2, 4.8]] },
+    { kind: "tube", piece: "engine", mat: "metalheat", name: "gearbox.wastegate3d", points: smoothPath([[-94, 6, 40], [-108, 5, 50], [-132, 0, 57.8], [-216, 0, 59.8]], 8), r: 1.9 },
+    { kind: "lathe", piece: "engine", mat: "void", name: "gearbox.wastegatebore3d", F: { o: [-216, 0, 59.8], a: [-1, 0, 0], u: [0, 1, 0], v: [0, 0, 1] }, profile: [[0.02, 0.01], [0.04, 1.6], [0, 1.65]] },
   ],
-  scale3d: {}, mats: { ...MATS, ...(RIM ? { rimPaint: RIM } : {}), hv: "#f07818" }, pieces: PIECES3D, groups: GROUPS3D, stagger: STAGGER3D, spring: SPRING, car: CAR,
+  steering: [31, 0, 58], sculpt, aero: { frontWing, rearWing, floorDetails },
+  // The power unit: its energy store and control electronics sit inside the tub, out of sight, and its short tailpipe stub
+  // gives way to the full pipe.
+  engine: { slug: "honda-rbpth001", skip: /^(es|tail)\.|wgpipe/ },
+  load: (slug) => JSON.parse(readFileSync(join(MODELS, `${slug}.mesh.json`), "utf8")).parts,
+  wheel: {},
   // Logos as decals in the 3D view (logos.json; the artwork in logos/, served from /models/logos/<slug>/).
-  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })) });
+  logos: JSON.parse(readFileSync(join(HERE, "logos.json"), "utf8")).placements.map(({ logo, ...p }) => ({ url: `/models/logos/${META.slug}/${logo}.svg`, ...p })),
+}));
 writeFileSync(join(OUT, `${META.slug}.mesh.json`), MESH_JSON);
 writeFileSync(join(MODELS, `${META.slug}.mesh.json`), MESH_JSON);
 console.log(`mesh · ${MESH.length} parts`);
+if (MESH_ONLY) process.exit(0);
 
 emitFigure({
   slug: META.slug,

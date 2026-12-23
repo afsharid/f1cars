@@ -29,7 +29,7 @@ const CARS = [
     slug: "redbull-rb19",
     engine: "honda-rbpth001",
     systems: ["gearbox", "steering", "frontwing", "rearwing", "sidepods", "floor"],
-    logos: 41,
+    logos: 99,
     photos: 12,
     // The matt dark blue (the yellow nose tip is too small to count on a phone).
     paint: (r, g, b) => b > r + 10 && b > g && r < 70 && b > 45 && b < 120,
