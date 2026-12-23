@@ -17,7 +17,7 @@ export interface Item {
 const CASE = { w: 1.5, h: 0.78, d: 0.86, base: 0.07 };
 const SPACING = 1.72;
 
-export function mountShowcase(root: HTMLElement, models: Record<string, MeshData>, items: Item[], start: number) {
+export function mountShowcase(root: HTMLElement, items: Item[], start: number) {
   const host = root.querySelector<HTMLElement>("[data-stage]")!;
   const title = root.querySelector<HTMLElement>("[data-title]")!;
   const kicker = root.querySelector<HTMLElement>("[data-kicker]")!;
@@ -45,8 +45,7 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
   camera.position.set(0, 1.1, 3.9);
   camera.lookAt(0, 0.28, 0);
 
-  // Shared materials; each case has a black satin base and a clear acrylic cover.
-  const palettes = Object.fromEntries(Object.entries(models).map(([slug, d]) => [slug, makeMaterials(d.mats)]));
+  // Each case has a black satin base and a clear acrylic cover.
   const baseMat = new THREE.MeshPhysicalMaterial({ color: "#121315", roughness: 0.38, metalness: 0.2, clearcoat: 0.6, clearcoatRoughness: 0.2 });
   const glass = new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.04, metalness: 0, transmission: 1, thickness: 0.03, ior: 1.49, transparent: true, opacity: 0.32, side: THREE.DoubleSide, depthWrite: false });
   const edgeMat = new THREE.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.35 });
@@ -54,31 +53,7 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
 
   const cases = items.map((item, index) => {
     const holder = new THREE.Group();
-    // The model, built in world units (z up), turned so z is y, centred and scaled to fit the case.
-    const model = new THREE.Group();
-    const data = models[item.model];
-    const material = palettes[item.model];
-    const parts = data.parts.filter((p) => !item.pieces || item.pieces.includes(p.piece));
-    for (const part of parts) {
-      const mesh = buildPart(part, (_piece, name) => material(name));
-      const k = data.scale3d?.[part.piece];
-      if (k) {
-        const holder = new THREE.Group();
-        holder.scale.set(k[0], k[1], k[2]);
-        holder.add(mesh);
-        model.add(holder);
-      } else model.add(mesh);
-    }
-    model.rotation.x = -Math.PI / 2;
-    const box = new THREE.Box3().setFromObject(model);
-    const size = box.getSize(new THREE.Vector3());
-    const fit = Math.min((CASE.w * 0.86) / size.x, (CASE.d * 0.82) / size.z, ((CASE.h - CASE.base) * 0.8) / size.y);
-    model.scale.setScalar(fit);
-    const scaled = new THREE.Box3().setFromObject(model);
-    const centre = scaled.getCenter(new THREE.Vector3());
-    model.position.set(-centre.x, CASE.base - scaled.min.y + 0.004, -centre.z);
     const turn = new THREE.Group();
-    turn.add(model);
     holder.add(turn);
     // Base plate with a small red label strip at the front.
     const base = new THREE.Mesh(new RoundedBoxGeometry(CASE.w + 0.04, CASE.base, CASE.d + 0.04, 3, 0.02), baseMat);
@@ -99,6 +74,74 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
     holder.userData.index = index;
     holder.traverse((o) => (o.userData.index = index));
     scene.add(holder);
+    return { holder, turn, spin: 0, state: "empty" as "empty" | "loading" | "failed" | "full" };
+  });
+
+  // ---------- loading ----------
+  // A model weighs 0.5 to 0.8 MB on the wire, so only the cases in view get theirs: the centre one first, then
+  // its neighbours. The others stand empty until the visitor comes near them.
+  let loading = 0;
+  const logos: Record<string, number> = {}; // how many decals each loaded car carries, for the tests
+  function reach() {
+    // The inner edges of the second and third side cases, against half the view's width at their depth.
+    const half = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect;
+    if (half * (camera.position.z + 1.4) > 4) return 3;
+    return half * (camera.position.z + 1.1) > 2.6 ? 2 : 1;
+  }
+  function load() {
+    const centre = clamp(Math.round(goal), 0, items.length - 1);
+    const wanted = cases
+      .map((c, i) => ({ c, i, far: Math.abs(i - centre) }))
+      .filter(({ c, far }) => c.state === "empty" && far <= reach())
+      .sort((a, b) => a.far - b.far || b.i - a.i);
+    for (const { c, i } of wanted) {
+      if (loading >= 2) return;
+      loading++;
+      c.state = "loading";
+      fill(i)
+        .then(
+          () => (c.state = "full"),
+          (error) => {
+            c.state = "failed"; // tried again on the visitor's next move
+            console.warn(`showcase: ${items[i].model} did not load`, error);
+          },
+        )
+        .then(() => {
+          loading--;
+          load();
+        });
+    }
+  }
+  async function fill(index: number) {
+    const item = items[index];
+    const response = await fetch(`/models/${item.model}.mesh.json`);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data: MeshData = await response.json();
+    // The model, built in world units (z up), turned so z is y, centred and scaled to fit the case.
+    const model = new THREE.Group();
+    const material = makeMaterials(data.mats);
+    for (const part of data.parts.filter((p) => !item.pieces || item.pieces.includes(p.piece))) {
+      const mesh = buildPart(part, (_piece, name) => material(name));
+      const k = data.scale3d?.[part.piece];
+      if (k) {
+        const holder = new THREE.Group();
+        holder.scale.set(k[0], k[1], k[2]);
+        holder.add(mesh);
+        model.add(holder);
+      } else model.add(mesh);
+    }
+    model.rotation.x = -Math.PI / 2;
+    const size = new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3());
+    model.scale.setScalar(Math.min((CASE.w * 0.86) / size.x, (CASE.d * 0.82) / size.z, ((CASE.h - CASE.base) * 0.8) / size.y));
+    const scaled = new THREE.Box3().setFromObject(model);
+    const centre = scaled.getCenter(new THREE.Vector3());
+    model.position.set(-centre.x, CASE.base - scaled.min.y + 0.004, -centre.z);
+    const mark = () => model.traverse((o) => (o.userData.index = index));
+    mark();
+    cases[index].turn.add(model);
+    root.dataset.loaded = [...(root.dataset.loaded?.split(" ") ?? []), item.id].join(" ");
+    root.dataset.ready = "1";
+    wake();
     // The car's logos, as on its own page (whole cars only; a system shown alone has none).
     if (data.logos?.length && !item.pieces)
       void addDecals(data.logos, {
@@ -110,12 +153,11 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
         frame: () => model,
         apart: true,
       }).then((count) => {
-        model.traverse((o) => (o.userData.index = index));
-        root.dataset.logos = String(Number(root.dataset.logos ?? 0) + count);
+        mark();
+        logos[item.id] = count;
         wake();
       });
-    return { holder, turn, spin: 0 };
-  });
+  }
 
   // ---------- motion ----------
   let current = start; // the item at the centre, fractional while gliding
@@ -180,6 +222,8 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
   function go(index: number) {
     goal = clamp(index, 0, items.length - 1);
     say();
+    for (const c of cases) if (c.state === "failed") c.state = "empty";
+    load();
     wake();
   }
 
@@ -208,6 +252,7 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
       if (drag.moved) {
         goal = clamp(drag.from - dx / (box.width * 0.28), -0.3, items.length - 0.7);
         say();
+        load();
       }
     } else el.style.cursor = pick(e) === null ? "default" : "pointer";
     wake();
@@ -244,6 +289,7 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
     // Keep three cases across on narrow screens by stepping the camera back.
     camera.position.z = w < 640 ? 5.6 : 3.9;
     camera.updateProjectionMatrix();
+    load();
     wake();
   }
   new ResizeObserver(resize).observe(host);
@@ -254,6 +300,5 @@ export function mountShowcase(root: HTMLElement, models: Record<string, MeshData
   resize();
   layout();
   say();
-  root.dataset.ready = "1";
-  (window as any).__showcase = { go, state: () => ({ current: Math.round(goal), id: items[Math.round(goal)].id }) };
+  (window as any).__showcase = { go, logos, state: () => ({ current: Math.round(goal), id: items[Math.round(goal)].id }) };
 }

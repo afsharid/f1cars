@@ -335,11 +335,38 @@ test("legal page: the logos are trademarks shown for historical accuracy", async
   await expect(page.locator("main")).toContainText("tarihsel doğruluk için");
 });
 
-test("home showcase: the cars carry their logos too", async ({ page }) => {
+// Two halves: Chrome does not shut down cleanly after drawing all 21 cars in one page.
+for (const [from, to, logos] of [[0, 10, 696], [11, 20, 942]]) {
+  test(`home showcase: cars ${from + 1} to ${to + 1} load when their turn comes, with their logos`, async ({ page }) => {
+    test.setTimeout(90000);
+    await page.goto("/en/");
+    const show = page.locator("[data-showcase]");
+    await show.scrollIntoViewIfNeeded();
+    await expect(show).toHaveAttribute("data-ready", "1", { timeout: 20000 });
+    const ids = JSON.parse(await show.locator("[data-items]").textContent()).map((item) => item.id).slice(from, to + 1);
+    await page.evaluate((i) => window.__showcase.go(i), from);
+    for (const id of ids) {
+      await expect(show).toHaveAttribute("data-current", id);
+      await expect(show).toHaveAttribute("data-loaded", new RegExp(`(^| )${id}( |$)`), { timeout: 20000 });
+      if (id !== ids.at(-1)) await show.locator("[data-next]").click();
+    }
+    await expect.poll(() => page.evaluate((ids) => ids.reduce((sum, id) => sum + (window.__showcase.logos[id] ?? 0), 0), ids), { timeout: 60000 }).toBe(logos);
+  });
+}
+
+test("home showcase: only the cars in view are downloaded at first; a failed one is tried again", async ({ page }) => {
+  const asked = [];
+  page.on("request", (r) => /\/models\/.*\.mesh\.json$/.test(r.url()) && asked.push(r.url().split("/").pop()));
+  await page.route("**/models/williams-fw26.mesh.json", (route) => route.fulfill({ contentType: "application/json", body: "{" }), { times: 1 });
   await page.goto("/en/");
   const show = page.locator("[data-showcase]");
   await show.scrollIntoViewIfNeeded();
-  await expect(show).toHaveAttribute("data-logos", "1638", { timeout: 30000 });
+  await expect(show).toHaveAttribute("data-ready", "1", { timeout: 20000 });
+  await page.waitForLoadState("networkidle");
+  expect(asked[0]).toBe("ferrari-f2004.mesh.json");
+  expect(asked.length).toBeLessThanOrEqual(4);
+  await show.locator("[data-next]").click();
+  await expect(show).toHaveAttribute("data-loaded", /williams-fw26/, { timeout: 20000 });
 });
 
 test("R25: the drawing renders, a click takes the front wing off, Esc puts it back", async ({ page }) => {

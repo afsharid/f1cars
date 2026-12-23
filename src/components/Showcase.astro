@@ -15,7 +15,6 @@ const sub = (car: string) => (lang === "tr" ? `${car} sistemi` : `${car} system`
 const cars = all.filter((m) => m.kind === "car" && has(m.slug)).sort((a, b) => a.year - b.year || a.order - b.order);
 const items = cars.map((car) => ({ id: car.slug, model: car.slug, pieces: null, title: pick(car.title, lang), kicker: `${t.car} · ${car.year}`, href: href(lang, car.slug), lang: "en" }));
 const start = 0;
-const models = [...new Set(items.map((i) => i.model))];
 const available = items.length > 0;
 const words = {
   tr: { prev: "Önceki", next: "Sonraki", open: "Aç", label: "Makine vitrini: modeli seçmek için kaydırın ya da ok tuşlarını kullanın, açmak için ortadakine tıklayın" },
@@ -23,7 +22,7 @@ const words = {
 }[lang];
 ---
 {available && (
-  <section class="showcase" data-showcase tabindex="0" aria-label={words.label} data-start={start} data-models={models.join(",")}>
+  <section class="showcase" data-showcase tabindex="0" aria-label={words.label} data-start={start}>
     <div class="showcase-stage" data-stage></div>
     <div class="showcase-caption">
       <button type="button" class="nav" data-prev aria-label={words.prev}>←</button>
@@ -57,9 +56,8 @@ const words = {
       const io = new IntersectionObserver(async (entries) => {
         if (!entries.some((e) => e.isIntersecting)) return;
         io.disconnect();
-        const slugs = root.dataset.models!.split(",");
-        const [{ mountShowcase }, ...datas] = await Promise.all([import("../scripts/showcase"), ...slugs.map((slug) => fetch(`/models/${slug}.mesh.json`).then((r) => r.json()))]);
-        mountShowcase(root, Object.fromEntries(slugs.map((slug, i) => [slug, datas[i]])), items, Number(root.dataset.start));
+        const { mountShowcase } = await import("../scripts/showcase");
+        mountShowcase(root, items, Number(root.dataset.start));
       }, { rootMargin: "200px 0px" });
       io.observe(root);
     }
